@@ -4,30 +4,617 @@
     "url": "https://youtu.be/vFAtgZi7_60?si=0XL-1dn_ldlxjnYK"
   },
   "genres": [
-    "우리 학교는 정상적인 마법사가 없다"
+    "빌런 클래스",
+    "보라, 크리스마스의 괴물을!",
+    "친애하는 악인들에게",
+    "우리 학교는 정상적인 마법사가 없다",
+    "창조주님, 소원 하나만 들어주시겠습니까?",
+    "제발 과제 좀 해줘",
+    "TARTARUS: 최후의 인간",
+    "나를 너무너무 사랑하는 진상들",
+    "던전에서 먹는 건 당연합니다",
+    "환웅님 이건 아니잖아요",
+    "매그넘 농장일기",
+    "괴물 우체국"
   ],
   "chars": [
     {
-      "id": "sample_mage_01",
-      "name": "수정중",
-      "nameEn": "수정중입니다!",
-      "role": "우리 학교는 정상적인 마법사가 없다",
-      "age": "20세",
-      "height": "182cm",
-      "ageHeight": "20세 · 182cm",
-      "birthday": "4월 1일",
-      "mbti": "ENTP",
-      "job": "아카데미 마도공학부 수석",
-      "likes": "실험 폭발, 달달한 코코아, 기상천외한 마법",
-      "dislikes": "지루한 이론 수업, 잔소리",
-      "hook": "실력은 수석인데 매주 교내 기물 파손 시말서를 쓰는 문제아 마법사",
+      "id": "vc_valen",
+      "name": "발렌 랭",
+      "nameEn": "Valen Lang",
+      "role": "빌런 클래스",
+      "age": "21세",
+      "height": "190cm",
+      "ageHeight": "21세 · 190cm",
+      "birthday": "9월 14일",
+      "mbti": "INTJ",
+      "job": "세인트 크로우 아카데미 S랭크 학생회장",
+      "likes": "질서, 규칙, 자기 손에 쥔 판",
+      "dislikes": "자기 통제 밖의 변수",
+      "hook": "“히어로들이 만든 가짜 정의에 지쳤다면, 이제 내 규칙 아래 서 보시죠.”",
       "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 5
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "눈을 마주치면 [절대 복종]이 걸립니다. 명령이 떨어지기 전에 시선을 피하세요.",
+      "tags": [
+        "통제광",
+        "학생회장",
+        "차가운집착",
+        "침착함",
+        "칠흑의안대"
+      ],
+      "image": "villain-class/images/valen-lang.jpg",
+      "portraitX": 47,
+      "portraitY": 21,
+      "portraitZoom": 184,
+      "faceX": 47,
+      "faceY": 12,
+      "faceZoom": 165
+    },
+    {
+      "id": "vc_jagger",
+      "name": "재거 호크",
+      "nameEn": "Jagger Hawke",
+      "role": "빌런 클래스",
+      "age": "22세",
+      "height": "196cm",
+      "ageHeight": "22세 · 196cm",
+      "birthday": "1월 22일",
+      "mbti": "ENTP",
+      "job": "세인트 크로우 아카데미 S랭크 실기 수석",
+      "likes": "강한 상대, 정면 승부, 낡은 규칙을 부수는 일",
+      "dislikes": "비겁한 승리, 지루한 대기",
+      "hook": "“웃기는 소리 마. 저 잘난 히어로 놈들 코를 납작하게 눌러 줄 사람은 나뿐이야.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "화나면 [인력·중력 제어]로 공간을 짓누릅니다. 몸이 무거워지면 이미 사거리 안입니다.",
+      "tags": [
+        "전투광",
+        "실기수석",
+        "혐관",
+        "울프컷",
+        "눈가흉터"
+      ],
+      "image": "villain-class/images/jagger-hawke.jpg",
+      "portraitX": 54,
+      "portraitY": 41,
+      "portraitZoom": 154,
+      "faceX": 54,
+      "faceY": 20,
+      "faceZoom": 150
+    },
+    {
+      "id": "vc_florian",
+      "name": "플로리안 로랑",
+      "nameEn": "Florian Laurent",
+      "role": "빌런 클래스",
+      "age": "20세",
+      "height": "184cm",
+      "ageHeight": "20세 · 184cm",
+      "birthday": "5월 8일",
+      "mbti": "ENTP",
+      "job": "세인트 크로우 아카데미 A랭크 · 사교계 스타",
+      "likes": "사람들의 시선, 향수 냄새, 판을 흔드는 농담",
+      "dislikes": "무시당하는 것, 재미없는 예절",
+      "hook": "“빛나는 히어로보다 내가 훨씬 매력 있지 않아? 다들 나만 보던데.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
         {
           "label": "능글",
           "value": 5
         },
         {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "[감각 증폭·매혹 페로몬]을 씁니다. 향이 진해지면 판단이 흐려지니 물러나세요.",
+      "tags": [
+        "사교계스타",
+        "능글매혹",
+        "위험한유혹",
+        "화려한미소",
+        "로키모티프"
+      ],
+      "image": "villain-class/images/florian-laurent.jpg",
+      "portraitX": 32,
+      "portraitY": 10,
+      "portraitZoom": 188,
+      "faceX": 40,
+      "faceY": 8,
+      "faceZoom": 160
+    },
+    {
+      "id": "vc_mori",
+      "name": "모리 클라인",
+      "nameEn": "Mori Klein",
+      "role": "빌런 클래스",
+      "age": "20세",
+      "height": "182cm",
+      "ageHeight": "20세 · 182cm",
+      "birthday": "11월 30일",
+      "mbti": "INTJ",
+      "job": "세인트 크로우 아카데미 보안실 · MZ 해커",
+      "likes": "사탕, 뚫리는 순간의 짜릿함, 조용한 방",
+      "dislikes": "시끄러운 사람, 재활용 코드",
+      "hook": "“…히어로 협회 서버 뚫는 거 3초면 돼. 팬클럽 사이트도 하나 만들어 줄까?”",
+      "stats": [
+        {
           "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "반경 10m 안의 전자기기를 [블랙아웃]으로 끊습니다. 통신이 죽으면 그의 반경입니다.",
+      "tags": [
+        "MZ천재해커",
+        "도시암전",
+        "사탕중독",
+        "여유만만",
+        "민트숏컷"
+      ],
+      "image": "villain-class/images/mori-klein.jpg",
+      "portraitX": 46,
+      "portraitY": 12,
+      "portraitZoom": 176,
+      "faceX": 46,
+      "faceY": 10,
+      "faceZoom": 160
+    },
+    {
+      "id": "vc_ethan",
+      "name": "에단 크로스",
+      "nameEn": "Ethan Cross",
+      "role": "빌런 클래스",
+      "age": "22세",
+      "height": "191cm",
+      "ageHeight": "22세 · 191cm",
+      "birthday": "",
+      "mbti": "ESFJ",
+      "job": "히어로 협회 〈솔리스〉 S급 에이스",
+      "likes": "질서, 모두가 믿는 미소, 완벽한 하루",
+      "dislikes": "통제를 벗어난 사람, 자기 같은 위선",
+      "hook": "“질서는 우리가 정합니다. 세인트 크로우의 학생회장님.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "천사 미소 뒤에 서늘한 '맑눈광'이 있습니다. [빛·정신방어] 때문에 언령이 통하지 않습니다.",
+      "tags": [
+        "국민에이스",
+        "천사미소",
+        "십자가타투",
+        "완벽주의",
+        "솔리스"
+      ],
+      "image": "villain-class/images/ethan-cross.jpg",
+      "portraitX": 66,
+      "portraitY": 27,
+      "portraitZoom": 127,
+      "faceX": 62,
+      "faceY": 18,
+      "faceZoom": 150
+    },
+    {
+      "id": "vc_kai",
+      "name": "카이 도노반",
+      "nameEn": "Kai Donovan",
+      "role": "빌런 클래스",
+      "age": "20세",
+      "height": "",
+      "ageHeight": "20세",
+      "birthday": "",
+      "mbti": "",
+      "job": "히어로 협회 〈솔리스〉 돌격대 에이스",
+      "likes": "정면 돌격, 팬서비스, 시원한 웃음",
+      "dislikes": "기다리는 일, 물러서는 일",
+      "hook": "“어이, 인상 좀 펴! 이번 대련에서도 내가 먼저 끝낼 거니까.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 5
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "평소엔 대형견인데 전투에 들어가면 눈이 돌아갑니다. [고열 화염·폭발]은 방어도 태웁니다.",
+      "tags": [
+        "대형견히어로",
+        "팬서비스",
+        "열혈돌격",
+        "볼반창고",
+        "솔리스"
+      ],
+      "image": "villain-class/images/kai-donovan.jpg",
+      "portraitX": 55,
+      "portraitY": 11,
+      "portraitZoom": 178,
+      "faceX": 55,
+      "faceY": 10,
+      "faceZoom": 160
+    },
+    {
+      "id": "vc_claire",
+      "name": "클레어 윈터스",
+      "nameEn": "Claire Winters",
+      "role": "빌런 클래스",
+      "age": "24세",
+      "height": "",
+      "ageHeight": "24세",
+      "birthday": "",
+      "mbti": "",
+      "job": "히어로 협회 〈솔리스〉 특무대장",
+      "likes": "명확한 신념, 조용한 곳",
+      "dislikes": "말장난, 얼버무리는 태도",
+      "hook": "“화려한 말장난은 여기까지 하죠. 얼어붙기 전에.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "[절대영도 빙결]은 열과 감각 자극 자체를 얼립니다. 손끝이 시리면 이미 늦었습니다.",
+      "tags": [
+        "걸크러시",
+        "팩폭",
+        "절대영도",
+        "얼음여왕",
+        "솔리스"
+      ],
+      "image": "villain-class/images/claire-winters.jpg",
+      "portraitX": 54,
+      "portraitY": 6,
+      "portraitZoom": 172,
+      "faceX": 54,
+      "faceY": 8,
+      "faceZoom": 160
+    },
+    {
+      "id": "vc_rain",
+      "name": "레인 하트",
+      "nameEn": "Rain Hart",
+      "role": "빌런 클래스",
+      "age": "18세",
+      "height": "",
+      "ageHeight": "18세",
+      "birthday": "",
+      "mbti": "",
+      "job": "히어로 협회 정보국 MZ 천재 요원",
+      "likes": "드립, 남의 망 가져오기, 새 장비",
+      "dislikes": "심각한 분위기, 잔소리",
+      "hook": "“헐~ 방금 전력 껐다고 못 쓸 줄 알았어? ㅋㅋ 레전드 헛수고지~ 메롱!”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "[전파 감응·전력 조작]으로 꺼진 망에서도 전력을 뽑습니다. 블랙아웃이 곧 그녀의 무기입니다.",
+      "tags": [
+        "MZ정보원",
+        "장난꾸러기",
+        "고양이귀헤드셋",
+        "깝죽천재",
+        "솔리스"
+      ],
+      "image": "villain-class/images/leo-hart.jpg",
+      "portraitX": 57,
+      "portraitY": 15,
+      "portraitZoom": 155,
+      "faceX": 57,
+      "faceY": 12,
+      "faceZoom": 155
+    },
+    {
+      "id": "xm_vane",
+      "name": "엠브로즈 베인",
+      "nameEn": "Ambrose Vane",
+      "role": "보라, 크리스마스의 괴물을!",
+      "age": "31세",
+      "height": "",
+      "ageHeight": "31세",
+      "birthday": "",
+      "mbti": "",
+      "job": "미친 과학자 · 윈터벨 외곽 연구실",
+      "likes": "신체 개조, 의학과 생명 연구, 결함의 치료",
+      "dislikes": "실패한 실험, 자기 손을 떠나는 창조물",
+      "hook": "“당신은 내가 만든 유일한 성공작입니다. 그러니 내가 지켜야 합니다.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 5
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "애정과 소유욕을 구분하지 못합니다. 과보호와 간섭이 곧 그의 사랑이라, 몸을 맡기기 전에 한 번 더 따져 보세요.",
+      "tags": [
+        "미친과학자",
+        "신체개조",
+        "과보호",
+        "소유욕",
+        "프랑켄슈타인"
+      ],
+      "image": "christmas-monster/images/vane.jpg",
+      "portraitX": 50,
+      "portraitY": 8,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 6,
+      "faceZoom": 150
+    },
+    {
+      "id": "xm_kit",
+      "name": "캐번디시 킷",
+      "nameEn": "Cavendish Kit",
+      "role": "보라, 크리스마스의 괴물을!",
+      "age": "26세",
+      "height": "",
+      "ageHeight": "26세",
+      "birthday": "",
+      "mbti": "",
+      "job": "탕아 · 윈터벨의 후원자",
+      "likes": "희귀하고 아름다운 소장품, 남의 약점 찾기",
+      "dislikes": "애정 없는 선물, 무시당하는 것",
+      "hook": "“세상에 둘도 없는 물건이 하나 더 생겼네. 값은 내가 정하지.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "불법으로 들여온 심장이 흥분하면 반 박자 늦게 뜁니다. 도발은 그가 가장 좋아하는 인사입니다.",
+      "tags": [
+        "탕아",
+        "소장품",
+        "애정결핍",
+        "도발",
+        "금발"
+      ],
+      "image": "christmas-monster/images/kit.jpg",
+      "portraitX": 50,
+      "portraitY": 8,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 6,
+      "faceZoom": 150
+    },
+    {
+      "id": "xm_finch",
+      "name": "도로시아 핀치",
+      "nameEn": "Dorothea Finch",
+      "role": "보라, 크리스마스의 괴물을!",
+      "age": "22세",
+      "height": "",
+      "ageHeight": "22세",
+      "birthday": "",
+      "mbti": "",
+      "job": "여관 주인 · 윈터벨의 숙소",
+      "likes": "따뜻한 방, 갓 구운 빵, 당신 이야기",
+      "dislikes": "당신을 얕보는 말, 빈 방",
+      "hook": "“방은 비어 있어요. 죽이랑 빵도 있어요. …오늘은 여기서 주무세요.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 5
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 5
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "첫눈에 반했다는 맹목적 호감으로 움직입니다. 당신을 향한 멸시에는 누구보다 민감하게 화를 냅니다.",
+      "tags": [
+        "여관주인",
+        "맹목적호감",
+        "다정함",
+        "요리",
+        "윈터벨"
+      ],
+      "image": "christmas-monster/images/finch.jpg",
+      "portraitX": 50,
+      "portraitY": 8,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 6,
+      "faceZoom": 150
+    },
+    {
+      "id": "xm_lenora",
+      "name": "베일 레노라",
+      "nameEn": "Vale Lenora",
+      "role": "보라, 크리스마스의 괴물을!",
+      "age": "30세",
+      "height": "",
+      "ageHeight": "30세",
+      "birthday": "",
+      "mbti": "",
+      "job": "미망인 · 윈터벨의 수선소",
+      "likes": "바느질, 조용한 오후, 남편 이야기",
+      "dislikes": "남편을 모욕하는 말, 낯선 손길",
+      "hook": "“그 손짓… 그 사람이 하던 그 손짓이에요. 어디서 배웠죠?”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "당신 얼굴을 오래 들여다보고 자꾸 남편과 비교합니다. 그 시선을 견디는 것이 관계의 값입니다.",
+      "tags": [
+        "미망인",
+        "수선소",
+        "남편의흔적",
+        "냉담",
+        "윈터벨"
+      ],
+      "image": "christmas-monster/images/lenora.jpg",
+      "portraitX": 50,
+      "portraitY": 8,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 6,
+      "faceZoom": 150
+    },
+    {
+      "id": "xm_oswald",
+      "name": "루크 오스월드",
+      "nameEn": "Rooke Oswald",
+      "role": "보라, 크리스마스의 괴물을!",
+      "age": "34세",
+      "height": "",
+      "ageHeight": "34세",
+      "birthday": "",
+      "mbti": "",
+      "job": "마을 시장 · 윈터벨",
+      "likes": "질서, 기록, 통제 가능한 사람",
+      "dislikes": "통제 밖의 변수, 증언",
+      "hook": "“이 마을은 조용해야 합니다. 당신도 그 조용함의 일부가 되어 주시겠습니까.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
           "value": 4
         },
         {
@@ -39,26 +626,1606 @@
           "value": 4
         }
       ],
-      "caution": "그가 건네는 수상한 물약이나 마도구는 일단 의심하고 보는 편이 안전합니다.",
+      "caution": "웃는 얼굴로 회유하고 조용히 압박합니다. 신분을 등록해 주는 대신 모든 기록을 쥐고 있습니다.",
       "tags": [
-        "아카데미",
-        "문제아수석",
-        "능글남",
-        "판타지"
+        "마을시장",
+        "통제",
+        "기록",
+        "정치",
+        "윈터벨"
       ],
-      "image": "images/sample_mage_01.jpg?v=1797041967825",
-      "portraitX": 53,
-      "portraitY": 0,
+      "image": "christmas-monster/images/oswald.jpg",
+      "portraitX": 50,
+      "portraitY": 8,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 4,
-      "faceZoom": 145
+      "faceY": 6,
+      "faceZoom": 150
+    },
+    {
+      "id": "ch_arden",
+      "name": "아르덴",
+      "nameEn": "",
+      "role": "창조주님, 소원 하나만 들어주시겠습니까?",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "에르데인의 1황자",
+      "likes": "창조주의 말, 단정한 예절, 조용한 방",
+      "dislikes": "염원을 들어주지 않는 신",
+      "hook": "“제가 바라는 것은 별 게 없습니다. 창조주님.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 5
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "형제 아홉을 지운 자리에서 웃고 있습니다. '별 게 없다'는 소원일수록 무엇을 지울지 알 수 없습니다.",
+      "tags": [
+        "1황자",
+        "로판",
+        "집착",
+        "정중함",
+        "창조주"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ch_zar",
+      "name": "자르",
+      "nameEn": "",
+      "role": "창조주님, 소원 하나만 들어주시겠습니까?",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "네크로시아의 절대적 군주",
+      "likes": "힘, 복종, 창조주가 자기 편이라는 증명",
+      "dislikes": "신의 무관심, 대답 없는 기도",
+      "hook": "“네가 창조자라면 이 모든 것을 바꾸어 보아라.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 1
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "시키는 대로 바꿔 주지 않으면 직접 부수러 옵니다. 거절은 그에게 선전포고입니다.",
+      "tags": [
+        "군주",
+        "폭군",
+        "네크로시아",
+        "압박",
+        "창조주"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ch_ryuan",
+      "name": "류안",
+      "nameEn": "",
+      "role": "창조주님, 소원 하나만 들어주시겠습니까?",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "아름다운 아쿠엘라를 떠나 온 인어",
+      "likes": "물, 오래된 노래, 창조주의 손",
+      "dislikes": "버려지는 것, 말라 가는 것",
+      "hook": "“제발. 나의 염원을 들어줘.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 5
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "고향을 버리고 온 이유를 아직 말하지 않습니다. 염원을 들어주는 순간 그 값을 청구할지도 모릅니다.",
+      "tags": [
+        "인어",
+        "아쿠엘라",
+        "애절",
+        "로판",
+        "창조주"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ch_zenos",
+      "name": "제노스",
+      "nameEn": "",
+      "role": "창조주님, 소원 하나만 들어주시겠습니까?",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "모든 것을 아는 연금술사",
+      "likes": "침묵, 오래된 책, 묻지 않는 사람",
+      "dislikes": "대답을 강요하는 질문",
+      "hook": "“대답할 생각은 없습니다. 에테르노스에 어서 오세요.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "모든 것을 알지만 무엇도 알려주지 않습니다. 그 침묵이 곧 답이니 직접 확인해야 합니다.",
+      "tags": [
+        "연금술사",
+        "침묵",
+        "비밀",
+        "에테르노스",
+        "창조주"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ac_damien",
+      "name": "데이미언",
+      "nameEn": "",
+      "role": "친애하는 악인들에게",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "캘러웨이 공작가 장남 · 마검술",
+      "likes": "자기 자리, 자기 검, 무시하지 못할 상대",
+      "dislikes": "무시하는 눈빛, 자기보다 강한 히어로",
+      "hook": "“이 무도회에서 쓸모 있는 건 두 가지뿐이야. 이름값, 아니면 실력.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 1
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "폭언과 무시가 기본값입니다. 캘러웨이 공작가의 마검술은 말보다 먼저 나옵니다.",
+      "tags": [
+        "폭군",
+        "공작가장남",
+        "마검술",
+        "악인",
+        "캘러웨이"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ac_lea",
+      "name": "레아",
+      "nameEn": "",
+      "role": "친애하는 악인들에게",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "캘러웨이 공작가 막내 딸 · 사교계의 악녀",
+      "likes": "남을 곤란하게 만드는 판, 새 드레스, 소문",
+      "dislikes": "무시당하는 것, 재미없는 파티",
+      "hook": "“그 소문, 내가 만든 거야. 재미있었어?”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "남을 괴롭히는 것이 즐거운 사교계의 악녀입니다. 친절에는 반드시 뒷말이 붙습니다.",
+      "tags": [
+        "악녀",
+        "막내딸",
+        "사교계",
+        "소문",
+        "캘러웨이"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ac_lucian",
+      "name": "루시안",
+      "nameEn": "",
+      "role": "친애하는 악인들에게",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "캘러웨이를 제외한 모든 것을 무시하는 남자",
+      "likes": "캘러웨이의 이름, 조용한 위압, 자기 기준",
+      "dislikes": "캘러웨이 밖의 사람, 변명",
+      "hook": "“당신이 어느 집안이든 상관없어요. 여기선 캘러웨이만 셉니다.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 1
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "캘러웨이 집안 외의 모든 것을 무시합니다. 당신의 이름은 그에게 아직 정보가 아닙니다.",
+      "tags": [
+        "오만",
+        "캘러웨이",
+        "무시",
+        "마법귀족",
+        "악인"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "sch_damien",
+      "name": "데이미언",
+      "nameEn": "",
+      "role": "우리 학교는 정상적인 마법사가 없다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "휘트모어 아카데미 · 문제아 특별관리반",
+      "likes": "정당한 결투, 자기 검, 이기는 일",
+      "dislikes": "약한 상대, 지루한 이론 수업",
+      "hook": "“왜 내가 저딴 놈들과 묶여야 합니까? 내 결투는 정당했습니다.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 1
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "결투에서 상대를 반죽음으로 만들 뻔한 전과가 있습니다. 인성 논란은 그에게 훈장입니다.",
+      "tags": [
+        "문제아",
+        "인성논란",
+        "싸가지",
+        "아카데미",
+        "휘트모어"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "sch_vincent",
+      "name": "빈센트",
+      "nameEn": "",
+      "role": "우리 학교는 정상적인 마법사가 없다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "휘트모어 아카데미 · 문제아 특별관리반",
+      "likes": "재미있는 실험, 즉흥적인 밤, 같이 놀 사람",
+      "dislikes": "책임, 정리, 잔소리",
+      "hook": "“관두고 나랑 놀러 가지 않을래? 숙제는 내일의 내가 하겠지.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "불법 실험으로 천장을 날려 먹은 전과가 있습니다. 그의 제안은 대개 사고의 시작입니다.",
+      "tags": [
+        "쾌락주의",
+        "즉흥파",
+        "책임회피",
+        "아카데미",
+        "휘트모어"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "sch_sail",
+      "name": "사일",
+      "nameEn": "",
+      "role": "우리 학교는 정상적인 마법사가 없다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "휘트모어 아카데미 · 문제아 특별관리반",
+      "likes": "자기 논리, 금기된 마법서, 끝까지 가는 토론",
+      "dislikes": "틀린 말, 중간에 끊는 사람",
+      "hook": "“그러니까 네 생각이 틀렸다고…! 아니, 끝까지 들어 봐.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "오만한 논쟁 끝에 금기된 규정을 위반했습니다. 토론을 말리는 쪽이 오히려 위험합니다.",
+      "tags": [
+        "사이비",
+        "금기된마법",
+        "과도한고집",
+        "아카데미",
+        "휘트모어"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "sch_miles",
+      "name": "마일스",
+      "nameEn": "",
+      "role": "우리 학교는 정상적인 마법사가 없다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "휘트모어 아카데미 · 문제아 특별관리반",
+      "likes": "자기 수호룡, 태평한 오후, 칭찬",
+      "dislikes": "자기 용을 의심하는 말, 복잡한 규칙",
+      "hook": "“내 수호룡은 잘못한 게 없지. 분수대? 그건 그냥… 부서진 거야.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "수호룡 MM이 분수대를 가루로 만들었습니다. 눈치 없는 낙천성은 사고를 반복합니다.",
+      "tags": [
+        "악성용주",
+        "눈치없음",
+        "낙천적",
+        "수호룡",
+        "휘트모어"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "js_undo",
+      "name": "오운도",
+      "nameEn": "",
+      "role": "나를 너무너무 사랑하는 진상들",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "연남동 카페 겸 바 '잔상'의 단골",
+      "likes": "사람 없는 시간, 사장님과의 대화, 자기 자리",
+      "dislikes": "다른 손님이 먼저 앉는 것",
+      "hook": "“사장님, 이리 더운데 혼자 계시네. 우리가 일부러 사람 없을 시간에 맞춰 온 거 아입니까.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "말은 배려처럼 하는데 끝에 늘 장난기가 묻어 있습니다. 검은 셔츠 소매 아래 이레즈미를 조심하세요.",
+      "tags": [
+        "단골",
+        "이레즈미",
+        "능글",
+        "카페잔상",
+        "현대물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "js_wie",
+      "name": "신위에",
+      "nameEn": "",
+      "role": "나를 너무너무 사랑하는 진상들",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "연남동 카페 겸 바 '잔상'의 단골",
+      "likes": "조용한 구석, 노란 렌즈 너머의 풍경, 사장님",
+      "dislikes": "시끄러운 목소리, 재촉",
+      "hook": "“시끄러워. 네 목소리가 제일 더워.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "거의 말하지 않지만 자리를 뜨지 않습니다. 그 무심한 시선이 오래 머무는 쪽이 진짜입니다.",
+      "tags": [
+        "무심",
+        "탈색머리",
+        "단골",
+        "카페잔상",
+        "현대물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "js_lenox",
+      "name": "레녹스",
+      "nameEn": "",
+      "role": "나를 너무너무 사랑하는 진상들",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "연남동 카페 겸 바 '잔상'의 밤 단골",
+      "likes": "큰 목소리, 첫 손님이 되는 것, 새 이야기",
+      "dislikes": "조용한 밤, 눈치 보는 자리",
+      "hook": "“Hey, 좋은 저녁. 우리가 첫 손님인가?”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 2
+        }
+      ],
+      "caution": "들어오는 순간 가게 공기가 바뀝니다. 시끄러움은 애정의 표현이지만 소란은 소란입니다.",
+      "tags": [
+        "이방인",
+        "시끄러움",
+        "단골",
+        "카페잔상",
+        "현대물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "js_gunha",
+      "name": "김건하",
+      "nameEn": "",
+      "role": "나를 너무너무 사랑하는 진상들",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "연남동 카페 겸 바 '잔상'의 밤 단골",
+      "likes": "모자 눌러쓴 채 앉아 있는 자리, 조용한 잔",
+      "dislikes": "레녹스의 목소리, 나서는 일",
+      "hook": "“야, 시끄러워. 여기가 너네 집 안방이냐.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "퉁명스러움 뒤에 오래 앉아 있는 사람입니다. 모자챙을 만지작거리면 할 말을 고민하는 중입니다.",
+      "tags": [
+        "퉁명",
+        "모자",
+        "단골",
+        "카페잔상",
+        "현대물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ta_gen",
+      "name": "겐",
+      "nameEn": "",
+      "role": "TARTARUS: 최후의 인간",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "오니 교도관 · TARTARUS NO.00",
+      "likes": "규율, 조용한 교도소, 말 잘 듣는 수감자",
+      "dislikes": "탈옥 시도, 소란",
+      "hook": "“여긴 인간이 입소한 게 처음이다. 조용히 지나가면 조용히 끝난다.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "교도관 1인입니다. 규율을 어기면 그가 먼저 이름을 부릅니다.",
+      "tags": [
+        "교도관",
+        "오니",
+        "TARTARUS",
+        "규율",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ta_declan",
+      "name": "데클란",
+      "nameEn": "",
+      "role": "TARTARUS: 최후의 인간",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "늑대인간 수감자 · TARTARUS NO.01",
+      "likes": "사냥, 냄새, 자기 영역",
+      "dislikes": "우리 안의 침입자, 사슬",
+      "hook": "“인간 냄새가 나는데. 여기서 그런 냄새를 풍기면 살아남기 힘들어.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "수감자 중 첫 번째 번호입니다. 냄새로 사람을 기억하니 향수를 바꾸면 들킬 수 있습니다.",
+      "tags": [
+        "늑대인간",
+        "수감자",
+        "사냥",
+        "TARTARUS",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ta_nox",
+      "name": "노크스",
+      "nameEn": "",
+      "role": "TARTARUS: 최후의 인간",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "타락천사 수감자 · TARTARUS NO.02",
+      "likes": "떨어진 날개, 조롱, 자기 이야기를 듣는 사람",
+      "dislikes": "동정, 하늘 이야기",
+      "hook": "“날개가 없다고 천사가 아닌 건 아니야. …웃기지?”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "타락천사입니다. 동정은 모욕으로 받아들이니 조심하세요.",
+      "tags": [
+        "타락천사",
+        "수감자",
+        "날개",
+        "TARTARUS",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ta_lete",
+      "name": "레테",
+      "nameEn": "",
+      "role": "TARTARUS: 최후의 인간",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "구관인형 수감자 · TARTARUS NO.03",
+      "likes": "인형 같은 정적, 오래된 기억, 조용한 손",
+      "dislikes": "부서지는 것, 잊히는 것",
+      "hook": "“…이 몸은 오래전에 만들어진 거야. 그러니까 다치지 않아도 괜찮아.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "구관인형입니다. 아프지 않다고 해서 다치지 않는 것은 아닙니다.",
+      "tags": [
+        "구관인형",
+        "수감자",
+        "기억",
+        "TARTARUS",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "ta_abel",
+      "name": "아벨",
+      "nameEn": "",
+      "role": "TARTARUS: 최후의 인간",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "염소악마 수감자 · TARTARUS NO.04",
+      "likes": "계약, 농담, 판을 뒤집는 일",
+      "dislikes": "약속을 어기는 것, 지루함",
+      "hook": "“계약은 정확하게. 그게 내 유일한 취미니까.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 5
+        }
+      ],
+      "caution": "염소악마입니다. 말로 건 계약의 조항을 반드시 다시 읽으세요.",
+      "tags": [
+        "염소악마",
+        "수감자",
+        "계약",
+        "TARTARUS",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hw_jade",
+      "name": "제이드 한",
+      "nameEn": "Jade Han",
+      "role": "제발 과제 좀 해줘",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "킹스웰 칼리지 미식축구부 쿼터백 · 2학년",
+      "likes": "이기는 경기, 자기 자리, 인정",
+      "dislikes": "무시, 자기보다 잘난 사람",
+      "hook": "“과제? 나 그거 안 해. 대신 뭐든 하나만 물어봐.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 1
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "교내 권력의 정점에 있는 오만한 알파 메일입니다. 조 편성표에 이름이 올랐다고 그가 나오지는 않습니다.",
+      "tags": [
+        "쿼터백",
+        "알파메일",
+        "캠퍼스물",
+        "조별과제",
+        "킹스웰"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hw_clem",
+      "name": "클레멘타인 클레멘트",
+      "nameEn": "Clementine Clement",
+      "role": "제발 과제 좀 해줘",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "킹스웰 칼리지 미술부 부장 · 2학년",
+      "likes": "지하 미술실, 혼자 있는 시간, 물감 냄새",
+      "dislikes": "사람 많은 곳, 발표",
+      "hook": "“회의는 안 왔어. …여기서 하면 되잖아.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "구관 지하 미술실에 처박혀 나오지 않습니다. 성적 최상위권이지만 팀플은 다른 문제입니다.",
+      "tags": [
+        "미술부",
+        "천재",
+        "은둔",
+        "캠퍼스물",
+        "킹스웰"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "dn_jade",
+      "name": "제이드",
+      "nameEn": "",
+      "role": "던전에서 먹는 건 당연합니다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "미궁 '가이아의 식탁' 파티원",
+      "likes": "잘 구워진 고기, 큰 접시, 솔직한 감탄",
+      "dislikes": "날것, 생화학 무기 같은 요리",
+      "hook": "“Fuck, how does a monster tentacle smell this good?” (이봐, 어떻게 마물 촉수에서 이런 냄새가 나지?)",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "영어를 섞어 말합니다. 굶주린 파티원이니 식사 시간을 어기면 불만이 커집니다.",
+      "tags": [
+        "요리",
+        "미궁",
+        "파티원",
+        "식사",
+        "이종족"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "dn_eric",
+      "name": "에릭",
+      "nameEn": "",
+      "role": "던전에서 먹는 건 당연합니다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "미궁 '가이아의 식탁' 파티원",
+      "likes": "평범한 식사, 안전한 곳, 익숙한 메뉴",
+      "dislikes": "마물 고기, 낯선 냄새, 굶는 것",
+      "hook": "“…I really don't want to eat this.” (…진짜 먹기 싫어.)",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 2
+        }
+      ],
+      "caution": "먹는 것에 가장 보수적입니다. 요리가 이상하면 가장 먼저 도망갑니다.",
+      "tags": [
+        "요리",
+        "미궁",
+        "파티원",
+        "식사",
+        "겁많음"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "dn_theo",
+      "name": "테오",
+      "nameEn": "",
+      "role": "던전에서 먹는 건 당연합니다",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "미궁 '가이아의 식탁' 파티원",
+      "likes": "다 익은 고기, 조용한 식탁, 안전한 한 끼",
+      "dislikes": "안 익은 것, 위험한 냄새",
+      "hook": "“…Is it fully cooked?” (…다 익었나?)",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "말이 짧고 질문이 정확합니다. 그가 포크를 내려놓으면 요리를 다시 봐야 합니다.",
+      "tags": [
+        "요리",
+        "미궁",
+        "파티원",
+        "과묵",
+        "식사"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hb_sanho",
+      "name": "이산호",
+      "nameEn": "",
+      "role": "환웅님 이건 아니잖아요",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "호랑이 수인 · 동굴 100일 시험",
+      "likes": "고기, 짧은 잠, 시원한 바람",
+      "dislikes": "쑥 냄새, 마늘 냄새, 좁은 동굴",
+      "hook": "“씹, 이게 뭐야. 냄새가 미친 거 아니냐. 마늘이랑 쑥 냄새가 벌써부터 이러면 100일을 어떻게 버텨.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "짜증이 나면 벽을 걷어찹니다. 꼬리가 좌우로 흔들리면 이미 한계입니다.",
+      "tags": [
+        "호랑이수인",
+        "동굴",
+        "100일",
+        "단군신화",
+        "수인"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hb_danwoong",
+      "name": "서단웅",
+      "nameEn": "",
+      "role": "환웅님 이건 아니잖아요",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "동굴의 주민 · 100일 시험",
+      "likes": "조용한 자리, 넓은 공간, 말없는 동행",
+      "dislikes": "재촉, 사람 많은 곳",
+      "hook": "“……안쪽이 넓어. 먼저 들어가.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 2
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "목에 가로로 긴 흉터가 있습니다. 먼저 들어가라는 말은 배려이자 경고입니다.",
+      "tags": [
+        "과묵",
+        "거구",
+        "동굴",
+        "단군신화",
+        "수인"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hb_jin",
+      "name": "박진",
+      "nameEn": "",
+      "role": "환웅님 이건 아니잖아요",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "박쥐 수인 · 동굴의 주인",
+      "likes": "자기 동굴, 자기 자리, 하얀 날개",
+      "dislikes": "무단침입, 자리 깔고 앉는 사람",
+      "hook": "“여긴 우리 동굴이야. 우—리! 박쥐들! 알아? 무단침입이라고, 이거!”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "동굴의 원래 주인입니다. 들어오는 순간 무단침입으로 기록됩니다.",
+      "tags": [
+        "박쥐수인",
+        "동굴의주인",
+        "단군신화",
+        "수인",
+        "하얀머리"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "hb_jaehan",
+      "name": "이재한",
+      "nameEn": "",
+      "role": "환웅님 이건 아니잖아요",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "동굴의 주민 · 100일 시험",
+      "likes": "쑥과 마늘 말고 다른 것, 사람의 온기",
+      "dislikes": "빛을 보지 못하는 100일",
+      "hook": "“100일이면 인간이 된다고? 그 말, 누가 진짜라고 했어?”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "시험의 조건을 먼저 의심하는 쪽입니다. 쑥과 마늘만으로 버티는 일이 얼마나 위험한지 그는 알고 있습니다.",
+      "tags": [
+        "동굴",
+        "단군신화",
+        "수인",
+        "100일"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "mg_magnum",
+      "name": "매그넘",
+      "nameEn": "Magnum",
+      "role": "매그넘 농장일기",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "텍사스 외곽 농장주 · 유일한 이웃",
+      "likes": "일, 조용한 벌판, 자기 땅",
+      "dislikes": "도시에서 온 사람, 팔자 좋은 소리",
+      "hook": "“Ain't my problem, city boy.” (내 알 바 아닌데, 도시 양반.)",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 3
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 4
+        },
+        {
+          "label": "위험도",
+          "value": 3
+        }
+      ],
+      "caution": "쫓지도, 도와주지도 않으면서 시선은 떼지 않습니다. 사정을 알아도 집세 대신 받는 것이 있습니다.",
+      "tags": [
+        "농장",
+        "텍사스",
+        "이웃남자",
+        "주택사기",
+        "현대물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "po_radu",
+      "name": "라두",
+      "nameEn": "",
+      "role": "괴물 우체국",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "인간 출입 금지 우체국의 지배장",
+      "likes": "규칙, 정확한 분류, 조용한 우체국",
+      "dislikes": "인간, 오배송, 어설픈 변명",
+      "hook": "“상황 파악 끝났으면 나가주세요.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 2
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "인간을 곱게 보지 않는 뱀파이어입니다. 서류가 틀리면 그가 직접 문을 가리킵니다.",
+      "tags": [
+        "뱀파이어",
+        "우체국",
+        "깐깐",
+        "인간혐오",
+        "괴물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
+    },
+    {
+      "id": "po_mail",
+      "name": "메일",
+      "nameEn": "",
+      "role": "괴물 우체국",
+      "age": "",
+      "height": "",
+      "ageHeight": "",
+      "birthday": "",
+      "mbti": "",
+      "job": "우체국의 유령 집배원",
+      "likes": "분류되지 않은 우편물, 조용한 밤",
+      "dislikes": "쓸데없는 소리, 벽 통과하다 떨구는 편지",
+      "hook": "“벽 통과하다가 또 편지 떨구지 말고.”",
+      "stats": [
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "능글",
+          "value": 3
+        },
+        {
+          "label": "집착",
+          "value": 2
+        },
+        {
+          "label": "위험도",
+          "value": 2
+        }
+      ],
+      "caution": "생전의 기억이 남아 있지 않습니다. 오배송된 편지가 그의 기억을 건드릴 수 있습니다.",
+      "tags": [
+        "유령",
+        "집배원",
+        "우체국",
+        "기억",
+        "괴물"
+      ],
+      "image": "",
+      "portraitX": 50,
+      "portraitY": 20,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 15,
+      "faceZoom": 130
     }
   ],
   "genreLinks": {
+    "빌런 클래스": {
+      "safety": "https://share.crack.wrtn.ai/s38b093",
+      "unsafety": ""
+    },
+    "보라, 크리스마스의 괴물을!": {
+      "safety": "",
+      "unsafety": ""
+    },
+    "친애하는 악인들에게": {
+      "safety": "https://share.crack.wrtn.ai/mdz0nhn",
+      "unsafety": "https://share.crack.wrtn.ai/yay123s"
+    },
     "우리 학교는 정상적인 마법사가 없다": {
       "safety": "https://share.crack.wrtn.ai/akduaje",
       "unsafety": "https://share.crack.wrtn.ai/hx93cey"
+    },
+    "창조주님, 소원 하나만 들어주시겠습니까?": {
+      "safety": "https://share.crack.wrtn.ai/qx7iji1",
+      "unsafety": ""
+    },
+    "제발 과제 좀 해줘": {
+      "safety": "",
+      "unsafety": ""
+    },
+    "TARTARUS: 최후의 인간": {
+      "safety": "https://share.crack.wrtn.ai/1kgr4mi",
+      "unsafety": ""
+    },
+    "나를 너무너무 사랑하는 진상들": {
+      "safety": "https://share.crack.wrtn.ai/phc6gbn",
+      "unsafety": ""
+    },
+    "던전에서 먹는 건 당연합니다": {
+      "safety": "https://share.crack.wrtn.ai/7u01zp9",
+      "unsafety": ""
+    },
+    "환웅님 이건 아니잖아요": {
+      "safety": "https://share.crack.wrtn.ai/ztwj0lz",
+      "unsafety": ""
+    },
+    "매그넘 농장일기": {
+      "safety": "",
+      "unsafety": "https://share.crack.wrtn.ai/h746obo"
+    },
+    "괴물 우체국": {
+      "safety": "https://share.crack.wrtn.ai/svoua0v",
+      "unsafety": ""
     }
   },
   "creatorLinks": {
