@@ -104,41 +104,48 @@
       z-index: 3;
       max-width: 840px;
       margin: 0 auto;
-      padding: 14px 12px calc(52px + env(safe-area-inset-bottom));
+      padding: 10px 12px calc(48px + env(safe-area-inset-bottom));
     }
 
     /* Y2K OS Top Window Bar */
     .top-bar {
       display: flex;
       flex-direction: column;
-      gap: 0;
       background: linear-gradient(90deg, rgba(33, 26, 59, 0.94) 0%, rgba(23, 18, 41, 0.96) 100%);
       border: 1.5px solid var(--lav);
       box-shadow: 4px 4px 0 rgba(94, 234, 212, 0.25), var(--glow-lav);
-      padding: 11px 14px;
-      margin-bottom: 16px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
     }
 
     .top-bar-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
+      min-width: 0;
     }
 
+    .top-bar-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .top-bar-links {
       display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed var(--border-dim);
-      width: 100%;
+      align-items: center;
+      gap: 6px;
     }
-    .top-bar-links .rpg-btn {
-      flex: 1;
-      text-align: center;
+    .creator-pill {
+      border-color: rgba(249, 168, 212, 0.5);
+      background: rgba(249, 168, 212, 0.1);
+      color: #FBCFE8;
     }
+    .creator-pill:hover { border-color: var(--pink); color: var(--pink); }
+    .cp-short { display: none; }
 
     .brand {
       display: flex;
@@ -154,8 +161,8 @@
       50% { opacity: 1; transform: scale(1.06); }
     }
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -165,8 +172,8 @@
       flex-shrink: 0;
     }
     .brand-icon svg {
-      width: 30px;
-      height: 30px;
+      width: 27px;
+      height: 27px;
       display: block;
     }
     .brand-orbit {
@@ -179,7 +186,7 @@
     }
     .brand-title {
       font-family: "Galmuri11", "Pretendard", sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       margin: 0;
       color: var(--text);
@@ -215,7 +222,7 @@
     .rpg-btn:hover { border-color: var(--mint); color: var(--mint); }
     .rpg-btn:active { transform: translate(1px, 1px); }
     .rpg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .rpg-btn.xs { font-size: 10px; padding: 6px 10px; }
+    .rpg-btn.xs { font-size: 10px; padding: 5px 9px; }
     .rpg-btn.primary {
       background: linear-gradient(135deg, var(--lav) 0%, var(--mint) 100%);
       color: #0D0A18;
@@ -235,7 +242,7 @@
     .sfx-off { color: var(--muted); opacity: 0.7; }
 
     /* Character List */
-    .list-section { margin-bottom: 16px; }
+    .list-section { margin-bottom: 10px; }
     .list-heading {
       display: flex;
       align-items: center;
@@ -244,7 +251,7 @@
       font-size: 11px;
       color: var(--lav);
       letter-spacing: 0.1em;
-      margin: 0 2px 10px;
+      margin: 0 2px 6px;
     }
     .live-pill {
       display: inline-flex;
@@ -263,46 +270,179 @@
       animation: blinkCursor 1s infinite;
     }
 
-    .genre-tabs {
+    /* Y2K Cyber-Pixel Work Selector */
+    .work-selector {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 0 2px 10px;
+      align-items: stretch;
+      gap: 6px;
+      padding: 0 2px 8px;
       min-width: 0;
     }
-    .gtab {
+    .work-step {
       appearance: none;
-      border: 1px solid var(--border-dim);
-      background: var(--panel);
+      flex: 0 0 38px;
+      border: 1.5px solid var(--border-dim);
+      background: var(--panel-2);
+      color: var(--lav);
+      font-family: "Silkscreen", "Galmuri11", monospace;
+      font-size: 10px;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .work-step:hover:not(:disabled) { border-color: var(--mint); color: var(--mint); box-shadow: var(--glow-mint); }
+    .work-step:active:not(:disabled) { transform: translate(1px, 1px); }
+    .work-step:disabled { opacity: 0.35; cursor: not-allowed; }
+    .work-drop { position: relative; flex: 1; min-width: 0; }
+    .work-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      appearance: none;
+      border: 1.5px solid var(--lav);
+      background: linear-gradient(135deg, rgba(196, 181, 253, 0.16), rgba(94, 234, 212, 0.08) 55%, var(--panel) 100%);
+      color: var(--text);
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 3px 3px 0 rgba(94, 234, 212, 0.22), var(--glow-lav);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .work-btn:hover { border-color: var(--mint); box-shadow: 3px 3px 0 rgba(196, 181, 253, 0.25), var(--glow-mint); }
+    .work-btn[aria-expanded="true"] { border-color: var(--mint); }
+    .work-btn-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .work-btn-label::before {
+      content: "▶ ";
+      color: var(--mint);
+      font-size: 8px;
+      animation: blinkCursor 1s infinite;
+      margin-right: 2px;
+    }
+    .work-btn-caret {
+      color: var(--pink);
+      font-size: 10px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .work-btn[aria-expanded="true"] .work-btn-caret { transform: rotate(180deg); }
+    .work-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(13, 10, 24, 0.97);
+      border: 1.5px solid var(--lav);
+      box-shadow: 4px 4px 0 rgba(94, 234, 212, 0.22), var(--glow-lav);
+      animation: cardEnter 0.15s ease-out;
+    }
+    .work-menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: "Silkscreen", "Pretendard", monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--mint);
+      padding: 7px 10px;
+      border-bottom: 1px dashed var(--border-dim);
+      background: rgba(196, 181, 253, 0.07);
+    }
+    .work-menu-list {
+      max-height: min(52vh, 330px);
+      overflow-y: auto;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-dim) transparent;
+    }
+    .work-opt {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
       font-family: "Galmuri11", "Pretendard", sans-serif;
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 11px;
-      cursor: pointer;
-      white-space: normal;
-      word-break: keep-all;
+      padding: 7px 9px;
       text-align: left;
+      cursor: pointer;
+      word-break: keep-all;
       line-height: 1.35;
-      transition: all 0.15s ease;
+      transition: all 0.12s ease;
     }
-    .gtab.active {
-      background: rgba(196, 181, 253, 0.15);
+    .work-opt::before {
+      content: "▸";
+      color: var(--border-dim);
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+    .work-opt:hover, .work-opt:focus-visible {
+      border-color: var(--border-dim);
+      background: var(--panel-2);
+      color: var(--text);
+      outline: none;
+    }
+    .work-opt.active {
       border-color: var(--lav);
+      background: rgba(196, 181, 253, 0.16);
       color: var(--text);
       box-shadow: var(--glow-lav);
     }
-    .gtab.active::before {
-      content: "▶ ";
+    .work-opt.active::before {
+      content: "▶";
       color: var(--mint);
       animation: blinkCursor 1s infinite;
+    }
+    .work-opt-name { flex: 1; min-width: 0; }
+    .work-opt-count {
+      font-family: "Silkscreen", monospace;
+      font-size: 9px;
+      color: var(--mint);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 1px 5px;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+    .work-opt.active .work-opt-count { background: rgba(94, 234, 212, 0.12); }
+    @media (min-width: 560px) {
+      .work-menu-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+      }
     }
 
     .face-strip {
       display: flex;
-      gap: 9px;
+      gap: 8px;
       overflow-x: auto;
-      padding: 4px 2px 6px;
+      padding: 2px 2px 4px;
       scrollbar-width: none;
       min-width: 0;
     }
@@ -313,13 +453,13 @@
       border: 1.5px solid var(--border-dim);
       background: var(--panel);
       color: var(--muted);
-      padding: 4px;
-      width: 68px;
+      padding: 3px;
+      width: 64px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       font-family: "Galmuri11", "Pretendard", sans-serif;
       font-size: 10px;
@@ -333,8 +473,8 @@
       transform: translateY(-2px);
     }
     .face-img {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       object-fit: cover;
       object-position: top center;
       border: 1px solid rgba(196, 181, 253, 0.3);
@@ -346,7 +486,7 @@
       border-color: var(--mint);
     }
     .face-name {
-      max-width: 58px;
+      max-width: 54px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -358,16 +498,23 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 12px 14px;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 9px 12px;
       border: 1.5px solid var(--mint);
       background: linear-gradient(135deg, rgba(94, 234, 212, 0.10), rgba(196, 181, 253, 0.08) 50%, rgba(23, 18, 41, 0.95));
       box-shadow: 3px 3px 0 rgba(196, 181, 253, 0.25), var(--glow-mint);
     }
+    .genre-play-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      flex: 1;
+    }
     .genre-play-label {
       font-family: "Galmuri11", "Pretendard", sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text);
       font-weight: 700;
       word-break: keep-all;
@@ -375,10 +522,9 @@
     }
     .genre-play-sub {
       font-family: "Silkscreen", monospace;
-      font-size: 10px;
+      font-size: 9px;
       color: var(--mint);
       letter-spacing: 0.04em;
-      margin-top: -4px;
     }
     .genre-play-sub::after {
       content: "_";
@@ -386,14 +532,24 @@
     }
     .genre-play-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .genre-play-actions .rpg-btn {
       flex: 1;
       text-align: center;
-      min-width: 115px;
-      padding: 8px 10px;
+      min-width: 105px;
+      padding: 7px 10px;
+    }
+    @media (min-width: 560px) {
+      .genre-play-bar {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 12px;
+      }
+      .genre-play-actions { flex: 0 0 auto; flex-wrap: nowrap; }
+      .genre-play-actions .rpg-btn { flex: 0 0 auto; min-width: 108px; }
     }
 
     /* Main Cyber-Pixel Window Frame */
@@ -403,7 +559,7 @@
       border: 1.5px solid var(--lav);
       box-shadow: 5px 5px 0 rgba(196, 181, 253, 0.2), inset 0 0 0 2px var(--bg), animation;
       animation: cardEnter 0.25s ease-out, neonPulse 5s infinite ease-in-out;
-      padding: 16px;
+      padding: 14px;
     }
 
     .corner {
@@ -424,7 +580,7 @@
       grid-template-columns: 44% 1fr;
       gap: 16px;
       align-items: stretch;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     @media (max-width: 440px) {
       .hero-grid {
@@ -971,6 +1127,24 @@
       line-height: 1.6;
     }
     .hidden { display: none !important; }
+
+    @media (max-width: 430px) {
+      .cp-long { display: none; }
+      .cp-short { display: inline; }
+      .brand-icon { width: 32px; height: 32px; }
+      .brand-icon svg { width: 24px; height: 24px; }
+      .brand-title { font-size: 16px; }
+      .brand-sub { font-size: 8px; letter-spacing: 0.03em; }
+      .top-bar { padding: 7px 9px; margin-bottom: 8px; }
+      .top-bar-main { gap: 6px; }
+      .top-bar-tools { gap: 4px; }
+      .top-bar-links { gap: 4px; }
+      .rpg-btn.xs { padding: 5px 7px; }
+      .work-step { flex-basis: 34px; }
+      .work-btn { font-size: 11px; padding: 8px 9px; gap: 6px; }
+      .list-heading { margin-bottom: 5px; }
+      .rpg-frame { padding: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -1005,12 +1179,13 @@
           </div>
         </div>
 
-        <button class="rpg-btn xs" id="sfxToggleBtn" title="효과음 켜기/끄기">🔊 효과음 ON</button>
-      </div>
-
-      <div class="top-bar-links hidden" id="topBarLinks">
-        <a class="rpg-btn xs hidden" id="creatorCrackBtn" href="#" target="_blank" rel="noopener">✦ 크랙 제작자 홈 ↗</a>
-        <a class="rpg-btn xs hidden" id="creatorXBtn" href="#" target="_blank" rel="noopener">𝕏 트위터 ↗</a>
+        <div class="top-bar-tools">
+          <div class="top-bar-links hidden" id="topBarLinks">
+            <a class="rpg-btn xs creator-pill" id="creatorCrackBtn" href="#" target="_blank" rel="noopener" title="크랙 제작자 홈"><span class="cp-long">✦ 크랙 제작자 홈</span><span class="cp-short">✦ 크랙 홈</span> ↗</a>
+            <a class="rpg-btn xs creator-pill" id="creatorXBtn" href="#" target="_blank" rel="noopener" title="X (트위터)">𝕏 ↗</a>
+          </div>
+          <button class="rpg-btn xs" id="sfxToggleBtn" title="효과음 켜기/끄기">🔊 효과음 ON</button>
+        </div>
       </div>
     </header>
 
@@ -1020,11 +1195,26 @@
         <span id="listHeading">+ CHARACTER LIST (01) +</span>
         <span class="live-pill"><span class="live-dot"></span>ONLINE</span>
       </div>
-      <div class="genre-tabs" id="genreTabs"></div>
+      <div class="work-selector" id="workSelector">
+        <button type="button" class="work-step" id="workPrevBtn" aria-label="이전 작품" title="이전 작품">◀</button>
+        <div class="work-drop">
+          <button type="button" class="work-btn" id="workDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="workMenu">
+            <span class="work-btn-label" id="workBtnLabel"></span>
+            <span class="work-btn-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="work-menu hidden" id="workMenu" role="listbox" aria-label="작품 선택">
+            <div class="work-menu-head"><span>SELECT WORK // 작품 선택</span><span id="workMenuCount"></span></div>
+            <div class="work-menu-list" id="workMenuList"></div>
+          </div>
+        </div>
+        <button type="button" class="work-step" id="workNextBtn" aria-label="다음 작품" title="다음 작품">▶</button>
+      </div>
       <div class="face-strip" id="faceStrip"></div>
       <div class="genre-play-bar hidden" id="genrePlayBar">
-        <span class="genre-play-label" id="genrePlayLabel"></span>
-        <span class="genre-play-sub">WORLD ENTRY // 입장할 버전을 선택하세요</span>
+        <div class="genre-play-info">
+          <span class="genre-play-label" id="genrePlayLabel"></span>
+          <span class="genre-play-sub">WORLD ENTRY // 입장할 버전을 선택하세요</span>
+        </div>
         <div class="genre-play-actions">
           <a class="rpg-btn xs primary hidden" id="genreSafetyBtn" href="#" target="_blank" rel="noopener">🛡 세이프티 ↗</a>
           <a class="rpg-btn xs unsafety hidden" id="genreUnsafetyBtn" href="#" target="_blank" rel="noopener">🔥 언세이프티 ↗</a>
@@ -1390,9 +1580,27 @@
     let activeIndex = 0;
     let activeGenre = "전체";
     let activeDetailTab = "profile";
+    let workMenuOpen = false;
     let pendingImgDataUrl = "";
     let pendingImgChanged = false;
     let typingTimer = null;
+
+    document.addEventListener("click", (e) => {
+      if (!workMenuOpen) return;
+      const sel = document.getElementById("workSelector");
+      if (sel && sel.contains(e.target)) return;
+      workMenuOpen = false;
+      document.getElementById("workDropdownBtn").setAttribute("aria-expanded", "false");
+      document.getElementById("workMenu").classList.add("hidden");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !workMenuOpen) return;
+      workMenuOpen = false;
+      const btn = document.getElementById("workDropdownBtn");
+      btn.setAttribute("aria-expanded", "false");
+      document.getElementById("workMenu").classList.add("hidden");
+      btn.focus();
+    });
 
     function typeHook(el, text) {
       if (typingTimer) clearInterval(typingTimer);
@@ -1497,12 +1705,17 @@
       const customGenres = siteData.genres || [];
       document.getElementById("listHeading").textContent = `+ CHARACTER LIST (${pad2(chars.length)}) +`;
       const selectorWin = document.getElementById("selectorWin");
-      const genreTabs = document.getElementById("genreTabs");
+      const workBtn = document.getElementById("workDropdownBtn");
+      const workBtnLabel = document.getElementById("workBtnLabel");
+      const workMenu = document.getElementById("workMenu");
+      const workMenuList = document.getElementById("workMenuList");
+      const workPrevBtn = document.getElementById("workPrevBtn");
+      const workNextBtn = document.getElementById("workNextBtn");
       const faceStrip = document.getElementById("faceStrip");
       const emptyBox = document.getElementById("emptyBox");
       const mainWin = document.getElementById("mainWin");
 
-      genreTabs.innerHTML = "";
+      workMenuList.innerHTML = "";
       faceStrip.innerHTML = "";
       if (chars.length === 0 && customGenres.length === 0) {
         selectorWin.classList.add("hidden");
@@ -1532,20 +1745,69 @@
       const dl = document.getElementById("genreOptions");
       if (dl) dl.innerHTML = genreChoices.map(g => `<option value="${g}"></option>`).join("");
 
+      const countGenre = g => g === "전체"
+        ? chars.length
+        : chars.filter(c => ((c.role || "기타").trim() || "기타") === g).length;
+      const setActiveGenre = g => {
+        activeGenre = g;
+        const firstIdx = chars.findIndex(c => g === "전체" || ((c.role || "기타").trim() || "기타") === g);
+        if (firstIdx >= 0) activeIndex = firstIdx;
+        workMenuOpen = false;
+        render();
+      };
+      const workGenres = genres.filter(g => g !== "전체");
+
+      workBtnLabel.textContent = `${activeGenre} (${countGenre(activeGenre)})`;
+      workBtn.setAttribute("aria-expanded", workMenuOpen ? "true" : "false");
+      workMenu.classList.toggle("hidden", !workMenuOpen);
+      document.getElementById("workMenuCount").textContent = `${workGenres.length} WORKS`;
+      workPrevBtn.disabled = workGenres.length < 2;
+      workNextBtn.disabled = workGenres.length < 2;
+
       genres.forEach(g => {
-        const count = g === "전체" ? chars.length : chars.filter(c => ((c.role || "기타").trim() || "기타") === g).length;
-        const tbtn = document.createElement("button");
-        tbtn.className = "gtab" + (activeGenre === g ? " active" : "");
-        tbtn.textContent = `${g} (${count})`;
-        tbtn.onclick = () => {
+        const opt = document.createElement("button");
+        opt.type = "button";
+        opt.className = "work-opt" + (activeGenre === g ? " active" : "");
+        opt.setAttribute("role", "option");
+        opt.setAttribute("aria-selected", activeGenre === g ? "true" : "false");
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "work-opt-name";
+        nameSpan.textContent = g;
+        const countSpan = document.createElement("span");
+        countSpan.className = "work-opt-count";
+        countSpan.textContent = countGenre(g);
+        opt.appendChild(nameSpan);
+        opt.appendChild(countSpan);
+        opt.onclick = () => {
           playTabSfx();
-          activeGenre = g;
-          const firstIdx = chars.findIndex(c => g === "전체" || ((c.role || "기타").trim() || "기타") === g);
-          if (firstIdx >= 0) activeIndex = firstIdx;
-          render();
+          setActiveGenre(g);
         };
-        genreTabs.appendChild(tbtn);
+        workMenuList.appendChild(opt);
       });
+
+      workBtn.onclick = (e) => {
+        e.stopPropagation();
+        workMenuOpen = !workMenuOpen;
+        playTabSfx();
+        workBtn.setAttribute("aria-expanded", workMenuOpen ? "true" : "false");
+        workMenu.classList.toggle("hidden", !workMenuOpen);
+        if (workMenuOpen) {
+          const act = workMenuList.querySelector(".work-opt.active");
+          if (act) act.scrollIntoView({ block: "nearest" });
+        }
+      };
+
+      const stepGenre = dir => {
+        if (workGenres.length === 0) return;
+        const cur = workGenres.indexOf(activeGenre);
+        let next;
+        if (cur === -1) next = dir > 0 ? workGenres[0] : workGenres[workGenres.length - 1];
+        else next = workGenres[(cur + dir + workGenres.length) % workGenres.length];
+        playTabSfx();
+        setActiveGenre(next);
+      };
+      workPrevBtn.onclick = () => stepGenre(-1);
+      workNextBtn.onclick = () => stepGenre(1);
 
       const visibleChars = chars
         .map((item, idx) => ({ item, idx }))
