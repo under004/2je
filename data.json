@@ -442,13 +442,13 @@
         "소유욕",
         "프랑켄슈타인"
       ],
-      "image": "christmas-monster/images/vane.jpg",
+      "image": "",
       "portraitX": 50,
-      "portraitY": 8,
+      "portraitY": 20,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 6,
-      "faceZoom": 150
+      "faceY": 15,
+      "faceZoom": 130
     },
     {
       "id": "xm_kit",
@@ -490,13 +490,13 @@
         "도발",
         "금발"
       ],
-      "image": "christmas-monster/images/kit.jpg",
+      "image": "",
       "portraitX": 50,
-      "portraitY": 8,
+      "portraitY": 20,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 6,
-      "faceZoom": 150
+      "faceY": 15,
+      "faceZoom": 130
     },
     {
       "id": "xm_finch",
@@ -538,13 +538,13 @@
         "요리",
         "윈터벨"
       ],
-      "image": "christmas-monster/images/finch.jpg",
+      "image": "",
       "portraitX": 50,
-      "portraitY": 8,
+      "portraitY": 20,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 6,
-      "faceZoom": 150
+      "faceY": 15,
+      "faceZoom": 130
     },
     {
       "id": "xm_lenora",
@@ -586,13 +586,13 @@
         "냉담",
         "윈터벨"
       ],
-      "image": "christmas-monster/images/lenora.jpg",
+      "image": "",
       "portraitX": 50,
-      "portraitY": 8,
+      "portraitY": 20,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 6,
-      "faceZoom": 150
+      "faceY": 15,
+      "faceZoom": 130
     },
     {
       "id": "xm_oswald",
@@ -634,13 +634,13 @@
         "정치",
         "윈터벨"
       ],
-      "image": "christmas-monster/images/oswald.jpg",
+      "image": "",
       "portraitX": 50,
-      "portraitY": 8,
+      "portraitY": 20,
       "portraitZoom": 100,
       "faceX": 50,
-      "faceY": 6,
-      "faceZoom": 150
+      "faceY": 15,
+      "faceZoom": 130
     },
     {
       "id": "ch_arden",
