@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VILLAIN CLASS — 세인트 크로우 아카데미</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #0E0D17;
+      --bg-soft: #151324;
+      --text: #F0EEF8;
+      --muted: #9B95B2;
+      --accent: #B3A2F5;
+      --gold: #E0C284;
+      --crimson: #E66484;
+      --hairline: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1000px 520px at 50% -60px, rgba(179, 162, 245, 0.2), transparent 70%),
+        radial-gradient(700px 420px at 85% 35%, rgba(224, 194, 132, 0.08), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.85;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
+
+    /* Falling Twinkling Starlight Canvas */
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .topbar, .wrap, .bgm-float { position: relative; z-index: 2; }
+
+    /* Entrance Admission Notice Gate */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(179, 162, 245, 0.22), transparent 62%),
+        linear-gradient(180deg, rgba(12,11,20,0.84), rgba(12,11,20,0.94)),
+        url("images/lore-island.png") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 32px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .gate-overlay.entered { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-top, .gate-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: rgba(240, 238, 248, 0.68);
+    }
+    @media (max-width: 640px) {
+      .gate-overlay { padding: 20px 20px max(72px, env(safe-area-inset-bottom) + 54px); }
+      .gate-top { font-size: 10px; letter-spacing: 0.12em; }
+      .gate-bottom { flex-direction: column; gap: 4px; text-align: center; font-size: 10px; letter-spacing: 0.1em; }
+    }
+    .gate-center { text-align: center; max-width: 560px; margin: 0 auto; }
+    .gate-crest {
+      width: 84px; height: 84px; object-fit: contain; margin-bottom: 12px;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 18px rgba(224, 194, 132, 0.35));
+    }
+    .gate-eyebrow {
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.25em;
+      color: var(--gold); margin: 0 0 10px;
+    }
+    .gate-title {
+      font-family: "Noto Serif KR", serif;
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700; line-height: 1.3; margin: 0 0 12px; color: #F7F5FC;
+    }
+    .gate-sub { font-size: 13.5px; color: #D2CCE4; margin: 0 0 26px; }
+    .gate-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .gate-btn-primary {
+      appearance: none; border: none; background: #F4F2FA; color: #0B0A10;
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 11px 28px; border-radius: 4px; cursor: pointer;
+    }
+    .gate-btn-primary:hover { background: var(--gold); }
+    .gate-btn-ghost {
+      appearance: none; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(14,13,23,0.55); color: var(--text);
+      font-family: inherit; font-size: 12.5px;
+      padding: 11px 20px; border-radius: 4px; cursor: pointer;
+    }
+    .gate-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .gate-hint { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(14, 13, 23, 0.84);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 980px; margin: 0 auto; padding: 11px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--text); text-decoration: none;
+      font-family: "Cinzel", serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+    .brand img { width: 26px; height: 26px; object-fit: contain; }
+    .nav-links {
+      display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none;
+      font-size: 12px; color: var(--muted);
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; white-space: nowrap; padding: 4px 0;
+      border-bottom: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); border-bottom-color: var(--gold); }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    @media (max-width: 780px) {
+      .topbar-inner { padding: 8px 12px; gap: 6px; flex-wrap: nowrap; }
+      .brand { font-size: 11px; letter-spacing: 0.06em; gap: 5px; }
+      .brand img { width: 20px; height: 20px; }
+      .nav-links { display: none; }
+      .top-actions { gap: 4px; flex-wrap: nowrap; }
+      .top-actions .u-btn { font-size: 10px; padding: 4px 6.5px; white-space: nowrap; }
+      .quick-strip { top: 41px; }
+      .quick-pill { padding: 8px 10px; font-size: 11px; }
+    }
+    .u-btn {
+      appearance: none; border: 1px solid var(--hairline); background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 11.5px;
+      padding: 5px 10px; border-radius: 4px; cursor: pointer; text-decoration: none;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .u-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+    .u-btn.gold { border-color: rgba(224, 194, 132, 0.45); color: var(--gold); }
+
+    /* Main Editorial Container */
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px 110px; }
+
+    /* Hero */
+    .hero { padding: 62px 0 42px; text-align: center; border-bottom: 1px solid var(--hairline); }
+    .hero-crest { width: 88px; height: 88px; object-fit: contain; margin-bottom: 10px; }
+
+    /* Refined Editorial Index Strip under Topbar */
+    .quick-strip {
+      position: sticky;
+      top: 49px;
+      z-index: 39;
+      background: linear-gradient(180deg, rgba(14, 13, 23, 0.94), rgba(11, 10, 18, 0.88));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(224, 194, 132, 0.18);
+    }
+    .quick-strip-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-strip-inner::-webkit-scrollbar { display: none; }
+    .quick-pill {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: #A69EC0;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .quick-pill b {
+      font-family: "Cinzel", serif;
+      font-size: 10px;
+      color: rgba(224, 194, 132, 0.72);
+      font-weight: 700;
+    }
+    .quick-pill + .quick-pill::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .quick-pill:hover {
+      color: #F7F5FC;
+      border-bottom-color: var(--gold);
+      background: rgba(224, 194, 132, 0.05);
+    }
+    .quick-pill:hover b { color: var(--gold); }
+    .hero-kicker {
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.28em;
+      color: var(--gold); margin: 0 0 10px;
+    }
+    .hero-title {
+      font-family: "Cinzel", "Noto Serif KR", serif;
+      font-size: clamp(32px, 6.2vw, 52px);
+      font-weight: 700; letter-spacing: 0.08em; margin: 0 0 10px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9D0F8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-slogan { font-family: "Noto Serif KR", serif; font-size: 16px; color: #DFDAF0; margin: 0 0 24px; }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline); padding-top: 22px; gap: 12px; text-align: center;
+    }
+    @media (max-width: 560px) { .stats-bar { grid-template-columns: repeat(2, 1fr); } }
+    .stat-item strong {
+      display: block; font-family: "Cinzel", "Noto Serif KR", serif;
+      font-size: 20px; color: var(--text); margin-bottom: 2px;
+    }
+    .stat-item span { font-size: 11.5px; color: var(--muted); }
+
+    /* Editorial Section */
+    .sec { padding: 54px 0 8px; }
+    .sec-num { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.22em; color: var(--gold); margin: 0 0 6px; }
+    .sec-h2 {
+      font-family: "Noto Serif KR", serif; font-size: clamp(22px, 3.6vw, 29px);
+      font-weight: 700; margin: 0 0 4px; color: #F7F5FC;
+    }
+    .sec-en {
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em;
+      color: var(--muted); margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline);
+    }
+    .lore-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 720px) { .lore-grid { grid-template-columns: 1fr; gap: 12px; } }
+    .prose-item {
+      position: relative; padding: 18px 16px 16px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, rgba(179,162,245,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(224,194,132,0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .prose-num {
+      display: inline-block; font-family: "Cinzel", serif; font-size: 10px;
+      letter-spacing: 0.16em; color: #B3A2F5; margin-bottom: 6px;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(179,162,245,0.12); border: 1px solid rgba(179,162,245,0.28);
+    }
+    .prose-item h3 {
+      font-family: "Cinzel", serif; font-size: 12.5px; letter-spacing: 0.12em;
+      color: var(--gold); margin: 0 0 8px;
+    }
+    .prose-item p { margin: 0; font-size: 13px; line-height: 1.72; color: #DCD6EC; }
+
+    /* Poetic lead (editable intro paragraphs) */
+    .lore-lead {
+      position: relative; margin: 0 0 22px; padding: 20px 22px 20px 24px;
+      border: 1px solid rgba(224,194,132,0.28);
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(110deg, rgba(224,194,132,0.09), rgba(123,63,228,0.06) 65%, rgba(16,14,26,0.6));
+      border-radius: 0 10px 10px 0;
+    }
+    .lore-lead::before {
+      content: "“"; position: absolute; top: 6px; left: 10px;
+      font-family: "Noto Serif KR", serif; font-size: 30px; line-height: 1;
+      color: rgba(224,194,132,0.26); pointer-events: none;
+    }
+    .lore-lead p {
+      margin: 0 0 6px; font-family: "Noto Serif KR", serif;
+      font-size: 14.5px; line-height: 1.88; color: #F1ECF9;
+      padding-left: 10px;
+    }
+    .lore-lead p:last-child { margin-bottom: 0; }
+    @media (max-width: 540px) { .lore-lead { padding: 15px 15px 15px 18px; } .lore-lead p { font-size: 13.5px; } }
+
+    /* Wide Image Frame */
+    .wide-img {
+      margin: 22px 0 6px; border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--hairline); cursor: zoom-in; position: relative;
+    }
+    .wide-img img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .wide-cap {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px;
+      background: linear-gradient(transparent, rgba(10,10,18,0.88)); font-size: 12px; color: #E2DDF0;
+    }
+
+    /* Open List Rows */
+    .open-list { border-top: 1px solid var(--hairline); }
+    .open-row {
+      display: grid; grid-template-columns: 124px 1fr; gap: 16px;
+      padding: 15px 0; border-bottom: 1px solid var(--hairline); align-items: baseline;
+    }
+    @media (max-width: 600px) { .open-row { grid-template-columns: 1fr; gap: 4px; } }
+    .open-key { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.1em; color: var(--gold); }
+    .open-val strong { display: block; font-size: 14.5px; color: var(--text); margin-bottom: 3px; }
+    .open-val p { margin: 0; font-size: 13.5px; color: #C5BED8; }
+
+    /* Academy Notice Board */
+    .notice-row {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--hairline); cursor: pointer;
+    }
+    .notice-row:hover { background: rgba(255,255,255,0.025); }
+    .notice-tag {
+      font-size: 10.5px; font-weight: 700; text-align: center; padding: 2px 6px; border-radius: 3px;
+      border: 1px solid rgba(179, 162, 245, 0.45); color: var(--accent);
+    }
+    .notice-tag.warn { border-color: rgba(230, 100, 132, 0.6); color: var(--crimson); }
+    .notice-title { font-size: 13.5px; color: var(--text); }
+    .notice-date { font-size: 11.5px; color: var(--muted); }
+
+    /* Interactive Campus Map (6 Interior/Exterior Locations, ZERO people) */
+    .campus-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .campus-tab {
+      appearance: none; border: 1px solid var(--hairline); background: rgba(255,255,255,0.02);
+      color: var(--muted); font-family: inherit; font-size: 12px;
+      padding: 7px 12px; border-radius: 4px; cursor: pointer;
+    }
+    .campus-tab.active { border-color: var(--gold); color: var(--gold); background: rgba(224,194,132,0.12); }
+    .campus-view {
+      border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden;
+      background: rgba(255,255,255,0.025);
+    }
+    .campus-view img { width: 100%; height: 270px; object-fit: cover; display: block; cursor: zoom-in; }
+    .campus-info { padding: 16px 18px; }
+    .campus-info h3 { font-family: "Noto Serif KR", serif; font-size: 16px; margin: 0 0 6px; color: var(--gold); }
+    .campus-info p { margin: 0; font-size: 13.5px; color: #D4CEE6; }
+
+    /* 02 Curriculum 2x2 Grid & Official Charter Box */
+    .curr-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;
+    }
+    @media (max-width: 620px) { .curr-grid { grid-template-columns: 1fr; } }
+    .curr-card {
+      padding: 16px 18px; border-radius: 8px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(224,194,132,0.28);
+      transition: border-color 0.2s ease;
+    }
+    .curr-card:hover { border-color: rgba(224,194,132,0.65); }
+    .curr-card-code {
+      font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.14em;
+      color: var(--gold); margin-bottom: 5px; display: block;
+    }
+    .curr-card strong { display: block; font-size: 14.5px; color: var(--text); margin-bottom: 4px; }
+    .curr-card span.curr-sub { display: block; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+    .curr-card p { margin: 0; font-size: 12.5px; color: #C5BED8; line-height: 1.55; }
+
+    .charter-box {
+      border: 1px solid rgba(224, 194, 132, 0.55);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(224,194,132,0.045) 0%, rgba(14,13,23,0.7) 100%);
+      padding: 20px 22px;
+      position: relative;
+    }
+    .charter-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 12px; margin-bottom: 14px;
+      border-bottom: 1px solid rgba(224,194,132,0.3);
+    }
+    .charter-head strong { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 0.14em; color: var(--gold); }
+    .charter-head span { font-size: 11px; color: var(--muted); }
+    .charter-row {
+      display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: start;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .charter-row:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (max-width: 620px) {
+      .charter-row { grid-template-columns: 1fr; gap: 5px; }
+    }
+    .charter-art { font-family: "Cinzel", serif; font-size: 11.5px; font-weight: 700; color: var(--gold); padding-top: 2px; }
+    .charter-body strong { display: block; font-size: 14px; color: #F4F1FA; margin-bottom: 3px; }
+    .charter-body p { margin: 0; font-size: 12.5px; color: #C5BED8; line-height: 1.55; }
+    .charter-penalty {
+      font-size: 10.5px; font-weight: 700; white-space: nowrap;
+      padding: 3px 8px; border-radius: 4px;
+      border: 1px solid rgba(230, 100, 132, 0.55);
+      background: rgba(230, 100, 132, 0.1);
+      color: #F7B4C4;
+      align-self: center;
+    }
+
+    /* Dorms & Timeline */
+    .dorm-row {
+      padding: 16px 0; border-bottom: 1px solid var(--hairline);
+      display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: center;
+    }
+    .dorm-emblem {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(224,194,132,0.12), transparent 72%);
+    }
+    .dorm-emblem.mid { background: radial-gradient(circle, rgba(179,162,245,0.12), transparent 72%); }
+    .dorm-emblem.low { background: radial-gradient(circle, rgba(160,154,185,0.1), transparent 72%); }
+    .dorm-tier { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .dorm-row h3 { font-family: "Noto Serif KR", serif; font-size: 16px; margin: 4px 0; }
+    .dorm-row p { margin: 0; font-size: 13.5px; color: #C5BED8; }
+    .tl-list { border-left: 1px solid rgba(179, 162, 245, 0.35); margin-left: 8px; padding-left: 20px; }
+    .tl-item { position: relative; padding-bottom: 14px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -24px; top: 10px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .tl-item.open::before { background: var(--gold); transform: scale(1.25); }
+    .tl-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer; padding: 4px 8px; border-radius: 6px;
+      transition: background 0.18s;
+    }
+    .tl-head:hover { background: rgba(255,255,255,0.03); }
+    .tl-item h4 { margin: 0 0 2px; font-size: 14px; color: var(--text); }
+    .tl-item h4 span { font-family: "Cinzel", serif; font-size: 11px; color: var(--gold); margin-right: 8px; }
+    .tl-item p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .tl-chevron { font-size: 11px; color: var(--gold); flex-shrink: 0; opacity: 0.75; }
+    .tl-detail {
+      display: none; margin-top: 10px; padding: 12px 14px;
+      border-radius: 8px; border: 1px solid rgba(224,194,132,0.28);
+      background: rgba(255,255,255,0.02);
+      grid-template-columns: 160px 1fr; gap: 14px; align-items: center;
+    }
+    .tl-item.open .tl-detail { display: grid; }
+    @media (max-width: 600px) { .tl-detail { grid-template-columns: 1fr; } }
+    .tl-detail img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 5px; display: block; }
+    .tl-detail-place {
+      display: inline-block; font-size: 10.5px; color: var(--gold);
+      border: 1px solid rgba(224,194,132,0.38); padding: 1px 7px; border-radius: 4px; margin-bottom: 6px;
+    }
+    .tl-detail-body { font-size: 12.5px; color: #D4CFE3; line-height: 1.6; }
+
+    /* Uniform & Emblem Showcase */
+    .emblem-banner {
+      display: grid; grid-template-columns: 88px 1fr auto; gap: 18px; align-items: center;
+      padding: 18px 20px; border-radius: 8px; margin-bottom: 24px;
+      border: 1px solid rgba(224,194,132,0.38);
+      background: linear-gradient(135deg, rgba(224,194,132,0.06), rgba(14,13,23,0.7));
+    }
+    @media (max-width: 620px) {
+      .emblem-banner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+    .emblem-banner img {
+      width: 82px; height: 82px; object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(224,194,132,0.3));
+    }
+    .emblem-banner h3 { margin: 0 0 4px; font-family: "Noto Serif KR", serif; font-size: 16px; color: var(--gold); }
+    .emblem-banner p { margin: 0; font-size: 12.5px; color: #C5BED8; line-height: 1.55; }
+    .uniform-trio {
+      display: grid; grid-template-columns: 1fr 142px; gap: 12px; align-items: center;
+      max-width: 620px; margin: 0 auto;
+    }
+    .uniform-trio.is-male { grid-template-columns: 142px 1fr; }
+    .uniform-main {
+      position: relative; border-radius: 10px; overflow: hidden; cursor: pointer;
+      border: 1.5px solid rgba(224,194,132,0.55);
+      background:
+        linear-gradient(rgba(123,63,228,0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, rgba(123,63,228,0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+        radial-gradient(circle at 50% 38%, #fbf9ff 0%, #ede6f9 68%, #e2d8f3 100%);
+      box-shadow: inset 0 0 28px rgba(96,52,180,0.12), 0 8px 24px rgba(0,0,0,0.42);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 10px 10px; height: 100%;
+    }
+    .uniform-main::before, .uniform-sub::before {
+      content: ""; position: absolute; inset: 6px; border-radius: 6px;
+      border: 1px solid rgba(138,104,52,0.28); pointer-events: none; z-index: 2;
+    }
+    .uniform-main::after {
+      content: "ST. CROW · UNIFORM ARCHIVE"; position: absolute; top: 10px; right: 12px;
+      font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.16em;
+      color: rgba(88,62,138,0.55); pointer-events: none; z-index: 2;
+    }
+    .uniform-subs { display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px; }
+    .uniform-sub {
+      position: relative; border-radius: 10px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(224,194,132,0.45);
+      background:
+        linear-gradient(rgba(123,63,228,0.04) 1px, transparent 1px) 0 0 / 16px 16px,
+        linear-gradient(90deg, rgba(123,63,228,0.04) 1px, transparent 1px) 0 0 / 16px 16px,
+        radial-gradient(circle at 50% 35%, #faf8ff 0%, #ebe3f7 100%);
+      box-shadow: inset 0 0 18px rgba(96,52,180,0.10), 0 4px 14px rgba(0,0,0,0.35);
+      aspect-ratio: 1 / 1; padding: 4px;
+    }
+    .uniform-main img {
+      width: 100%; height: 100%; max-height: 450px; object-fit: contain; display: block;
+      mix-blend-mode: multiply; position: relative; z-index: 1;
+      transition: transform 0.25s ease;
+    }
+    .uniform-sub img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block;
+      border-radius: 6px; mix-blend-mode: multiply; position: relative; z-index: 1;
+      transition: transform 0.25s ease;
+    }
+    .uniform-rule-card {
+      max-width: 620px; margin: 18px auto 0;
+      padding: 16px 18px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(123,63,228,0.10), rgba(224,194,132,0.06));
+      border: 1px solid rgba(224,194,132,0.28);
+    }
+    .uniform-rule-head {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .uniform-rule-badge {
+      font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.14em;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(224,194,132,0.14); color: var(--gold);
+      border: 1px solid rgba(224,194,132,0.38);
+    }
+    .uniform-rule-title {
+      margin: 0; font-size: 14px; font-weight: 700; color: #F2ECF9;
+      letter-spacing: -0.01em;
+    }
+    .uniform-rule-sub {
+      margin: 0 0 12px; font-size: 12.2px; color: #BFB6D4; line-height: 1.55;
+    }
+    .uniform-palette {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    }
+    .u-swatch {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 9px; border-radius: 8px;
+      background: rgba(14,12,22,0.72); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .u-swatch-dot {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    .u-swatch-meta strong { display: block; font-size: 11px; color: #ECE7F6; line-height: 1.2; }
+    .u-swatch-meta span { display: block; font-size: 9.5px; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 1px; }
+    @media (max-width: 680px) {
+      .uniform-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .uniform-main:hover img, .uniform-sub:hover img { transform: scale(1.03); }
+    .uniform-tag {
+      position: absolute; left: 8px; bottom: 8px;
+      padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
+      background: rgba(11,10,18,0.88); color: var(--gold);
+      border: 1px solid rgba(224,194,132,0.45);
+      z-index: 3;
+    }
+    .uniform-sub .uniform-tag {
+      left: 6px; right: 6px; bottom: 6px;
+      padding: 3px 4px; border-radius: 4px;
+      font-size: 10.5px; font-weight: 700;
+      text-align: center;
+      background: rgba(11,10,18,0.90);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-sizing: border-box;
+    }
+    @media (max-width: 680px) {
+      .uniform-trio { grid-template-columns: 1fr 100px; gap: 8px; }
+      .uniform-trio.is-male { grid-template-columns: 100px 1fr; }
+      .uniform-subs { gap: 6px; }
+      .uniform-main { padding: 6px; }
+      .uniform-main img { max-height: 300px; }
+      .uniform-main .uniform-tag { left: 6px; bottom: 6px; padding: 2px 6px; font-size: 10px; }
+      .uniform-sub .uniform-tag { left: 3px; right: 3px; bottom: 3px; padding: 2px 2px; font-size: 9px; letter-spacing: -0.04em; }
+    }
+
+    /* Cast Gallery + Spotlight */
+    .cast-tabs { display: flex; gap: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+    .cast-tab {
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 2px 10px; cursor: pointer; border-bottom: 2px solid transparent;
+      white-space: nowrap; flex: 0 0 auto;
+    }
+    .cast-tab.active { color: var(--text); border-bottom-color: var(--gold); }
+    .cast-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 680px) { .cast-grid { grid-template-columns: repeat(2, 1fr); } }
+    .cast-thumb {
+      appearance: none; border: 1px solid var(--hairline); background: rgba(255,255,255,0.025);
+      border-radius: 6px; padding: 0; overflow: hidden; cursor: pointer; text-align: left; color: inherit;
+      transition: all 0.2s ease;
+    }
+    .cast-thumb:hover, .cast-thumb.active { border-color: var(--gold); transform: translateY(-2px); }
+    .cast-thumb-img { position: relative; aspect-ratio: 3/4; background: #141222; overflow: hidden; }
+    .cast-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rank-badge {
+      position: absolute; top: 7px; left: 7px; z-index: 2;
+      font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+      padding: 2px 6px; border-radius: 3px; background: rgba(10,10,18,0.86);
+      border: 1px solid var(--gold); color: var(--gold);
+    }
+    .rank-badge.hero { border-color: #8CD3FF; color: #8CD3FF; }
+    .cast-thumb-meta { padding: 9px 10px; }
+    .cast-thumb-meta strong { display: block; font-family: "Noto Serif KR", serif; font-size: 13.5px; }
+    .cast-thumb-meta span { font-family: "Cinzel", serif; font-size: 10px; color: var(--muted); }
+    .spotlight {
+      display: grid; grid-template-columns: 220px 1fr; gap: 22px;
+      padding: 20px; border: 1px solid var(--hairline); border-radius: 8px;
+      background: rgba(255,255,255,0.025); align-items: start;
+    }
+    @media (max-width: 640px) { .spotlight { grid-template-columns: 1fr; } }
+    .spot-img {
+      border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(224,194,132,0.34);
+      background: #0c0a15; cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .spot-img img { width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block; }
+    .spot-kicker { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); }
+    .spot-name { font-family: "Noto Serif KR", serif; font-size: 22px; font-weight: 700; margin: 4px 0 2px; }
+    .spot-en { font-family: "Cinzel", serif; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+    .spot-dl { display: grid; gap: 7px; font-size: 13px; margin-bottom: 12px; }
+    .spot-dl div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+    .spot-dl dt { color: var(--muted); font-size: 12px; }
+    .spot-dl dd { margin: 0; color: #E5E0F3; }
+    .spot-quote {
+      border-left: 2px solid var(--gold); padding: 6px 12px;
+      font-family: "Noto Serif KR", serif; font-size: 13px; color: #F0E7D2;
+      background: rgba(224,194,132,0.06); margin-bottom: 12px;
+    }
+    .rival-jump {
+      appearance: none; border: 1px solid var(--hairline); background: transparent;
+      color: var(--accent); font-family: inherit; font-size: 12px;
+      padding: 6px 11px; border-radius: 4px; cursor: pointer;
+    }
+
+    /* Section 06: 2-Panel Trading Villain Card Issuance */
+    .vcard-wrap { display: grid; gap: 20px; }
+    .vcard-controls {
+      border: 1px solid var(--hairline); border-radius: 8px; padding: 18px;
+      background: rgba(255,255,255,0.025);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 720px) { .vcard-controls { grid-template-columns: 1fr; } }
+    .ws-label { font-size: 12px; font-weight: 600; color: var(--gold); margin-bottom: 7px; display: block; }
+    .ws-input {
+      width: 100%; background: #0B0A12; border: 1px solid var(--hairline); border-radius: 5px;
+      color: var(--text); font-family: inherit; font-size: 12.5px; padding: 8px 10px;
+    }
+    .ws-btn {
+      appearance: none; border: 1px solid rgba(224, 194, 132, 0.55);
+      background: rgba(224, 194, 132, 0.16); color: #FFF6E0;
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 10px 16px; border-radius: 5px; cursor: pointer;
+    }
+    .ws-btn:hover { background: rgba(224, 194, 132, 0.25); }
+    .rank-btn-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 8px; }
+    .rank-pick-btn {
+      appearance: none; border: 1px solid var(--hairline); background: #0B0A12;
+      color: var(--muted); font-family: "Cinzel", serif; font-size: 12px; font-weight: 700;
+      padding: 7px 0; border-radius: 5px; cursor: pointer;
+    }
+    .rank-pick-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(224,194,132,0.16); }
+    .stat-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+    .stat-slider-row { display: grid; grid-template-columns: 46px 1fr 22px; align-items: center; gap: 6px; font-size: 11.5px; color: #D4CFE3; }
+    .stat-slider-row input[type="range"] { width: 100%; accent-color: var(--gold); }
+    .stat-slider-row b { color: var(--gold); text-align: right; font-family: "Cinzel", serif; }
+    .upload-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .id-upload-drop {
+      border: 1px dashed rgba(224, 194, 132, 0.45); border-radius: 6px;
+      padding: 9px; text-align: center; cursor: pointer; font-size: 11.5px; color: #D4CFE3;
+      background: rgba(224, 194, 132, 0.04); display: block;
+    }
+
+    /* Gender Picker (카드 · 페소 공통) */
+    .gender-pick-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .gender-pick-label {
+      font-size: 11px; color: var(--gold); letter-spacing: 0.06em;
+      flex-shrink: 0; min-width: 30px;
+    }
+    .gender-btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; min-width: 0; }
+    .gender-pick-btn {
+      appearance: none; border: 1px solid var(--hairline); background: #0B0A12;
+      color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 7px 4px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    .gender-pick-btn:hover { border-color: rgba(224,194,132,0.55); }
+    .gender-pick-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(224,194,132,0.16); }
+
+    /* Grade Picker + Secret Stan Select */
+    .grade-pick-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .grade-hint { display: block; font-size: 10px; color: var(--muted); margin: 0 0 10px 38px; letter-spacing: 0.02em; }
+    select.ws-input {
+      appearance: none; -webkit-appearance: none; padding-right: 28px; cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, #E0C284 50%), linear-gradient(135deg, #E0C284 50%, transparent 50%);
+      background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+      background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+    }
+    .stan-hint { display: block; font-size: 10px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+    .vc-name-wrap strong.is-empty { color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+
+    /* Gender Chip on the live card */
+    .vc-name-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .vc-name-wrap strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vc-left-head { flex-wrap: wrap; gap: 3px 8px; }
+    .vc-gender-chip {
+      display: inline-flex; align-items: center; flex-shrink: 0;
+      font-family: "Cinzel", serif; font-style: normal; font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; color: #D3C8FF; line-height: 1.6;
+      border: 1px solid rgba(179,162,245,0.55); background: rgba(179,162,245,0.14);
+      border-radius: 999px; padding: 1px 6px;
+    }
+
+    /* Crack Persona Output Box */
+    .vcard-persona {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(224,194,132,0.42); border-radius: 9px;
+      padding: 16px 18px 14px;
+      background:
+        radial-gradient(520px 200px at 100% 0%, rgba(179,162,245,0.16), transparent 68%),
+        linear-gradient(158deg, rgba(224,194,132,0.08), rgba(12,11,20,0.92));
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .vcard-persona::before {
+      content: ""; position: absolute; inset: 8px; border-radius: 6px;
+      border: 1px solid rgba(224,194,132,0.14); pointer-events: none;
+    }
+    .vcard-persona.flash {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(224,194,132,0.45), 0 0 30px rgba(224,194,132,0.22);
+    }
+    .vc-persona-head {
+      position: relative; display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    }
+    .vc-persona-kicker {
+      display: block; font-family: "Cinzel", serif; font-size: 9.5px;
+      letter-spacing: 0.22em; color: var(--muted);
+    }
+    .vc-persona-title {
+      display: block; margin-top: 2px; font-family: "Noto Serif KR", serif;
+      font-size: 15px; font-weight: 700; color: #F7F5FC;
+    }
+    .vc-persona-badge {
+      font-family: "Cinzel", serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      color: #9BE8C8; border: 1px solid rgba(140,224,192,0.5); background: rgba(140,224,192,0.12);
+      border-radius: 999px; padding: 2px 9px; white-space: nowrap; transition: all 0.25s ease;
+    }
+    .vc-persona-badge.saved {
+      color: var(--gold); border-color: rgba(224,194,132,0.65); background: rgba(224,194,132,0.16);
+    }
+    .vc-persona-text {
+      position: relative; margin: 10px 0 0; padding: 12px 14px;
+      font-family: "Pretendard", -apple-system, sans-serif; font-size: 12.5px; line-height: 1.72;
+      color: #E7E2F6; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+      background: rgba(6,5,12,0.6); border-left: 2px solid rgba(224,194,132,0.55); border-radius: 0 5px 5px 0;
+      user-select: text; -webkit-user-select: text;
+    }
+    .vc-persona-foot {
+      position: relative; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .vc-persona-count { font-size: 10.5px; color: var(--muted); }
+    .vc-persona-copy {
+      appearance: none; border: 1px solid rgba(224,194,132,0.6); background: rgba(224,194,132,0.14);
+      color: #FFF6E0; font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 8px 16px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .vc-persona-copy:hover { background: rgba(224,194,132,0.24); }
+    .vc-persona-copy.copied {
+      border-color: rgba(140,224,192,0.7); background: rgba(140,224,192,0.18); color: #D6FBEC;
+    }
+    @media (max-width: 640px) {
+      .vcard-persona { padding: 14px 14px 12px; }
+      .vc-persona-text { font-size: 11.5px; padding: 10px 11px; }
+      .vc-persona-foot { flex-direction: column; align-items: stretch; gap: 6px; }
+      .vc-persona-count { text-align: center; }
+      .vc-persona-copy { width: 100%; }
+    }
+
+    /* Unified Horizontal Villain Trading Card — Exact 50:50 Split */
+    .vcard-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .vcard-unified {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 720px;
+      min-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(224, 194, 132, 0.72);
+      background: linear-gradient(155deg, #171429 0%, #0C0B14 100%);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+    .vc-holo-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 8; border-radius: inherit;
+      background-image:
+        linear-gradient(122deg, transparent 14%, rgba(224,194,132,0.13) 26%, rgba(196,178,255,0.18) 38%, rgba(140,224,255,0.14) 50%, rgba(247,180,196,0.13) 61%, transparent 74%),
+        radial-gradient(circle at 14% 22%, rgba(255,255,255,0.75) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 28% 72%, rgba(224,194,132,0.7) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 46% 18%, rgba(179,162,245,0.85) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 62% 38%, rgba(255,255,255,0.85) 0 1.3px, transparent 2.2px),
+        radial-gradient(circle at 78% 16%, rgba(224,194,132,0.9) 0 1.5px, transparent 2.4px),
+        radial-gradient(circle at 88% 58%, rgba(180,235,255,0.85) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 68% 78%, rgba(255,230,245,0.8) 0 1.1px, transparent 1.9px),
+        radial-gradient(circle at 92% 28%, rgba(255,255,255,0.9) 0 1.4px, transparent 2.2px),
+        radial-gradient(circle at 57% 64%, rgba(224,194,132,0.75) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 8% 86%, rgba(255,255,255,0.7) 0 1.1px, transparent 1.8px);
+      mix-blend-mode: screen;
+      opacity: 0.92;
+      animation: vcGlitterPulse 5.5s ease-in-out infinite alternate;
+    }
+    .vc-holo-overlay::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23FFF7DE' opacity='0.55'%3E%3Cpath d='M36 16l2.2 6.8L45 25l-6.8 2.2L36 34l-2.2-6.8L27 25l6.8-2.2z'/%3E%3Cpath d='M168 42l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6z' opacity='0.7'/%3E%3Cpath d='M110 118l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z' fill='%23D6CCFF' opacity='0.5'/%3E%3Cpath d='M188 164l1.8 5.4 5.4 1.8-5.4 1.8-1.8 5.4-1.8-5.4-5.4-1.8 5.4-1.8z' opacity='0.65'/%3E%3Cpath d='M52 178l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z' fill='%23B8EEFF' opacity='0.6'/%3E%3Ccircle cx='82' cy='58' r='1.1'/%3E%3Ccircle cx='144' cy='92' r='1.3'/%3E%3Ccircle cx='24' cy='112' r='1'/%3E%3Ccircle cx='196' cy='102' r='1.2'/%3E%3Ccircle cx='132' cy='192' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.72;
+    }
+    @keyframes vcGlitterPulse {
+      0% { opacity: 0.76; }
+      100% { opacity: 1; }
+    }
+    .vc-left {
+      position: relative;
+      padding: 18px 18px;
+      border-right: 1px solid rgba(224, 194, 132, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+    }
+    .vc-left-crest {
+      position: absolute; right: -10px; bottom: -10px; width: 110px; height: 110px;
+      opacity: 0.12; mix-blend-mode: screen; pointer-events: none;
+    }
+    .vc-left-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid rgba(224, 194, 132, 0.25);
+      padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .vc-left-head strong { font-family: "Cinzel", "Noto Serif KR", serif; font-size: 16px; color: #F7F5FC; }
+    .vc-left-head span { font-family: "Cinzel", serif; font-size: 10px; color: var(--gold); letter-spacing: 0.1em; }
+    .vc-left-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+    .vc-top-split {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 8px; align-items: center;
+    }
+    .vc-mini-photo {
+      position: relative;
+      width: 100%; aspect-ratio: 3 / 4; border-radius: 5px; overflow: hidden;
+      border: 1px solid rgba(224,194,132,0.55); background: #141222;
+      display: flex; align-items: center; justify-content: center; font-size: 10.5px; color: var(--muted); text-align: center;
+    }
+    .vc-mini-photo img {
+      position: absolute; width: 100%; height: 100%; object-fit: cover; display: block;
+      transform-origin: center center;
+    }
+    .vc-radar-box { display: flex; justify-content: center; align-items: center; min-width: 0; }
+    .vc-radar-box svg { width: 100%; max-width: 168px; height: auto; overflow: visible; }
+    .vc-ability-bar {
+      background: rgba(224,194,132,0.1);
+      border: 1px solid rgba(224,194,132,0.4);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .vc-bio-text {
+      font-size: 10.5px; line-height: 1.45; color: #D4CFE3;
+      background: rgba(255,255,255,0.02);
+      border-left: 2px solid rgba(224,194,132,0.45);
+      padding: 6px 9px; border-radius: 0 4px 4px 0;
+    }
+    .vc-left-foot {
+      margin-top: 10px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; font-family: "Cinzel", serif; font-size: 9px; color: var(--muted); letter-spacing: 0.12em;
+    }
+
+    .vc-right {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, rgba(179,162,245,0.22), #0D0C16 78%);
+      aspect-ratio: 3 / 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .vc-holo-overlay {
+      display: none;
+      position: absolute; inset: 0; pointer-events: none; z-index: 8;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(196, 178, 255, 0.055) 0px,
+          rgba(196, 178, 255, 0.055) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      box-shadow: inset 0 0 28px rgba(179, 162, 245, 0.14);
+    }
+    .vc-holo-overlay::before,
+    .vc-holo-overlay::after {
+      content: ""; position: absolute; inset: 12px; pointer-events: none;
+      background:
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) top left / 18px 1.5px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) top left / 1.5px 18px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) top right / 18px 1.5px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) top right / 1.5px 18px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) bottom left / 18px 1.5px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) bottom left / 1.5px 18px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) bottom right / 18px 1.5px no-repeat,
+        linear-gradient(rgba(210,194,255,0.78), rgba(210,194,255,0.78)) bottom right / 1.5px 18px no-repeat;
+    }
+    .vc-holo-overlay::after {
+      inset: 0;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(255,255,255,0.85) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 16% 24%, rgba(210,194,255,0.75) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 88% 72%, rgba(160,235,255,0.75) 0 1.1px, transparent 1.9px);
+      mix-blend-mode: screen;
+    }
+    .vc-right.has-char .vc-holo-overlay {
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .vc-top-split { grid-template-columns: 1.1fr 0.9fr; gap: 6px; }
+      .vc-mini-photo { width: 100%; aspect-ratio: 3 / 4; height: auto; }
+      .vc-radar-box svg { width: 100%; max-width: 120px; height: auto; }
+      .vc-right { min-height: 280px; }
+    }
+    .vc-right-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .vc-right-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: var(--gold); font-size: 11px; gap: 10px;
+      letter-spacing: 0.16em; font-family: "Cinzel", serif;
+      background: radial-gradient(circle at 50% 44%, rgba(224,194,132,0.12), rgba(13,12,22,0.92) 72%);
+    }
+    .vc-right-placeholder::before {
+      content: ""; position: absolute; inset: 14px;
+      border: 1px solid rgba(224,194,132,0.28); border-radius: 6px; pointer-events: none;
+    }
+    .vc-right-placeholder img { width: 108px; height: 108px; opacity: 0.78; filter: drop-shadow(0 0 14px rgba(224,194,132,0.25)); }
+    .vc-right-top {
+      position: relative; z-index: 2;
+      padding: 14px 16px 24px;
+      background: linear-gradient(rgba(10,10,18,0.85), transparent);
+      font-family: "Cinzel", serif; font-size: 26px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--gold); text-shadow: 0 2px 12px rgba(0,0,0,0.75);
+    }
+    .vc-right-bottom {
+      position: relative; z-index: 2;
+      padding: 24px 16px 14px;
+      background: linear-gradient(transparent, rgba(10,10,18,0.92));
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .vc-right-bottom strong { font-family: "Cinzel", serif; font-size: 18px; color: #FFFFFF; letter-spacing: 0.08em; }
+    .vc-right-bottom span { font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+
+    /* Floating Bottom-Right BGM Player with Track Switcher */
+    .bgm-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 13px; border-radius: 12px;
+      background: rgba(16, 15, 28, 0.92);
+      border: 1px solid rgba(224, 194, 132, 0.4);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      font-size: 11.5px; color: var(--text);
+    }
+    .bgm-main-row { display: flex; align-items: center; gap: 10px; }
+    .bgm-tracks { display: flex; gap: 4px; flex-wrap: wrap; }
+    .bgm-track-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.14); background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 10px;
+      padding: 2px 7px; border-radius: 999px; cursor: pointer;
+    }
+    .bgm-track-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(224,194,132,0.14); }
+    .bgm-float #bgmToggleBtn {
+      appearance: none; border: none; background: rgba(224,194,132,0.18);
+      color: var(--gold); width: 26px; height: 26px; border-radius: 50%;
+      cursor: pointer; font-size: 11px; display: grid; place-items: center;
+    }
+    .bgm-float input[type="range"] { width: 64px; accent-color: var(--gold); cursor: pointer; }
+    .bgm-float .bgm-sfx-btn {
+      appearance: none; border: 1px solid rgba(224,194,132,0.34); background: transparent;
+      color: var(--gold); font-family: inherit; font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.08em; line-height: 1; padding: 6px 8px 5px; border-radius: 999px;
+      cursor: pointer; flex-shrink: 0; transition: all 0.2s ease;
+    }
+    .bgm-float .bgm-sfx-btn:hover { background: rgba(224,194,132,0.12); }
+    .bgm-float .bgm-sfx-btn[aria-pressed="false"] {
+      border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.28); text-decoration: line-through;
+    }
+    @media (max-width: 420px) {
+      .bgm-float { right: 10px; bottom: 10px; padding: 8px 10px; gap: 5px; }
+      .bgm-main-row { gap: 7px; }
+      .bgm-float #bgmTitleLabel { font-size: 9.5px; letter-spacing: 0.04em; }
+      .bgm-float input[type="range"] { width: 48px; }
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(5, 5, 9, 0.85);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(620px, 100%); max-height: 88vh; overflow-y: auto;
+      background: #131120; border: 1px solid var(--hairline); border-radius: 10px; padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-family: "Noto Serif KR", serif; font-size: 17px; color: var(--gold); }
+    .lb-img { max-width: 92vw; max-height: 88vh; border-radius: 6px; border: 1px solid var(--hairline); }
+    .adm-row {
+      display: flex; gap: 12px; align-items: center; padding: 10px;
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(224,194,132,0.18);
+      border-radius: 8px; margin-bottom: 8px;
+    }
+    .adm-thumb {
+      width: 52px; height: 70px; border-radius: 6px; overflow: hidden;
+      background: #090812; border: 1px solid rgba(224,194,132,0.3); flex-shrink: 0;
+    }
+    .adm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .adm-info { flex: 1; min-width: 0; }
+    .adm-title { font-weight: 700; color: var(--gold); font-size: 13.5px; margin-bottom: 2px; }
+    .adm-sub { font-size: 11px; color: #B3ABC8; margin-bottom: 6px; }
+    .adm-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    @media (max-width: 540px) {
+      .adm-focus-split { grid-template-columns: 1fr !important; }
+      .adm-big-preview { max-width: 200px; margin: 0 auto; }
+    }
+    .admin-ta {
+      width: 100%; min-height: 280px; background: #090812; color: var(--text);
+      border: 1px solid var(--hairline); border-radius: 6px; padding: 10px;
+      font-family: ui-monospace, monospace; font-size: 11.5px; margin: 10px 0;
+    }
+    /* Admin text editor fields */
+    .adm-card-block {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(224,194,132,0.16);
+      border-radius: 8px; padding: 12px; margin-bottom: 10px;
+    }
+    .adm-card-block > h4 {
+      margin: 0 0 8px; font-size: 12px; color: var(--gold);
+      font-family: "Noto Serif KR", serif; letter-spacing: 0.02em;
+    }
+    .adm-tf { display: block; margin-bottom: 10px; }
+    .adm-tf > span {
+      display: block; font-size: 11.5px; color: #DFD3AE; font-weight: 600;
+      margin-bottom: 4px; line-height: 1.4;
+    }
+    .adm-tf input, .adm-tf textarea {
+      width: 100%; background: #090812; color: var(--text);
+      border: 1px solid var(--hairline); border-radius: 6px;
+      padding: 8px 10px; font-family: inherit; font-size: 12.5px; line-height: 1.55;
+    }
+    .adm-tf textarea { resize: vertical; min-height: 58px; }
+    .adm-tf input:focus, .adm-tf textarea:focus {
+      outline: none; border-color: rgba(224,194,132,0.55);
+      box-shadow: 0 0 0 2px rgba(224,194,132,0.12);
+    }
+    .adm-tf-hint { font-size: 10.5px; color: var(--muted); margin: -5px 0 10px; line-height: 1.5; }
+    @media (max-width: 540px) {
+      /* 16px keeps iOS Safari from zooming in when a field is tapped */
+      .adm-tf input, .adm-tf textarea { font-size: 16px; }
+      .adm-tf > span { font-size: 12.5px; }
+    }
+    .adm-save-bar {
+      position: sticky; bottom: -22px; z-index: 3;
+      background: #131120; padding: 10px 0 22px; margin-top: 6px;
+      border-top: 1px solid var(--hairline);
+    }
+    .footer {
+      border-top: 1px solid var(--hairline); padding: 28px 0 40px; text-align: center;
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Admission Notice Entrance Gate -->
+  <div class="gate-overlay" id="gateOverlay">
+    <div class="gate-top">
+      <span>✦ ST. CROW ACADEMY</span>
+      <span>GRAYHAVEN · SECTOR 09</span>
+    </div>
+    <div class="gate-center">
+      <img class="gate-crest" src="images/crest.png" alt="세인트 크로우 문장" />
+      <p class="gate-eyebrow">CROW ADMISSIONS 2026</p>
+      <h1 class="gate-title">입학통지서가 도착했습니다</h1>
+      <p class="gate-sub">히어로 협회 〈솔리스〉가 정의도 질서도 독점한 도시, 그레이헤이븐. 그 빛을 거부한 이들이 모여드는 절벽 섬의 엘리트 빌런 기숙학교, 세인트 크로우 아카데미의 문을 열어 보세요.</p>
+      <div class="gate-actions">
+        <button class="gate-btn-primary" id="enterBtn" type="button">확인하기</button>
+        <button class="gate-btn-ghost" id="enterSilentBtn" type="button">BGM 끄고 입장하기</button>
+      </div>
+    </div>
+    <div class="gate-bottom">
+      <span>VILLAIN CLASS ARCHIVE</span>
+      <span>악은 재능이 아니라, 이곳의 교칙이다.</span>
+    </div>
+  </div>
+
+  <audio id="bgmAudio" src="bgm-nocturne.mp3" loop preload="auto"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><img src="images/crest.png" alt="" />VILLAIN CLASS</a>
+      <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#sec1">아카데미</a>
+        <a href="#sec-notice">학사 공지</a>
+        <a href="#sec-uniform">교복·로고</a>
+        <a href="#sec2">교과·규칙</a>
+        <a href="#sec-campus">교내 지도</a>
+        <a href="#sec4">랭크·일정</a>
+        <a href="#sec6">등장인물</a>
+        <a href="#sec8">빌런 카드</a>
+      </nav>
+      <div class="top-actions">
+        <a class="u-btn" href="../">2JE ↗</a>
+        <a class="u-btn gold" id="playBtn" href="https://crack.wrtn.ai/detail/6b210555965ebb83182a9a3a" target="_blank" rel="noopener">작품 하러 가기 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="quick-strip">
+    <nav class="quick-strip-inner" aria-label="빠른 구간 이동">
+      <a class="quick-pill" href="#sec1"><b>01</b>아카데미</a>
+      <a class="quick-pill" href="#sec-notice"><b>N</b>학사 공지</a>
+      <a class="quick-pill" href="#sec-uniform"><b>U</b>교복·로고</a>
+      <a class="quick-pill" href="#sec2"><b>02</b>교과·규칙</a>
+      <a class="quick-pill" href="#sec-campus"><b>03</b>교내 지도</a>
+      <a class="quick-pill" href="#sec4"><b>04</b>랭크·일정</a>
+      <a class="quick-pill" href="#sec6"><b>05</b>인물 명부</a>
+      <a class="quick-pill" href="#sec8"><b>06</b>빌런 카드</a>
+      <button id="adminOpenBtn" type="button" title="관리자" aria-label="관리자" style="margin-left:auto; appearance:none; border:none; background:transparent; color:rgba(255,255,255,0.22); font-size:12px; padding:8px 6px; cursor:pointer; flex-shrink:0;">⚙</button>
+    </nav>
+  </div>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" />
+      <p class="hero-kicker" id="heroKicker">ST. CROW ACADEMY · GRAYHAVEN</p>
+      <h1 class="hero-title" id="heroTitle">VILLAIN CLASS</h1>
+      <p class="hero-slogan" id="heroSlogan">히어로의 빛이 닿지 않는 곳, 가장 우아한 그림자가 자란다.</p>
+      <div class="stats-bar">
+        <div class="stat-item"><strong>240명</strong><span>재학생 정원 · 기숙사 3개 동</span></div>
+        <div class="stat-item"><strong>S ~ F</strong><span>크로우 랭크 (S가 최상위)</span></div>
+        <div class="stat-item"><strong>3년</strong><span>정규 빌런 육성 과정</span></div>
+        <div class="stat-item"><strong>3월 · 9월</strong><span>정규 · 편입 입학</span></div>
+      </div>
+    </section>
+
+    <!-- 01 Origin & Purpose (English Subheadings) -->
+    <section class="sec" id="sec1">
+      <p class="sec-num">01</p>
+      <h2 class="sec-h2">위치와 설립 이유</h2>
+      <p class="sec-en">Origin &amp; Worldview</p>
+      <div id="loreLead" class="lore-lead"></div>
+      <div id="loreProse" class="lore-grid"></div>
+      <div class="wide-img" onclick="openLightbox('images/lore-island.png')">
+        <img src="images/lore-island.png" alt="그레이헤이븐 절벽 섬 아카데미" />
+        <div class="wide-cap">GRAYHAVEN ISLAND · 솔리스의 감시망도 닿지 않는 절벽 섬의 요새</div>
+      </div>
+    </section>
+
+    <!-- Academy Notice Board -->
+    <section class="sec" id="sec-notice">
+      <p class="sec-num">NOTICE</p>
+      <h2 class="sec-h2">학사 공지</h2>
+      <p class="sec-en">Academy Bulletin</p>
+      <div class="open-list" id="noticeList"></div>
+    </section>
+
+    <!-- Uniform & Official Emblem -->
+    <section class="sec" id="sec-uniform">
+      <p class="sec-num">UNIFORM &amp; EMBLEM</p>
+      <h2 class="sec-h2">공식 제복 &amp; 학교 로고</h2>
+      <p class="sec-en">St. Crow Dress Code &amp; Crest</p>
+      <div id="emblemBox"></div>
+      <div class="cast-tabs" style="margin-bottom:14px;">
+        <button class="cast-tab active" data-ugender="male" onclick="switchUniform('male', this)" type="button">남자 교복</button>
+        <button class="cast-tab" data-ugender="female" onclick="switchUniform('female', this)" type="button">여자 교복</button>
+      </div>
+      <p id="uniformDesc" style="margin:0 0 14px; font-size:13px; color:#C5BED8;"></p>
+      <div class="uniform-trio" id="uniformGrid"></div>
+      <div class="uniform-rule-card">
+        <div class="uniform-rule-head">
+          <span class="uniform-rule-badge">ARRANGE FREE</span>
+          <p class="uniform-rule-title">우리 학교는 수많은 교복의 어레인지를 허용합니다.</p>
+        </div>
+        <p class="uniform-rule-sub">저희 세인트 크로우 아카데미는 학생 한 명 한 명의 개성과 스타일을 존중합니다. 블랙 제복과 보라색 안감, 은빛 까마귀 휘장만 지키면 코트·라이더·블루종·하네스 등 어떤 어레인지도 마음대로 입을 수 있어요. 교실에서는 규율을, 복장에서는 개성을 — 이 학교의 방식입니다.</p>
+        <div class="uniform-palette" aria-label="교복 주요 색상">
+          <div class="u-swatch">
+            <span class="u-swatch-dot" style="background:#14131A;"></span>
+            <div class="u-swatch-meta"><strong>옵시디언 블랙</strong><span>메인 제복·코트</span></div>
+          </div>
+          <div class="u-swatch">
+            <span class="u-swatch-dot" style="background:#7B3FE4;"></span>
+            <div class="u-swatch-meta"><strong>크로우 퍼플</strong><span>안감·넥타이 포인트</span></div>
+          </div>
+          <div class="u-swatch">
+            <span class="u-swatch-dot" style="background:#C7CBD6;"></span>
+            <div class="u-swatch-meta"><strong>스틸 실버</strong><span>휘장·체인·버클</span></div>
+          </div>
+          <div class="u-swatch">
+            <span class="u-swatch-dot" style="background:#2F313B;"></span>
+            <div class="u-swatch-meta"><strong>다크 차콜</strong><span>셔츠·스커트</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Curriculum & Rules -->
+    <section class="sec" id="sec2">
+      <p class="sec-num">02</p>
+      <h2 class="sec-h2">4대 교과 &amp; 교내 학칙</h2>
+      <p class="sec-en">Curriculum &amp; Code of Conduct</p>
+      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">수업은 히어로와 싸워 이기기 위한 네 과목으로 짜여 있고, 학교 생활은 다섯 조의 학칙으로 움직입니다.</p>
+      <div class="curr-grid" id="currList"></div>
+      <div class="charter-box" id="ruleList"></div>
+    </section>
+
+    <!-- 03 Interactive Campus Map (6 Empty Locations, ZERO people!) -->
+    <section class="sec" id="sec-campus">
+      <p class="sec-num">03</p>
+      <h2 class="sec-h2">교내 지도</h2>
+      <p class="sec-en">Campus Guide (6 Sectors)</p>
+      <div class="campus-tabs">
+        <button class="campus-tab active" onclick="pickCampus(0, this)" type="button">본관 · 절벽 요새</button>
+        <button class="campus-tab" onclick="pickCampus(1, this)" type="button">전술 강의실</button>
+        <button class="campus-tab" onclick="pickCampus(2, this)" type="button">지하 콜로세움</button>
+        <button class="campus-tab" onclick="pickCampus(3, this)" type="button">구관 유리온실</button>
+        <button class="campus-tab" onclick="pickCampus(4, this)" type="button">크라운 타워 라운지</button>
+        <button class="campus-tab" onclick="pickCampus(5, this)" type="button">블랙 윙 기숙사</button>
+      </div>
+      <div class="campus-view" id="campusView"></div>
+    </section>
+
+    <!-- 04 Ranks & Dorms + Timeline -->
+    <section class="sec" id="sec4">
+      <p class="sec-num">04</p>
+      <h2 class="sec-h2">크로우 랭크 &amp; 학사 일정</h2>
+      <p class="sec-en">Ranks, Dormitories &amp; Calendar</p>
+      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">크로우 랭크는 실기·전술·작전 기여도로 매달 다시 매기는 S~F 실력 서열입니다. 이 랭크 하나로 사는 방도, 누릴 수 있는 특권도 갈립니다.</p>
+      <div id="dormList"></div>
+      <div style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted);">
+        <span>휘장·랭크 엠블럼 투명 PNG 저장:</span>
+        <a href="images/crest.png" download="st-crow-crest.png" style="color:#D4CFE3;text-decoration:none;border:1px solid var(--hairline);padding:2px 8px;border-radius:4px;">학교 휘장</a>
+        <button type="button" onclick="downloadRankPng('top')" style="appearance:none;background:transparent;color:#E0C284;border:1px solid rgba(224,194,132,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">S·A 크라운</button>
+        <button type="button" onclick="downloadRankPng('mid')" style="appearance:none;background:transparent;color:#B3A2F5;border:1px solid rgba(179,162,245,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">B·C 블랙 윙</button>
+        <button type="button" onclick="downloadRankPng('low')" style="appearance:none;background:transparent;color:#A8A1C4;border:1px solid rgba(160,154,185,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">D·F 언더독</button>
+      </div>
+      <div style="height: 26px;"></div>
+      <div class="tl-list" id="timelineList"></div>
+    </section>
+
+    <!-- 05 Cast Gallery & Spotlight -->
+    <section class="sec" id="sec6">
+      <p class="sec-num">05</p>
+      <h2 class="sec-h2">주요 인물 명부</h2>
+      <p class="sec-en">Villains &amp; Solis Heroes</p>
+      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">크로우 빌런 4인과, 각자의 1:1 라이벌인 솔리스 히어로 4인. 카드의 대립 상대 버튼을 누르면 맞수에게로 넘어갑니다.</p>
+      <div class="cast-tabs">
+        <button class="cast-tab active" data-side="villains" onclick="switchSide('villains', this)">크로우 빌런 (4)</button>
+        <button class="cast-tab" data-side="heroes" onclick="switchSide('heroes', this)">솔리스 히어로 (4)</button>
+      </div>
+      <div class="cast-grid" id="castGrid"></div>
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <!-- 06 2-Panel Trading Villain Card Issuance -->
+    <section class="sec" id="sec8">
+      <p class="sec-num">06</p>
+      <h2 class="sec-h2">빌런 카드 발급소</h2>
+      <p class="sec-en">Villain Profile Card</p>
+      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">이름과 빌런명, 이능력, 랭크에 성별·학년, 몰래 덕질 중인 히어로까지 고르면 나만의 크로우 빌런 카드가 완성됩니다. 사진을 올리고 PNG로 저장하거나, 아래 <b style="color:var(--gold);font-weight:600;">크랙 페소(프로필)</b>를 그대로 복사해 가세요.</p>
+      <div class="vcard-wrap">
+        <div class="vcard-controls">
+          <div>
+            <span class="ws-label">기본 정보 &amp; 크로우 랭크</span>
+            <div class="rank-btn-row" role="group" aria-label="크로우 랭크">
+              <button type="button" class="rank-pick-btn" onclick="pickRank('S', this)">S</button>
+              <button type="button" class="rank-pick-btn" onclick="pickRank('A', this)">A</button>
+              <button type="button" class="rank-pick-btn active" onclick="pickRank('B', this)">B</button>
+              <button type="button" class="rank-pick-btn" onclick="pickRank('C', this)">C</button>
+              <button type="button" class="rank-pick-btn" onclick="pickRank('D', this)">D</button>
+              <button type="button" class="rank-pick-btn" onclick="pickRank('F', this)">F</button>
+            </div>
+            <div class="gender-pick-wrap">
+              <span class="gender-pick-label">성별</span>
+              <div class="gender-btn-row" role="group" aria-label="성별">
+                <button type="button" class="gender-pick-btn active" data-gender="여성" onclick="pickGender('여성', this)">♀ 여성</button>
+                <button type="button" class="gender-pick-btn" data-gender="남성" onclick="pickGender('남성', this)">♂ 남성</button>
+                <button type="button" class="gender-pick-btn" data-gender="비공개" onclick="pickGender('비공개', this)">◇ 비공개</button>
+              </div>
+            </div>
+            <div class="grade-pick-wrap">
+              <span class="gender-pick-label">학년</span>
+              <div class="gender-btn-row" role="group" aria-label="학년">
+                <button type="button" class="gender-pick-btn grade-pick-btn active" data-grade="1" onclick="pickGrade(1, this)">1학년</button>
+                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="2" onclick="pickGrade(2, this)">2학년</button>
+                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="3" onclick="pickGrade(3, this)">3학년</button>
+              </div>
+            </div>
+            <span class="grade-hint">1학년은 ‘신입생’으로 함께 표기됩니다</span>
+            <div style="display:grid; gap:7px;">
+              <input class="ws-input" id="idName" placeholder="이름을 입력하세요" oninput="renderIdCard()" />
+              <input class="ws-input" id="idCode" placeholder="빌런명 (예: NOCTIS)" oninput="renderIdCard()" />
+              <input class="ws-input" id="idPower" placeholder="이능력 (예: 그림자 조종)" oninput="renderIdCard()" />
+              <input class="ws-input" id="idBio" placeholder="한 줄 소개 (예: 솔리스의 빛을 거부한 검은 그림자)" oninput="renderIdCard()" />
+            </div>
+            <div style="margin-top:10px;">
+              <span class="ws-label">몰래 덕질 중인 히어로 (선택)</span>
+              <select class="ws-input" id="idStan" onchange="renderIdCard()">
+                <option value="">선택 안 함</option>
+              </select>
+              <span class="stan-hint">고르면 페소에 ‘몰래 덕질’ 비밀 설정 한 줄이 자동으로 붙습니다.</span>
+            </div>
+            <div class="upload-pair" style="grid-template-columns:1fr;">
+              <label class="id-upload-drop">
+                🪪 왼쪽 내 프로필 사진 올리기
+                <input type="file" accept="image/*" style="display:none;" onchange="loadSmallPhoto(event)" />
+              </label>
+            </div>
+            <!-- Photo Position & Zoom Sliders -->
+            <div id="photoAdjustBox" style="margin-top:8px; padding:10px 12px; border:1px solid rgba(224,194,132,0.35); border-radius:6px; background:rgba(224,194,132,0.04);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:11.5px; font-weight:700; color:var(--gold);">사진 위치 &amp; 확대 조절</span>
+                <button type="button" onclick="resetPhotoTransform()" style="appearance:none; border:none; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; text-decoration:underline;">초기화</button>
+              </div>
+              <div style="display:grid; gap:6px;">
+                <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                  <span>가로(X)</span>
+                  <input type="range" id="photoPosX" min="0" max="100" value="50" oninput="updatePhotoTransform()" />
+                  <b id="lblPosX">50%</b>
+                </div>
+                <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                  <span>세로(Y)</span>
+                  <input type="range" id="photoPosY" min="0" max="100" value="30" oninput="updatePhotoTransform()" />
+                  <b id="lblPosY">30%</b>
+                </div>
+                <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                  <span>확대</span>
+                  <input type="range" id="photoZoom" min="100" max="250" value="100" oninput="updatePhotoTransform()" />
+                  <b id="lblZoom">100%</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="ws-label">오른쪽 카드 캐릭터 선택 (빌런 · 히어로)</span>
+            <div class="campus-tabs" id="cardCharBtns" style="margin-bottom:12px;"></div>
+            <span class="ws-label">빌런 스탯 (6가지 직접 설정)</span>
+            <div class="stat-sliders" id="statSliders"></div>
+            <button class="ws-btn" style="width:100%;margin-top:14px;" type="button" onclick="downloadIdCard()">↓ 가로형 빌런 카드 저장 (PNG)</button>
+          </div>
+        </div>
+
+        <div class="vcard-scroll-wrap">
+          <div class="vcard-unified">
+            <!-- Left Stats & Profile Panel -->
+            <div class="vc-left">
+              <img class="vc-left-crest" src="images/crest.png" alt="" />
+              <div>
+                <div class="vc-left-head">
+                  <div class="vc-name-wrap">
+                    <strong id="pName" class="is-empty">미입력</strong>
+                    <em class="vc-gender-chip" id="pGenderChip">♀ 여성</em>
+                  </div>
+                  <span id="pRankTag">B-RANK · 블랙 윙 · 1학년</span>
+                </div>
+                <div class="vc-left-body">
+                  <div class="vc-top-split">
+                    <div class="vc-mini-photo" id="smallPhotoPreview">SMALL<br/>PHOTO</div>
+                    <div class="vc-radar-box" id="radarSvgBox"></div>
+                  </div>
+                  <div class="vc-ability-bar">
+                    <span id="pPower">그림자 조종</span>
+                    <span style="font-size:11px;color:var(--accent);" id="pCodeMini">NOCTIS</span>
+                  </div>
+                  <div class="vc-bio-text" id="pBio">솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.</div>
+                </div>
+              </div>
+              <div class="vc-left-foot">
+                <span>ST. CROW ACADEMY</span>
+                <span id="pRankEmblem" style="display:inline-flex;align-items:center;gap:5px;color:var(--gold);"></span>
+              </div>
+            </div>
+
+            <!-- Right Large Character Panel (Preset Characters Only) -->
+            <div class="vc-right">
+              <div class="vc-right-placeholder" id="bigPhotoPlaceholder">
+                <img src="images/crest.png" alt="세인트 크로우 문장" />
+                <span>ST. CROW OFFICIAL</span>
+              </div>
+              <img class="vc-right-img" id="bigPhotoImg" src="" alt="" style="display:none;" />
+              <div class="vc-right-top" id="pCodeBig">NOCTIS</div>
+              <div class="vc-right-bottom">
+                <div>
+                  <div style="font-size:10px;color:var(--gold);letter-spacing:0.16em;">ST. CROW ARCHIVE</div>
+                  <strong id="pRankBig">B-RANK</strong>
+                </div>
+                <span id="pPowerBig">그림자 조종</span>
+              </div>
+              <div class="vc-holo-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crack Persona Output (Live) -->
+        <div class="vcard-persona" id="vcardPersonaBox">
+          <div class="vc-persona-head">
+            <div>
+              <span class="vc-persona-kicker">CRACK PERSONA FILE</span>
+              <strong class="vc-persona-title">🎭 크랙 내 페소(프로필)</strong>
+            </div>
+            <span class="vc-persona-badge" id="personaBadge">LIVE</span>
+          </div>
+          <pre class="vc-persona-text" id="personaText">✦ 세인트 크로우 아카데미 · 빌런 프로필</pre>
+          <div class="vc-persona-foot">
+            <span class="vc-persona-count" id="personaCount">0자 · 크랙 프로필 권장 400자 이내</span>
+            <button type="button" class="vc-persona-copy" id="personaCopyBtn" onclick="copyPersona()">📋 페소 복사하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">VILLAIN CLASS · ST. CROW ACADEMY ARCHIVE</footer>
+  </main>
+
+  <!-- Floating BGM Player -->
+  <div class="bgm-float" aria-label="배경음악 플레이어">
+    <div class="bgm-main-row">
+      <button id="bgmToggleBtn" type="button" title="재생/일시정지">▶</button>
+      <span id="bgmTitleLabel" style="color:var(--muted);">LO-FI NOCTURNE</span>
+      <input id="bgmVol" type="range" min="0" max="100" value="35" aria-label="음량" />
+      <button id="sfxToggleBtn" class="bgm-sfx-btn" type="button" aria-pressed="true" title="버튼 효과음 끄기" aria-label="버튼 효과음 켜기/끄기">SFX</button>
+    </div>
+  </div>
+
+  <!-- Notice Modal -->
+  <div class="modal-bg" id="noticeModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="nModalTitle"></h3>
+        <button class="u-btn" type="button" onclick="document.getElementById('noticeModal').classList.remove('open')">닫기</button>
+      </div>
+      <p id="nModalBody" style="margin:0;color:#D8D2EA;line-height:1.8;"></p>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-bg" id="lightboxModal" onclick="this.classList.remove('open')">
+    <img class="lb-img" id="lbImg" src="" alt="확대 이미지" />
+  </div>
+
+  <!-- Locked Admin Modal -->
+  <div class="modal-bg" id="adminModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">⚙ 관리자 모드</h3>
+        <button class="u-btn" type="button" onclick="document.getElementById('adminModal').classList.remove('open')">닫기</button>
+      </div>
+
+      <!-- Lock View (If token not yet verified) -->
+      <div id="adminLockView">
+        <p style="font-size:12.5px;color:#CFC9E2;margin:0 0 10px;line-height:1.6;">
+          제작자 코드를 연결하면 이미지를 내 사진첩에서 직접 선택해 갈아끼우고 사이트에 바로 반영할 수 있습니다.
+        </p>
+        <input class="ws-input" id="ghToken" type="password" placeholder="관리자 코드 (ghp_...)" style="margin-bottom:10px;" />
+        <p id="adminAuthMsg" style="font-size:12px;color:var(--crimson);margin:0 0 8px;display:none;"></p>
+        <button class="ws-btn" id="unlockAdminBtn" type="button" style="width:100%;">인증 후 열기</button>
+        <div style="margin-top:10px;text-align:right;">
+          <a href="https://github.com/settings/tokens/new?description=2je-admin&scopes=public_repo" target="_blank" rel="noopener" style="font-size:11px;color:var(--gold);text-decoration:underline;">새 코드 발급받기 ↗</a>
+        </div>
+      </div>
+
+      <!-- Edit View (Unlocked) -->
+      <div id="adminEditView" style="display:none;">
+        <div class="cast-tabs" style="margin-bottom:14px; font-size:12px; gap:8px; overflow-x:auto; padding-bottom:4px;">
+          <button class="cast-tab active" id="admNavChars" type="button" onclick="switchAdminTab('chars')">👤 인물 이미지 (8인)</button>
+          <button class="cast-tab" id="admNavTexts" type="button" onclick="switchAdminTab('texts')">✏️ 문구·글씨</button>
+          <button class="cast-tab" id="admNavUniforms" type="button" onclick="switchAdminTab('uniforms')">👔 교복 디테일 (8컷)</button>
+          <button class="cast-tab" id="admNavLinks" type="button" onclick="switchAdminTab('links')">🔗 플레이 링크</button>
+          <button class="cast-tab" id="admNavJson" type="button" onclick="switchAdminTab('json')">📝 JSON 편집</button>
+        </div>
+
+        <!-- 1. Characters Image Swapper -->
+        <div id="admSecChars">
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <button class="u-btn gold" id="admSideVillainsBtn" type="button" onclick="switchAdminCharSide('villains')">크로우 빌런 (4)</button>
+            <button class="u-btn" id="admSideHeroesBtn" type="button" onclick="switchAdminCharSide('heroes')">솔리스 히어로 (4)</button>
+          </div>
+          <div id="admCharTabs" class="campus-tabs" style="margin-bottom:12px; gap:6px; flex-wrap:wrap;"></div>
+          <div id="admCharFocusBox"></div>
+        </div>
+
+        <!-- 2. Uniform Images Swapper -->
+        <div id="admSecUniforms" style="display:none;">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="u-btn gold" id="admUniformMaleBtn" type="button" onclick="switchAdminUniformGender('male')">남자 교복 (4컷)</button>
+            <button class="u-btn" id="admUniformFemaleBtn" type="button" onclick="switchAdminUniformGender('female')">여자 교복 (4컷)</button>
+          </div>
+          <div id="admUniformList" style="display:flex; flex-direction:column; gap:8px; max-height:440px; overflow-y:auto; padding-right:4px;"></div>
+        </div>
+
+        <!-- 3. Play Links -->
+        <div id="admSecLinks" style="display:none;">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
+            크랙 작품 주소를 여기에 넣고 저장해 주세요. 상단의 [작품 하러 가기 ↗] 버튼에 자동으로 연결됩니다.
+          </div>
+          <label style="font-size:12px; color:var(--gold); display:block; margin-bottom:4px; font-weight:600;">작품 링크</label>
+          <input class="ws-input" id="admPlayUrl" type="url" placeholder="https://crack.wrtn.ai/detail/..." style="margin-bottom:14px;" />
+          <button class="ws-btn" type="button" id="admSaveLinksBtn" onclick="saveAdminLinks()" style="width:100%;">플레이 링크 저장 및 반영하기</button>
+          <div id="admLinksStatus" style="font-size:11.5px; color:var(--gold); margin-top:8px; text-align:center;"></div>
+        </div>
+
+        <!-- 4. Text / Copy Editor (no JSON needed) -->
+        <div id="admSecTexts" style="display:none;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="u-btn gold" id="admTextNavBasic" type="button" onclick="switchAdminTextGroup('basic')">기본·세계관</button>
+            <button class="u-btn" id="admTextNavRules" type="button" onclick="switchAdminTextGroup('rules')">학칙·기숙사</button>
+            <button class="u-btn" id="admTextNavCurr" type="button" onclick="switchAdminTextGroup('curr')">교과·일정</button>
+            <button class="u-btn" id="admTextNavCast" type="button" onclick="switchAdminTextGroup('cast')">인물 프로필</button>
+          </div>
+          <div id="admTextBody"></div>
+          <div class="adm-save-bar">
+            <button class="ws-btn" type="button" id="admSaveTextsBtn" onclick="saveAdminTexts()" style="width:100%;">💾 문구 저장 및 사이트 반영하기</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:8px;">
+              <button class="u-btn" type="button" onclick="reloadAdminTexts()" style="font-size:10.5px; color:var(--muted);">↺ 마지막 저장 상태로 되돌리기</button>
+              <span style="font-size:10px; color:var(--muted);">저장하면 30초 뒤 방문자에게도 적용</span>
+            </div>
+            <div id="admTextsStatus" style="font-size:11.5px; text-align:center; min-height:16px; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <!-- 5. Raw JSON Editor -->
+        <div id="admSecJson" style="display:none;">
+          <p style="font-size:12px;color:var(--muted);margin:0 0 6px;"><code>villain-class/data.json</code> 직접 편집 (모든 데이터 원본)</p>
+          <textarea class="admin-ta" id="jsonEditor"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button class="u-btn" type="button" onclick="disconnectAdmin()" style="font-size:11px;color:var(--muted);">연결 해제</button>
+            <button class="ws-btn" id="saveGithubBtn" type="button">JSON 저장하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let currentSide = "villains";
+    let currentIndex = 0;
+
+    /* Subtle Shooting Star Trails Background */
+    (function initShootingStars() {
+      const cv = document.getElementById("starCanvas");
+      const ctx = cv.getContext("2d");
+      let w = 0, h = 0;
+      const meteors = [];
+      function resize() { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; }
+      window.addEventListener("resize", resize); resize();
+      function spawn() {
+        meteors.push({
+          x: Math.random() * w * 1.1,
+          y: -20 - Math.random() * 80,
+          len: 70 + Math.random() * 80,
+          speed: 5.5 + Math.random() * 4,
+          alpha: 0.45 + Math.random() * 0.35,
+          gold: Math.random() > 0.65
+        });
+      }
+      setInterval(() => { if (meteors.length < 4) spawn(); }, 1300);
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x -= m.speed * 0.72;
+          m.y += m.speed;
+          const x2 = m.x + m.len * 0.58;
+          const y2 = m.y - m.len * 0.81;
+          const grad = ctx.createLinearGradient(m.x, m.y, x2, y2);
+          const col = m.gold ? "224,194,132" : "195,180,255";
+          grad.addColorStop(0, `rgba(${col},${m.alpha})`);
+          grad.addColorStop(1, `rgba(${col},0)`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(x2, y2); ctx.stroke();
+          if (m.y - m.len > h || m.x < -120) meteors.splice(i, 1);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* iOS-Compatible Web Audio GainNode BGM Player */
+    const bgmAudio = document.getElementById("bgmAudio");
+    const bgmToggleBtn = document.getElementById("bgmToggleBtn");
+    const bgmVol = document.getElementById("bgmVol");
+    let audioCtx = null, gainNode = null, bgmBuffer = null, bgmSource = null, isBgmPlaying = false;
+
+    let currentBgmSrc = "bgm-nocturne.mp3";
+    const bgmBuffers = {};
+
+    /* One shared AudioContext for BGM and UI effects, with separate gain nodes */
+    let sfxGain = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!gainNode) {
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = bgmVol.value / 100;
+        gainNode.connect(audioCtx.destination);
+      }
+      if (!sfxGain) {
+        sfxGain = audioCtx.createGain();
+        sfxGain.gain.value = 1;
+        sfxGain.connect(audioCtx.destination);
+      }
+      return audioCtx;
+    }
+    async function ensureWebAudio(src = currentBgmSrc) {
+      ensureAudioCtx();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+      if (!bgmBuffers[src]) {
+        const res = await fetch(src);
+        const arr = await res.arrayBuffer();
+        bgmBuffers[src] = await audioCtx.decodeAudioData(arr);
+      }
+      bgmBuffer = bgmBuffers[src];
+    }
+    async function switchBgmTrack(src, title, btn) {
+      currentBgmSrc = src;
+      document.getElementById("bgmTitleLabel").textContent = title;
+      document.querySelectorAll(".bgm-track-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      pauseBgm();
+      bgmAudio.src = src;
+      await playBgm();
+    }
+    async function playBgm() {
+      try {
+        await ensureWebAudio();
+        if (isBgmPlaying) return;
+        bgmSource = audioCtx.createBufferSource();
+        bgmSource.buffer = bgmBuffer;
+        bgmSource.loop = true;
+        bgmSource.connect(gainNode);
+        bgmSource.start(0);
+        isBgmPlaying = true;
+        bgmToggleBtn.textContent = "❚❚";
+      } catch {
+        bgmAudio.volume = bgmVol.value / 100;
+        bgmAudio.play().then(() => { isBgmPlaying = true; bgmToggleBtn.textContent = "❚❚"; }).catch(() => {});
+      }
+    }
+    function pauseBgm() {
+      if (bgmSource) { try { bgmSource.stop(); } catch {} bgmSource = null; }
+      bgmAudio.pause();
+      isBgmPlaying = false;
+      bgmToggleBtn.textContent = "▶";
+    }
+    bgmToggleBtn.addEventListener("click", () => (isBgmPlaying ? pauseBgm() : playBgm()));
+    bgmVol.addEventListener("input", e => {
+      const v = e.target.value / 100;
+      if (gainNode && audioCtx) gainNode.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
+      bgmAudio.volume = v;
+    });
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      document.getElementById("gateOverlay").classList.add("entered"); playBgm();
+    });
+    document.getElementById("enterSilentBtn").addEventListener("click", () => {
+      document.getElementById("gateOverlay").classList.add("entered"); pauseBgm();
+    });
+
+    /* ══ Dark-Academy UI Sound Effects (muted lo-fi felt thocks, tuned to the nocturne) ══ */
+    const SFX_STORE_KEY = "stcrow-sfx";
+    let sfxEnabled = true;
+    try { sfxEnabled = localStorage.getItem(SFX_STORE_KEY) !== "0"; } catch {}
+    let lastTickAt = 0;
+
+    function sfxLowpass(t0, cutoff, q = 0.6) {
+      const f = audioCtx.createBiquadFilter();
+      f.type = "lowpass";
+      f.frequency.setValueAtTime(cutoff, t0);
+      f.Q.setValueAtTime(q, t0);
+      return f;
+    }
+
+    function sfxVoice(t0, { freq, type = "sine", dur, peak, glide, detune = 0, attack = 0.004, lp = 0, q = 0.6 }) {
+      if (!audioCtx || !sfxGain) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t0);
+      if (glide) o.frequency.exponentialRampToValueAtTime(glide, t0 + dur * 0.8);
+      if (detune) o.detune.setValueAtTime(detune, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      let tail = o;
+      if (lp) { const f = sfxLowpass(t0, lp, q); o.connect(f); tail = f; }
+      tail.connect(g);
+      g.connect(sfxGain);
+      o.start(t0);
+      o.stop(t0 + dur + 0.03);
+    }
+
+    /* soft felt/paper noise used as the attack of a thock — smoothed into a whisper, never a hiss */
+    let sfxNoiseBuffer = null;
+    function sfxNoise(t0, { dur = 0.012, peak = 0.016, lp = 620, q = 0.6 } = {}) {
+      if (!audioCtx || !sfxGain) return;
+      if (!sfxNoiseBuffer) {
+        const len = Math.max(1, Math.floor(audioCtx.sampleRate * 0.15));
+        sfxNoiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = sfxNoiseBuffer.getChannelData(0);
+        let smoothed = 0;
+        for (let i = 0; i < len; i++) {
+          smoothed = smoothed * 0.7 + (Math.random() * 2 - 1) * 0.3;  // felt, not white noise
+          d[i] = smoothed;
+        }
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = sfxNoiseBuffer;
+      const f = sfxLowpass(t0, lp, q);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f);
+      f.connect(g);
+      g.connect(sfxGain);
+      src.start(t0);
+      src.stop(t0 + dur + 0.02);
+    }
+
+    /* muted felt/wood thock — buttons, tabs, list rows */
+    function sfxTick() {
+      const t = audioCtx.currentTime + 0.001;
+      const j = (Math.random() - 0.5) * 14;   // tiny pitch drift so fast taps don't sound mechanical
+      sfxVoice(t, { freq: 240 + j, glide: 110 + j, type: "sine", dur: 0.032, peak: 0.15, attack: 0.0025, lp: 750, q: 0.7 });
+      sfxVoice(t, { freq: 480 + j * 1.4, type: "sine", dur: 0.026, peak: 0.09, attack: 0.002, lp: 800, q: 0.6 });
+      sfxVoice(t, { freq: 620 + j * 1.4, type: "sine", dur: 0.020, peak: 0.038, attack: 0.002, lp: 900, q: 0.6 });
+      sfxVoice(t, { freq: 780 + j * 1.4, type: "sine", dur: 0.016, peak: 0.022, attack: 0.0018, lp: 1000, q: 0.6 });
+      sfxNoise(t, { dur: 0.012, peak: 0.028, lp: 620, q: 0.6 });
+    }
+
+    /* warm felt-piano dyad — entrance, card/PNG downloads, admin saves */
+    function sfxChime() {
+      const t = audioCtx.currentTime + 0.002;
+      sfxVoice(t, { freq: 146.83, type: "sine", dur: 0.38, peak: 0.09, attack: 0.01, lp: 650, q: 0.6 });
+      sfxVoice(t + 0.012, { freq: 220.00, type: "sine", dur: 0.34, peak: 0.055, attack: 0.01, lp: 650, q: 0.6 });
+      sfxVoice(t, { freq: 293.66, type: "sine", dur: 0.26, peak: 0.052, attack: 0.012, lp: 750, q: 0.6 });
+      sfxVoice(t + 0.010, { freq: 440.00, type: "sine", dur: 0.20, peak: 0.030, attack: 0.012, lp: 800, q: 0.6 });
+      sfxVoice(t + 0.008, { freq: 294.4, type: "triangle", dur: 0.14, peak: 0.008, attack: 0.01, lp: 500, q: 0.5 });
+      sfxNoise(t, { dur: 0.03, peak: 0.010, lp: 520, q: 0.6 });
+    }
+
+    function playSfx(kind) {
+      if (!sfxEnabled) return;
+      if (kind !== "chime") {
+        const now = performance.now();
+        if (now - lastTickAt < 45) return;   // rapid taps collapse into one tick
+        lastTickAt = now;
+      }
+      try {
+        ensureAudioCtx();
+        const fire = () => { if (kind === "chime") sfxChime(); else sfxTick(); };
+        if (audioCtx.state === "suspended") audioCtx.resume().then(fire).catch(() => {});
+        else fire();
+      } catch {}
+    }
+
+    /* keep iOS Safari's context alive after the first touch anywhere on the page */
+    ["pointerdown", "touchstart", "keydown"].forEach(evt =>
+      document.addEventListener(evt, () => {
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      }, { passive: true })
+    );
+
+    const SFX_SKIP = "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
+    const SFX_HEAVY = [
+      "#enterBtn", "[onclick*='downloadIdCard']", "[onclick*='downloadRankPng']",
+      "[onclick*='saveAdmin']", "#saveGithubBtn", "#unlockAdminBtn", "a[download]"
+    ].join(",");
+
+    document.addEventListener("click", e => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (!el) return;
+      if (el.closest("#sfxToggleBtn")) return;          // the toggle plays its own feedback
+      if (el.closest(SFX_SKIP)) return;                 // sliders, fields, selects stay silent
+      const hit = el.closest("button, a, [onclick], [role='button'], label");
+      if (!hit) return;
+      playSfx(hit.closest(SFX_HEAVY) ? "chime" : "tick");
+    }, true);
+
+    const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+    function paintSfxToggle() {
+      sfxToggleBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
+      sfxToggleBtn.title = sfxEnabled ? "버튼 효과음 끄기" : "버튼 효과음 켜기";
+    }
+    paintSfxToggle();
+    sfxToggleBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      try { localStorage.setItem(SFX_STORE_KEY, sfxEnabled ? "1" : "0"); } catch {}
+      paintSfxToggle();
+      if (sfxEnabled) playSfx("tick");
+    });
+
+    /* Notices */
+    const NOTICES = [
+      { tag: "긴급", warn: true, title: "솔리스 협회 합동 순찰 경보 — 해무 외곽 경계 유지", date: "2026.03.02",
+        body: "솔리스 히어로 선발대가 그레이헤이븐 남쪽 해상 경계까지 접근했습니다. 외출 허가증을 지닌 B랭크 이상 학생이라도 야간 단독 교전은 자제해 주세요. 마주친 경우 즉시 학생회에 위치를 보고하면 됩니다." },
+      { tag: "입학", warn: false, title: "신입생 크로우 랭크 1차 배치고사 및 기숙사 입소 안내", date: "2026.03.01",
+        body: "모든 신입생은 배치고사 결과에 따라 크라운 타워(S~A) · 블랙 윙(B~C) · 언더독(D~F)에 배정됩니다. 첫 성적이 곧 첫 방이니, 첫 대련부터 진심으로 임하시길. 월말 대련에서 성과를 내면 언제든 상위 기숙사로 올라갈 수 있습니다." },
+      { tag: "보안", warn: false, title: "구관 유리온실 전파 사각지대 출입 유의사항", date: "2026.03.03",
+        body: "구관 유리온실은 감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 구역입니다. 이 안에서 오가는 거래와 결투에는 아카데미가 개입하지 않는다는 점, 미리 알아 두시기 바랍니다." },
+      { tag: "팬덤", warn: false, title: "교내 블랙마켓 — 빌런 굿즈 및 전술 장비 거래 개시", date: "2026.03.05",
+        body: "시민 팬덤의 인기를 한몸에 받는 상위 랭커들의 비공식 아카이브 사진과 커스텀 전술 장비가 블랙 윙 라운지에서 거래됩니다. 이 학교에서는 명성도 실력의 하나니까요." }
+    ];
+    function renderNotices() {
+      document.getElementById("noticeList").innerHTML = NOTICES.map((n, i) => `
+        <div class="notice-row" onclick="openNotice(${i})">
+          <span class="notice-tag ${n.warn ? 'warn' : ''}">${n.tag}</span>
+          <span class="notice-title">${n.title}</span>
+          <span class="notice-date">${n.date}</span>
+        </div>`).join("");
+    }
+    function openNotice(i) {
+      document.getElementById("nModalTitle").textContent = NOTICES[i].title;
+      document.getElementById("nModalBody").textContent = NOTICES[i].body;
+      document.getElementById("noticeModal").classList.add("open");
+    }
+
+    /* Interactive Campus Map (6 Empty Locations, No People!) */
+    const CAMPUS = [
+      { img: "images/lore-island.png", title: "본관 · 그레이헤이븐 절벽 요새",
+        desc: "짙은 해무와 절벽이 둘러싼 세인트 크로우의 심장부입니다. 전술 강의실과 학생회장 발렌 랭의 집무실이 이곳에 있습니다." },
+      { img: "images/campus-lecture.png", title: "전술·모략 강의실",
+        desc: "이능력 상성 분석, 솔리스 협회 작전의 역이용, 여론전 설계를 배우는 계단식 마법공학 강의실입니다. 창밖으로는 늘 해무가 흐릅니다." },
+      { img: "images/campus-colosseum.png", title: "지하 원형 경기장 〈콜로세움〉",
+        desc: "매월 배치고사와 공식 랭크 결투가 벌어지는 지하 석조 아레나입니다. 사적인 갈등도 이곳의 룰 아래에서는 실력으로만 겨룰 수 있습니다." },
+      { img: "images/campus-greenhouse.png", title: "구관 유리온실 · 전파 사각지대",
+        desc: "감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 맹점입니다. 비밀 거래와 밀담은 대개 이곳에서 이뤄진다." },
+      { img: "images/campus-lounge.png", title: "크라운 타워 · S~A랭크 라운지",
+        desc: "최상위 랭커에게만 열리는 전용 펜트하우스 라운지입니다. 밤마다 그레이헤이븐의 불빛을 내려다보며 다음 작전을 그린다." },
+      { img: "images/campus-dorm.png", title: "블랙 윙 기숙사 복도",
+        desc: "B~C랭크 학생들이 머무는 기숙사 동입니다. 호실마다 금장 명패가 붙어 있고, 복도 끝 아지트에서는 전술 장비를 정비합니다." }
+    ];
+    function pickCampus(idx, btn) {
+      document.querySelectorAll(".campus-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const c = CAMPUS[idx];
+      document.getElementById("campusView").innerHTML = `
+        <img src="${c.img}" alt="${c.title}" onclick="openLightbox('${c.img}')" />
+        <div class="campus-info"><h3>${c.title}</h3><p>${c.desc}</p></div>`;
+    }
+
+    /* Cast Rendering */
+    function switchSide(side, btn) {
+      currentSide = side; currentIndex = 0;
+      document.querySelectorAll(".cast-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCast();
+    }
+    function selectChar(idx) { currentIndex = idx; renderCast(); }
+    function jumpToRival(targetSide, rivalName) {
+      currentSide = targetSide;
+      const list = DATA[currentSide] || [];
+      const found = list.findIndex(c => c.name === rivalName || (rivalName && rivalName.includes(c.name)));
+      currentIndex = found >= 0 ? found : 0;
+      document.querySelectorAll(".cast-tab").forEach(b => b.classList.toggle("active", b.dataset.side === targetSide));
+      renderCast();
+    }
+    function renderCast() {
+      const list = (DATA && DATA[currentSide]) || [];
+      const isHero = currentSide === "heroes";
+      document.getElementById("castGrid").innerHTML = list.map((c, idx) => {
+        const ix = c.imgX !== undefined ? c.imgX : 50;
+        const iy = c.imgY !== undefined ? c.imgY : 20;
+        const iz = c.imgZoom !== undefined ? c.imgZoom : 100;
+        const imgStyle = `object-fit:cover; object-position:${ix}% ${iy}%; transform-origin:${ix}% ${iy}%; transform:scale(${(iz/100).toFixed(2)});`;
+        return `
+        <button class="cast-thumb ${idx === currentIndex ? 'active' : ''}" type="button" onclick="selectChar(${idx})">
+          <div class="cast-thumb-img">
+            <span class="rank-badge ${isHero ? 'hero' : ''}">${c.rank || (isHero ? 'HERO' : 'S-RANK')}</span>
+            <img src="${getImgSrc(c.img)}" alt="${c.name}" style="${imgStyle}" />
+          </div>
+          <div class="cast-thumb-meta">
+            <strong>${c.name}</strong>
+            <span>${c.code || c.en || ''}</span>
+          </div>
+        </button>`;
+      }).join("");
+
+      const c = list[currentIndex] || list[0];
+      if (!c) return;
+      const oppositeSide = isHero ? "villains" : "heroes";
+      document.getElementById("spotlight").innerHTML = `
+        <div class="spot-img" onclick="openLightbox('${c.img}')"><img src="${getImgSrc(c.img)}" alt="${c.name}" /></div>
+        <div>
+          <span class="spot-kicker">${c.rank || ''} · ${c.code || (isHero ? 'SOLIS HERO' : 'VILLAIN')}</span>
+          <h3 class="spot-name">${c.name}</h3>
+          <div class="spot-en">${c.en || ''}</div>
+          <dl class="spot-dl">
+            <div><dt>프로필</dt><dd>${c.spec || ''}</dd></div>
+            ${c.code ? `<div><dt>${isHero ? '히어로명' : '빌런명'}</dt><dd>${c.code}</dd></div>` : ''}
+            <div><dt>이능력</dt><dd>${c.power || ''}</dd></div>
+            ${c.keywords ? `<div><dt>키워드</dt><dd>${c.keywords}</dd></div>` : ''}
+          </dl>
+          <div class="spot-quote">${(() => { const q = (c.quote || "").trim(); if (!q) return ""; return /^[“\"']/.test(q) ? q : `“${q}”`; })()}</div>
+          ${c.rival ? `<button class="rival-jump" type="button" onclick="jumpToRival('${oppositeSide}','${c.rival.replace(/'/g,"")}')">⚔️ 대립 상대: ${c.rival.split("(")[0].trim()} →</button>` : ''}
+        </div>`;
+    }
+
+    /* 2-Panel Trading Villain Card + 6-Stat Hex Radar */
+    let selectedRank = "B";
+    let selectedGender = "여성";
+    let selectedGrade = 1;
+    const GENDER_META = {
+      "여성": { icon: "♀", en: "FEMALE" },
+      "남성": { icon: "♂", en: "MALE" },
+      "비공개": { icon: "◇", en: "HIDDEN" }
+    };
+    function pickGender(g, btn) {
+      if (!GENDER_META[g]) return;
+      selectedGender = g;
+      document.querySelectorAll(".gender-pick-btn[data-gender]").forEach(b => b.classList.toggle("active", b.dataset.gender === g));
+      renderIdCard();
+    }
+    function gradeLabel(g) { return `${g}학년`; }
+    function gradeLongLabel(g) { return g === 1 ? "1학년(신입생)" : `${g}학년`; }
+    function pickGrade(g, btn) {
+      const n = +g;
+      if (![1, 2, 3].includes(n)) return;
+      selectedGrade = n;
+      document.querySelectorAll(".grade-pick-btn").forEach(b => b.classList.toggle("active", +b.dataset.grade === n));
+      renderIdCard();
+    }
+    function renderStanOptions() {
+      const sel = document.getElementById("idStan");
+      if (!sel) return;
+      const heroes = (DATA && DATA.heroes) || [];
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">선택 안 함</option>`
+        + heroes.map(c => `<option value="hero:${c.name}">${c.name}</option>`).join("");
+      if (prev && prev.startsWith("hero:")) sel.value = prev;
+    }
+    function getStanPick() {
+      const sel = document.getElementById("idStan");
+      const raw = sel ? sel.value : "";
+      if (!raw) return null;
+      const [side, ...rest] = raw.split(":");
+      const name = rest.join(":").trim();
+      if (!name) return null;
+      return { side, name };
+    }
+    let smallPhotoImg = null;
+    let bigPhotoImg = null;
+    const crestImg = new Image(); crestImg.src = "images/crest.png";
+    const STAT_GRADES = ["F", "D", "C", "B", "A", "S"];
+    const STATS = [
+      { key: "파워", val: 5 },
+      { key: "스피드", val: 4 },
+      { key: "지능", val: 6 },
+      { key: "전술", val: 5 },
+      { key: "이능력", val: 6 },
+      { key: "악명", val: 4 }
+    ];
+
+    function renderSliders() {
+      document.getElementById("statSliders").innerHTML = STATS.map((s, i) => `
+        <div class="stat-slider-row">
+          <span>${s.key}</span>
+          <input type="range" min="1" max="6" value="${s.val}" oninput="STATS[${i}].val=+this.value;renderSliders();renderIdCard();" />
+          <b>${STAT_GRADES[s.val - 1]}</b>
+        </div>`).join("");
+    }
+    function getDormByRank(r) { return (r === "S" || r === "A") ? "크라운 타워" : (r === "B" || r === "C") ? "블랙 윙" : "언더독"; }
+    function pickRank(r, btn) {
+      selectedRank = r;
+      document.querySelectorAll(".rank-pick-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderIdCard();
+    }
+    let photoX = 50, photoY = 30, photoZoom = 100;
+    function updatePhotoTransform() {
+      photoX = +document.getElementById("photoPosX").value;
+      photoY = +document.getElementById("photoPosY").value;
+      photoZoom = +document.getElementById("photoZoom").value;
+      document.getElementById("lblPosX").textContent = photoX + "%";
+      document.getElementById("lblPosY").textContent = photoY + "%";
+      document.getElementById("lblZoom").textContent = photoZoom + "%";
+      const img = document.querySelector("#smallPhotoPreview img");
+      if (img) {
+        img.style.objectFit = "cover";
+        img.style.objectPosition = `${photoX}% ${photoY}%`;
+        img.style.transformOrigin = `${photoX}% ${photoY}%`;
+        img.style.transform = `scale(${(photoZoom / 100).toFixed(2)})`;
+      }
+    }
+    function resetPhotoTransform() {
+      document.getElementById("photoPosX").value = 50;
+      document.getElementById("photoPosY").value = 30;
+      document.getElementById("photoZoom").value = 100;
+      updatePhotoTransform();
+    }
+    function loadSmallPhoto(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          smallPhotoImg = img;
+          document.getElementById("smallPhotoPreview").innerHTML = `<img src="${e.target.result}" alt="작은 사진" style="width:100%; height:100%; object-fit:cover; object-position:${photoX}% ${photoY}%; transform-origin:${photoX}% ${photoY}%; transform:scale(${(photoZoom / 100).toFixed(2)});" />`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(f);
+    }
+    function renderCardCharPresets() {
+      const villains = (DATA && DATA.villains) || [];
+      const heroes = (DATA && DATA.heroes) || [];
+      window._CARD_PRESETS = [...villains, ...heroes];
+      const vHtml = villains.map((c, idx) =>
+        `<button type="button" class="campus-tab" onclick="pickCardChar(${idx}, this)">${c.name}</button>`
+      ).join("");
+      const hHtml = heroes.map((c, idx) =>
+        `<button type="button" class="campus-tab" style="border-color:rgba(140,211,255,0.3);color:#A8DCFF;" onclick="pickCardChar(${villains.length + idx}, this)">${c.name}</button>`
+      ).join("");
+      document.getElementById("cardCharBtns").innerHTML = `
+        <div style="width:100%;">
+          <div style="margin-bottom:8px;">
+            <button type="button" class="campus-tab active" onclick="pickCardChar(-1, this)" style="border-color:rgba(224,194,132,0.5);color:var(--gold);">✦ 선택 안 함 (세인트 크로우 기본)</button>
+          </div>
+          <div style="font-size:10.5px;color:var(--gold);margin-bottom:4px;letter-spacing:0.08em;">✦ 크로우 빌런 (ST. CROW)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">${vHtml}</div>
+          <div style="font-size:10.5px;color:#8CD3FF;margin-bottom:4px;letter-spacing:0.08em;">✦ 솔리스 히어로 (SOLIS)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">${hHtml}</div>
+        </div>`;
+    }
+    function pickCardChar(idx, btn) {
+      window._pickedCharIdx = idx;
+      document.querySelectorAll("#cardCharBtns .campus-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const rightEl = document.querySelector(".vc-right");
+      if (idx < 0) {
+        bigPhotoImg = null;
+        const el = document.getElementById("bigPhotoImg");
+        el.src = "";
+        el.style.display = "none";
+        document.getElementById("bigPhotoPlaceholder").style.display = "flex";
+        if (rightEl) rightEl.classList.remove("has-char");
+        renderIdCard();
+        return;
+      }
+      const c = (window._CARD_PRESETS || [])[idx];
+      if (!c) return;
+      const img = new Image();
+      img.onload = () => {
+        bigPhotoImg = img;
+        const el = document.getElementById("bigPhotoImg");
+        el.src = c.img;
+        el.style.display = "block";
+        document.getElementById("bigPhotoPlaceholder").style.display = "none";
+        if (rightEl) rightEl.classList.add("has-char");
+      };
+      img.src = c.img;
+      if (!document.getElementById("idCode").value.trim()) document.getElementById("pCodeBig").textContent = c.code || c.en || c.name;
+      if (!document.getElementById("idPower").value.trim()) document.getElementById("pPowerBig").textContent = (c.power || "").split("]")[0].replace("[","") || "";
+      renderPersona();
+    }
+    function buildRadarSvg() {
+      const cx = 92, cy = 82, R = 48;
+      const pts = STATS.map((s, i) => {
+        const ang = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        const r = (s.val / 6) * R;
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      });
+      const outer = STATS.map((_, i) => {
+        const ang = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        return [cx + R * Math.cos(ang), cy + R * Math.sin(ang)];
+      });
+      const labels = STATS.map((s, i) => {
+        const ang = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        const lx = cx + (R + 17) * Math.cos(ang);
+        const ly = cy + (R + 13) * Math.sin(ang);
+        return `<text x="${lx}" y="${ly}" fill="#E5DFFA" font-size="9" font-weight="600" text-anchor="middle" dominant-baseline="middle">${s.key} <tspan fill="#E0C284">${STAT_GRADES[s.val - 1]}</tspan></text>`;
+      }).join("");
+      const axes = outer.map(([x, y]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>`).join("");
+      return `<svg viewBox="0 0 184 164">
+        <polygon points="${outer.map(p => p.join(',')).join(' ')}" fill="rgba(255,255,255,0.04)" stroke="rgba(224,194,132,0.45)" stroke-width="1.2"/>
+        ${axes}
+        <polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="rgba(224,194,132,0.45)" stroke="#E0C284" stroke-width="1.8"/>
+        ${labels}
+      </svg>`;
+    }
+    function getRankTier(r) { return (r === "S" || r === "A") ? "top" : (r === "B" || r === "C") ? "mid" : "low"; }
+    const RANK_EMBLEMS_SM = {
+      top: `<svg width="20" height="20" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#E0C284" stroke-width="1.4" fill="rgba(224,194,132,0.08)"/><path d="M10 23L12 13L18 18L24 13L26 23H10Z" stroke="#E0C284" stroke-width="1.5" stroke-linejoin="round"/><circle cx="18" cy="10" r="1.5" fill="#E0C284"/></svg>`,
+      mid: `<svg width="20" height="20" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#B3A2F5" stroke-width="1.4" fill="rgba(179,162,245,0.08)"/><path d="M18 24C14 21 9 19 8 13C12 14 15 16 18 19C21 16 24 14 28 13C27 19 22 21 18 24Z" stroke="#B3A2F5" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      low: `<svg width="20" height="20" viewBox="0 0 36 36" fill="none"><path d="M8 9H28V19C28 25 18 31 18 31C18 31 8 25 8 19V9Z" stroke="#9B94B8" stroke-width="1.4" fill="rgba(155,148,184,0.08)"/><path d="M13 15L23 23M23 15L13 23" stroke="#9B94B8" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+    function renderIdCard() {
+      const rawName = document.getElementById("idName").value.trim();
+      const name = rawName || "미입력";
+      const code = document.getElementById("idCode").value.trim() || "NOCTIS";
+      const power = document.getElementById("idPower").value.trim() || "그림자 조종";
+      const bio = document.getElementById("idBio").value.trim() || "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.";
+      const nameEl = document.getElementById("pName");
+      nameEl.textContent = name;
+      nameEl.classList.toggle("is-empty", !rawName);
+      document.getElementById("pRankTag").textContent = `${selectedRank}-RANK · ${getDormByRank(selectedRank)} · ${gradeLabel(selectedGrade)}`;
+      document.getElementById("pPower").textContent = power;
+      document.getElementById("pCodeMini").textContent = code;
+      document.getElementById("pBio").textContent = bio;
+      document.getElementById("pCodeBig").textContent = code;
+      document.getElementById("pRankBig").textContent = `${selectedRank}-RANK`;
+      document.getElementById("pPowerBig").textContent = power;
+      document.getElementById("radarSvgBox").innerHTML = buildRadarSvg();
+      const tier = getRankTier(selectedRank);
+      const sealEl = document.getElementById("pRankEmblem");
+      if (sealEl) sealEl.innerHTML = `${RANK_EMBLEMS_SM[tier]}<span>${selectedRank}-RANK SEAL</span>`;
+      const gmeta = GENDER_META[selectedGender] || GENDER_META["비공개"];
+      const gChip = document.getElementById("pGenderChip");
+      if (gChip) gChip.textContent = `${gmeta.icon} ${selectedGender}`;
+      renderPersona();
+    }
+
+    /* ---- Crack Persona (프로필) Output ---- */
+    function cardField(id, fallback) {
+      const el = document.getElementById(id);
+      const v = el ? el.value.trim() : "";
+      return v || fallback;
+    }
+    function buildPersonaText() {
+      const rawName = (document.getElementById("idName").value || "").trim();
+      const code = cardField("idCode", "NOCTIS");
+      const power = cardField("idPower", "그림자 조종");
+      const bio = cardField("idBio", "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.");
+      const g = GENDER_META[selectedGender] || GENDER_META["비공개"];
+      const lines = [
+        "✦ 세인트 크로우 아카데미 · 빌런 프로필",
+        `이름: ${rawName || "(입력 필요)"} · 빌런명 ${code} (${g.icon} ${selectedGender})`,
+        `소속: 세인트 크로우 아카데미 ${gradeLongLabel(selectedGrade)} · ${selectedRank}-RANK · ${getDormByRank(selectedRank)} 기숙사`,
+        `이능력: ${power}`,
+        `한 줄 설정: ${bio}`
+      ];
+      const stan = getStanPick();
+      if (stan) {
+        lines.push(stan.side === "hero"
+          ? `비밀 설정: 솔리스 히어로 〈${stan.name}〉를 몰래 덕질 중`
+          : `비밀 설정: 세인트 크로우 〈${stan.name}〉의 찐팬 (몰래 덕질 중)`);
+      }
+      return lines.join("\n");
+    }
+    function renderPersona() {
+      const box = document.getElementById("personaText");
+      if (!box) return;
+      const text = buildPersonaText();
+      box.textContent = text;
+      const countEl = document.getElementById("personaCount");
+      if (countEl) {
+        const len = text.length;
+        countEl.textContent = `${len}자 · 크랙 프로필 권장 400자 이내`;
+        countEl.style.color = len > 400 ? "var(--crimson)" : "";
+      }
+    }
+    function flashPersonaBox(scroll, label) {
+      const box = document.getElementById("vcardPersonaBox");
+      if (!box) return;
+      box.classList.add("flash");
+      const badge = document.getElementById("personaBadge");
+      if (badge) {
+        badge.textContent = label || "CARD SAVED";
+        badge.classList.add("saved");
+        clearTimeout(window._personaBadgeTimer);
+        window._personaBadgeTimer = setTimeout(() => {
+          badge.textContent = "LIVE";
+          badge.classList.remove("saved");
+        }, 2600);
+      }
+      if (scroll !== false) {
+        const r = box.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > (window.innerHeight || 0) - 40) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      clearTimeout(window._personaFlashTimer);
+      window._personaFlashTimer = setTimeout(() => box.classList.remove("flash"), 2800);
+    }
+    async function copyPersona() {
+      const box = document.getElementById("personaText");
+      const btn = document.getElementById("personaCopyBtn");
+      if (!box || !btn) return;
+      const text = box.textContent;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch { ok = false; }
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch { ok = false; }
+      }
+      if (ok) {
+        btn.classList.add("copied");
+        btn.textContent = "✅ 복사 완료!";
+        flashPersonaBox(false, "COPIED");
+      } else {
+        btn.textContent = "⚠ 길게 눌러 직접 복사해 주세요";
+      }
+      clearTimeout(window._personaCopyTimer);
+      window._personaCopyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.textContent = "📋 페소 복사하기";
+      }, 1900);
+    }
+    function downloadIdCard() {
+      const c = document.createElement("canvas"); c.width = 1080; c.height = 740;
+      const ctx = c.getContext("2d");
+      const rawName = document.getElementById("idName").value.trim();
+      const name = rawName || "미입력";
+      const code = document.getElementById("idCode").value.trim() || "NOCTIS";
+      const power = document.getElementById("idPower").value.trim() || "그림자 조종";
+      const bio = document.getElementById("idBio").value.trim() || "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.";
+
+      // Notebook Spread Card (Left 540x740 Portrait + Right 540x740 Portrait)
+      const grad = ctx.createLinearGradient(0, 0, 1080, 740);
+      grad.addColorStop(0, "#171429"); grad.addColorStop(1, "#0B0A12");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 740);
+      ctx.strokeStyle = "#E0C284"; ctx.lineWidth = 3; ctx.strokeRect(12, 12, 1056, 716);
+      // Center Spine Divider (Exact 50:50)
+      ctx.strokeStyle = "rgba(224,194,132,0.55)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(540, 14); ctx.lineTo(540, 726); ctx.stroke();
+
+      // Left Panel (x: 14..540)
+      if (crestImg.complete && crestImg.naturalWidth > 0) {
+        ctx.save(); ctx.globalAlpha = 0.12; ctx.drawImage(crestImg, 360, 540, 155, 155); ctx.restore();
+      }
+      ctx.fillStyle = "#F7F5FC"; ctx.font = "bold 26px sans-serif";
+      let nameDraw = name;
+      if (ctx.measureText(nameDraw).width > 210) {
+        while (nameDraw.length > 2 && ctx.measureText(nameDraw + "…").width > 210) nameDraw = nameDraw.slice(0, -1);
+        nameDraw += "…";
+      }
+      const nameW = ctx.measureText(nameDraw).width;
+      ctx.fillText(nameDraw, 36, 62);
+
+      // Gender chip beside the name
+      const gmeta = GENDER_META[selectedGender] || GENDER_META["비공개"];
+      const chipLabel = `${gmeta.icon} ${selectedGender}`;
+      ctx.font = "bold 12px sans-serif";
+      const chipW = Math.round(ctx.measureText(chipLabel).width) + 18;
+      const chipX = 36 + nameW + 12, chipY = 40, chipH = 25, chipR = chipH / 2;
+      ctx.beginPath();
+      ctx.moveTo(chipX + chipR, chipY);
+      ctx.lineTo(chipX + chipW - chipR, chipY);
+      ctx.arc(chipX + chipW - chipR, chipY + chipR, chipR, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(chipX + chipR, chipY + chipH);
+      ctx.arc(chipX + chipR, chipY + chipR, chipR, Math.PI / 2, -Math.PI / 2);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(179,162,245,0.18)"; ctx.fill();
+      ctx.strokeStyle = "rgba(179,162,245,0.7)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "#D3C8FF"; ctx.textAlign = "left";
+      ctx.fillText(chipLabel, chipX + 9, chipY + 17);
+
+      ctx.fillStyle = "#E0C284"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${selectedRank}-RANK · ${getDormByRank(selectedRank)} · ${gradeLabel(selectedGrade)}`, 508, 60);
+      ctx.textAlign = "left";
+      ctx.strokeStyle = "rgba(224,194,132,0.3)"; ctx.beginPath(); ctx.moveTo(36, 78); ctx.lineTo(512, 78); ctx.stroke();
+
+      // Small Photo (larger 3:4 photo, x: 36, y: 100, w: 214, h: 285)
+      const pw = 214, ph = 285;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(36, 102, pw, ph); ctx.clip();
+      ctx.fillStyle = "#0E0D17"; ctx.fillRect(36, 102, pw, ph);
+      if (smallPhotoImg && smallPhotoImg.naturalWidth > 0) {
+        const scale = photoZoom / 100;
+        const boxRatio = pw / ph;
+        const imgRatio = smallPhotoImg.naturalWidth / smallPhotoImg.naturalHeight;
+        let baseW, baseH;
+        if (imgRatio > boxRatio) {
+          baseH = ph;
+          baseW = ph * imgRatio;
+        } else {
+          baseW = pw;
+          baseH = pw / imgRatio;
+        }
+        const dw = baseW * scale;
+        const dh = baseH * scale;
+
+        const maxShiftX = dw - pw;
+        const maxShiftY = dh - ph;
+        const drawX = maxShiftX > 0 ? -(maxShiftX * (photoX / 100)) : (pw - dw) / 2;
+        const drawY = maxShiftY > 0 ? -(maxShiftY * (photoY / 100)) : (ph - dh) / 2;
+
+        ctx.drawImage(smallPhotoImg, 36 + drawX, 102 + drawY, dw, dh);
+      }
+      ctx.restore();
+      ctx.strokeStyle = "rgba(224,194,132,0.6)"; ctx.lineWidth = 1.5; ctx.strokeRect(36, 102, pw, ph);
+
+      // Hex Radar Chart (compact beside large photo)
+      const rcx = 392, rcy = 240, rR = 72;
+      ctx.strokeStyle = "rgba(224,194,132,0.45)"; ctx.lineWidth = 1.2; ctx.beginPath();
+      STATS.forEach((_, i) => {
+        const a = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        const x = rcx + rR * Math.cos(a), y = rcy + rR * Math.sin(a);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.closePath(); ctx.stroke();
+      STATS.forEach((_, i) => {
+        const a = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(rcx + rR * Math.cos(a), rcy + rR * Math.sin(a)); ctx.stroke();
+      });
+      ctx.fillStyle = "rgba(224,194,132,0.45)"; ctx.strokeStyle = "#E0C284"; ctx.lineWidth = 2.4; ctx.beginPath();
+      STATS.forEach((s, i) => {
+        const a = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        const r = (s.val / 6) * rR;
+        const x = rcx + r * Math.cos(a), y = rcy + r * Math.sin(a);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#E5DFFA"; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
+      STATS.forEach((s, i) => {
+        const a = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+        ctx.fillText(`${s.key} ${STAT_GRADES[s.val - 1]}`, rcx + (rR + 24) * Math.cos(a), rcy + (rR + 18) * Math.sin(a));
+      });
+      ctx.textAlign = "left";
+
+      // Ability bar & Bio (compact)
+      ctx.fillStyle = "rgba(224,194,132,0.12)"; ctx.fillRect(36, 408, 476, 36);
+      ctx.strokeStyle = "rgba(224,194,132,0.45)"; ctx.strokeRect(36, 408, 476, 36);
+      ctx.fillStyle = "#E0C284"; ctx.font = "bold 14.5px sans-serif"; ctx.fillText(power, 50, 432);
+      ctx.fillStyle = "#B3A2F5"; ctx.font = "bold 13px Cinzel, serif"; ctx.fillText(code, 412, 432);
+
+      ctx.fillStyle = "#D4CFE3"; ctx.font = "13.5px sans-serif";
+      const words = bio.match(/.{1,32}/g) || [bio];
+      words.slice(0, 5).forEach((line, idx) => ctx.fillText(line, 40, 476 + idx * 25));
+
+      ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.beginPath(); ctx.moveTo(36, 680); ctx.lineTo(512, 680); ctx.stroke();
+      ctx.fillStyle = "#8E88A8"; ctx.font = "11px Cinzel, serif"; ctx.fillText("ST. CROW ACADEMY", 36, 704);
+      const sx = 374, sy = 699, sr = 11;
+      const tier = getRankTier(selectedRank);
+      ctx.save();
+      ctx.strokeStyle = tier === "top" ? "#E0C284" : tier === "mid" ? "#B3A2F5" : "#9B94B8";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (-Math.PI / 2) + (i * Math.PI / 3);
+        const px = sx + sr * Math.cos(a), py = sy + sr * Math.sin(a);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle; ctx.font = "bold 9px Cinzel, serif"; ctx.textAlign = "center";
+      ctx.fillText(selectedRank, sx, sy + 3);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#E0C284"; ctx.font = "11px Cinzel, serif"; ctx.fillText(`${selectedRank}-RANK SEAL`, 392, 704);
+      ctx.restore();
+
+      // Right Panel (x: 540..1080, 3:4 Portrait!)
+      if (bigPhotoImg) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(541, 14, 525, 712); ctx.clip();
+        const rw = 525, rh = 712;
+        const imgRatio = bigPhotoImg.naturalWidth / bigPhotoImg.naturalHeight;
+        const boxRatio = rw / rh;
+        let dw, dh;
+        if (imgRatio > boxRatio) { dh = rh; dw = dh * imgRatio; }
+        else { dw = rw; dh = dw / imgRatio; }
+        ctx.drawImage(bigPhotoImg, 541 + (rw - dw) / 2, 14 + (rh - dh) / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.strokeStyle = "rgba(224,194,132,0.3)"; ctx.lineWidth = 1.2; ctx.strokeRect(560, 32, 487, 580);
+        if (crestImg.complete && crestImg.naturalWidth > 0) {
+          ctx.globalAlpha = 0.78;
+          ctx.drawImage(crestImg, 718, 220, 170, 170);
+        }
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#E0C284"; ctx.font = "14px Cinzel, serif"; ctx.textAlign = "center";
+        ctx.fillText("ST. CROW OFFICIAL", 803, 422);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#E0C284"; ctx.font = "bold 36px Cinzel, serif"; ctx.fillText(document.getElementById("pCodeBig").textContent, 568, 70);
+      ctx.fillStyle = "rgba(10,10,18,0.85)"; ctx.fillRect(541, 628, 525, 98);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "bold 25px Cinzel, serif"; ctx.fillText(`${selectedRank}-RANK`, 568, 686);
+      ctx.fillStyle = "#E0C284"; ctx.font = "bold 15px sans-serif"; ctx.fillText(document.getElementById("pPowerBig").textContent, 810, 686);
+
+      // Y2K Cyber Scanline & Corner Frame Overlay — ONLY over right character card when chosen (no diagonal bands)
+      if (bigPhotoImg) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(541, 14, 525, 712); ctx.clip();
+
+        // Subtle horizontal scanlines
+        ctx.fillStyle = "rgba(196, 178, 255, 0.055)";
+        for (let sy = 14; sy < 726; sy += 4) {
+          ctx.fillRect(541, sy, 525, 1);
+        }
+
+        // Corner cyber brackets
+        const mx = 541 + 18, my = 14 + 18, mw = 525 - 36, mh = 712 - 36, cl = 26;
+        ctx.strokeStyle = "rgba(210, 194, 255, 0.78)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(mx, my + cl); ctx.lineTo(mx, my); ctx.lineTo(mx + cl, my);
+        ctx.moveTo(mx + mw - cl, my); ctx.lineTo(mx + mw, my); ctx.lineTo(mx + mw, my + cl);
+        ctx.moveTo(mx, my + mh - cl); ctx.lineTo(mx, my + mh); ctx.lineTo(mx + cl, my + mh);
+        ctx.moveTo(mx + mw - cl, my + mh); ctx.lineTo(mx + mw, my + mh); ctx.lineTo(mx + mw, my + mh - cl);
+        ctx.stroke();
+
+        // Minimal clean corner micro-glints
+        ctx.globalCompositeOperation = "screen";
+        [[992, 92, 2.2, "rgba(255,255,255,0.85)"], [610, 140, 1.8, "rgba(210,194,255,0.75)"], [1010, 540, 2.0, "rgba(160,235,255,0.75)"]].forEach(([gx, gy, gr, gc]) => {
+          ctx.fillStyle = gc;
+          ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      const link = document.createElement("a");
+      link.download = `villain-card-${rawName || "st-crow"}.png`; link.href = c.toDataURL("image/png"); link.click();
+
+      // 카드 저장 후 페소 출력을 바로 보여 준다
+      flashPersonaBox(true);
+    }
+
+    function downloadRankPng(tier) {
+      const svgs = {
+        top: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#E0C284" stroke-width="1.3" fill="rgba(224,194,132,0.08)"/><path d="M10 23L12 13L18 18L24 13L26 23H10Z" stroke="#E0C284" stroke-width="1.4" stroke-linejoin="round"/><circle cx="18" cy="10" r="1.4" fill="#E0C284"/></svg>`,
+        mid: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#B3A2F5" stroke-width="1.3" fill="rgba(179,162,245,0.08)"/><path d="M18 24C14 21 9 19 8 13C12 14 15 16 18 19C21 16 24 14 28 13C27 19 22 21 18 24Z" stroke="#B3A2F5" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 11L19.5 14.5L18 17L16.5 14.5Z" fill="#E0C284"/></svg>`,
+        low: `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 36 36" fill="none"><path d="M8 9H28V19C28 25 18 31 18 31C18 31 8 25 8 19V9Z" stroke="#9B94B8" stroke-width="1.3" fill="rgba(155,148,184,0.08)"/><path d="M13 15L23 23M23 15L13 23" stroke="#9B94B8" stroke-width="1.4" stroke-linecap="round"/><circle cx="18" cy="19" r="1.8" fill="#E0C284"/></svg>`
+      };
+      const svg = svgs[tier] || svgs.top;
+      const img = new Image();
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+        c.getContext("2d").drawImage(img, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.download = `st-crow-rank-${tier}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+      };
+      img.src = url;
+    }
+
+    const localImgPreview = {};
+    function getImgSrc(path) {
+      if (!path) return "";
+      return localImgPreview[path] || path;
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lbImg").src = getImgSrc(src);
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function getStoredToken() {
+      return localStorage.getItem("2je_gh_token") || localStorage.getItem("gh_pat_2je") || "";
+    }
+    function setStoredToken(t) {
+      localStorage.setItem("2je_gh_token", t);
+      localStorage.setItem("gh_pat_2je", t);
+    }
+
+    async function verifyGhToken(token) {
+      const res = await fetch("https://api.github.com/repos/under004/2je", {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) return false;
+      const info = await res.json();
+      return Boolean(info.permissions && info.permissions.push);
+    }
+
+    async function ghPutRawFile(repoPath, base64Content, message) {
+      const token = getStoredToken();
+      if (!token) throw new Error("관리자 코드가 없습니다.");
+      const apiUrl = `https://api.github.com/repos/under004/2je/contents/${repoPath}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      let sha;
+      const cur = await fetch(apiUrl, { headers, cache: "no-store" });
+      if (cur.ok) {
+        const meta = await cur.json();
+        sha = meta.sha;
+      }
+      const body = { message, content: base64Content };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `저장 실패 (${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    async function saveDataJson(message) {
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2) + "\n")));
+      await ghPutRawFile("villain-class/data.json", content, message || "Update villain-class/data.json via admin");
+      document.getElementById("jsonEditor").value = JSON.stringify(DATA, null, 2);
+      renderAll();
+    }
+
+    function fileToResizedBase64(file, isPngPrefer) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("파일을 읽지 못했습니다."));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("이미지 형식을 확인해 주세요."));
+          img.onload = () => {
+            const maxDim = 1200;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            const mime = isPngPrefer ? "image/png" : "image/jpeg";
+            const dataUrl = isPngPrefer ? c.toDataURL(mime) : c.toDataURL(mime, 0.88);
+            resolve({ dataUrl, base64: dataUrl.split(",")[1], ext: isPngPrefer ? "png" : "jpg" });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let adminCharSide = "villains";
+    let adminUniformGender = "male";
+
+    function switchAdminTab(tab) {
+      const map = { chars: "admNavChars", texts: "admNavTexts", uniforms: "admNavUniforms", links: "admNavLinks", json: "admNavJson" };
+      const secMap = { chars: "admSecChars", texts: "admSecTexts", uniforms: "admSecUniforms", links: "admSecLinks", json: "admSecJson" };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k]).classList.toggle("active", k === tab);
+        document.getElementById(secMap[k]).style.display = k === tab ? "block" : "none";
+      });
+      if (tab === "chars") renderAdminChars();
+      if (tab === "texts") {
+        const st = document.getElementById("admTextsStatus");
+        if (st) { st.textContent = ""; st.style.color = "var(--gold)"; }
+        renderAdminTexts();
+      }
+      if (tab === "uniforms") renderAdminUniforms();
+      if (tab === "links") {
+        document.getElementById("admPlayUrl").value = (DATA && (DATA.crackUrl || DATA.crackSafetyUrl)) || "";
+        document.getElementById("admLinksStatus").textContent = "";
+      }
+      if (tab === "json" && DATA) {
+        document.getElementById("jsonEditor").value = JSON.stringify(DATA, null, 2);
+      }
+    }
+
+    let adminCharIdx = 0;
+
+    function switchAdminCharSide(side) {
+      adminCharSide = side;
+      adminCharIdx = 0;
+      document.getElementById("admSideVillainsBtn").className = side === "villains" ? "u-btn gold" : "u-btn";
+      document.getElementById("admSideHeroesBtn").className = side === "heroes" ? "u-btn gold" : "u-btn";
+      renderAdminChars();
+    }
+
+    function selectAdminChar(idx) {
+      adminCharIdx = idx;
+      renderAdminChars();
+    }
+
+    function switchAdminUniformGender(g) {
+      adminUniformGender = g;
+      document.getElementById("admUniformMaleBtn").className = g === "male" ? "u-btn gold" : "u-btn";
+      document.getElementById("admUniformFemaleBtn").className = g === "female" ? "u-btn gold" : "u-btn";
+      renderAdminUniforms();
+    }
+
+    function renderAdminChars() {
+      if (!DATA) return;
+      const list = DATA[adminCharSide] || [];
+      const tabsEl = document.getElementById("admCharTabs");
+      const boxEl = document.getElementById("admCharFocusBox");
+      if (!tabsEl || !boxEl) return;
+
+      if (adminCharIdx >= list.length) adminCharIdx = 0;
+      const c = list[adminCharIdx];
+      if (!c) return;
+
+      tabsEl.innerHTML = list.map((item, idx) => {
+        const active = idx === adminCharIdx ? "active" : "";
+        return `<button type="button" class="campus-tab ${active}" onclick="selectAdminChar(${idx})">${item.name}</button>`;
+      }).join("");
+
+      const ix = c.imgX !== undefined ? c.imgX : 50;
+      const iy = c.imgY !== undefined ? c.imgY : 20;
+      const iz = c.imgZoom !== undefined ? c.imgZoom : 100;
+      const imgStyle = `object-fit:cover; object-position:${ix}% ${iy}%; transform-origin:${ix}% ${iy}%; transform:scale(${(iz/100).toFixed(2)});`;
+
+      boxEl.innerHTML = `
+        <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(224,194,132,0.22); border-radius:10px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:16px; color:var(--gold);">${c.name}</strong>
+              <span style="font-size:12px; color:#B3ABC8; margin-left:6px;">(${c.rank || c.code || ''})</span>
+            </div>
+            <label class="u-btn gold" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:11.5px; padding:6px 12px;">
+              📁 사진 선택해 바꾸기
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminCharImg('${adminCharSide}', ${adminCharIdx}, this)" />
+            </label>
+          </div>
+
+          <div class="adm-focus-split" style="display:grid; grid-template-columns:160px 1fr; gap:16px; align-items:center;">
+            <!-- Big 3:4 Live Preview -->
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="adm-big-preview" style="width:100%; aspect-ratio:3/4; border-radius:8px; overflow:hidden; background:#090812; border:1.5px solid rgba(224,194,132,0.6); position:relative; box-shadow:0 4px 18px rgba(0,0,0,0.5);">
+                <img id="admFocusThumb" src="${getImgSrc(c.img || '')}" alt="${c.name}" style="width:100%; height:100%; display:block; ${imgStyle}" />
+              </div>
+              <span style="font-size:11px; color:var(--muted); letter-spacing:0.04em;">실시간 카드 미리보기</span>
+            </div>
+
+            <!-- Sliders & Save Button -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:12px; color:#D8D2EA; margin-bottom:2px; line-height:1.4;">
+                슬라이더를 움직이면 왼쪽의 큰 미리보기에 얼굴 위치가 실시간으로 조절돼요.
+              </div>
+
+              <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                <span style="font-size:12px; color:var(--gold);">가로(X)</span>
+                <input type="range" min="0" max="100" value="${ix}" oninput="previewAdminCharPos('${adminCharSide}', ${adminCharIdx}, 'imgX', this.value)" />
+                <b id="admFocusLblX" style="font-size:12px;">${ix}%</b>
+              </div>
+
+              <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                <span style="font-size:12px; color:var(--gold);">세로(Y)</span>
+                <input type="range" min="0" max="100" value="${iy}" oninput="previewAdminCharPos('${adminCharSide}', ${adminCharIdx}, 'imgY', this.value)" />
+                <b id="admFocusLblY" style="font-size:12px;">${iy}%</b>
+              </div>
+
+              <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
+                <span style="font-size:12px; color:var(--gold);">확대</span>
+                <input type="range" min="100" max="250" value="${iz}" oninput="previewAdminCharPos('${adminCharSide}', ${adminCharIdx}, 'imgZoom', this.value)" />
+                <b id="admFocusLblZ" style="font-size:12px;">${iz}%</b>
+              </div>
+
+              <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px;">
+                <button class="ws-btn" type="button" style="width:100%; padding:10px 14px; font-size:13px;" onclick="saveAdminCharPos('${adminCharSide}', ${adminCharIdx})">💾 이 위치·확대 저장하기 ↗</button>
+                <div id="admFocusStatus" style="font-size:11.5px; text-align:center; min-height:16px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function previewAdminCharPos(side, idx, prop, val) {
+      if (!DATA || !DATA[side] || !DATA[side][idx]) return;
+      const c = DATA[side][idx];
+      c[prop] = Number(val);
+      const ix = c.imgX !== undefined ? c.imgX : 50;
+      const iy = c.imgY !== undefined ? c.imgY : 20;
+      const iz = c.imgZoom !== undefined ? c.imgZoom : 100;
+      const thumb = document.getElementById("admFocusThumb");
+      if (thumb) {
+        thumb.style.objectFit = "cover";
+        thumb.style.objectPosition = `${ix}% ${iy}%`;
+        thumb.style.transformOrigin = `${ix}% ${iy}%`;
+        thumb.style.transform = `scale(${(iz/100).toFixed(2)})`;
+      }
+      if (prop === "imgX") {
+        const el = document.getElementById("admFocusLblX");
+        if (el) el.textContent = ix + "%";
+      }
+      if (prop === "imgY") {
+        const el = document.getElementById("admFocusLblY");
+        if (el) el.textContent = iy + "%";
+      }
+      if (prop === "imgZoom") {
+        const el = document.getElementById("admFocusLblZ");
+        if (el) el.textContent = iz + "%";
+      }
+      renderCast();
+    }
+
+    async function saveAdminCharPos(side, idx) {
+      if (!DATA || !DATA[side] || !DATA[side][idx]) return;
+      const c = DATA[side][idx];
+      const statusEl = document.getElementById("admFocusStatus");
+      try {
+        if (statusEl) {
+          statusEl.textContent = "위치·확대 저장 중...";
+          statusEl.style.color = "var(--gold)";
+        }
+        await saveDataJson(`Update ${c.name} image position via admin`);
+        if (statusEl) {
+          statusEl.textContent = "✓ 위치 저장 완료! (30초 뒤 사이트에 반영됩니다)";
+          statusEl.style.color = "#8CE99A";
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "오류: " + err.message;
+          statusEl.style.color = "var(--crimson)";
+        }
+      }
+    }
+
+    async function uploadAdminCharImg(side, idx, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !DATA || !DATA[side] || !DATA[side][idx]) return;
+      const statusEl = document.getElementById("admFocusStatus");
+      const thumbEl = document.getElementById("admFocusThumb");
+      const charItem = DATA[side][idx];
+      try {
+        if (statusEl) {
+          statusEl.textContent = "이미지 업로드 및 반영 중...";
+          statusEl.style.color = "var(--gold)";
+        }
+        const { dataUrl, base64, ext } = await fileToResizedBase64(file, false);
+        if (thumbEl) thumbEl.src = dataUrl;
+        const safeId = (charItem.en || `char-${idx}`).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const fileName = `${safeId}.${ext}`;
+        await ghPutRawFile(`villain-class/images/${fileName}`, base64, `Update ${charItem.name} image via admin`);
+        charItem.img = `images/${fileName}?v=${Date.now()}`;
+        localImgPreview[charItem.img] = dataUrl;
+        await saveDataJson(`Update ${charItem.name} image path`);
+        renderAdminChars();
+        renderCast();
+        const newStatusEl = document.getElementById("admFocusStatus");
+        if (newStatusEl) {
+          newStatusEl.textContent = "✓ 사진 업로드 및 저장 완료! (30초 뒤 반영됩니다)";
+          newStatusEl.style.color = "#8CE99A";
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "오류: " + err.message;
+          statusEl.style.color = "var(--crimson)";
+        }
+      } finally {
+        inputEl.value = "";
+      }
+    }
+
+    function renderAdminUniforms() {
+      if (!DATA || !DATA.uniforms) return;
+      const emb = DATA.uniforms.emblem || { img: "images/crest.png", title: "공식 휘장" };
+      const cur = DATA.uniforms[adminUniformGender];
+      const slots = (cur && cur.slots) || [];
+      const rows = [
+        `<div class="adm-row">
+          <div class="adm-thumb" style="width:52px;height:52px;"><img id="admEmbThumb" src="${getImgSrc(emb.img)}" alt="휘장" style="object-fit:contain;" /></div>
+          <div class="adm-info">
+            <div class="adm-title">학교 공식 휘장 (투명 PNG 권장)</div>
+            <div class="adm-sub" id="admEmbStatus">현재: ${emb.img}</div>
+            <div class="adm-actions">
+              <label class="u-btn gold" style="cursor:pointer;">로고 이미지 바꾸기
+                <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminEmblemImg(this)" />
+              </label>
+            </div>
+          </div>
+        </div>`
+      ];
+      slots.forEach((s, idx) => {
+        rows.push(`
+          <div class="adm-row">
+            <div class="adm-thumb"><img id="admUniThumb_${adminUniformGender}_${idx}" src="${getImgSrc(s.img)}" alt="${s.label}" /></div>
+            <div class="adm-info">
+              <div class="adm-title">${s.label}</div>
+              <div class="adm-sub" id="admUniStatus_${adminUniformGender}_${idx}">현재: ${s.img}</div>
+              <div class="adm-actions">
+                <label class="u-btn gold" style="cursor:pointer;">사진 선택해 바꾸기
+                  <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminUniformImg('${adminUniformGender}', ${idx}, this)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+      document.getElementById("admUniformList").innerHTML = rows.join("");
+    }
+
+    async function uploadAdminEmblemImg(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !DATA || !DATA.uniforms) return;
+      const statusEl = document.getElementById("admEmbStatus");
+      const thumbEl = document.getElementById("admEmbThumb");
+      try {
+        statusEl.textContent = "휘장 업로드 중...";
+        statusEl.style.color = "var(--gold)";
+        const { dataUrl, base64 } = await fileToResizedBase64(file, true);
+        thumbEl.src = dataUrl;
+        await ghPutRawFile("villain-class/images/crest.png", base64, "Update crest.png via admin");
+        DATA.uniforms.emblem.img = `images/crest.png?v=${Date.now()}`;
+        localImgPreview[DATA.uniforms.emblem.img] = dataUrl;
+        await saveDataJson("Update emblem path via admin");
+        statusEl.textContent = "✓ 저장 완료! (30초 뒤 반영됩니다)";
+        statusEl.style.color = "#8CE99A";
+      } catch (err) {
+        statusEl.textContent = "오류: " + err.message;
+        statusEl.style.color = "var(--crimson)";
+      } finally {
+        inputEl.value = "";
+      }
+    }
+
+    async function uploadAdminUniformImg(gender, idx, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file || !DATA || !DATA.uniforms || !DATA.uniforms[gender]) return;
+      const slot = DATA.uniforms[gender].slots[idx];
+      const statusEl = document.getElementById(`admUniStatus_${gender}_${idx}`);
+      const thumbEl = document.getElementById(`admUniThumb_${gender}_${idx}`);
+      try {
+        statusEl.textContent = "교복 이미지 업로드 중...";
+        statusEl.style.color = "var(--gold)";
+        const { dataUrl, base64, ext } = await fileToResizedBase64(file, false);
+        thumbEl.src = dataUrl;
+        const fileName = `uniform-${gender}-${idx}.${ext}`;
+        await ghPutRawFile(`villain-class/images/${fileName}`, base64, `Update ${gender} uniform slot ${idx}`);
+        slot.img = `images/${fileName}?v=${Date.now()}`;
+        localImgPreview[slot.img] = dataUrl;
+        await saveDataJson(`Update ${gender} uniform image path`);
+        statusEl.textContent = "✓ 저장 완료! (30초 뒤 반영됩니다)";
+        statusEl.style.color = "#8CE99A";
+      } catch (err) {
+        statusEl.textContent = "오류: " + err.message;
+        statusEl.style.color = "var(--crimson)";
+      } finally {
+        inputEl.value = "";
+      }
+    }
+
+    async function saveAdminLinks() {
+      const btn = document.getElementById("admSaveLinksBtn");
+      const st = document.getElementById("admLinksStatus");
+      if (!DATA) return;
+      btn.disabled = true;
+      st.textContent = "저장 중...";
+      try {
+        const pUrl = document.getElementById("admPlayUrl").value.trim();
+        if (pUrl) {
+          DATA.crackUrl = pUrl;
+          DATA.crackSafetyUrl = pUrl;
+          DATA.crackUnsafetyUrl = pUrl;
+        }
+        await saveDataJson("Update Crack play links via admin");
+        st.textContent = "✓ 저장 완료! 상단 버튼에 반영되었습니다.";
+        st.style.color = "#8CE99A";
+      } catch (err) {
+        st.textContent = "오류: " + err.message;
+        st.style.color = "var(--crimson)";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ============================================================
+       ✏️ 문구·글씨 편집기 — JSON 없이 칸별로 문구를 고쳐 저장
+       ============================================================ */
+    let adminTextGroup = "basic";
+    let adminTextSide = "villains";
+    let adminTextIdx = 0;
+
+    function admEsc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function admEscAttr(v) {
+      return admEsc(v).replace(/"/g, "&quot;");
+    }
+    function admGetVal(path) {
+      return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), DATA);
+    }
+    function admSetVal(path, val) {
+      const parts = path.split(".");
+      let o = DATA;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (o == null) return;
+        o = o[parts[i]];
+      }
+      if (o != null) o[parts[parts.length - 1]] = val;
+    }
+    function admTextInput(path, val) {
+      if (path === "poeticLead") {
+        admSetVal("poeticLead", val.split("\n").map(s => s.trim()).filter(Boolean));
+        return;
+      }
+      admSetVal(path, val);
+    }
+    function admTextField(label, path, rows, hint) {
+      const cur = admGetVal(path);
+      const text = cur == null ? "" : (Array.isArray(cur) ? cur.join("\n") : String(cur));
+      const h = hint ? `<div class="adm-tf-hint">${hint}</div>` : "";
+      if (rows) {
+        return `<label class="adm-tf"><span>${label}</span><textarea rows="${rows}" oninput="admTextInput('${path}', this.value)">${admEsc(text)}</textarea></label>${h}`;
+      }
+      return `<label class="adm-tf"><span>${label}</span><input type="text" value="${admEscAttr(text)}" oninput="admTextInput('${path}', this.value)" /></label>${h}`;
+    }
+
+    function switchAdminTextGroup(g) {
+      adminTextGroup = g;
+      renderAdminTexts();
+    }
+    function switchAdminTextSide(side) {
+      adminTextSide = side;
+      adminTextIdx = 0;
+      renderAdminTexts();
+    }
+    function selectAdminTextChar(i) {
+      adminTextIdx = i;
+      renderAdminTexts();
+    }
+
+    function renderAdminTexts() {
+      if (!DATA) return;
+      const navMap = { basic: "admTextNavBasic", rules: "admTextNavRules", curr: "admTextNavCurr", cast: "admTextNavCast" };
+      Object.keys(navMap).forEach(k => {
+        const el = document.getElementById(navMap[k]);
+        if (el) el.className = k === adminTextGroup ? "u-btn gold" : "u-btn";
+      });
+      const body = document.getElementById("admTextBody");
+      if (!body) return;
+      if (adminTextGroup === "rules") body.innerHTML = admTextsRules();
+      else if (adminTextGroup === "curr") body.innerHTML = admTextsCurr();
+      else if (adminTextGroup === "cast") body.innerHTML = admTextsCast();
+      else body.innerHTML = admTextsBasic();
+    }
+
+    function admTextsBasic() {
+      return `
+        <div class="adm-card-block">
+          <h4>첫 화면</h4>
+          ${admTextField("사이트 제목", "siteTitle")}
+          ${admTextField("제목 위 영문 부제", "siteSub")}
+          ${admTextField("한 줄 소개 (제목 아래)", "tagline", 2)}
+          ${admTextField("세계관 도입 문단", "poeticLead", 4, "줄을 바꾸면 새 문단으로 나뉩니다")}
+        </div>
+        <div class="adm-card-block">
+          <h4>01 아카데미 · 위치와 설립 이유</h4>
+          ${admTextField("위치 · LOCATION", "lore.origin.location", 3)}
+          ${admTextField("교육 방식 · IDENTITY", "lore.origin.whatItDoes", 3)}
+          ${admTextField("빌런을 기르는 이유 · PURPOSE", "lore.origin.whyVillains", 4)}
+        </div>`;
+    }
+
+    function admTextsRules() {
+      const rules = (DATA.lore && DATA.lore.rules) || [];
+      const dorms = DATA.dorms || [];
+      const divTop = i => `padding-top:${i ? "10px" : "0"}; border-top:${i ? "1px dashed rgba(255,255,255,0.08)" : "none"};`;
+      return `
+        <div class="adm-card-block">
+          <h4>학칙 (제1조 ~ 제${rules.length}조)</h4>
+          ${rules.map((r, i) => `
+            <div style="${divTop(i)}">
+              ${admTextField(`제${i + 1}조 표기`, `lore.rules.${i}.no`)}
+              ${admTextField("조항 제목", `lore.rules.${i}.title`, 2)}
+              ${admTextField("설명", `lore.rules.${i}.desc`, 3)}
+            </div>`).join("")}
+        </div>
+        <div class="adm-card-block">
+          <h4>기숙사 (${dorms.length}개 동)</h4>
+          ${dorms.map((d, i) => `
+            <div style="${divTop(i)}">
+              ${admTextField("랭크 표기", `dorms.${i}.rank`)}
+              ${admTextField("기숙사 이름", `dorms.${i}.name`)}
+              ${admTextField("설명", `dorms.${i}.desc`, 3)}
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function admTextsCurr() {
+      const curr = DATA.curriculum || [];
+      const sched = DATA.schedule || [];
+      const divTop = i => `padding-top:${i ? "10px" : "0"}; border-top:${i ? "1px dashed rgba(255,255,255,0.08)" : "none"};`;
+      return `
+        <div class="adm-card-block">
+          <h4>교과 과정 (${curr.length}과목)</h4>
+          ${curr.map((c, i) => `
+            <div style="${divTop(i)}">
+              <div style="font-size:10.5px; color:var(--muted); margin-bottom:6px; letter-spacing:0.06em;">CLASS ${admEsc(c.code || "")}</div>
+              ${admTextField("과목 이름", `curriculum.${i}.title`)}
+              ${admTextField("한 줄 요약", `curriculum.${i}.summary`, 2)}
+              ${admTextField("설명", `curriculum.${i}.detail`, 3)}
+            </div>`).join("")}
+        </div>
+        <div class="adm-card-block">
+          <h4>연간 일정 (${sched.length}개월)</h4>
+          ${sched.map((s, i) => `
+            <div style="${divTop(i)}">
+              <div style="display:grid; grid-template-columns:86px 1fr; gap:8px;">
+                <div>${admTextField("월", `schedule.${i}.month`)}</div>
+                <div>${admTextField("행사 이름", `schedule.${i}.title`)}</div>
+              </div>
+              ${admTextField("설명", `schedule.${i}.desc`, 2)}
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function admTextsCast() {
+      const list = DATA[adminTextSide] || [];
+      if (adminTextIdx >= list.length) adminTextIdx = 0;
+      const c = list[adminTextIdx] || {};
+      const isHero = adminTextSide === "heroes";
+      const base = `${adminTextSide}.${adminTextIdx}`;
+      const tabs = list.map((item, i) =>
+        `<button type="button" class="campus-tab ${i === adminTextIdx ? "active" : ""}" onclick="selectAdminTextChar(${i})">${admEsc(item.name)}</button>`
+      ).join("");
+      return `
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <button class="u-btn ${isHero ? "" : "gold"}" type="button" onclick="switchAdminTextSide('villains')">크로우 빌런 (4)</button>
+          <button class="u-btn ${isHero ? "gold" : ""}" type="button" onclick="switchAdminTextSide('heroes')">솔리스 히어로 (4)</button>
+        </div>
+        <div class="campus-tabs" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">${tabs}</div>
+        <div class="adm-card-block">
+          <h4>${admEsc(c.name || "")} 프로필 문구</h4>
+          ${admTextField("이름", `${base}.name`)}
+          ${admTextField("영문명", `${base}.en`)}
+          ${admTextField("랭크 표기", `${base}.rank`, 0, isHero ? "예: S급 에이스" : "예: S-RANK")}
+          ${admTextField(isHero ? "히어로명" : "빌런명", `${base}.code`)}
+          ${admTextField("프로필 한 줄", `${base}.spec`)}
+          ${admTextField("이능력", `${base}.power`, 2)}
+          ${admTextField("키워드", `${base}.keywords`, 1, "#키워드1 #키워드2 형태 추천")}
+          ${admTextField("대사", `${base}.quote`, 3, "따옴표는 넣지 않아도 됩니다")}
+          ${admTextField("대립 상대", `${base}.rival`, 0, "비워 두면 카드의 대립 상대 버튼이 사라집니다")}
+          <details style="margin-top:2px;">
+            <summary style="font-size:11px; color:var(--muted); cursor:pointer;">추가 정보 (${isHero ? "성격" : "모티프"})</summary>
+            <div style="margin-top:8px;">
+              ${isHero ? admTextField("성격", `${base}.personality`, 2) : admTextField("모티프", `${base}.motif`, 2)}
+            </div>
+          </details>
+        </div>
+        <div style="font-size:10.5px; color:var(--muted); line-height:1.6;">
+          사진과 얼굴 위치는 <b>👤 인물 이미지</b> 탭에서 바꿀 수 있어요. 여기서는 글씨만 바뀝니다.
+        </div>`;
+    }
+
+    async function saveAdminTexts() {
+      const btn = document.getElementById("admSaveTextsBtn");
+      const st = document.getElementById("admTextsStatus");
+      if (!DATA) return;
+      if (btn) btn.disabled = true;
+      if (st) { st.textContent = "저장 중..."; st.style.color = "var(--gold)"; }
+      try {
+        await saveDataJson("Update site texts via admin");
+        renderAll();
+        if (st) {
+          st.textContent = "✓ 저장 완료! 화면에 바로 반영했고, 30초 뒤 방문자에게도 적용됩니다.";
+          st.style.color = "#8CE99A";
+        }
+      } catch (err) {
+        if (st) { st.textContent = "오류: " + err.message; st.style.color = "var(--crimson)"; }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function reloadAdminTexts() {
+      const st = document.getElementById("admTextsStatus");
+      if (!confirm("저장하지 않은 수정 내용을 버리고 마지막으로 저장된 상태로 되돌릴까요?")) return;
+      try {
+        const res = await fetch("data.json?v=" + Date.now());
+        DATA = await res.json();
+        renderAll();
+        renderAdminTexts();
+        const je = document.getElementById("jsonEditor");
+        if (je) je.value = JSON.stringify(DATA, null, 2);
+        if (st) { st.textContent = "✓ 마지막 저장 상태로 되돌렸습니다."; st.style.color = "#8CE99A"; }
+      } catch (err) {
+        if (st) { st.textContent = "오류: " + err.message; st.style.color = "var(--crimson)"; }
+      }
+    }
+
+    function disconnectAdmin() {
+      localStorage.removeItem("2je_gh_token");
+      localStorage.removeItem("gh_pat_2je");
+      document.getElementById("adminEditView").style.display = "none";
+      document.getElementById("adminLockView").style.display = "block";
+      document.getElementById("ghToken").value = "";
+    }
+
+    function openUnlockedAdmin() {
+      document.getElementById("adminLockView").style.display = "none";
+      document.getElementById("adminEditView").style.display = "block";
+      switchAdminTab("chars");
+    }
+
+    /* Locked Admin Modal: auto-unlock if valid token already exists in browser! */
+    document.getElementById("adminOpenBtn").addEventListener("click", async () => {
+      document.getElementById("adminAuthMsg").style.display = "none";
+      document.getElementById("adminModal").classList.add("open");
+      const saved = getStoredToken();
+      if (saved) {
+        document.getElementById("ghToken").value = saved;
+        try {
+          if (await verifyGhToken(saved)) {
+            openUnlockedAdmin();
+            return;
+          }
+        } catch {}
+      }
+      document.getElementById("adminLockView").style.display = "block";
+      document.getElementById("adminEditView").style.display = "none";
+    });
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", async () => {
+      const token = document.getElementById("ghToken").value.trim();
+      const msg = document.getElementById("adminAuthMsg");
+      if (!token) { msg.textContent = "관리자 코드를 입력해 주세요."; msg.style.display = "block"; return; }
+      msg.style.display = "none";
+      try {
+        const ok = await verifyGhToken(token);
+        if (!ok) {
+          msg.textContent = "인증에 실패했습니다. 저장소 수정 권한(public_repo)이 있는 코드를 입력해 주세요.";
+          msg.style.display = "block";
+          return;
+        }
+        setStoredToken(token);
+        openUnlockedAdmin();
+      } catch {
+        msg.textContent = "인증 확인 중 오류가 발생했습니다.";
+        msg.style.display = "block";
+      }
+    });
+
+    document.getElementById("saveGithubBtn").addEventListener("click", async () => {
+      let parsed; try { parsed = JSON.parse(document.getElementById("jsonEditor").value); } catch { return alert("JSON 형식을 확인해 주세요."); }
+      try {
+        DATA = parsed;
+        await saveDataJson("Update villain-class/data.json via admin JSON");
+        alert("저장되었습니다! 30초 뒤 반영됩니다.");
+      } catch (err) {
+        alert("저장 실패: " + err.message);
+      }
+    });
+
+    function renderAll() {
+      if (!DATA) return;
+      const playUrl = DATA.crackUrl || DATA.crackSafetyUrl || DATA.crackUnsafetyUrl;
+      if (playUrl) document.getElementById("playBtn").href = playUrl;
+      document.getElementById("heroTitle").textContent = DATA.siteTitle || "VILLAIN CLASS";
+      const kickEl = document.getElementById("heroKicker");
+      if (kickEl) kickEl.textContent = DATA.siteSub || "ST. CROW ACADEMY · GRAYHAVEN";
+      document.getElementById("heroSlogan").textContent = DATA.tagline || "";
+      const o = DATA.lore?.origin || {};
+      const leadEl = document.getElementById("loreLead");
+      if (leadEl) {
+        const lead = (Array.isArray(DATA.poeticLead) ? DATA.poeticLead : (DATA.poeticLead ? [DATA.poeticLead] : [])).filter(Boolean);
+        leadEl.innerHTML = lead.map(line => `<p>${admEsc(line)}</p>`).join("");
+        leadEl.style.display = lead.length ? "" : "none";
+      }
+      document.getElementById("loreProse").innerHTML = [
+        o.location ? `<div class="prose-item"><span class="prose-num">I · SANCTUARY</span><h3>LOCATION · GRAYHAVEN</h3><p>${o.location}</p></div>` : "",
+        (o.identity || o.whatItDoes) ? `<div class="prose-item"><span class="prose-num">II · ACADEMY</span><h3>IDENTITY · ELITE ACADEMY</h3><p>${o.identity || o.whatItDoes}</p></div>` : "",
+        (o.reason || o.whyVillains) ? `<div class="prose-item"><span class="prose-num">III · MOTIVE</span><h3>PURPOSE · COUNTERBALANCE</h3><p>${o.reason || o.whyVillains}</p></div>` : ""
+      ].join("");
+      document.getElementById("currList").innerHTML = (DATA.curriculum || []).map(c =>
+        `<div class="curr-card"><span class="curr-card-code">CLASS ${c.code}</span><strong>${c.title}</strong><span class="curr-sub">${c.summary}</span><p>${c.detail}</p></div>`
+      ).join("");
+      document.getElementById("ruleList").innerHTML = `
+        <div class="charter-head">
+          <strong>ST. CROW ACADEMY · CODE OF CONDUCT</strong>
+          <span>세인트 크로우 공식 학칙 · 제1조 ~ 제5조 · 벌점 100점이면 퇴학</span>
+        </div>
+        ${(DATA.lore?.rules || []).map((r, i) => `
+          <div class="charter-row">
+            <span class="charter-art">제${i + 1}조</span>
+            <div class="charter-body"><strong>${r.title}</strong><p>${r.desc}</p></div>
+          </div>
+        `).join("")}
+      `;
+      const RANK_EMBLEMS = {
+        top: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#E0C284" stroke-width="1.2" fill="rgba(224,194,132,0.06)"/><path d="M10 23L12 13L18 18L24 13L26 23H10Z" stroke="#E0C284" stroke-width="1.3" stroke-linejoin="round"/><circle cx="18" cy="10" r="1.4" fill="#E0C284"/></svg>`,
+        mid: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,11 31,25 18,33 5,25 5,11" stroke="#B3A2F5" stroke-width="1.2" fill="rgba(179,162,245,0.06)"/><path d="M18 24C14 21 9 19 8 13C12 14 15 16 18 19C21 16 24 14 28 13C27 19 22 21 18 24Z" stroke="#B3A2F5" stroke-width="1.3" stroke-linejoin="round"/><path d="M18 11L19.5 14.5L18 17L16.5 14.5Z" fill="#E0C284"/></svg>`,
+        low: `<svg width="28" height="28" viewBox="0 0 36 36" fill="none"><path d="M8 9H28V19C28 25 18 31 18 31C18 31 8 25 8 19V9Z" stroke="#9B94B8" stroke-width="1.2" fill="rgba(155,148,184,0.06)"/><path d="M13 15L23 23M23 15L13 23" stroke="#9B94B8" stroke-width="1.3" stroke-linecap="round"/><circle cx="18" cy="19" r="1.8" fill="#E0C284"/></svg>`
+      };
+      document.getElementById("dormList").innerHTML = (DATA.dorms || []).map(d => {
+        const tier = d.tier || "low";
+        return `<div class="dorm-row"><div class="dorm-emblem ${tier}">${RANK_EMBLEMS[tier] || RANK_EMBLEMS.low}</div><div><span class="dorm-tier">${d.rank}</span><h3>${d.name}</h3><p>${d.desc}</p></div></div>`;
+      }).join("");
+      const TL_DETAILS = [
+        { img: "images/sched-03.png", place: "절벽 본관 대강당", detail: "전교생이 모여 치르는 입학식과 첫 실전 배치고사입니다. 이날의 성적에 따라 S~F 크로우 랭크와 기숙사 동(크라운 타워 · 블랙 윙 · 언더독)이 정해지고, 보라색 안감의 블랙 택티컬 제복이 지급됩니다." },
+        { img: "images/sched-04.png", place: "지하 콜로세움", detail: "신입생이 처음으로 이능력을 맞부딪치는 공식 1:1 실전 평가입니다. 승리한 학생은 곧바로 상위 랭크로 승격하고, 관람석의 선배 빌런들에게 스카우트될 기회도 열립니다." },
+        { img: "images/sched-05.png", place: "전술 강의실 · 섬 외곽", detail: "전술 강의실에서 작전 지도를 짠 뒤, 밤사이 절벽 섬의 경계 감시망을 뚫고 목표 거점을 탈취하는 팀 단위 야간 잠입 실습입니다." },
+        { img: "images/sched-06.png", place: "그레이헤이븐 도심 구역", detail: "솔리스 협회와 처음으로 마주하는 도심 모의 교전입니다. 물리적 제압만이 아니라, 시민과 팬에게 빌런의 존재감을 각인시키는 여론전까지 함께 평가됩니다." },
+        { img: "images/sched-07.png", place: "구관 유리온실 · 해무 숲", detail: "통신과 전파가 끊기는 사각지대 온실과 섬 전역을 무대로, 48시간 동안 이어지는 서바이벌 평가입니다. 누구와 손을 잡고 누구를 배신할지가 승패를 가른다." },
+        { img: "images/sched-08.png", place: "크라운 타워 벨벳 라운지", detail: "외부 후원자와 빌런 팬덤 대표가 초대되는 비공개 사교 행사입니다. 교내 블랙마켓에서는 희귀 전술 장비와 정보 거래가 가장 활발하게 열립니다." },
+        { img: "images/sched-09.png", place: "그레이헤이븐 특설 아레나", detail: "아카데미와 솔리스 협회가 공식 생중계 아래 격돌하는 하이라이트입니다. 발렌 · 재거 · 플로리안 · 모리와 각자의 라이벌 히어로가 1:1 정면 승부를 벌입니다." },
+        { img: "images/sched-10.png", place: "본관 대연회장", detail: "실명 대신 코드네임과 가면만 허락되는 아카데미 최대의 밤 행사입니다. 비밀 동맹과 위험한 거래, 뜻밖의 라이벌 조우가 모두 이 밤에 일어난다." },
+        { img: "images/sched-11.png", place: "그레이헤이븐 구시가지", detail: "모의 정전 시나리오 속에서 도시 전력과 보안망을 차단하고 주요 거점을 점령하는, 2학기 최대 규모의 종합 작전 평가입니다." },
+        { img: "images/sched-12.png", place: "본관 회의실 · 기숙사", detail: "한 해 동안 쌓은 작전 성과와 선행 벌점을 최종 결산하는 자리입니다. 최상위 S랭크 졸업생과 차기 세인트 크로우 학생회가 이날 공식 선출됩니다." }
+      ];
+      document.getElementById("timelineList").innerHTML = (DATA.schedule || []).map((t, idx) => {
+        const d = TL_DETAILS[idx] || { img: "images/lore-island.png", place: "세인트 크로우 아카데미", detail: t.desc };
+        return `<div class="tl-item ${idx === 0 ? 'open' : ''}">
+          <div class="tl-head" onclick="const item=this.parentElement; item.classList.toggle('open'); this.querySelector('.tl-chevron').textContent=item.classList.contains('open')?'접기 ▴':'상세 ▾';">
+            <div><h4><span>${t.month}</span>${t.title}</h4><p>${t.desc}</p></div>
+            <span class="tl-chevron">${idx === 0 ? '접기 ▴' : '상세 ▾'}</span>
+          </div>
+          <div class="tl-detail">
+            <img src="${d.img}" alt="${t.title}" />
+            <div><span class="tl-detail-place">${d.place}</span><div class="tl-detail-body">${d.detail}</div></div>
+          </div>
+        </div>`;
+      }).join("");
+      renderUniforms();
+      renderCast();
+      renderCardCharPresets();
+      renderStanOptions();
+    }
+
+    let currentUniformGender = "male";
+    function switchUniform(g, btn) {
+      currentUniformGender = g;
+      document.querySelectorAll('[data-ugender]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderUniforms();
+    }
+    function renderUniforms() {
+      const u = (DATA && DATA.uniforms) || {};
+      const emb = u.emblem || { img: "images/crest.png", title: "세인트 크로우 공식 휘장", desc: "" };
+      document.getElementById("emblemBox").innerHTML = `
+        <div class="emblem-banner">
+          <img src="${getImgSrc(emb.img)}" alt="학교 로고" onclick="openLightbox('${emb.img}')" style="cursor:pointer;" />
+          <div><h3>${emb.title}</h3><p>${emb.desc}</p></div>
+          <a href="${getImgSrc(emb.img)}" download="st-crow-crest.png" class="u-btn gold">↓ 로고 PNG</a>
+        </div>`;
+      const cur = u[currentUniformGender] || u.male;
+      if (!cur) return;
+      document.getElementById("uniformDesc").textContent = cur.desc || "";
+      const s = cur.slots || [];
+      const main = s[0] || { label: "전신 스타일", img: "" };
+      const sub1 = s[1] || { label: "디테일 1", img: "" };
+      const sub2 = s[2] || { label: "디테일 2", img: "" };
+      const sub3 = s[3] || { label: "디테일 3", img: "" };
+      const mainHtml = `
+        <div class="uniform-main" onclick="openLightbox('${main.img}')">
+          <img src="${getImgSrc(main.img)}" alt="${main.label}" />
+          <span class="uniform-tag">${main.label}</span>
+        </div>`;
+      const subsHtml = `
+        <div class="uniform-subs">
+          <div class="uniform-sub" onclick="openLightbox('${sub1.img}')">
+            <img src="${getImgSrc(sub1.img)}" alt="${sub1.label}" />
+            <span class="uniform-tag">${sub1.label}</span>
+          </div>
+          <div class="uniform-sub" onclick="openLightbox('${sub2.img}')">
+            <img src="${getImgSrc(sub2.img)}" alt="${sub2.label}" />
+            <span class="uniform-tag">${sub2.label}</span>
+          </div>
+          <div class="uniform-sub" onclick="openLightbox('${sub3.img}')">
+            <img src="${getImgSrc(sub3.img)}" alt="${sub3.label}" />
+            <span class="uniform-tag">${sub3.label}</span>
+          </div>
+        </div>`;
+      const grid = document.getElementById("uniformGrid");
+      grid.className = "uniform-trio " + (currentUniformGender === "male" ? "is-male" : "is-female");
+      grid.innerHTML = currentUniformGender === "male"
+        ? subsHtml + mainHtml
+        : mainHtml + subsHtml;
+    }
+
+    renderNotices();
+    pickCampus(0, document.querySelector(".campus-tab"));
+    renderSliders();
+    renderIdCard();
+    fetch("data.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => { DATA = d; renderAll(); });
+  </script>
+</body>
+</html>

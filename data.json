@@ -1,0 +1,68 @@
+{
+  "globalBgm": {
+    "title": "",
+    "url": "https://youtu.be/vFAtgZi7_60?si=0XL-1dn_ldlxjnYK"
+  },
+  "genres": [
+    "우리 학교는 정상적인 마법사가 없다"
+  ],
+  "chars": [
+    {
+      "id": "sample_mage_01",
+      "name": "수정중",
+      "nameEn": "수정중입니다!",
+      "role": "우리 학교는 정상적인 마법사가 없다",
+      "age": "20세",
+      "height": "182cm",
+      "ageHeight": "20세 · 182cm",
+      "birthday": "4월 1일",
+      "mbti": "ENTP",
+      "job": "아카데미 마도공학부 수석",
+      "likes": "실험 폭발, 달달한 코코아, 기상천외한 마법",
+      "dislikes": "지루한 이론 수업, 잔소리",
+      "hook": "실력은 수석인데 매주 교내 기물 파손 시말서를 쓰는 문제아 마법사",
+      "stats": [
+        {
+          "label": "능글",
+          "value": 5
+        },
+        {
+          "label": "다정함",
+          "value": 4
+        },
+        {
+          "label": "집착",
+          "value": 3
+        },
+        {
+          "label": "위험도",
+          "value": 4
+        }
+      ],
+      "caution": "그가 건네는 수상한 물약이나 마도구는 일단 의심하고 보는 편이 안전합니다.",
+      "tags": [
+        "아카데미",
+        "문제아수석",
+        "능글남",
+        "판타지"
+      ],
+      "image": "images/sample_mage_01.jpg?v=1797041967825",
+      "portraitX": 53,
+      "portraitY": 0,
+      "portraitZoom": 100,
+      "faceX": 50,
+      "faceY": 4,
+      "faceZoom": 145
+    }
+  ],
+  "genreLinks": {
+    "우리 학교는 정상적인 마법사가 없다": {
+      "safety": "https://share.crack.wrtn.ai/akduaje",
+      "unsafety": "https://share.crack.wrtn.ai/hx93cey"
+    }
+  },
+  "creatorLinks": {
+    "crack": "https://share.crack.wrtn.ai/9pe5hie",
+    "x": ""
+  }
+}

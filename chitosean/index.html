@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>千歳庵 · 치토세안 — 요괴 온천 료칸</title>
+<meta name="description" content="잊힌 다섯 요괴와 그 이름을 부를 유일한 인간. 교토 외곽 안개 결계 속 온천 료칸 〈치토세안〉의 세계관과 입주 요괴 다섯, 그리고 신입 간병인인 당신의 하루." />
+<meta name="theme-color" content="#f7f0e2" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="千歳庵 · 치토세안 — 요괴 온천 료칸" />
+<meta property="og:description" content="잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간. 산속 안개 너머 온천 료칸 〈치토세안〉의 문이 오늘 조용히 열렸어요. 다섯의 사연과 신입 간병인의 하루가 그 안에 있답니다." />
+<meta property="og:image" content="https://under004.github.io/2je/chitosean/images/og.jpg?v=2" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%23a33228'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fdf3e3' font-family='serif'%3E%E5%BA%B5%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Song+Myung&family=Shippori+Mincho:wght@400;600;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --washi:#f8f3e7;
+    --washi-2:#f3ecdc;
+    --washi-3:#e8ddc9;
+    --sumi:#23252c;
+    --sumi-2:#43454c;
+    --muted:#7c7264;
+    --wood:#a3805b;
+    --wood-d:#6f5236;
+    --wood-l:#c9a274;
+    --amber:#e09a44;
+    --amber-soft:rgba(224,154,68,.32);
+    --moss:#5f6b4b;
+    --moss-l:#8a9a6b;
+    --beni:#a8312a;
+    --beni-d:#82211c;
+    --beni-l:#c8625a;
+    --indigo:#26333f;
+    --indigo-l:#35495a;
+    --gold:#b08a45;
+    --gold-l:#dcc08a;
+    --gold-pale:rgba(220,192,138,.34);
+    --fox:#f0c977;
+    --fox-blue:#9cc0da;
+    --ink:#151a24;
+    --night:#1a2334;
+    --hair:rgba(176,138,69,.40);
+    --line:rgba(140,116,80,.26);
+    --line-soft:rgba(140,116,80,.13);
+    --shadow:0 30px 70px -40px rgba(28,22,16,.55);
+    --serif:"Gowun Batang","Noto Serif KR",serif;
+    --mincho:"Shippori Mincho","Song Myung",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--sumi);
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.92;
+    letter-spacing:-.003em;
+    overflow-x:hidden;
+    background-color:var(--washi);
+    background-image:
+      radial-gradient(1100px 600px at 12% -6%, rgba(240,201,119,.11), transparent 64%),
+      radial-gradient(900px 560px at 96% 6%, rgba(156,192,218,.13), transparent 68%),
+      radial-gradient(1200px 720px at 50% 110%, rgba(26,35,52,.10), transparent 72%),
+      linear-gradient(180deg,#fbf6ec,#f7f0e2 46%,#f1e8d6);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+  ::selection{background:rgba(224,154,68,.35)}
+
+  /* ────────── top bar ────────── */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:60;height:58px;
+    display:flex;align-items:center;gap:14px;padding:0 14px;
+    background:rgba(247,240,226,.86);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+  .brand-seal{
+    width:27px;height:27px;border-radius:3px;background:var(--beni);color:#fdf3e3;
+    display:grid;place-items:center;font-family:var(--mincho);font-size:16px;line-height:1;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(-3deg);
+  }
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15}
+  .brand-txt b{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.02em}
+  .brand-txt span{font-family:var(--mincho);font-size:9.5px;color:var(--muted);letter-spacing:.22em}
+  .nav{display:flex;gap:2px;margin-left:10px;overflow:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    font-family:var(--sans);font-size:12.5px;color:var(--sumi-2);padding:7px 9px;border-radius:3px;
+    white-space:nowrap;transition:.2s;
+  }
+  .nav a:hover{background:rgba(168,124,83,.13);color:var(--wood-d)}
+  .bar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .bgm-btn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    background:rgba(255,252,244,.6);color:var(--sumi-2);border-radius:999px;
+    padding:6px 11px 6px 9px;font-family:var(--sans);font-size:11px;letter-spacing:.06em;cursor:pointer;
+    transition:.2s;
+  }
+  .bgm-btn .note{font-family:var(--mincho);font-size:12px;color:var(--wood-d);line-height:1}
+  .bgm-btn[data-on="true"]{background:var(--indigo);border-color:var(--indigo);color:#f6ecd9}
+  .bgm-btn[data-on="true"] .note{color:#e9c88e}
+  .bar-cta{
+    border:1px solid var(--wood-d);background:var(--wood-d);color:#fdf4e4;
+    padding:7px 13px;border-radius:3px;font-family:var(--sans);font-size:12px;letter-spacing:.03em;
+    cursor:pointer;transition:.2s;white-space:nowrap;
+  }
+  .bar-cta:hover{background:var(--beni-d);border-color:var(--beni-d)}
+  @media (max-width:880px){
+    .nav{display:none}
+  }
+  @media (max-width:430px){
+    .brand-txt span{display:none}
+    .bgm-btn{padding:6px 9px}
+    .bgm-btn .lbl{display:none}
+  }
+
+  /* ────────── hero ────────── */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    padding:86px 16px 66px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(900px 420px at 80% 8%, rgba(224,154,68,.18), transparent 65%),
+      linear-gradient(180deg,#f9f3e6 0%,#f4ead6 46%,#e9dcc3 100%);
+    background-size:cover;background-position:center;
+  }
+  .hero-bg.has-img::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(250,244,232,.88) 0%,rgba(247,240,226,.72) 45%,rgba(233,220,195,.9) 100%)}
+  .slats{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;
+    background:
+      repeating-linear-gradient(90deg,rgba(122,86,54,.10) 0 1.5px,transparent 1.5px 30px) left top/clamp(70px,13vw,230px) 100% no-repeat,
+      repeating-linear-gradient(90deg,rgba(122,86,54,.10) 0 1.5px,transparent 1.5px 30px) right top/clamp(70px,13vw,230px) 100% no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 15%,transparent 85%,#000 100%);
+    mask-image:linear-gradient(90deg,#000 0%,transparent 15%,transparent 85%,#000 100%)}
+  .ridge{position:absolute;left:-4%;right:-4%;bottom:0;height:44%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(99,112,74,.0),rgba(99,112,74,.28));
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%);
+  }
+  .ridge.r1{height:40%;opacity:.42;background:linear-gradient(180deg,rgba(74,94,62,0),rgba(74,94,62,.55));
+    clip-path:polygon(0 78%,8% 62%,17% 70%,28% 48%,39% 66%,50% 44%,62% 63%,72% 52%,84% 68%,93% 56%,100% 72%,100% 100%,0 100%)}
+  .ridge.r2{height:30%;opacity:.3;background:linear-gradient(180deg,rgba(52,66,46,0),rgba(52,66,46,.6));
+    clip-path:polygon(0 88%,12% 70%,22% 80%,34% 62%,46% 78%,58% 60%,70% 76%,82% 64%,92% 78%,100% 68%,100% 100%,0 100%)}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:16%;z-index:1;
+    background:linear-gradient(180deg,rgba(214,192,158,0),#d9c6a4 62%,#cdb992)}
+  .steam{position:absolute;z-index:2;border-radius:50%;filter:blur(26px);opacity:.45;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,250,238,.95),rgba(255,250,238,0) 70%);
+    animation:rise 17s linear infinite}
+  .steam:nth-child(3){width:230px;height:230px;left:12%;bottom:6%;animation-delay:-2s}
+  .steam:nth-child(4){width:300px;height:300px;left:62%;bottom:2%;animation-delay:-8s;opacity:.28}
+  .steam:nth-child(5){width:180px;height:180px;left:44%;bottom:10%;animation-delay:-12s;opacity:.22}
+  @keyframes rise{
+    0%{transform:translate3d(0,0,0) scale(.9)}
+    50%{transform:translate3d(28px,-70px,0) scale(1.08)}
+    100%{transform:translate3d(-16px,-150px,0) scale(.92)}
+  }
+  .lantern{position:absolute;z-index:2;width:46px;pointer-events:none;transform-origin:top center;animation:sway 7s ease-in-out infinite}
+  .lantern .cord{width:1px;height:74px;margin:0 auto;background:linear-gradient(180deg,rgba(122,86,54,.55),rgba(122,86,54,.2))}
+  .lantern .body{width:46px;height:58px;border-radius:46% 46% 44% 44%/38% 38% 54% 54%;
+    background:radial-gradient(circle at 50% 42%, #fff1cf, #f0b76a 58%, #d4883c 100%);
+    box-shadow:0 0 26px 6px rgba(224,154,68,.4), inset 0 -6px 12px rgba(150,90,30,.25);
+    display:grid;place-items:center;font-family:var(--mincho);color:rgba(102,54,18,.55);font-size:15px}
+  .lantern.l1{left:6%;top:6%}
+  .lantern.l2{right:8%;top:2%;animation-delay:-3s;transform:scale(.85)}
+  @keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+  .hero-side{position:absolute;z-index:3;top:50%;transform:translateY(-50%);
+    writing-mode:vertical-rl;font-family:var(--mincho);font-size:11px;letter-spacing:.5em;color:rgba(122,86,54,.6)}
+  .hero-side.left{left:18px}
+  .hero-side.right{right:18px}
+  @media (max-width:1020px){.hero-side{display:none}}
+  .hero-inner{position:relative;z-index:5;width:min(940px,100%)}
+  .noren{width:min(458px,90vw);margin:0 auto -12px;position:relative;z-index:6;display:flex;gap:0;
+    filter:drop-shadow(0 9px 11px rgba(60,40,25,.2))}
+  .noren b{flex:1;height:68px;display:grid;place-items:center;color:#f7ecd6;font-family:var(--mincho);
+    font-weight:600;font-size:31px;line-height:1;position:relative;
+    border-left:1px solid rgba(0,0,0,.42);
+    background:linear-gradient(180deg,#33485a 0%,#263646 55%,#1f2c39 100%)}
+  .noren b:first-child{border-left:none;border-radius:3px 0 0 0}
+  .noren b:last-child{flex:.48;border-radius:0 4px 0 0}
+  .noren b::after{content:"";position:absolute;inset:auto 0 0;height:8px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.2))}
+  .noren b i{width:9px;height:9px;border:1.3px solid rgba(247,236,214,.85);transform:rotate(45deg);border-radius:1px;font-style:normal}
+  @media (max-width:520px){
+    .noren b{height:54px;font-size:23px}
+    .noren b i{width:7px;height:7px}
+  }
+  .hero-panel{
+    position:relative;padding:clamp(30px,5.4vw,58px) clamp(20px,5vw,62px) clamp(28px,4.6vw,50px);
+    background:linear-gradient(180deg,#fbf6ea,#f4ead7 60%,#f0e4cd);
+    border:1px solid rgba(122,86,54,.34);
+    box-shadow:0 0 0 9px rgba(201,162,116,.5),0 0 0 10px rgba(122,86,54,.3),
+      0 34px 70px -38px rgba(74,52,32,.6),inset 0 0 60px rgba(224,154,68,.06);
+    text-align:center;
+  }
+  .hero-panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(to right,rgba(122,86,54,.10) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(122,86,54,.10) 1px,transparent 1px);
+    background-size:25% 33.34%;
+  }
+  .hero-panel > *{position:relative;z-index:1}
+  .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:var(--muted);margin:0 0 12px}
+  .hero-name{font-family:var(--mincho);font-weight:800;font-size:clamp(54px,13vw,110px);line-height:1;
+    letter-spacing:.1em;margin:0 0 6px;color:var(--sumi);
+    text-shadow:0 1px 0 rgba(255,255,255,.7),0 12px 26px rgba(122,86,54,.14)}
+  .hero-sub-name{font-family:var(--serif);font-size:clamp(13px,2.6vw,15px);letter-spacing:.62em;
+    color:var(--wood-d);margin:0 0 22px;padding-left:.62em}
+  .hero-div{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 20px;max-width:320px;color:rgba(122,86,54,.5)}
+  .hero-div::before,.hero-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(122,86,54,.45))}
+  .hero-div::after{background:linear-gradient(90deg,rgba(122,86,54,.45),transparent)}
+  .hero-div i{font-style:normal;font-size:9px;letter-spacing:.3em}
+  .hero-lead{font-family:var(--serif);font-weight:700;font-size:clamp(17px,3.2vw,22px);line-height:1.7;
+    margin:0 0 12px;color:var(--sumi);letter-spacing:-.01em}
+  .hero-copy{font-size:clamp(13.5px,2.5vw,14.8px);color:var(--sumi-2);max-width:46em;margin:0 auto 26px;line-height:1.95;
+    white-space:pre-line;word-break:keep-all}
+  .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-main{display:inline-flex;align-items:center;gap:8px;padding:13px 25px;border-radius:3px;
+    background:linear-gradient(180deg,#35495b,#22303d);color:#f8eeda;font-family:var(--sans);font-size:13.5px;
+    letter-spacing:.04em;border:1px solid #1d2936;box-shadow:0 12px 24px -16px rgba(34,48,61,.9);
+    cursor:pointer;transition:.22s}
+  .btn-main:hover{transform:translateY(-2px);background:linear-gradient(180deg,#3d5568,#273647)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:3px;
+    border:1px solid rgba(122,86,54,.45);color:var(--wood-d);background:rgba(255,252,244,.5);
+    font-family:var(--sans);font-size:13px;letter-spacing:.03em;transition:.22s}
+  .btn-ghost:hover{background:rgba(201,162,116,.24);transform:translateY(-2px)}
+  .hero-seal{position:absolute;right:clamp(14px,4vw,30px);bottom:clamp(12px,3vw,24px);z-index:2;
+    width:56px;height:56px;background:var(--beni);color:#fdf2df;display:grid;place-items:center;
+    font-family:var(--mincho);font-size:22px;line-height:1;border-radius:4px;transform:rotate(-5deg);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 8px 18px -8px rgba(130,37,29,.7);opacity:.92}
+  .hero-note{position:absolute;left:clamp(14px,4vw,30px);bottom:14px;z-index:2;font-family:var(--mincho);
+    font-size:10.5px;letter-spacing:.22em;color:rgba(122,86,54,.65)}
+  .scroll-cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;color:rgba(122,86,54,.6);
+    display:flex;flex-direction:column;align-items:center;gap:6px}
+  .scroll-cue::after{content:"";width:1px;height:26px;background:linear-gradient(180deg,rgba(122,86,54,.6),transparent);
+    animation:cue 2.4s ease-in-out infinite}
+  @keyframes cue{0%,100%{opacity:.25;transform:scaleY(.7)}50%{opacity:.9;transform:scaleY(1)}}
+  @media (max-width:520px){
+    .hero{padding:78px 12px 58px}
+    .hero-note{display:none}
+    .scroll-cue{display:none}
+  }
+  @media (max-width:600px){.hero-seal{display:none}}
+
+  /* ────────── sections ────────── */
+  main{position:relative;z-index:2}
+  section[id]{scroll-margin-top:72px}
+  .sec{padding:clamp(54px,8.6vw,98px) 17px;position:relative}
+  .sec.alt{background:
+    radial-gradient(760px 420px at 12% -4%, rgba(99,112,74,.075), transparent 66%),
+    radial-gradient(600px 360px at 92% 100%, rgba(224,154,68,.07), transparent 68%),
+    linear-gradient(180deg,#f2e9d6,#eee3cc);
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .sec.alt::before,.sec.alt::after{content:"";position:absolute;left:0;right:0;height:3px;
+    background:repeating-linear-gradient(90deg,rgba(122,86,54,.18) 0 8px,transparent 8px 16px)}
+  .sec.alt::before{top:0}
+  .sec.alt::after{bottom:0}
+  .inner{width:min(1080px,100%);margin:0 auto}
+  .sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:clamp(24px,4vw,40px)}
+  .sec-jp{writing-mode:vertical-rl;font-family:var(--mincho);font-size:12px;letter-spacing:.42em;
+    color:var(--beni);padding-top:3px;opacity:.85}
+  .sec-head-txt{flex:1;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sec-kicker{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--muted);margin:0 0 7px;text-transform:uppercase}
+  .sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(21px,3.5vw,29px);margin:0;letter-spacing:-.015em;line-height:1.45}
+  .sec-desc{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+
+  /* law */
+  .law-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(22px,4vw,44px);align-items:start}
+  @media (max-width:820px){.law-grid{grid-template-columns:1fr}}
+  .law-body p{margin:0 0 16px;font-size:15px;line-height:2.05;color:var(--sumi-2)}
+  .law-body p:first-child::first-letter{font-family:var(--mincho);font-size:34px;line-height:1;color:var(--beni);
+    padding-right:6px;float:left;margin-top:2px}
+  .law-note{margin:22px 0 0;padding:14px 18px;border-left:2px solid var(--beni);
+    background:rgba(163,50,40,.055);font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.8;color:var(--sumi)}
+  .stages{display:flex;flex-direction:column;gap:10px}
+  .stage{position:relative;display:flex;gap:13px;align-items:flex-start;padding:14px 16px;
+    border:1px solid var(--line-soft);border-radius:2px;background:rgba(255,252,245,.55)}
+  .stage .dot{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--sans);font-size:11px;color:#fdf4e4;background:var(--moss)}
+  .stage:nth-child(2){opacity:.86}.stage:nth-child(2) .dot{background:#8b9271}
+  .stage:nth-child(3){opacity:.68}.stage:nth-child(3) .dot{background:#b0a68f}
+  .stage b{display:block;font-family:var(--serif);font-size:14px;margin-bottom:2px}
+  .stage span{font-size:12.8px;color:var(--muted);line-height:1.75}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+  .rule{position:relative;padding:26px 22px 22px;border:1px solid rgba(122,86,54,.3);border-radius:2px;
+    background:linear-gradient(160deg,#fdf7ea,#f6ecd8 70%,#f1e4cb);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 16px 30px -26px rgba(74,52,32,.6)}
+  .rule::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6e6,#a87c53);
+    box-shadow:0 1px 2px rgba(74,52,32,.4)}
+  .rule-no{font-family:var(--mincho);font-size:24px;color:var(--beni);line-height:1;opacity:.9;margin-bottom:12px;
+    display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid rgba(163,50,40,.4);border-radius:50%}
+  .rule h3{font-family:var(--serif);font-size:16.5px;margin:0 0 9px;line-height:1.55}
+  .rule p{margin:0;font-size:13.6px;color:var(--sumi-2);line-height:1.9}
+  .rule .tag{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;
+    color:var(--moss);border:1px solid rgba(99,112,74,.35);border-radius:999px;padding:3px 9px;background:rgba(99,112,74,.07)}
+
+  /* areas */
+  .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .area{display:flex;gap:15px;padding:18px 18px 18px 14px;border:1px solid var(--line-soft);border-radius:2px;
+    background:rgba(255,252,245,.5);transition:.25s;position:relative}
+  .area:hover{background:rgba(255,253,247,.9);border-color:var(--line);transform:translateY(-2px);
+    box-shadow:0 18px 34px -30px rgba(74,52,32,.7)}
+  .area-ico{flex-shrink:0;width:44px;height:44px;display:grid;place-items:center;border-radius:2px;
+    background:linear-gradient(160deg,#f3e7d0,#e7d6b8);border:1px solid rgba(122,86,54,.3);
+    font-family:var(--mincho);font-size:20px;color:var(--wood-d)}
+  .area h3{font-family:var(--serif);font-size:15.5px;margin:0 0 3px;line-height:1.5}
+  .area .jp{font-family:var(--mincho);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-left:7px}
+  .area p{margin:0;font-size:13.2px;line-height:1.85;color:var(--sumi-2)}
+  .area .who{display:inline-block;margin-top:9px;font-family:var(--sans);font-size:10.5px;color:var(--beni);
+    background:rgba(163,50,40,.07);border:1px solid rgba(163,50,40,.22);border-radius:2px;padding:2px 8px}
+
+  /* characters — 아랫줄도 가운데로 모이게 flex */
+  .chars{--cgap:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;justify-content:center;
+    align-items:flex-start;gap:var(--cgap)}
+  .char{flex:0 0 calc((100% - var(--cgap) * 2) / 3);position:relative;min-width:0;background:linear-gradient(180deg,#fdf8ee,#f7eeda);
+    border:1px solid rgba(122,86,54,.3);border-radius:2px;overflow:hidden;
+    box-shadow:0 20px 44px -34px rgba(74,52,32,.8);display:flex;flex-direction:column}
+  .char::before{content:"";position:absolute;inset:5px;border:1px solid rgba(122,86,54,.13);pointer-events:none;z-index:2}
+  @media (max-width:1040px){.char{flex-basis:calc((100% - var(--cgap)) / 2)}}
+  @media (max-width:720px){.char{flex-basis:100%}}
+  .cc-media{position:relative;aspect-ratio:300/380;overflow:hidden;cursor:zoom-in;
+    background:radial-gradient(circle at 50% 38%,#f4e8d2,#e8d8bb 62%,#dfcba9)}
+  .cc-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .cc-media:hover img{transform:scale(1.02)}
+  .cc-vname{position:absolute;top:14px;right:12px;z-index:3;writing-mode:vertical-rl;
+    font-family:var(--mincho);font-size:15px;letter-spacing:.18em;color:rgba(46,40,34,.72);
+    background:linear-gradient(180deg,rgba(253,248,238,.82),rgba(253,248,238,.35));
+    padding:9px 5px;border-radius:2px}
+  .cc-seal{position:absolute;left:12px;bottom:12px;z-index:3;width:40px;height:40px;
+    background:var(--beni);color:#fdf2df;display:grid;place-items:center;font-family:var(--mincho);
+    font-size:18px;border-radius:3px;transform:rotate(-4deg);opacity:.9;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+  .cc-no{position:absolute;left:12px;top:12px;z-index:3;font-family:var(--sans);font-size:10px;letter-spacing:.18em;
+    color:rgba(74,52,32,.6);background:rgba(253,248,238,.75);padding:3px 7px;border-radius:2px}
+  .cc-body{padding:20px 20px 22px;min-width:0;display:flex;flex-direction:column;gap:0;position:relative;z-index:3}
+  .cc-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .cc-name{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0}
+  .cc-jp{font-family:var(--mincho);font-size:12px;color:var(--muted);letter-spacing:.16em}
+  .cc-species{font-family:var(--sans);font-size:10.5px;color:#fdf4e4;background:var(--moss);padding:2px 8px;
+    border-radius:999px;letter-spacing:.05em;margin-left:auto}
+  .cc-role{font-family:var(--sans);font-size:11.5px;color:var(--wood-d);margin:0 0 12px;letter-spacing:.02em}
+  .cc-oneline{font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.8;margin:0 0 12px;color:var(--sumi)}
+  .cc-spec{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 0 15px;
+    border:1px solid var(--line-soft);background:var(--line-soft)}
+  .cc-spec div{background:rgba(255,252,246,.85);padding:8px 9px}
+  .cc-spec dt{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:2px}
+  .cc-spec dd{margin:0;font-size:12.4px;line-height:1.5;color:var(--sumi);letter-spacing:-.01em;overflow-wrap:anywhere}
+  .cc-lore,.cc-desc{margin:0 0 12px;font-size:13.4px;line-height:1.95;color:var(--sumi-2)}
+  .cc-lore strong{font-weight:700;color:var(--wood-d)}
+  .cc-quote{position:relative;margin:0 0 15px;padding:13px 16px 13px 20px;background:rgba(99,112,74,.07);
+    border-left:2px solid var(--moss-l);font-family:var(--serif);font-size:13.6px;line-height:1.85;
+    color:var(--sumi-2);border-radius:0 2px 2px 0}
+  .cc-quote::before{content:"“";position:absolute;left:4px;top:6px;font-size:22px;color:var(--moss-l);opacity:.6;font-family:var(--mincho)}
+  .cc-records{margin:0 0 14px;padding:12px 14px;background:rgba(255,252,246,.7);border:1px dashed rgba(122,86,54,.28);border-radius:2px}
+  .cc-records .rec{display:flex;gap:8px;font-size:12.3px;line-height:1.75;padding:3px 0}
+  .cc-records .rec+.rec{border-top:1px dotted rgba(122,86,54,.2)}
+  .cc-records dt{flex-shrink:0;width:74px;font-family:var(--sans);font-size:10.5px;letter-spacing:.03em;color:var(--beni);padding-top:2px}
+  .cc-records dd{margin:0;color:var(--sumi-2);flex:1}
+  .cc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+  .cc-tags span{font-family:var(--sans);font-size:10.5px;color:var(--wood-d);border:1px solid rgba(122,86,54,.25);
+    border-radius:999px;padding:2px 8px;background:rgba(201,162,116,.1)}
+  .cc-admin-hint{font-family:var(--sans);font-size:11px;color:var(--muted);text-align:center;margin-top:18px}
+
+  /* 빈 방 카드 */
+  .char-empty{display:grid;place-items:center;min-height:280px;padding:30px 24px;text-align:center;
+    background:repeating-linear-gradient(135deg,rgba(201,162,116,.10) 0 10px,rgba(201,162,116,.04) 10px 20px),#f7eeda;
+    border-style:dashed;border-color:rgba(122,86,54,.3)}
+  .char-empty::before{display:none}
+  .char-empty .empty-jp{writing-mode:vertical-rl;font-family:var(--mincho);font-size:12px;letter-spacing:.42em;
+    color:rgba(122,86,54,.55);margin:0 auto 14px}
+  .char-empty h3{font-family:var(--serif);font-size:17px;margin:0 0 10px;color:var(--sumi-2)}
+  .char-empty p{margin:0;font-size:12.8px;line-height:1.9;color:var(--muted);max-width:24em}
+  .char-empty .empty-note{margin-top:14px;font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;
+    color:var(--wood-d);border:1px dashed rgba(122,86,54,.35);border-radius:2px;padding:5px 9px;display:inline-block}
+
+  /* day */
+  .day{display:grid;grid-template-columns:repeat(auto-fit,minmax(292px,1fr));gap:12px}
+  .day-item{position:relative;padding:16px 16px 18px;border:1px solid var(--line-soft);border-radius:2px;
+    background:rgba(255,252,245,.45)}
+  .day-item .time{font-family:var(--mincho);font-size:19px;color:var(--wood-d);letter-spacing:.05em;line-height:1}
+  .day-item .jp{font-family:var(--mincho);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-left:6px}
+  .day-item h3{font-family:var(--serif);font-size:14.5px;margin:9px 0 6px}
+  .day-item p{margin:0;font-size:12.8px;line-height:1.85;color:var(--sumi-2)}
+  .day-item::after{content:"";position:absolute;left:16px;bottom:0;width:26px;height:2px;background:rgba(163,50,40,.25)}
+
+  /* caregiver */
+  .care{display:grid;grid-template-columns:1fr .82fr;gap:clamp(20px,4vw,40px);align-items:start}
+  @media (max-width:820px){.care{grid-template-columns:1fr}}
+  .care-body p{margin:0 0 14px;font-size:15px;line-height:2.05;color:var(--sumi-2)}
+  .care-note{display:block;margin-top:18px;padding:16px 18px;border:1px solid rgba(163,50,40,.25);
+    background:rgba(163,50,40,.045);font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.8}
+  .duties{display:flex;flex-direction:column;gap:10px}
+  .duty{display:flex;gap:14px;padding:16px 16px;background:rgba(255,252,246,.7);
+    border:1px solid var(--line-soft);border-radius:2px}
+  .duty .num{font-family:var(--mincho);font-size:13px;color:var(--beni);border:1px solid rgba(163,50,40,.35);
+    width:26px;height:26px;display:grid;place-items:center;border-radius:50%;flex-shrink:0}
+  .duty b{display:block;font-family:var(--serif);font-size:14px;margin-bottom:2px}
+  .duty span{font-size:12.8px;color:var(--muted);line-height:1.8}
+
+  /* final cta */
+  .cta-sec{padding:clamp(50px,8vw,90px) 17px clamp(46px,7vw,74px)}
+  .cta{position:relative;overflow:hidden;border-radius:3px;padding:clamp(30px,5.6vw,58px) clamp(20px,5vw,52px);
+    text-align:center;color:#f6ecd9;
+    background:
+      radial-gradient(600px 260px at 50% 0%, rgba(224,154,68,.22), transparent 70%),
+      linear-gradient(180deg,#31424f,#24323d 60%,#1e2a34);
+    box-shadow:0 30px 60px -40px rgba(30,42,52,.9)}
+  .cta::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(246,236,217,.07) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(246,236,217,.07) 1px,transparent 1px);
+    background-size:25% 50%}
+  .cta > *{position:relative;z-index:1}
+  .cta .jp{font-family:var(--mincho);font-size:11px;letter-spacing:.5em;color:rgba(233,200,142,.8);margin:0 0 12px}
+  .cta h2{font-family:var(--serif);font-size:clamp(21px,4vw,31px);margin:0 0 12px;line-height:1.55;color:#fdf5e5}
+  .cta p{font-size:13.5px;color:rgba(246,236,217,.72);margin:0 auto 26px;max-width:34em;line-height:1.9}
+  .cta .btn-main{background:linear-gradient(180deg,#eab673,#d99a45);color:#2a2018;border-color:#b8823a}
+  .cta .btn-ghost{color:#f0dcb9;border-color:rgba(240,220,185,.4);background:rgba(255,255,255,.05)}
+  .cta .btn-ghost:hover{background:rgba(240,220,185,.14)}
+
+  /* footer */
+  footer{position:relative;z-index:2;padding:34px 17px 44px;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(240,228,206,.4),rgba(233,220,195,.7))}
+  .foot{width:min(1080px,100%);margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-seal{width:34px;height:34px;background:var(--beni);color:#fdf2df;display:grid;place-items:center;
+    font-family:var(--mincho);font-size:18px;border-radius:3px;transform:rotate(-4deg)}
+  .foot-brand b{font-family:var(--mincho);font-size:16px;letter-spacing:.12em;display:block}
+  .foot-brand span{font-family:var(--sans);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  .foot-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--sans);font-size:11.5px;color:var(--sumi-2)}
+  .foot-links a:hover{color:var(--beni)}
+  .foot-legal{width:100%;font-family:var(--sans);font-size:10.5px;color:rgba(123,106,86,.85);line-height:1.8;margin-top:6px}
+  .gear{background:none;border:1px solid var(--line);border-radius:999px;width:28px;height:28px;
+    display:grid;place-items:center;color:var(--muted);cursor:pointer;font-size:12px;transition:.2s}
+  .gear:hover{color:var(--wood-d);border-color:var(--wood-l);transform:rotate(30deg)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .steam,.lantern,.scroll-cue::after{animation:none!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:200;
+    background:rgba(46,40,34,.94);color:#f7eeda;font-family:var(--sans);font-size:12.5px;
+    padding:11px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:180;background:rgba(30,24,18,.9);display:none;place-items:center;padding:20px}
+  .lb.open{display:grid}
+  .lb img{max-width:min(560px,92vw);max-height:88vh;object-fit:contain;border:1px solid rgba(246,236,217,.3)}
+
+  /* admin modal */
+  .modal-bg{position:fixed;inset:0;z-index:190;background:rgba(38,30,22,.72);display:none;
+    padding:16px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .modal-bg.open{display:block}
+  .modal{width:min(760px,100%);margin:20px auto 40px;background:#fbf6ea;border:1px solid rgba(122,86,54,.4);
+    border-radius:3px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+  .modal-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#f7efdf,#f1e5cf);position:sticky;top:0;z-index:5}
+  .modal-head h3{margin:0;font-family:var(--serif);font-size:15px}
+  .modal-head .x{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--sumi-2);
+    border-radius:3px;padding:5px 10px;font-family:var(--sans);font-size:11.5px;cursor:pointer}
+  .modal-body{padding:16px}
+  .adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .adm-tab{font-family:var(--sans);font-size:11.5px;padding:7px 11px;border:1px solid var(--line);
+    background:rgba(255,252,244,.6);color:var(--sumi-2);border-radius:3px;cursor:pointer}
+  .adm-tab.active{background:var(--indigo);color:#f6ecd9;border-color:var(--indigo)}
+  .adm-note{font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.75;margin:0 0 12px}
+  .adm-field{margin-bottom:11px}
+  .adm-field label{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;color:var(--wood-d);margin-bottom:4px}
+  .adm-field input[type=text],.adm-field input[type=password],.adm-field textarea{
+    width:100%;border:1px solid var(--line);border-radius:2px;background:#fffdf7;color:var(--sumi);
+    font-family:var(--serif);font-size:13px;line-height:1.7;padding:8px 10px}
+  .adm-field textarea{min-height:74px;resize:vertical}
+  .adm-field input:focus,.adm-field textarea:focus{outline:2px solid rgba(168,124,83,.35);border-color:var(--wood-l)}
+  .adm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .adm-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:560px){.adm-row,.adm-row3{grid-template-columns:1fr}}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-family:var(--sans);font-size:11.5px;padding:6px 10px;border:1px solid var(--line);
+    background:#fffdf7;color:var(--sumi-2);border-radius:999px;cursor:pointer}
+  .chip.active{background:var(--beni);border-color:var(--beni);color:#fdf2df}
+  .adm-prev{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
+  .adm-prev .thumb{width:120px;aspect-ratio:4/4.6;border:1px solid var(--line);overflow:hidden;
+    background:radial-gradient(circle at 50% 38%,#f4e8d2,#e6d4b5);flex-shrink:0;position:relative}
+  .adm-prev .thumb img{width:100%;height:100%;object-fit:cover}
+  .adm-prev .meta{flex:1;min-width:180px;font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.8}
+  .slider{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--sans);font-size:10.5px;color:var(--muted)}
+  .slider input[type=range]{flex:1;accent-color:var(--wood-d)}
+  .btn-s{font-family:var(--sans);font-size:11.5px;padding:7px 12px;border-radius:3px;cursor:pointer;
+    border:1px solid var(--line);background:#fffdf7;color:var(--sumi-2)}
+  .btn-s.primary{background:var(--wood-d);border-color:var(--wood-d);color:#fdf4e4}
+  .btn-s.beni{background:var(--beni);border-color:var(--beni);color:#fdf2df}
+  .adm-status{font-family:var(--sans);font-size:11px;margin-top:8px;min-height:16px}
+  details.adm-group{border:1px solid var(--line-soft);border-radius:2px;margin-bottom:8px;background:rgba(255,252,245,.5)}
+  details.adm-group summary{font-family:var(--sans);font-size:12px;padding:9px 12px;cursor:pointer;color:var(--sumi-2)}
+  details.adm-group .grp-body{padding:10px 12px 4px;border-top:1px solid var(--line-soft)}
+  #jsonEditor{width:100%;min-height:320px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;
+    border:1px solid var(--line);background:#fffdf7;color:var(--sumi);padding:10px;border-radius:2px}
+  .adm-foot{display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,#f7efdf,#f1e5cf);position:sticky;bottom:0;z-index:5}
+  .adm-foot .grow{flex:1}
+  @media (max-width:600px){
+    .char .cc-spec{grid-template-columns:1fr 1fr}
+    .char .cc-spec div:last-child{grid-column:span 2}
+  }
+
+  /* ══════════════ v2 · 요괴 온천 료칸 리뉴얼 ══════════════ */
+
+  /* ── 상단 2JE 링크 ── */
+  .hub-link{
+    display:inline-flex;align-items:center;gap:3px;font-family:var(--sans);font-size:11px;
+    letter-spacing:.16em;color:var(--wood-d);padding:5px 0 5px 11px;margin-right:2px;
+    border-left:1px solid var(--line);transition:.22s;white-space:nowrap;
+  }
+  .hub-link span{font-size:9px;opacity:.65;transition:.22s}
+  .hub-link:hover{color:var(--beni)}
+  .hub-link:hover span{opacity:1;transform:translate(1px,-1px)}
+
+  /* ── 히어로: 밤 안개 일러스트 ── */
+  .hero{padding:104px 16px 84px}
+  .hero-bg{
+    --hero-img:url("images/hero-bg.jpg");
+    position:absolute;inset:0;z-index:0;
+    background-image:var(--hero-img);
+    background-size:cover;background-position:50% 44%;background-repeat:no-repeat;
+    transform:scale(1.015);
+  }
+  .hero-bg::after,.hero-bg.has-img::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 76% at 50% 34%, rgba(255,253,246,.30) 0%, rgba(255,253,246,0) 58%),
+      radial-gradient(120% 104% at 50% 46%, rgba(18,24,38,0) 44%, rgba(18,24,38,.20) 100%),
+      linear-gradient(180deg, rgba(19,26,41,.34) 0%, rgba(19,26,41,.10) 18%, rgba(19,26,41,0) 42%, rgba(246,240,228,.42) 80%, var(--washi) 99%);
+  }
+  .mist{
+    position:absolute;left:-12%;right:-12%;bottom:-2%;height:52%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,253,247,0) 0%,rgba(255,253,247,.42) 42%,rgba(250,245,234,.86) 88%,rgba(248,243,231,1) 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 62%);mask-image:linear-gradient(180deg,transparent,#000 62%);
+    animation:mistdrift 36s ease-in-out infinite alternate;
+  }
+  @keyframes mistdrift{0%{transform:translateX(-2.2%)}100%{transform:translateX(2.2%)}}
+
+  .fireflies{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .fireflies i{
+    position:absolute;border-radius:50%;width:4px;height:4px;
+    background:radial-gradient(circle,#fffaea 0%,#f3c977 30%,rgba(243,201,119,0) 68%);
+    box-shadow:0 0 7px 2px rgba(240,201,119,.38);
+    animation:firefly-drift linear infinite, firefly-glow ease-in-out infinite;
+  }
+  .fireflies i.blue{
+    background:radial-gradient(circle,#f6fbff 0%,#9fc4e0 38%,rgba(159,196,224,0) 74%);
+    box-shadow:0 0 10px 3px rgba(150,190,220,.40);
+  }
+  @keyframes firefly-drift{
+    0%{transform:translate3d(0,0,0)}
+    25%{transform:translate3d(16px,-24px,0)}
+    50%{transform:translate3d(-12px,-48px,0)}
+    75%{transform:translate3d(20px,-72px,0)}
+    100%{transform:translate3d(2px,-104px,0)}
+  }
+  @keyframes firefly-glow{0%,100%{opacity:.10}42%{opacity:.9}58%{opacity:.55}}
+
+  .steam{
+    position:absolute;z-index:2;pointer-events:none;opacity:0;filter:blur(20px);
+    border-radius:58% 42% 52% 48%;mix-blend-mode:screen;
+    background:radial-gradient(circle at 50% 62%,rgba(255,254,249,.95),rgba(255,254,249,0) 70%);
+    animation:steamrise 30s linear infinite;
+  }
+  .steam.s1{width:220px;height:270px;left:12%;bottom:0;animation-delay:-4s}
+  .steam.s2{width:300px;height:350px;left:57%;bottom:-3%;animation-delay:-15s}
+  .steam.s3{width:170px;height:210px;left:37%;bottom:3%;animation-delay:-22s}
+  .steam.s4{width:250px;height:300px;left:79%;bottom:0;animation-delay:-9s}
+  @keyframes steamrise{
+    0%{opacity:0;transform:translate3d(0,10%,0) scale(.82)}
+    16%{opacity:.55}
+    55%{opacity:.34}
+    100%{opacity:0;transform:translate3d(22px,-42%,0) scale(1.28)}
+  }
+
+  /* ── 노렌(입구 천) ── */
+  .noren{width:min(384px,80vw);margin:0 auto -11px;position:relative;z-index:6;
+    filter:drop-shadow(0 12px 16px rgba(14,20,32,.30))}
+  .noren b{flex:1;height:60px;display:grid;place-items:center;color:#f5e7c9;font-family:var(--mincho);
+    font-weight:600;font-size:27px;line-height:1;position:relative;letter-spacing:.06em;
+    border-left:1px solid rgba(8,12,20,.45);
+    background:linear-gradient(180deg,#33475f 0%,#22303f 52%,#1a2534 100%);
+    box-shadow:inset 0 1px 0 rgba(220,192,138,.28),inset 0 0 26px rgba(6,10,18,.45)}
+  .noren::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(220,192,138,.65),transparent)}
+  .noren b::after{height:6px}
+
+  /* ── 히어로: 세로쓰기 타이틀 · 상자 없이 ── */
+  .hero{min-height:100svh;padding:clamp(94px,12vh,136px) 20px clamp(58px,8vh,92px)}
+  .hero-inner{width:min(880px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-eyebrow{font-family:var(--sans);font-size:10.5px;letter-spacing:.44em;color:var(--wood-d);opacity:.78;
+    margin:0 0 clamp(16px,2.6vh,28px);padding-left:.44em}
+  .hero-title{position:relative;display:inline-block}
+  .hero-vt{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:800;
+    font-size:clamp(56px,7.4vw,96px);letter-spacing:.22em;line-height:1;margin:0;color:#1b1e26;
+    text-shadow:0 1px 0 rgba(255,255,255,.8),0 24px 46px rgba(40,34,26,.20)}
+  .hero-seal{position:absolute;left:-80px;bottom:0;width:46px;height:50px;display:grid;place-items:center;
+    font-family:var(--mincho);font-size:19px;color:#fdf2df;
+    background:linear-gradient(160deg,#b8402f,#8b221c);border-radius:3px;transform:rotate(-5deg);
+    box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.28),0 12px 20px -12px rgba(120,30,24,.9)}
+  .hero-vsub{margin:clamp(18px,2.6vh,26px) 0 0;font-family:var(--serif);font-size:12px;letter-spacing:.66em;
+    color:var(--wood-d);padding-left:.66em}
+  .hero-hair{display:block;width:1px;height:clamp(26px,4.6vh,52px);
+    background:linear-gradient(180deg,rgba(176,138,69,0),rgba(176,138,69,.8))}
+  .hero-lead{margin:clamp(20px,3.2vh,32px) 0 10px;font-family:var(--serif);font-weight:700;
+    font-size:clamp(17px,2.5vw,23px);line-height:1.78;color:#1d2028;
+    text-shadow:0 0 30px rgba(255,253,246,.95),0 1px 0 rgba(255,255,255,.7)}
+  .hero-copy{max-width:46em;font-size:clamp(13.5px,1.9vw,14.8px);line-height:1.98;color:var(--sumi-2);
+    margin:0 auto;text-shadow:0 0 26px rgba(255,253,246,.95);white-space:pre-line;word-break:keep-all}
+  .hero-btns{margin-top:clamp(22px,3.6vh,34px)}
+  .btn-main{border:1px solid rgba(220,192,138,.45);
+    background:linear-gradient(180deg,#2f3e52,#1a2432);
+    box-shadow:0 16px 28px -18px rgba(12,18,30,.95),inset 0 1px 0 rgba(255,255,255,.10)}
+  .btn-main:hover{background:linear-gradient(180deg,#39506a,#202c3c)}
+
+  .btn-main:hover{background:linear-gradient(180deg,#39506a,#202c3c)}
+
+  /* ── 섹션 공통 ── */
+  .inner{position:relative;z-index:1}
+  .sec{overflow:hidden}
+  .orn{position:absolute;pointer-events:none;z-index:0}
+  .orn.bamboo{right:0;top:6%;width:min(190px,24vw);height:74%;opacity:.15;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 400'%3E%3Cg fill='none' stroke='%236b5f4c' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M38 400V62'/%3E%3Cpath d='M72 400V132'/%3E%3Cpath d='M38 332h15'/%3E%3Cpath d='M38 262h15'/%3E%3Cpath d='M38 192h15'/%3E%3Cpath d='M38 122h15'/%3E%3Cpath d='M72 318h14'/%3E%3Cpath d='M72 248h14'/%3E%3Cpath d='M72 178h14'/%3E%3Cpath d='M38 62c9-18 26-23 39-17c-8 15-23 21-39 17z'/%3E%3Cpath d='M72 132c-12-15-29-15-39-6c10 13 25 15 39 6z'/%3E%3Cpath d='M110 400V230'/%3E%3Cpath d='M110 300h12'/%3E%3Cpath d='M110 250h12'/%3E%3C/g%3E%3C/svg%3E") right top/contain no-repeat}
+  .orn.camellia{left:0;bottom:4%;width:min(210px,26vw);height:min(210px,26vw);opacity:.17;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23a8312a' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M74 152c2-30 3-52 2-70'/%3E%3Cpath d='M76 116c-16-6-26-17-28-31c16 2 27 14 28 31z'/%3E%3Cpath d='M76 98c14-6 24-16 26-30c-14 2-25 14-26 30z'/%3E%3Ccircle cx='48' cy='62' r='14'/%3E%3Ccircle cx='72' cy='48' r='14'/%3E%3Ccircle cx='94' cy='64' r='14'/%3E%3Ccircle cx='72' cy='82' r='14'/%3E%3Ccircle cx='45' cy='84' r='14'/%3E%3Ccircle cx='70' cy='70' r='3'/%3E%3C/g%3E%3C/svg%3E") left bottom/contain no-repeat}
+  .orn.lantern{right:2%;bottom:6%;width:min(110px,14vw);height:min(220px,28vw);opacity:.14;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 160'%3E%3Cg fill='none' stroke='%23a8312a' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M40 0v16'/%3E%3Cpath d='M24 16h32'/%3E%3Cpath d='M27 22h26l4 46H23z'/%3E%3Cpath d='M22 68h36'/%3E%3Cpath d='M40 68v14'/%3E%3Cpath d='M29 38h22'/%3E%3Cpath d='M29 51h22'/%3E%3C/g%3E%3C/svg%3E") right bottom/contain no-repeat}
+
+  .sec-head{gap:18px}
+  .sec-jp{color:var(--beni);opacity:.9;position:relative;padding-top:22px}
+  .sec-jp::before{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border:1px solid rgba(168,49,42,.6);rotate:45deg}
+  .sec-head-txt{border-bottom:1px solid var(--hair);padding-bottom:16px;position:relative}
+  .sec-head-txt::after{content:"";position:absolute;left:0;bottom:-1px;width:58px;height:1px;
+    background:linear-gradient(90deg,var(--beni),rgba(168,49,42,0));opacity:.75}
+  .sec-kicker{color:var(--wood-d);opacity:.62;letter-spacing:.32em}
+  .sec-title{color:#1f2129}
+
+  .sec.alt{
+    background:
+      radial-gradient(720px 400px at 8% -6%, rgba(156,192,218,.13), transparent 66%),
+      radial-gradient(640px 380px at 96% 104%, rgba(168,49,42,.055), transparent 68%),
+      linear-gradient(180deg,#f5eddd,#efe4d0);
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .sec.alt::before,.sec.alt::after{
+    content:"";position:absolute;left:0;right:0;height:13px;border:0;
+    background-image:radial-gradient(circle at 50% 100%,transparent 11px,rgba(176,138,69,.28) 11.5px,rgba(176,138,69,.28) 12.4px,transparent 13px);
+    background-size:26px 13px;background-position:center bottom;background-repeat:repeat-x;opacity:.45}
+  .sec.alt::before{top:-1px}
+  .sec.alt::after{bottom:-1px;transform:scaleY(-1)}
+
+  /* ── 법칙 ── */
+  .law-note{border-left:2px solid var(--beni);background:linear-gradient(90deg,rgba(168,49,42,.075),rgba(168,49,42,.02))}
+  .stage{border:1px solid rgba(176,138,69,.26);background:rgba(255,253,247,.68);
+    box-shadow:0 14px 30px -28px rgba(28,22,16,.7)}
+  .stage .dot{background:var(--indigo);box-shadow:inset 0 0 0 1px rgba(220,192,138,.35)}
+
+  /* ── 약속 카드 ── */
+  .rule{
+    padding:30px 22px 24px;border:1px solid rgba(176,138,69,.34);
+    background:linear-gradient(165deg,rgba(255,253,247,.95),rgba(249,242,229,.90));
+    box-shadow:0 22px 44px -38px rgba(28,22,16,.75),inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .3s ease,box-shadow .3s ease}
+  .rule::after{content:"";position:absolute;inset:6px;border:1px solid rgba(176,138,69,.16);pointer-events:none}
+  .rule::before{width:6px;height:6px;background:radial-gradient(circle at 35% 30%,#fffaea,var(--gold));
+    box-shadow:0 0 8px 1px rgba(240,201,119,.6)}
+  .rule:hover{transform:translateY(-3px);box-shadow:0 30px 54px -38px rgba(28,22,16,.85),inset 0 1px 0 rgba(255,255,255,.9)}
+  .rule-no{border-color:rgba(168,49,42,.42);color:var(--beni)}
+  .rule h3{color:#1f2129}
+  .rule .tag{color:var(--moss);border-color:rgba(95,107,75,.32);background:rgba(95,107,75,.08)}
+
+  /* ── 구역 ── */
+  .area{border:1px solid rgba(176,138,69,.24);background:rgba(255,253,247,.62);overflow:hidden}
+  .area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+    background:linear-gradient(185deg,rgba(168,49,42,.5),rgba(168,49,42,0));opacity:0;transition:.28s}
+  .area:hover::before{opacity:1}
+  .area:hover{background:rgba(255,254,250,.95);border-color:rgba(176,138,69,.42);
+    box-shadow:0 22px 40px -34px rgba(28,22,16,.85)}
+  .area-ico{border:1px solid rgba(176,138,69,.38);background:linear-gradient(160deg,#fbf3e0,#efe2c9);
+    color:var(--beni);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+  .area .jp{color:var(--wood-d);opacity:.6}
+  .area .who{color:var(--beni);background:rgba(168,49,42,.06);border-color:rgba(168,49,42,.22)}
+
+  /* ── 구역 배경 이미지 (v3) ── */
+  @media (min-width:761px){
+    .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .areas{row-gap:18px}
+  .area{min-height:256px;padding:154px 54px 20px 24px;align-items:end;isolation:isolate;overflow:hidden}
+  .area-ph,.area-veil{position:absolute;inset:0;pointer-events:none}
+  .area-ph{z-index:-2;background-size:cover;background-position:center 52%;background-repeat:no-repeat;
+    opacity:.98;filter:saturate(1) contrast(1);transition:opacity .7s ease,transform 1.6s ease,filter .6s ease}
+  .area-veil{z-index:-1;transition:opacity .5s ease;
+    background:
+      linear-gradient(180deg,rgba(251,246,236,.02) 0%,rgba(251,246,236,.10) 30%,rgba(251,246,236,.58) 50%,rgba(251,246,236,.90) 62%,rgba(251,246,236,.975) 74%,rgba(251,246,236,.99) 100%),
+      linear-gradient(94deg,rgba(251,246,236,.34) 0%,rgba(251,246,236,.14) 42%,rgba(251,246,236,.02) 100%)}
+  .area:hover .area-ph{opacity:1;transform:scale(1.03);filter:saturate(1.07) brightness(1.02)}
+  .area:hover .area-veil{opacity:.94}
+  .area-txt{max-width:34em}
+  .area.has-img h3{color:#1b1d24}
+  .area.has-img .area-ico{color:rgba(168,49,42,.5);opacity:1;
+    text-shadow:0 0 14px rgba(251,246,236,.95),0 0 7px rgba(251,246,236,.95),0 0 2px rgba(251,246,236,1)}
+  @media (max-width:760px){
+    .area{min-height:238px;padding:146px 42px 18px 18px}
+    .area-ph{background-position:center 44%}
+    .area-veil{background:
+      linear-gradient(180deg,rgba(251,246,236,.03) 0%,rgba(251,246,236,.12) 26%,rgba(251,246,236,.62) 46%,rgba(251,246,236,.93) 60%,rgba(251,246,236,.98) 74%,rgba(251,246,236,.99) 100%)}
+  }
+
+  /* ── 입주 요괴 ── */
+  .char{border:1px solid rgba(176,138,69,.34);
+    background:linear-gradient(180deg,rgba(255,253,247,.97),rgba(247,239,225,.95));
+    box-shadow:0 28px 56px -44px rgba(28,22,16,.85),inset 0 0 0 1px rgba(255,255,255,.7);
+    transition:transform .32s ease,box-shadow .32s ease}
+  .char:hover{transform:translateY(-4px);box-shadow:0 40px 70px -44px rgba(28,22,16,.9),inset 0 0 0 1px rgba(255,255,255,.7)}
+  .char::before{inset:5px;border:1px solid rgba(176,138,69,.16)}
+  .cc-media{background:radial-gradient(circle at 50% 36%,#f7ecd8,#e6d4b5 66%,#d9c3a0)}
+  .cc-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(24,30,44,.16) 0%,rgba(24,30,44,0) 26%,rgba(24,30,44,0) 72%,rgba(24,30,44,.22) 100%)}
+  .cc-vname{writing-mode:vertical-rl;color:#f2dfb8;letter-spacing:.2em;font-size:14px;
+    background:linear-gradient(180deg,rgba(22,28,40,.86),rgba(22,28,40,.52));
+    border:1px solid rgba(220,192,138,.34);padding:10px 5px;border-radius:1px}
+  .cc-seal{background:linear-gradient(160deg,#b23c33,#8c2620);border-radius:2px;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),0 6px 14px -8px rgba(120,30,24,.9)}
+  .cc-no{background:rgba(253,248,238,.82);border:1px solid rgba(176,138,69,.28);color:var(--wood-d)}
+  .cc-name{color:#1f2129}
+  .cc-species{background:linear-gradient(160deg,#b23c33,#8c2620);letter-spacing:.06em}
+  .cc-role{color:var(--wood-d);opacity:.9}
+  .cc-spec{border-color:rgba(176,138,69,.25);background:rgba(176,138,69,.18)}
+  .cc-spec div{background:rgba(255,253,247,.9)}
+  .cc-spec dt{color:var(--wood-d);opacity:.7}
+  .cc-quote{background:linear-gradient(90deg,rgba(95,107,75,.09),rgba(95,107,75,.02));border-left-color:rgba(95,107,75,.5)}
+  .cc-records{background:rgba(255,253,247,.72);border:1px dashed rgba(176,138,69,.3)}
+  .cc-records dt{color:var(--beni);opacity:.9}
+  .cc-tags span{border-color:rgba(176,138,69,.28);background:rgba(220,192,138,.12);color:var(--wood-d)}
+
+  /* ── 설화 명패 (v3) ── */
+  .cc-lore-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"plaque head" "text text";
+    column-gap:14px;row-gap:11px;align-items:center;
+    margin:2px 0 15px;padding-top:16px;border-top:1px solid rgba(176,138,69,.28)}
+  .cc-lore-head{grid-area:head;align-self:center;display:flex;align-items:center;gap:10px}
+  .cc-lore-head::after{content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,rgba(176,138,69,.42) 0 3px,rgba(176,138,69,0) 3px 7px)}
+  .cc-plaque{grid-area:plaque;position:relative;width:68px;height:82px;margin:0;border-radius:3px;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(132% 96% at 28% 8%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),
+      repeating-linear-gradient(92deg,rgba(120,84,50,.085) 0 1px,rgba(255,255,255,0) 1px 6px),
+      repeating-linear-gradient(1.5deg,rgba(120,84,50,.05) 0 1px,rgba(255,255,255,0) 1px 9px),
+      linear-gradient(158deg,#efdcbc,#e0c49c 52%,#d3b083);
+    box-shadow:inset 0 0 0 1px rgba(122,86,54,.36),inset 0 1px 0 rgba(255,255,255,.6),
+      0 10px 18px -14px rgba(74,52,32,.85)}
+  .cc-plaque::before{content:"";position:absolute;inset:4px;border:1px solid rgba(122,86,54,.22);
+    border-radius:2px;pointer-events:none}
+  .plq-cord{position:absolute;left:50%;top:-11px;width:3px;height:12px;transform:translateX(-50%);
+    border-radius:2px;background:repeating-linear-gradient(180deg,#b48f61 0 2px,#8a6a44 2px 4px)}
+  .plq-hole{position:absolute;left:50%;top:-4px;width:7px;height:7px;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle at 38% 32%,#8d6c47,#5d4429 72%);
+    box-shadow:0 1px 2px rgba(74,52,32,.45)}
+  .plq-nail{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(93,68,41,.5)}
+  .plq-nail.l{left:7px;top:8px}
+  .plq-nail.r{right:7px;top:8px}
+  .plq-mark{width:50px;height:56px;display:block;overflow:visible}
+  .plq-hanko{position:absolute;right:-7px;bottom:-6px;width:17px;height:17px;border-radius:2px;
+    display:grid;place-items:center;transform:rotate(-6deg);
+    background:linear-gradient(160deg,#b23c33,#8c2620);color:#fdf2df;
+    font-family:var(--mincho);font-size:10px;line-height:1;
+    box-shadow:0 2px 5px -2px rgba(120,30,24,.85),inset 0 0 0 1px rgba(255,255,255,.22)}
+  .cc-lore-label{display:block;font-family:var(--mincho);font-size:10px;letter-spacing:.2em;
+    color:var(--beni);opacity:.8}
+  .cc-lore-wrap .cc-lore{grid-area:text;margin:0}
+  @media (max-width:520px){
+    .cc-lore-wrap{column-gap:11px}
+    .cc-plaque{width:58px;height:70px}
+    .plq-mark{width:42px;height:48px}
+  }
+  .char-empty{background:repeating-linear-gradient(135deg,rgba(220,192,138,.12) 0 10px,rgba(220,192,138,.04) 10px 20px),linear-gradient(180deg,#f9f2e3,#f2e8d5);
+    border-style:dashed;border-color:rgba(176,138,69,.34)}
+
+  /* ── 하루 ── */
+  .day-item{border:1px solid rgba(176,138,69,.22);background:rgba(255,253,247,.6);
+    transition:.28s}
+  .day-item:hover{background:rgba(255,254,250,.95);border-color:rgba(176,138,69,.38)}
+  .day-item .time{color:var(--wood-d)}
+  .day-item::after{background:linear-gradient(90deg,rgba(168,49,42,.5),rgba(168,49,42,0));width:34px;height:1px}
+  .care-note{border:1px solid rgba(168,49,42,.24);background:linear-gradient(90deg,rgba(168,49,42,.06),rgba(168,49,42,.015));
+    border-left:2px solid var(--beni)}
+  .duty{background:rgba(255,253,247,.75);border:1px solid rgba(176,138,69,.24)}
+  .duty .num{border-color:rgba(168,49,42,.35);color:var(--beni)}
+
+  /* ── 마무리 CTA · 풀폭 밴드 ── */
+  .cta-sec{position:relative;padding:0}
+  .cta-sec .inner{width:100%;max-width:none;padding:0}
+  .cta{position:relative;overflow:hidden;border-radius:0;border-left:0;border-right:0;
+    padding:clamp(68px,10vw,132px) clamp(20px,6vw,80px);
+    border-top:1px solid rgba(220,192,138,.22);border-bottom:1px solid rgba(220,192,138,.16);
+    background-image:
+      radial-gradient(660px 340px at 50% 0%, rgba(240,201,119,.24), transparent 72%),
+      radial-gradient(460px 300px at 88% 92%, rgba(120,170,210,.16), transparent 70%),
+      linear-gradient(180deg, rgba(17,23,35,.82), rgba(9,13,21,.93)),
+      url("images/hero-night.jpg");
+    background-size:auto,auto,auto,cover;
+    background-position:center,center,center,center 58%;
+    background-repeat:no-repeat;
+    box-shadow:inset 0 0 130px rgba(6,10,18,.8)}
+  .cta .fireflies{position:absolute;inset:0;z-index:0}
+  .cta > *{position:relative;z-index:1}
+  .cta::before{opacity:.22;background-image:
+      linear-gradient(to right,rgba(220,192,138,.10) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(220,192,138,.10) 1px,transparent 1px);
+    background-size:25% 50%}
+  .cta .jp{margin:0 auto 14px;color:rgba(233,200,142,.85);letter-spacing:.5em}
+  .cta h2{text-shadow:0 1px 22px rgba(0,0,0,.55)}
+  .cta p{text-shadow:0 1px 16px rgba(0,0,0,.5)}
+  .cta .btn-ghost{color:#f0dcb9;border-color:rgba(240,220,185,.32);background:rgba(255,255,255,.04)}
+  .cta .btn-ghost:hover{background:rgba(240,220,185,.12)}
+
+  /* ── 푸터 ── */
+  footer{border-top:1px solid var(--hair);
+    background:linear-gradient(180deg,rgba(244,236,220,.55),rgba(232,221,201,.8))}
+  .foot-seal{background:linear-gradient(160deg,#b23c33,#8c2620)}
+  .gear:hover{transform:rotate(30deg)}
+
+  @media (max-width:900px){
+    .orn.bamboo,.orn.camellia,.orn.lantern{opacity:.10}
+  }
+  @media (max-width:520px){
+    .hero{padding:96px 12px 66px}
+    .hero-bg{background-position:36% 46%}
+    .hero-panel{padding:26px 18px 26px}
+    .noren{width:min(300px,76vw)}
+    .noren b{height:50px;font-size:21px}
+    .orn{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fireflies,.steam,.mist{animation:none!important}
+    .fireflies i{animation:none!important;opacity:.35}
+  }
+  /* ══════════ v3 · 에디토리얼 섹션 (카드 → 여백·세선) ══════════ */
+  .sec{padding:clamp(66px,9.6vw,124px) clamp(18px,4vw,28px)}
+  .sec-head{gap:20px;margin-bottom:clamp(32px,5vw,56px)}
+  .sec-head-txt{padding-bottom:20px}
+  .sec-title{font-size:clamp(22px,3.2vw,32px);line-height:1.5;letter-spacing:-.018em}
+  .sec-desc{max-width:46em;margin-top:10px;line-height:1.85}
+
+  /* 약속 — 박스 없이 세선과 숫자만 */
+  .rules{gap:0 clamp(24px,4vw,46px)}
+  .rule{border:0;border-top:1px solid rgba(176,138,69,.36);border-radius:0;
+    background:none;box-shadow:none;padding:26px 2px 8px;transition:background .3s ease}
+  .rule::after{display:none}
+  .rule::before{top:-1px;left:0;transform:none;width:52px;height:1px;border-radius:0;
+    background:linear-gradient(90deg,var(--beni),rgba(168,49,42,0));box-shadow:none}
+  .rule:hover{transform:none;box-shadow:none;background:linear-gradient(180deg,rgba(255,253,247,.6),rgba(255,253,247,0))}
+  .rule-no{display:block;width:auto;height:auto;border:0;border-radius:0;
+    font-size:34px;line-height:1;color:var(--gold);opacity:.95;margin:0 0 16px;letter-spacing:.04em}
+  .rule h3{font-size:17.5px;margin:0 0 10px;letter-spacing:-.01em}
+  .rule p{font-size:13.8px;line-height:1.95}
+  .rule .tag{margin-top:16px;font-size:10px;letter-spacing:.1em}
+
+  /* 구역 — 행 리스트 */
+  .areas{gap:0 clamp(24px,4vw,48px)}
+  .area{display:grid;grid-template-columns:1fr;position:relative;
+    border:0;border-top:1px solid rgba(176,138,69,.28);border-radius:0;
+    background:none;padding:22px 46px 20px 2px;gap:0}
+  .area:hover{background:linear-gradient(90deg,rgba(255,253,247,.55),rgba(255,253,247,0));
+    border-color:rgba(176,138,69,.5);box-shadow:none;transform:none}
+  .area-ico{position:absolute;right:4px;top:18px;width:auto;height:auto;border:0;background:none;
+    box-shadow:none;color:var(--beni);opacity:.18;font-size:30px;line-height:1;
+    padding:0;writing-mode:vertical-rl;letter-spacing:.12em}
+  .area h3{font-size:16px}
+  .area p{font-size:13.4px;line-height:1.9;margin-top:4px}
+  .area .who{margin-top:10px;background:none;border:0;border-left:1px solid rgba(168,49,42,.4);
+    padding:0 0 0 8px;border-radius:0;font-size:10px;letter-spacing:.08em;opacity:.9}
+
+  /* 법칙 */
+  .law-note{border-left:1px solid var(--beni);background:none;padding:0 0 0 18px}
+  .law-body p:first-child::first-letter{font-size:40px}
+  .stages{gap:0}
+  .stage{border:0;border-top:1px solid rgba(176,138,69,.28);border-radius:0;background:none;
+    box-shadow:none;padding:16px 2px;gap:14px}
+  .stage .dot{width:24px;height:24px;border-radius:0;background:none;color:var(--gold);
+    border:1px solid rgba(176,138,69,.45);box-shadow:none;font-size:10px}
+
+  /* 하루 — 타임라인 */
+  .day{gap:0 clamp(24px,4vw,40px)}
+  .day-item{border:0;border-top:1px solid rgba(176,138,69,.26);border-radius:0;background:none;
+    padding:18px 2px 14px}
+  .day-item:hover{background:linear-gradient(180deg,rgba(255,253,247,.55),rgba(255,253,247,0));
+    border-color:rgba(176,138,69,.45)}
+  .day-item::after{display:none}
+  .day-item .time{font-size:21px;color:var(--wood-d)}
+  .duties{gap:0}
+  .duty{border:0;border-top:1px solid rgba(176,138,69,.26);border-radius:0;background:none;padding:15px 2px}
+  .duty .num{border:1px solid rgba(168,49,42,.3);border-radius:0;width:22px;height:22px;font-size:11px}
+  .care-note{border:0;border-left:1px solid var(--beni);background:none;padding:2px 0 2px 18px}
+
+  /* 인물 — 사진 위주, 테두리 최소 */
+  .char{border:1px solid rgba(176,138,69,.22);background:rgba(255,253,247,.55);
+    box-shadow:0 26px 50px -46px rgba(28,22,16,.9)}
+  .char::before{display:none}
+  .char:hover{transform:translateY(-3px);box-shadow:0 34px 60px -46px rgba(28,22,16,.95)}
+  .cc-body{padding:20px 18px 24px}
+  .cc-spec{border:0;background:none;gap:0;margin-bottom:16px}
+  .cc-spec div{background:none;padding:8px 10px 0 0;border-top:1px solid rgba(176,138,69,.24)}
+
+  /* ── 먹빛 섹션 ── */
+  .sec.ink{
+    background:
+      radial-gradient(900px 520px at 10% -10%, rgba(240,201,119,.11), transparent 62%),
+      radial-gradient(720px 440px at 96% 108%, rgba(120,170,210,.12), transparent 66%),
+      linear-gradient(180deg,#1d2534,#161c29 60%,#121722);
+    border-top:1px solid rgba(220,192,138,.16);border-bottom:1px solid rgba(220,192,138,.12);
+    color:#e9dfc8}
+  .sec.ink::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:
+      radial-gradient(circle at 50% 100%,transparent 13px,rgba(220,192,138,.09) 13.6px,rgba(220,192,138,.09) 14.6px,transparent 15.2px),
+      radial-gradient(circle at 50% 100%,transparent 13px,rgba(220,192,138,.09) 13.6px,rgba(220,192,138,.09) 14.6px,transparent 15.2px);
+    background-size:34px 17px,34px 17px;background-position:0 0,17px 8.5px}
+  .sec.ink > .inner{position:relative;z-index:1}
+  .sec.ink .sec-jp{color:var(--gold-l);opacity:1}
+  .sec.ink .sec-jp::before{border-color:rgba(220,192,138,.6)}
+  .sec.ink .sec-head-txt{border-bottom-color:rgba(220,192,138,.32)}
+  .sec.ink .sec-head-txt::after{background:linear-gradient(90deg,var(--beni-l),rgba(200,98,90,0))}
+  .sec.ink .sec-kicker{color:rgba(220,192,138,.7);opacity:1}
+  .sec.ink .sec-title{color:#f7efdb}
+  .sec.ink .sec-desc{color:rgba(233,223,200,.66)}
+  .sec.ink .rule{border-top-color:rgba(220,192,138,.28)}
+  .sec.ink .rule::before{background:linear-gradient(90deg,var(--beni-l),rgba(200,98,90,0))}
+  .sec.ink .rule-no{color:var(--gold-l)}
+  .sec.ink .rule h3{color:#f7efdb}
+  .sec.ink .rule p{color:rgba(233,223,200,.72)}
+  .sec.ink .rule .tag{color:rgba(226,196,140,.9);border-color:rgba(220,192,138,.3);background:rgba(220,192,138,.07)}
+  .sec.ink .rule:hover{background:linear-gradient(180deg,rgba(255,246,225,.04),rgba(255,246,225,0))}
+
+  @media (max-width:760px){
+    .rules,.areas,.day{grid-template-columns:1fr}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="#top" aria-label="치토세안 처음으로">
+    <span class="brand-seal">庵</span>
+    <span class="brand-txt"><b>치토세안</b><span>千歳庵</span></span>
+  </a>
+  <nav class="nav">
+    <a href="#law">법칙</a>
+    <a href="#rules">세 가지 약속</a>
+    <a href="#areas">館内案内</a>
+    <a href="#chars">입주 요괴</a>
+    <a href="#caregiver">간병인의 하루</a>
+  </nav>
+  <div class="bar-right">
+    <a class="hub-link" id="hubTop" href="../" aria-label="2JE 캐릭터 쇼케이스로 이동">2JE <span>↗</span></a>
+    <button class="bgm-btn" id="bgmBtn" type="button" data-on="false" aria-pressed="false" aria-label="배경음악 켜기·끄기">
+      <span class="note">音</span><span class="lbl">BGM</span>
+    </button>
+    <button class="bar-cta" type="button" data-crack>작품 하러 가기</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="mist" aria-hidden="true"></div>
+  <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+  <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div><div class="steam s4"></div>
+  <div class="hero-side left" id="sideLeft">京都外縁 霧の結界</div>
+  <div class="hero-side right" id="sideRight">妖怪温泉旅館 入居案内</div>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow" id="heroEyebrow">京都外縁 · 안개의 결계</p>
+    <div class="hero-title">
+      <h1 class="hero-vt">千歳庵</h1>
+      <span class="hero-seal" aria-hidden="true">庵</span>
+    </div>
+    <p class="hero-vsub" id="heroNameKo">치토세안</p>
+    <span class="hero-hair" aria-hidden="true"></span>
+    <p class="hero-lead" id="heroLead">잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간</p>
+    <p class="hero-copy" id="heroSub">산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.
+오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.</p>
+    <div class="hero-btns">
+      <button class="btn-main" type="button" data-crack id="heroCta">작품 하러 가기</button>
+    </div>
+  </div>
+  <p class="hero-note" id="heroNote">京都 外れ · 千歳庵</p>
+  <div class="scroll-cue">SCROLL</div>
+</header>
+
+<main>
+  <!-- 법칙 -->
+  <section class="sec" id="law">
+    <span class="orn bamboo" aria-hidden="true"></span>
+    <div class="inner">
+      <div class="sec-head reveal">
+        <div class="sec-jp">存在結縛</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">The Law of Remembrance</p>
+          <h2 class="sec-title" id="lawTitle">이곳의 법칙 — 존재 결속</h2>
+          <p class="sec-desc">문을 열기 전에, 이 료칸이 무엇을 기다려 왔는지부터.</p>
+        </div>
+      </div>
+      <div class="law-grid">
+        <div class="law-body reveal">
+          <div id="lawBody"></div>
+          <p class="law-note" id="lawNote"></p>
+        </div>
+        <div class="stages reveal" id="lawStages"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 규칙 -->
+  <section class="sec ink" id="rules">
+    <div class="inner">
+      <div class="sec-head reveal">
+        <div class="sec-jp">三つの約束</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">House Rules</p>
+          <h2 class="sec-title">치토세안 세 가지 약속</h2>
+          <p class="sec-desc">어기면 요괴가 다치고, 어기면 간병인이 먼저 지칩니다. 셋만 지키면 나머지는 알아서 흘러가요.</p>
+        </div>
+      </div>
+      <div class="rules reveal" id="rulesBox"></div>
+    </div>
+  </section>
+
+  <!-- 구역 -->
+  <section class="sec" id="areas">
+    <span class="orn bamboo" aria-hidden="true"></span>
+    <div class="inner">
+      <div class="sec-head reveal">
+        <div class="sec-jp">館内案内</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">Inside the Ryokan</p>
+          <h2 class="sec-title">여섯 개의 방, 그리고 복도</h2>
+          <p class="sec-desc">문을 열면 어디로 이어지는지. 다섯은 대개 여섯 곳 중 하나에 있죠.</p>
+        </div>
+      </div>
+      <div class="areas reveal" id="areasBox"></div>
+    </div>
+  </section>
+
+  <!-- 입주 요괴 -->
+  <section class="sec alt" id="chars">
+    <span class="orn camellia" aria-hidden="true"></span>
+    <div class="inner">
+      <div class="sec-head reveal">
+        <div class="sec-jp">入居者名簿</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">Residents · Five Youkai</p>
+          <h2 class="sec-title">입주 요괴 다섯</h2>
+          <p class="sec-desc" id="charsDesc">이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.</p>
+        </div>
+      </div>
+      <div class="chars" id="charsBox"></div>
+    </div>
+  </section>
+
+  <!-- 하루 -->
+  <section class="sec" id="caregiver">
+    <span class="orn lantern" aria-hidden="true"></span>
+    <div class="inner">
+      <div class="sec-head reveal">
+        <div class="sec-jp">新入介護</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">Your First Day</p>
+          <h2 class="sec-title" id="careTitle">당신의 첫 출근</h2>
+          <p class="sec-desc">간병인의 하루는 잡일로 시작해서 이름 부르기로 끝나요.</p>
+        </div>
+      </div>
+      <div class="care">
+        <div class="care-body reveal">
+          <p id="careBody"></p>
+          <span class="care-note" id="careNote"></span>
+        </div>
+        <div class="duties reveal" id="careDuties"></div>
+      </div>
+      <div class="sec-head reveal" style="margin-top:clamp(34px,6vw,56px)">
+        <div class="sec-jp">一日の刻</div>
+        <div class="sec-head-txt">
+          <p class="sec-kicker">Daily Schedule</p>
+          <h2 class="sec-title">하루의 시간표</h2>
+          <p class="sec-desc">卯의 시에 시작해 夜直으로 끝나는 하루. 요괴에게도 시간은 흐르니까요.</p>
+        </div>
+      </div>
+      <div class="day reveal" id="dayBox"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="inner">
+      <div class="cta reveal">
+        <div class="fireflies" id="ctaFlies" aria-hidden="true"></div>
+        <p class="jp">今夜、湯けむりの向こうで</p>
+        <h2>이름을 불러 주러 오세요</h2>
+        <p>다섯은 아직 당신을 기다리고 있습니다. 결계는 열려 있고, 대청마루의 등불은 이미 켜 두었습니다.</p>
+        <div class="hero-btns">
+          <button class="btn-main" type="button" data-crack>작품 하러 가기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <div class="foot-seal">庵</div>
+      <div><b>千歳庵</b><span>요괴 온천 료칸 · 세계관 안내</span></div>
+    </div>
+    <div class="foot-links">
+      <a id="footHub" href="../">2JE</a>
+      <a href="#top">처음으로</a>
+      <button class="gear" id="adminOpenBtn" type="button" title="관리자" aria-label="관리자">⚙</button>
+    </div>
+    <p class="foot-legal">이 페이지는 〈치토세안〉 작품의 세계관 안내용 팬 페이지입니다. 실제 시설이 아닙니다. · 2JE · under004.github.io/2je/chitosean/</p>
+  </div>
+</footer>
+
+<audio id="bgm" loop preload="auto" playsinline>
+  <source src="bgm.mp3" type="audio/mpeg" />
+</audio>
+
+<div class="toast" id="toast"></div>
+
+<div class="lb" id="lightbox"><img id="lbImg" alt="" /></div>
+
+<!-- 관리자 -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⚙ 관리자 모드 — 치토세안</h3>
+      <button class="x" type="button" onclick="document.getElementById('adminModal').classList.remove('open')">닫기</button>
+    </div>
+    <div class="modal-body">
+      <div id="adminLockView">
+        <p class="adm-note">사이트를 직접 고치려면 GitHub 개인 액세스 코드가 필요합니다. 코드는 이 브라우저에만 저장되고, 저장 시 저장소(under004/2je)의 chitosean 폴더로 바로 반영됩니다.</p>
+        <div class="adm-field">
+          <label for="adminToken">GitHub 코드 (repo 권한)</label>
+          <input type="password" id="adminToken" placeholder="ghp_... 또는 github_pat_..." autocomplete="off" />
+        </div>
+        <p class="adm-note" style="margin-bottom:10px">
+          <a href="https://github.com/settings/tokens/new?description=2je-chitosean-admin&scopes=public_repo" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--wood-d)">새 코드 발급받기 ↗</a> · 체크 항목은 <b>repo</b> 하나면 됩니다.
+        </p>
+        <p id="adminAuthMsg" class="adm-status" style="color:var(--beni)"></p>
+        <button class="btn-s primary" type="button" id="unlockAdminBtn" style="width:100%">인증 후 열기</button>
+      </div>
+
+      <div id="adminEditView" style="display:none">
+        <div class="adm-tabs">
+          <button class="adm-tab active" type="button" data-tab="chars" onclick="switchAdminTab('chars')">👤 인물 5인</button>
+          <button class="adm-tab" type="button" data-tab="texts" onclick="switchAdminTab('texts')">✏️ 문구</button>
+          <button class="adm-tab" type="button" data-tab="links" onclick="switchAdminTab('links')">🔗 링크·배경</button>
+          <button class="adm-tab" type="button" data-tab="json" onclick="switchAdminTab('json')">📝 JSON</button>
+        </div>
+
+        <div id="admSecChars">
+          <div class="chips" id="admCharChips"></div>
+          <div class="adm-prev">
+            <div class="thumb" id="admCharThumb"></div>
+            <div class="meta">
+              <div style="font-family:var(--serif);font-size:14px;color:var(--sumi);margin-bottom:6px" id="admCharName">—</div>
+              <div id="admCharImgPath">이미지 없음 (인장 플레이스홀더)</div>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn-s" type="button" onclick="document.getElementById('admCharFile').click()">이미지 올리기</button>
+                <button class="btn-s" type="button" onclick="clearCharImage()">비우기</button>
+              </div>
+              <input type="file" id="admCharFile" accept="image/*" style="display:none" onchange="uploadCharImage(this)" />
+            </div>
+          </div>
+          <div class="slider"><span style="width:52px">좌우</span><input type="range" min="0" max="100" step="1" id="admX" oninput="previewPos('imgX',this.value)" /><span id="admXv" style="width:34px;text-align:right">50</span></div>
+          <div class="slider"><span style="width:52px">상하</span><input type="range" min="0" max="100" step="1" id="admY" oninput="previewPos('imgY',this.value)" /><span id="admYv" style="width:34px;text-align:right">15</span></div>
+          <div class="slider"><span style="width:52px">확대</span><input type="range" min="100" max="220" step="1" id="admZ" oninput="previewPos('imgZoom',this.value)" /><span id="admZv" style="width:34px;text-align:right">100</span></div>
+          <div id="admCharFields"></div>
+        </div>
+
+        <div id="admSecTexts" style="display:none"></div>
+
+        <div id="admSecLinks" style="display:none">
+          <p class="adm-note">작품이 공개되면 크랙 링크를 넣고, 인증 상태에서 <b>저장</b>을 누르면 상단·하단의 모든 ‘작품 하러 가기’ 버튼이 그 링크로 연결됩니다. 비워 두면 '준비 중' 안내가 뜹니다.</p>
+          <div class="adm-field"><label>작품 링크 (crack)</label><input type="text" data-path="links.crackUrl" placeholder="https://share.crack.wrtn.ai/..." /></div>
+          <div class="adm-field"><label>세이프티 링크 (선택)</label><input type="text" data-path="links.crackSafetyUrl" placeholder="비워도 됩니다" /></div>
+          <div class="adm-field"><label>2JE 허브 링크</label><input type="text" data-path="links.hubUrl" /></div>
+          <div class="adm-field"><label>준비 중일 때 안내 문구</label><textarea data-path="links.soonMsg"></textarea></div>
+          <div class="adm-field"><label>히어로 배경 이미지</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button class="btn-s" type="button" onclick="document.getElementById('admHeroFile').click()">배경 이미지 올리기</button>
+              <button class="btn-s" type="button" onclick="clearHeroImage()">비우기</button>
+              <span class="adm-status" id="admHeroPath" style="margin:0"></span>
+            </div>
+            <input type="file" id="admHeroFile" accept="image/*" style="display:none" onchange="uploadHeroImage(this)" />
+          </div>
+          <div class="adm-field"><label>BGM 기본 음량 (0.1 ~ 1)</label><input type="text" data-path="bgm.volume" /></div>
+        </div>
+
+        <div id="admSecJson" style="display:none">
+          <p class="adm-note">data.json 전체를 직접 고칠 수 있습니다. 저장 전에 JSON 형식이 맞는지 확인하세요.</p>
+          <textarea id="jsonEditor"></textarea>
+          <div style="margin-top:8px"><button class="btn-s" type="button" onclick="loadJsonToEditor()">↺ 마지막 저장 상태 불러오기</button></div>
+        </div>
+        <p class="adm-status" id="admStatus"></p>
+      </div>
+    </div>
+    <div class="adm-foot">
+      <button class="btn-s primary" type="button" id="admSaveBtn" onclick="saveAll()">💾 저장하고 사이트에 반영</button>
+      <button class="btn-s" type="button" onclick="disconnectAdmin()">연결 해제</button>
+      <span class="grow"></span>
+      <span class="adm-status" id="admFootStatus" style="margin:0"></span>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="bootData">{"site":{"name":"치토세안","nameJp":"千歳庵","subtitle":"요괴 온천 료칸","eyebrow":"京都外縁 · 안개의 결계","sideLeft":"京都外縁 霧の結界","sideRight":"妖怪温泉旅館 入居案内"},"hero":{"lead":"잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간","sub":"산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.\n오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.","image":"images/hero-bg.jpg?v=1","ctaMain":"작품 하러 가기","ctaSub":"2JE 캐릭터 쇼케이스","note":"京都 外れ · 千歳庵"},"charsNote":"이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.","law":{"jp":"存在結縛","title":"이곳의 법칙 — 존재 결속","body":"옛날부터 산속 깊은 안개 너머엔, 인간에게 잊혀 종이처럼 옅어져 가는 요괴들이 마지막으로 몸을 담그는 온천 료칸이 하나 있었다고 전해져요.\n요괴끼리는 서로의 존재를 붙잡아 줄 수 없어서, 다섯은 안개 너머로 매일 그 이름을 불러 줄 단 한 명의 인간을 불러들였답니다.\n방문 너머로 옅어져 가는 다섯 요괴. 이곳의 일은 청소가 아니라, 이름을 부르는 일이랍니다.","stages":[{"label":"기억되는 요괴","text":"이름과 얼굴이 또렷해요. 뜰을 걸을 때 그림자도 진하고, 온천 김이 그를 한 번 더 불러 주죠."},{"label":"잊히는 요괴","text":"손끝부터 종이처럼 비치기 시작해요. 어제 일을 오늘 잊고, 같은 이야기를 세 번씩 한답니다."},{"label":"소멸 직전","text":"이름을 불러도 대답이 반 박자 늦어요. 점호 때는 조금 더 오래 붙잡고 있어야 하죠."}],"note":"이름 하나가 잊히는 동안, 이 집의 방도 하나씩 조용히 비어 간답니다."},"rules":[{"no":"壱","title":"결계 밖 무단 외출 금지","desc":"쇠약해진 몸으로 안개를 지나면 소멸이 빨라지거나 사고가 나요. 특히 밤에는 문을 잠그고 열쇠를 대청마루에 놓아 두세요.","tag":"무라쿠모 늘 지켜볼 것"},{"no":"弐","title":"동족의 꿈과 기운 섭식 금지","desc":"인간의 꿈은 귀한 회복제예요. 하지만 요괴끼리 주고받으면 받은 쪽이 급격히 약해지죠. 배고픈 자가 있으면 반드시 간병인에게 먼저 말할 것.","tag":"네무 야간 순찰"},{"no":"参","title":"매일 한 번 이름 부르며 안부 점호","desc":"인간의 기억과 시선이 존재를 붙잡아 둬요. 다섯 이름을 다 부를 때까지, 누구도 대답을 건너뛰면 안 됩니다.","tag":"간병인의 본업"}],"areas":[{"jp":"大広間","name":"안채 대청마루","desc":"식사와 차, 그리고 점호가 벌어지는 공용 거실이에요. 다섯이 하루에 한 번은 여기서 부딪히죠.","who":"전원","icon":"大","image":"images/area-1.jpg?v=3"},{"jp":"苔庭","name":"이끼 정원 & 작은 온실","desc":"베어지고 다시 자란 고목과 오래된 분재들. 하즈키가 화분을 안고 햇볕을 쬐는 자리랍니다.","who":"하즈키","icon":"苔","image":"images/area-2.jpg?v=3"},{"jp":"工房","name":"공방 & 창고","desc":"부서진 문짝과 고철이 쌓인 수리실이에요. 밤새 망치 소리가 나도 놀라지 마세요.","who":"간테츠","icon":"工","image":"images/area-3.jpg?v=3"},{"jp":"茶室","name":"붉은 등불 별채 다실","desc":"카스미가 차를 끓이며 사람을 불러들이는 공간이죠. 차를 받으면 무슨 말이든 한 번은 의심하세요.","who":"카스미","icon":"茶","image":"images/area-4.jpg?v=3"},{"jp":"薬湯","name":"노천 약초 온천 & 의무실","desc":"요력을 가라앉히고 상처를 씻는 탕입니다. 쇠약한 요괴일수록 오래 담그지는 못해요.","who":"전원 · 순번제","icon":"湯","image":"images/area-5.jpg?v=3"},{"jp":"夜廊","name":"야간 복도 & 당직실","desc":"해가 지면 종이 등불만 남아요. 문틈으로 무언가 기웃거리면 대개 네무입니다.","who":"네무","icon":"夜","image":"images/area-6.jpg?v=3"}],"chars":[{"id":"gantetsu","name":"간테츠","nameJp":"頑鉄","species":"츠쿠모가미","role":"입주자 대표 · 공방 주인","age":"추정 340년 · 외형 30대 중반","height":"193cm","gender":"남성","oneLiner":"투박한 손이 결국 다 고쳐 놓는, 이 료칸의 살림꾼","lore":"옛사람들은 물건에도 백 년이 지나면 혼이 깃든다고 믿었지요. 그렇게 태어난 요괴를 츠쿠모가미라고 부른답니다. 대장간에서 버려진 망치 하나와 녹슨 정 한 묶음이 어느 날 한 몸으로 깨어났고, 그를 쓰던 장인은 이미 이 세상에 없었어요. 쓰이지 않는 도구는 천천히 잊히기 마련이죠. 그런데 간테츠는 잊히는 대신 스스로 문을 두드렸습니다. '고쳐 줄 게 있는 집'이라는 말 하나에 끌려서요.","desc":"말은 퉁명스럽고 잔소리가 많지만, 문짝이 삐걱이면 제일 먼저 망치를 들고 오죠. 무라쿠모와는 만나기만 하면 으르렁대면서도, 그가 밖으로 나가려는 밤이면 제일 먼저 문 앞에 서 있어요. 이 료칸에 제일 먼저 온 주인이라, 다섯의 자리 배치도 그가 정했답니다.","quote":"…또 부서뜨렸어? 비켜 봐. 네가 만지면 더 망가져.","records":[{"k":"본체","v":"무쇠 망치 한 자루와 녹슨 정 한 묶음. 도구를 오래 놓으면 몸이 무거워집니다."},{"k":"특기","v":"무엇이든 고치는 일. 요괴의 몸이 상해도 도구처럼 꿰매 붙입니다."},{"k":"좋아하는 것","v":"기름 먹인 헝겊 냄새, 불 끈 대장간, 말없이 옆에 있어 주는 사람"},{"k":"간병인 주의","v":"칭찬을 받으면 손이 굳습니다. 고맙다고 말하면 다음 날 창고 문이 저절로 고쳐져 있습니다."}],"tags":["무뚝뚝","손재주","잔소리","입주자 대표"],"motif":"hammer","sealKanji":"鉄","image":"","imgX":50,"imgY":15,"imgZoom":100},{"id":"hazuki","name":"하즈키","nameJp":"葉月","species":"코다마","role":"이끼 정원 관리 · 고목의 아이","age":"추정 300년 · 외형 17세","height":"168cm","gender":"남성 (외형은 소년)","oneLiner":"다섯 중에 제일 상냥하고, 제일 먼저 사라질 아이","lore":"산과 나무의 혼을 맡은 작은 신, 코다마. 옛이야기에서는 나무가 베이면 그 안의 코다마도 함께 사라진다고 전해져요. 하즈키의 나무는 신사를 넓히는 공사에 베였고, 마지막 그루터기에 깃든 채로 오래도록 떠돌았답니다. 이 료칸의 이끼 정원에 그 그루터기가 옮겨 심긴 날, 아이는 처음으로 자기 이름을 얻었어요. 이름이 생기면 존재가 생긴다는 것을, 이 집에서는 아이가 먼저 알고 있었죠.","desc":"말수가 적고, 대신 화분을 안고 하루 종일 햇볕을 따라 움직여요. 몸이 옅어지는 걸 감추려고 늘 긴 소매를 입습니다. 잊히는 속도가 다섯 중 가장 빨라서, 간병인이 하루에 두 번은 이름을 불러 줘야 하죠. 본인은 그 사실을 알고도 아무에게도 말하지 않은답니다.","quote":"…아, 응. 나 여기 있어. 안 잊었지?","records":[{"k":"본체","v":"이끼 정원 한쪽의 그루터기. 본체의 이끼가 마르면 몸도 함께 마릅니다."},{"k":"특기","v":"식물 살리기. 시든 분재도 하루면 잎을 폅니다."},{"k":"좋아하는 것","v":"오후 두 시의 햇볕, 새로 돋은 싹, 이름을 두 번 불러 주는 목소리"},{"k":"간병인 주의","v":"웃으면서 대답하지 않으면 이미 흐려진 것입니다. 소매를 잡고 이름을 세 번 불러 주세요."}],"tags":["말수 적음","선량","느긋","가장 위태로움"],"motif":"sprout","sealKanji":"木","image":"","imgX":50,"imgY":15,"imgZoom":100},{"id":"kasumi","name":"카스미","nameJp":"霞","species":"조로구모","role":"별채 다실 주인 · 거미 요괴","age":"추정 480년 · 외형 20대 후반","height":"187cm (여자 모습 172cm)","gender":"남성 (변신 시 여성)","oneLiner":"웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기","lore":"기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.","desc":"본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.","quote":"거기 서 있어요. 그 얼굴, 한 번 더 보여 주세요.","records":[{"k":"본체","v":"별채 다실의 거미줄. 줄이 끊기면 본모습을 오래 유지하지 못합니다."},{"k":"특기","v":"변모, 사람 홀리기, 그리고 생각보다 정말 잘하는 차 우리기"},{"k":"좋아하는 것","v":"겨울 등불, 새로 온 사람의 당황한 얼굴, 자기 이야기를 끝까지 듣는 사람"},{"k":"간병인 주의","v":"차에 손을 대기 전에 목소리를 확인하세요. 목소리가 바뀌어 있으면 이미 걸린 겁니다."}],"tags":["능글","장난","변모","위험"],"motif":"spider","sealKanji":"蜘","image":"","imgX":50,"imgY":15,"imgZoom":100},{"id":"murakumo","name":"무라쿠모","nameJp":"叢雲","species":"오로치","role":"전설의 대요괴 · 쇠약한 몸","age":"추정 1,200년 이상 · 외형 30대 초반","height":"198cm (본모습은 산을 덮습니다)","gender":"남성","oneLiner":"천 년을 군림했으나 지금은 자기 이름조차 자주 잊는 뱀","lore":"여덟 머리와 여덟 꼬리를 가진 뱀, 오로치. 산을 삼키고 제물을 요구하던 그 이름은 이제 신화책 한 줄로만 남아 있죠. 사람들이 더는 그를 두려워하지 않게 되자 머리는 하나둘 사라지고, 지금은 인간의 모습 하나만 남았습니다. 그런데 잊힌 건 머리뿐만이 아니에요. 요즘 그는 자기 이름조차 자주 잊고, 왜 이 집에 있는지도 가끔 묻습니다. 그래도 이름을 또박또박 불러 주면, 아직 그 소리를 좋아한답니다.","desc":"산을 통째로 삼키던 힘이 이제 없다는 사실이 제일 견디기 어려운 모양이에요. 오만하고 사납고, 가끔 자기가 왜 여기 있는지 잊고 결계 밖으로 나가려 합니다. 그때마다 간병인이 앞을 막아서야 하죠. 문을 잠그는 것보다 이름을 부르는 쪽이 효과가 좋은 이유는, 그가 자기 이름을 아직 좋아하기 때문입니다.","quote":"내가 언제… 네놈 집에 들어왔지.","records":[{"k":"본체","v":"남은 머리 하나와 꼬리 하나. 나머지 일곱은 이미 잊혔습니다."},{"k":"특기","v":"위압, 결계를 밀어내는 힘(지금은 문고리를 부수는 정도)"},{"k":"좋아하는 것","v":"예전 이야기, 폭우, 자기 이름을 정확히 발음해 주는 사람"},{"k":"간병인 주의","v":"문을 열려고 하면 말리지 말고 이름부터 부르세요. 그는 명령보다 이름을 견딥니다."}],"tags":["오만","사나움","폭력적","망각"],"motif":"serpent","sealKanji":"蛇","image":"","imgX":50,"imgY":15,"imgZoom":100},{"id":"nemu","name":"네무","nameJp":"眠","species":"바쿠","role":"야간 순찰 대상 · 꿈 도둑","age":"추정 700년 · 외형 20대 초반","height":"181cm","gender":"남성","oneLiner":"늘 졸리고, 늘 남의 꿈을 훔치러 다니는 몽롱한 요괴","lore":"꿈을 먹는 짐승, 바쿠. 잠든 사람의 곁에서 악몽을 물어 가 주는 요괴로, 옛 그림에는 조용히 앉아 있는 모습으로 그려져요. 그런데 어느 밤부터 사람들의 꿈이 얕아졌습니다. 꿈을 꾸지 않는 사람이 늘어난 탓이었죠. 배고픈 채로 떠돌던 아이는 온천 김 냄새를 따라 이 문을 열었고, 그날부터 야간 순찰의 표적이 되었다고 해요. 억울하다고 말하면서도, 자다 깨우면 화는 안 낸답니다.","desc":"\"네무네무…\" 하고 하품부터 하는 요괴예요. 밤마다 몰래 다른 요괴들의 방을 돌며 꿈을 훔쳐 먹으려 하죠. 인간의 꿈은 괜찮지만 요괴의 꿈은 회복의 근거라서, 야간 당직 때 제일 자주 마주치는 게 이 아이입니다. 잡히면 도망가지 않고 그 자리에서 다시 잠들어요.","quote":"네무… 네 꿈은 괜찮아. 그러니까 조금만, 옆에서 자도 돼?","records":[{"k":"본체","v":"꿈의 잔해. 사흘을 굶으면 몸이 반쯤 잠에 잠깁니다."},{"k":"특기","v":"잠들게 하기, 남의 꿈 냄새 맡기, 어디서든 3초 만에 자기"},{"k":"좋아하는 것","v":"따뜻한 이불, 사람의 얕은 꿈, 등 두드려 주는 손"},{"k":"간병인 주의","v":"자다 깨워도 화내지 않습니다. 대신 눈을 감은 채 손을 잡아 오니, 잡히기 전에 다른 손을 내미세요."}],"tags":["졸림","몽롱","교활","야간"],"motif":"dream","sealKanji":"夢","image":"","imgX":50,"imgY":15,"imgZoom":100}],"day":[{"time":"05:30","jp":"卯の刻","title":"아침 점호","desc":"대청마루에 다섯 이름을 불러요. 대답이 늦는 자리부터 오늘의 순서가 정해집니다."},{"time":"07:30","jp":"朝餉","title":"아침상과 약","desc":"간테츠는 죽을, 카스미는 차를 맡습니다. 하즈키의 그릇에는 조금 더 담아 두죠."},{"time":"11:00","jp":"巡検","title":"순찰과 수리","desc":"부서진 곳을 살피고, 결계의 안개가 얇아진 곳은 없는지 확인해요."},{"time":"15:00","jp":"薬湯","title":"약초 온천 준비","desc":"탕의 온도와 약초를 새로 넣습니다. 쇠약한 이는 오래 담그지 못하게 지켜야 하죠."},{"time":"19:00","jp":"晩茶","title":"저녁 차","desc":"다섯이 한자리에 모이는 유일한 시간이에요. 싸움이 나면 대개 여기서 시작됩니다."},{"time":"22:00","jp":"夜直","title":"야간 당직","desc":"등불을 낮추고 복도를 돌아요. 외출 시도와 꿈 섭식을 막는 것이 당직의 전부입니다."}],"caregiver":{"jp":"新入介護","title":"당신의 첫 출근","body":"당신은 오늘 처음 안개를 지나 이 문을 열었어요. 누가 어떤 요괴인지, 무엇을 조심해야 하는지 하나도 모르죠. 괜찮습니다. 여기 있는 다섯은 당신이 모르는 걸 이미 알고 있고, 당신이 실수하기를 조용히 기다리고 있답니다.","duties":[{"label":"점호","text":"하루 한 번, 다섯 이름을 부릅니다. 이 일만은 누구도 대신할 수 없어요."},{"label":"수발","text":"식사, 목욕, 약, 산책. 사소한 일이 곧 존재의 증명이 되죠."},{"label":"단속","text":"외출과 꿈 섭식. 싸움은 중재가 아니라 분리로 끝내면 됩니다."}],"note":"이 료칸의 이용료는 매일 한 번, 이름을 불러 주는 거예요."},"links":{"crackUrl":"","hubUrl":"../","soonMsg":"〈치토세안〉은 아직 준비 중입니다. 공개되면 이 버튼으로 바로 이어집니다.","hubLabel":"2JE 캐릭터 쇼케이스"},"bgm":{"title":"千歳庵 湯けむり","volume":0.4}}</script>
+<script>
+/* ───────────────────────── data & render ───────────────────────── */
+const REPO = "under004/2je";
+const BASE_PATH = "chitosean";
+const TOKEN_KEY = "2je_gh_token";
+
+let DATA = null;
+let ADMIN_CHAR = 0;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+function getPath(obj, path) {
+  return path.split(".").reduce((a, k) => (a == null ? a : a[k]), obj);
+}
+function setPath(obj, path, val) {
+  const ks = path.split(".");
+  let a = obj;
+  for (let i = 0; i < ks.length - 1; i++) {
+    const k = ks[i];
+    if (a[k] == null) a[k] = /^\d+$/.test(ks[i + 1]) ? [] : {};
+    a = a[k];
+  }
+  a[ks[ks.length - 1]] = val;
+}
+
+function toast(msg, ms = 2600) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), ms);
+}
+
+function readBootData() {
+  try {
+    const el = document.getElementById("bootData");
+    const raw = el ? el.textContent.trim() : "";
+    if (!raw || raw.indexOf("BOOT_DATA") >= 0) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+
+async function loadData() {
+  const boot = readBootData();
+  if (boot) { DATA = boot; render(); }   // 먼저 그려 두고, 아래에서 최신 data.json으로 덮어씁니다
+  try {
+    const res = await fetch("data.json?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+  } catch (e) {
+    if (DATA) return;                    // 내장 데이터로 이미 그렸으면 조용히 넘어갑니다
+    document.querySelector("main").insertAdjacentHTML("afterbegin",
+      '<div style="padding:80px 20px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--beni)">안내 데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요. (' + esc(e.message) + ')</div>');
+    return;
+  }
+  render();
+}
+
+/* ── 인장형 플레이스홀더 일러스트 ── */
+function motifArt(kind) {
+  const g = 'stroke="#4a3b2c" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"';
+  switch (kind) {
+    case "hammer":
+      return `<g ${g}><g transform="translate(150 116) rotate(-34)"><rect x="-3.6" y="-34" width="7.2" height="52" rx="2"/><path d="M-15 -40 h30 v14 h-30 z"/></g><path d="M116 96 l-9 -8"/><path d="M120 134 l-10 5"/><path d="M176 96 l9 -8"/></g>`;
+    case "sprout":
+      return `<g ${g}><path d="M150 154 v-32"/><path d="M150 136 c-16 -2 -23 -13 -21 -27 c14 0 23 12 21 27 z"/><path d="M150 124 c14 -2 21 -13 19 -26 c-14 0 -21 12 -19 26 z"/><path d="M150 154 c-7 5 -10 10 -10 17"/><path d="M150 154 c7 5 10 10 10 17"/></g>`;
+    case "spider":
+      return `<g ${g}><ellipse cx="150" cy="122" rx="8.5" ry="11.5"/><path d="M142 114 l-19 -13"/><path d="M142 122 h-21"/><path d="M142 130 l-19 13"/><path d="M158 114 l19 -13"/><path d="M158 122 h21"/><path d="M158 130 l19 13"/><path d="M150 111 v-9"/></g>`;
+    case "serpent":
+      return `<g ${g}><path d="M114 136 c12 0 13 -13 24 -13 c11 0 13 13 24 13 c9 0 11 -7 14 -9"/><circle cx="179" cy="124" r="2.6" fill="#4a3b2c"/><path d="M182 123 l10 -5"/><path d="M182 126 l10 4"/></g>`;
+    case "dream":
+      return `<g ${g}><path d="M160 104 a17 17 0 1 1 -19 -21 a13 13 0 0 0 19 21 z"/><path d="M172 118 h10 l-10 10 h10"/><path d="M176 98 h7 l-7 7 h7" opacity="0.6"/></g>`;
+    default:
+      return "";
+  }
+}
+
+function sealArt(c, idx) {
+  const washId = "wash" + idx;
+  return `<svg viewBox="0 0 300 380" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-label="${esc(c.name)} 인장 일러스트" role="img">
+    <defs>
+      <radialGradient id="${washId}" cx="50%" cy="40%" r="62%">
+        <stop offset="0%" stop-color="#f6ebd4"/>
+        <stop offset="58%" stop-color="#eddcbd"/>
+        <stop offset="100%" stop-color="#e2cda7"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="380" fill="url(#${washId})"/>
+    <circle cx="248" cy="52" r="1.6" fill="#8a6a4a" opacity="0.35"/>
+    <circle cx="58" cy="330" r="2" fill="#8a6a4a" opacity="0.28"/>
+    <circle cx="70" cy="70" r="1.2" fill="#8a6a4a" opacity="0.3"/>
+    <path d="M150 62 C 210 58 252 114 252 188 C 252 264 207 318 150 320 C 93 322 48 264 48 188 C 48 112 92 66 150 62 Z"
+      fill="none" stroke="#8a6a4a" stroke-opacity="0.34" stroke-width="1.2"/>
+    ${motifArt(c.motif)}
+    <text x="150" y="268" text-anchor="middle" font-family="Song Myung, serif" font-size="122"
+      fill="#3a2c20" opacity="0.9">${esc(c.sealKanji || "庵")}</text>
+    <rect x="232" y="300" width="38" height="38" rx="3" fill="#a33228" opacity="0.88"/>
+    <text x="251" y="327" text-anchor="middle" font-family="Song Myung, serif" font-size="20" fill="#fdf3e3">庵</text>
+  </svg>`;
+}
+
+const PLAQUE_INK = 'fill="none" stroke="#4a3b2c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".87"';
+
+function plaqueArt(id) {
+  switch (id) {
+    case "gantetsu": /* 츠쿠모가미 · 주전자에 깃든 혼불 */
+      return `<g ${PLAQUE_INK}>
+        <path d="M25 36c0-6.4 14-6.4 14 0"/>
+        <path d="M27 36.3c3.2-2 6.8-2 10 0"/>
+        <path d="M32 34.6v-1.5"/>
+        <path d="M21.8 37.4c-1.4 2-2.2 4.5-2.2 7.1 0 6 5.4 9.3 12.4 9.3s12.4-3.3 12.4-9.3c0-2.6-.8-5.1-2.2-7.1"/>
+        <path d="M22 40.5 15.6 38"/>
+        <path d="M15.6 38 13.4 35.2"/>
+        <path d="M10.6 34.4c-2.4-.4-3.6-2.4-2.8-4.4.7-1.7 2.1-2 2.3-4.2 1.1 1.2 1.2 2.3 1.2 3.4.7-.4 1.1-1.3 1.2-2.3 1 1.4 1.5 2.7 1.5 4.1 0 2-1.5 3.4-3.4 3.4z" fill="rgba(204,132,68,.20)"/>
+        <path d="M26 44.4c1.4 1.5 3.2 1.5 4.6 0"/>
+        <path d="M33.4 44.4c1.4 1.5 3.2 1.5 4.6 0"/>
+        <circle cx="25.2" cy="48.4" r="1.3" fill="rgba(176,73,47,.26)" stroke="none"/>
+        <circle cx="38.8" cy="48.4" r="1.3" fill="rgba(176,73,47,.26)" stroke="none"/>
+      </g>`;
+    case "hazuki": /* 코다마 · 숲의 아이 */
+      return `<g ${PLAQUE_INK}>
+        <path d="M32 23.4v-4.4"/>
+        <path d="M32 21.4c-4.2-.6-6.6-3.4-6.4-7.4 3.8.4 6.4 3.4 6.4 7.4z"/>
+        <path d="M32 18.8c4-.6 6.2-3.4 5.8-7.2-3.6.4-6 3.4-5.8 7.2z"/>
+        <circle cx="32" cy="35.6" r="11.6"/>
+        <ellipse cx="27.6" cy="34.6" rx="1.7" ry="2.1" fill="#4a3b2c" stroke="none" opacity=".82"/>
+        <ellipse cx="36.4" cy="34.6" rx="1.7" ry="2.1" fill="#4a3b2c" stroke="none" opacity=".82"/>
+        <ellipse cx="32" cy="40.4" rx="1.5" ry="1.8" fill="#4a3b2c" stroke="none" opacity=".5"/>
+        <path d="M23.4 48.4c2.6-2 5.6-3 8.6-3s6 1 8.6 3" opacity=".45"/>
+        <circle cx="24.4" cy="51.4" r=".9" fill="rgba(95,107,75,.55)" stroke="none"/>
+        <circle cx="39.2" cy="51.8" r=".8" fill="rgba(95,107,75,.45)" stroke="none"/>
+      </g>`;
+    case "kasumi": /* 조로구모 · 거미줄과 동백 */
+      return `<g ${PLAQUE_INK}>
+        <path d="M53 9 41 15.6"/>
+        <path d="M53 9 45.4 22.4"/>
+        <path d="M53 9 51.2 25"/>
+        <path d="M43.4 13.2c3.1 1.5 5.2 3.9 6.2 6.9"/>
+        <path d="M47.6 11.4c1.6 1 2.7 2.3 3.3 3.9"/>
+        <path d="M44.8 22.8c-1.1 1.9-2.6 3.2-4.6 4" opacity=".6"/>
+        <ellipse cx="37.6" cy="29.6" rx="3.2" ry="4"/>
+        <path d="M34.6 27 30.8 24.8"/><path d="M34.2 29.6h-4.2"/><path d="M34.6 32.2 30.8 34.4"/>
+        <path d="M40.6 27 44.4 24.8"/><path d="M41 29.6h4.2"/><path d="M40.6 32.2 44.4 34.4"/>
+        <circle cx="21.6" cy="42.4" r="2.8"/>
+        <circle cx="16.6" cy="46" r="2.8"/>
+        <circle cx="18.5" cy="51.5" r="2.8"/>
+        <circle cx="24.7" cy="51.5" r="2.8"/>
+        <circle cx="26.6" cy="46" r="2.8"/>
+        <circle cx="21.6" cy="47.2" r="2" fill="rgba(168,49,42,.55)" stroke="none"/>
+      </g>`;
+    case "murakumo": /* 오로치 · 똬리와 먹구름 */
+      return `<g ${PLAQUE_INK}>
+        <path d="M17.4 19.6c-1.7 0-3-1.3-3-3 0-1.5 1.1-2.8 2.6-3 .6-1.9 2.8-3 4.7-2.3 1.1-1.7 3.4-1.9 4.7-.5 1.9-.4 3.6.9 3.8 2.8.2 1.7-.9 3.2-2.6 3.5"/>
+        <ellipse cx="32" cy="49" rx="13.2" ry="5.8"/>
+        <path d="M18.8 46.4c0-6.1 5.9-9.6 13.2-9.6s13.2 3.5 13.2 9.6"/>
+        <path d="M32 37v-5.8"/>
+        <path d="M27.7 30.1c0-4.2 1.9-6.6 4.3-6.6s4.3 2.4 4.3 6.6c0 3.2-1.9 5.4-4.3 5.4s-4.3-2.2-4.3-5.4z"/>
+        <circle cx="30.5" cy="28.8" r=".9" fill="#4a3b2c" stroke="none"/>
+        <path d="M36 30.4l2.6.6"/>
+        <path d="M38.6 31v-1.6"/>
+        <path d="M38.6 31v1.6"/>
+      </g>`;
+    case "nemu": /* 바쿠 · 초승달과 꿈 */
+      return `<g ${PLAQUE_INK}>
+        <path d="M45.6 11.6a7.6 7.6 0 1 0 6.6 9.8 6.2 6.2 0 0 1-6.6-9.8z"/>
+        <path d="M15.6 50.6c-.9-7.2 4.6-13.2 11.8-13.2 6.5 0 10.8 3.9 10.8 8.9 0 3.4-2.4 5.4-6 5.4H19.2c-2 0-3.4-.4-3.6-1.1z"/>
+        <path d="M21.6 37.8 19 33.6"/>
+        <path d="M27.2 43.6c1.2 1 2.6 1 3.8 0"/>
+        <path d="M20.8 47.4c1.2 1.2 2.8 1.2 4 0"/>
+        <path d="M21.6 53.6v2.2"/>
+        <path d="M33.4 53.6v2.2"/>
+        <circle cx="44.6" cy="30.6" r="3"/>
+        <circle cx="50.2" cy="24.4" r="1.7"/>
+      </g>`;
+    default:
+      return "";
+  }
+}
+
+function plaque(c) {
+  return `<figure class="cc-plaque" aria-hidden="true">
+    <span class="plq-cord"></span>
+    <span class="plq-hole"></span>
+    <span class="plq-nail l"></span>
+    <span class="plq-nail r"></span>
+    <svg viewBox="0 0 64 64" class="plq-mark" role="presentation">${plaqueArt(c.id)}</svg>
+    <span class="plq-hanko">${esc(c.sealKanji || "庵")}</span>
+  </figure>`;
+}
+
+function portrait(c, idx, inAdmin) {
+  if (c.image) {
+    const pos = `${c.imgX == null ? 50 : c.imgX}% ${c.imgY == null ? 15 : c.imgY}%`;
+    const zoom = (c.imgZoom == null ? 100 : c.imgZoom) / 100;
+    const style = `object-position:${pos};transform:scale(${zoom});transform-origin:${pos};`;
+    return `<img src="${esc(c.image)}" alt="${esc(c.name)} 얼굴" loading="lazy" style="${style}" />`;
+  }
+  return sealArt(c, idx);
+}
+
+function render() {
+  if (!DATA) return;
+  const d = DATA;
+
+  /* hero */
+  $("heroEyebrow").textContent = d.site.eyebrow || "";
+  $("heroNameKo").textContent = d.site.name || "";
+  $("heroLead").textContent = d.hero.lead || "";
+  $("heroSub").textContent = d.hero.sub || "";
+  $("heroNote").textContent = d.hero.note || "";
+  $("sideLeft").textContent = d.site.sideLeft || "";
+  $("sideRight").textContent = d.site.sideRight || "";
+  const hbg = $("heroBg");
+  if (d.hero.image) {
+    hbg.classList.add("has-img");
+    hbg.style.setProperty("--hero-img", `url("${d.hero.image}")`);
+  } else {
+    hbg.classList.remove("has-img");
+    hbg.style.removeProperty("--hero-img");
+  }
+
+  /* links */
+  const hub = d.links.hubUrl || "../";
+  ["hubTop", "ctaHub", "footHub"].forEach(id => { const el = $(id); if (el) el.href = hub; });
+  const cta = (d.hero.ctaMain || "작품 하러 가기");
+  document.querySelectorAll(".bar-cta").forEach(b => b.textContent = cta);
+  const hc = $("heroCta"); if (hc) hc.textContent = cta;
+
+  /* law */
+  $("lawTitle").textContent = d.law.title || "";
+  $("lawBody").innerHTML = String(d.law.body || "").split("\n").filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+  $("lawNote").textContent = d.law.note || "";
+  $("lawStages").innerHTML = (d.law.stages || []).map((s, i) => `
+    <div class="stage"><div class="dot">${i + 1}</div><div><b>${esc(s.label)}</b><span>${esc(s.text)}</span></div></div>`).join("");
+
+  /* rules */
+  $("rulesBox").innerHTML = (d.rules || []).map(r => `
+    <article class="rule">
+      <div class="rule-no">${esc(r.no)}</div>
+      <h3>${esc(r.title)}</h3>
+      <p>${esc(r.desc)}</p>
+      ${r.tag ? `<span class="tag">${esc(r.tag)}</span>` : ""}
+    </article>`).join("");
+
+  /* areas */
+  $("areasBox").innerHTML = (d.areas || []).map(a => `
+    <article class="area${a.image ? " has-img" : ""}">
+      ${a.image ? `<span class="area-ph" style="background-image:url('${esc(a.image)}')" aria-hidden="true"></span><span class="area-veil" aria-hidden="true"></span>` : ""}
+      <div class="area-ico">${esc(a.icon || "庵")}</div>
+      <div class="area-txt">
+        <h3>${esc(a.name)}<span class="jp">${esc(a.jp || "")}</span></h3>
+        <p>${esc(a.desc)}</p>
+        ${a.who ? `<span class="who">${esc(a.who)}</span>` : ""}
+      </div>
+    </article>`).join("");
+
+  /* chars */
+  const charsDesc = $("charsDesc");
+  if (charsDesc) charsDesc.textContent = d.charsNote || "이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.";
+  $("charsBox").innerHTML = (d.chars || []).map((c, i) => `
+    <article class="char" data-idx="${i}">
+      <div class="cc-media" onclick="openLightbox(${i})">
+        ${portrait(c, i)}
+        <span class="cc-no">入住者 記録 No.${String(i + 1).padStart(2, "0")}</span>
+        <span class="cc-vname">${esc(c.nameJp || "")}</span>
+        <span class="cc-seal">${esc(c.sealKanji || "庵")}</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-top">
+          <h3 class="cc-name">${esc(c.name)}</h3>
+          <span class="cc-jp">${esc(c.nameJp || "")}</span>
+          <span class="cc-species">${esc(c.species || "")}</span>
+        </div>
+        <p class="cc-role">${esc(c.role || "")}</p>
+        <p class="cc-oneline">${esc(c.oneLiner || "")}</p>
+        <dl class="cc-spec">
+          <div><dt>나이</dt><dd>${esc(c.age || "—")}</dd></div>
+          <div><dt>키</dt><dd>${esc(c.height || "—")}</dd></div>
+          <div><dt>성별</dt><dd>${esc(c.gender || "—")}</dd></div>
+        </dl>
+        ${c.lore ? `<div class="cc-lore-wrap">
+          ${plaque(c)}
+          <div class="cc-lore-head">
+            <span class="cc-lore-label">어떤 요괴인가 · 伝承</span>
+          </div>
+          <p class="cc-lore">${esc(c.lore)}</p>
+        </div>` : ""}
+        ${c.desc ? `<p class="cc-desc">${esc(c.desc)}</p>` : ""}
+        ${c.quote ? `<blockquote class="cc-quote">${esc(c.quote)}</blockquote>` : ""}
+        ${(c.records && c.records.length) ? `<dl class="cc-records">${c.records.map(r => `
+          <div class="rec"><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl>` : ""}
+        <div class="cc-tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      </div>
+    </article>`).join("");
+
+  /* caregiver */
+  $("careTitle").textContent = d.caregiver.title || "";
+  $("careBody").textContent = d.caregiver.body || "";
+  $("careNote").textContent = d.caregiver.note || "";
+  $("careDuties").innerHTML = (d.caregiver.duties || []).map((x, i) => `
+    <div class="duty"><div class="num">${i + 1}</div><div><b>${esc(x.label)}</b><span>${esc(x.text)}</span></div></div>`).join("");
+
+  /* day */
+  $("dayBox").innerHTML = (d.day || []).map(x => `
+    <div class="day-item">
+      <div><span class="time">${esc(x.time)}</span><span class="jp">${esc(x.jp || "")}</span></div>
+      <h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p>
+    </div>`).join("");
+
+  observeReveal();
+  if ($("adminEditView").style.display !== "none") renderAdmin();
+}
+
+/* reveal */
+let io = null;
+function observeReveal() {
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+    return;
+  }
+  if (!io) io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+}
+
+/* lightbox */
+function openLightbox(i) {
+  const c = DATA.chars[i];
+  if (!c || !c.image) { toast("얼굴 일러스트는 아직 준비 중입니다."); return; }
+  $("lbImg").src = c.image;
+  $("lbImg").alt = c.name || "";
+  $("lightbox").classList.add("open");
+}
+$("lightbox").addEventListener("click", () => $("lightbox").classList.remove("open"));
+
+/* crack links */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-crack]");
+  if (!t) return;
+  e.preventDefault();
+  const url = DATA && DATA.links && (DATA.links.crackUrl || DATA.links.crackSafetyUrl);
+  if (url) window.open(url, "_blank", "noopener");
+  else toast((DATA && DATA.links && DATA.links.soonMsg) || "아직 준비 중입니다.");
+});
+
+/* ───────────────────────── BGM ───────────────────────── */
+const audio = $("bgm");
+const BGM_KEY = "chitosean_bgm";
+let bgmOn = localStorage.getItem(BGM_KEY) !== "off";
+
+function bgmVolume() {
+  const v = Number(DATA && DATA.bgm && DATA.bgm.volume);
+  return Number.isFinite(v) && v > 0 && v <= 1 ? v : 0.4;
+}
+function paintBgmBtn() {
+  const b = $("bgmBtn");
+  b.dataset.on = bgmOn ? "true" : "false";
+  b.setAttribute("aria-pressed", bgmOn ? "true" : "false");
+  b.setAttribute("aria-label", bgmOn ? "배경음악 끄기" : "배경음악 켜기");
+  b.querySelector(".lbl").textContent = bgmOn ? "BGM ON" : "BGM OFF";
+}
+function startBgm() {
+  if (!bgmOn) return;
+  audio.volume = bgmVolume();
+  const p = audio.play();
+  if (p && p.catch) p.catch(() => { paintBgmBtn(); });
+}
+["pointerdown", "touchstart", "keydown", "click"].forEach(ev => {
+  document.addEventListener(ev, () => { if (bgmOn && audio.paused) startBgm(); }, { passive: true });
+});
+audio.addEventListener("play", paintBgmBtn);
+audio.addEventListener("pause", paintBgmBtn);
+$("bgmBtn").addEventListener("click", () => {
+  bgmOn = !bgmOn;
+  localStorage.setItem(BGM_KEY, bgmOn ? "on" : "off");
+  if (bgmOn) startBgm(); else { audio.pause(); }
+  paintBgmBtn();
+});
+function initBgm() {
+  audio.volume = bgmVolume();
+  paintBgmBtn();
+  startBgm(); // 브라우저가 허용하면 바로, 아니면 첫 터치에서
+}
+initBgm();
+window.addEventListener("load", initBgm);
+
+/* ───────────────────────── admin: GitHub ───────────────────────── */
+function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
+
+async function ghVerify(token) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) return false;
+  const info = await res.json();
+  return Boolean(info.permissions && info.permissions.push);
+}
+function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+async function ghPut(repoPath, base64, message) {
+  const token = getToken();
+  if (!token) throw new Error("관리자 코드가 없습니다.");
+  const url = `https://api.github.com/repos/${REPO}/contents/${repoPath}`;
+  const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+  let sha;
+  const cur = await fetch(url, { headers, cache: "no-store" });
+  if (cur.ok) { const meta = await cur.json(); sha = meta.sha; }
+  const body = { message, content: base64 };
+  if (sha) body.sha = sha;
+  const res = await fetch(url, { method: "PUT", headers, body: JSON.stringify(body) });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || `저장 실패 (${res.status})`);
+  }
+  return res.json();
+}
+
+function openAdmin() {
+  $("adminModal").classList.add("open");
+  const token = getToken();
+  if (token) {
+    ghVerify(token).then(ok => {
+      if (ok) showAdminEditor();
+      else { $("adminLockView").style.display = "block"; $("adminEditView").style.display = "none"; }
+    });
+  }
+}
+$("adminOpenBtn").addEventListener("click", openAdmin);
+
+$("unlockAdminBtn").addEventListener("click", async () => {
+  const t = $("adminToken").value.trim();
+  const msg = $("adminAuthMsg");
+  msg.textContent = "";
+  if (!t) { msg.textContent = "코드를 입력해 주세요."; return; }
+  msg.style.color = "var(--muted)";
+  msg.textContent = "확인 중…";
+  const ok = await ghVerify(t);
+  if (!ok) {
+    msg.style.color = "var(--beni)";
+    msg.textContent = "인증에 실패했습니다. repo 권한이 있는 코드인지 확인해 주세요.";
+    return;
+  }
+  setToken(t);
+  msg.textContent = "";
+  showAdminEditor();
+});
+
+function showAdminEditor() {
+  $("adminLockView").style.display = "none";
+  $("adminEditView").style.display = "block";
+  document.querySelector(".adm-foot").style.display = "flex";
+  renderAdmin();
+}
+
+function disconnectAdmin() {
+  localStorage.removeItem(TOKEN_KEY);
+  $("adminEditView").style.display = "none";
+  $("adminLockView").style.display = "block";
+  document.querySelector(".adm-foot").style.display = "none";
+  $("adminToken").value = "";
+  toast("관리자 연결을 해제했습니다.");
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll(".adm-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const map = { chars: "admSecChars", texts: "admSecTexts", links: "admSecLinks", json: "admSecJson" };
+  Object.keys(map).forEach(k => { $(map[k]).style.display = k === tab ? "block" : "none"; });
+  if (tab === "json") loadJsonToEditor();
+}
+
+function renderAdmin() {
+  if (!DATA) return;
+  /* chars */
+  $("admCharChips").innerHTML = (DATA.chars || []).map((c, i) =>
+    `<button class="chip ${i === ADMIN_CHAR ? "active" : ""}" type="button" onclick="selectAdminChar(${i})">${esc(c.name)}</button>`).join("");
+  const c = DATA.chars[ADMIN_CHAR];
+  if (c) {
+    $("admCharName").textContent = `${c.name} (${c.nameJp || ""}) · ${c.species || ""}`;
+    $("admCharImgPath").textContent = c.image ? c.image.replace(/\?.*$/, "") : "이미지 없음 (인장 플레이스홀더)";
+    $("admX").value = c.imgX == null ? 50 : c.imgX;
+    $("admY").value = c.imgY == null ? 15 : c.imgY;
+    $("admZ").value = c.imgZoom == null ? 100 : c.imgZoom;
+    $("admXv").textContent = $("admX").value;
+    $("admYv").textContent = $("admY").value;
+    $("admZv").textContent = $("admZ").value;
+    $("admCharThumb").innerHTML = portrait(cRef(), ADMIN_CHAR, true);
+    $("admCharFields").innerHTML = [
+      field("chars." + ADMIN_CHAR + ".name", "이름 (한국어)"),
+      field("chars." + ADMIN_CHAR + ".nameJp", "이름 (한자)"),
+      field("chars." + ADMIN_CHAR + ".species", "종족 (요괴 이름)"),
+      field("chars." + ADMIN_CHAR + ".role", "역할 한 줄"),
+      `<div class="adm-row3">
+         ${field("chars." + ADMIN_CHAR + ".age", "나이")}
+         ${field("chars." + ADMIN_CHAR + ".height", "키")}
+         ${field("chars." + ADMIN_CHAR + ".gender", "성별")}
+       </div>`,
+      field("chars." + ADMIN_CHAR + ".oneLiner", "한 줄 소개"),
+      field("chars." + ADMIN_CHAR + ".lore", "요괴 설명 · 오게 된 사연", "textarea"),
+      field("chars." + ADMIN_CHAR + ".desc", "성격·관계 설명", "textarea"),
+      field("chars." + ADMIN_CHAR + ".quote", "한마디 (대사)"),
+      field("chars." + ADMIN_CHAR + ".tags", "태그 (쉼표로 구분)"),
+      `<div class="adm-note" style="margin:12px 0 6px">간병인 메모 (기록카드)</div>`,
+      ...(c.records || []).map((r, ri) => `<div class="adm-row">${field(`chars.${ADMIN_CHAR}.records.${ri}.k`, "항목")}${field(`chars.${ADMIN_CHAR}.records.${ri}.v`, "내용")}</div>`)
+    ].join("");
+  }
+  /* texts */
+  const groups = [
+    { t: "히어로", keys: [["hero.lead", "한 줄 캐치 (히어로)"], ["hero.sub", "소개 문단", "textarea"], ["hero.eyebrow", "상단 작은 문구"], ["hero.note", "좌하단 각인"], ["site.sideLeft", "왼쪽 세로 문구"], ["site.sideRight", "오른쪽 세로 문구"]] },
+    { t: "법칙", keys: [["law.title", "제목"], ["law.body", "본문", "textarea"], ["law.note", "강조 한 줄"]] },
+    { t: "입주 요괴", keys: [["charsNote", "명부 소개 문구", "textarea"]] },
+    { t: "세 가지 약속", keys: [["rules.0.title", "약속 1 제목"], ["rules.0.desc", "약속 1 설명", "textarea"], ["rules.1.title", "약속 2 제목"], ["rules.1.desc", "약속 2 설명", "textarea"], ["rules.2.title", "약속 3 제목"], ["rules.2.desc", "약속 3 설명", "textarea"]] },
+    { t: "구역 6곳", keys: (DATA.areas || []).flatMap((a, i) => [
+        [`areas.${i}.name`, `구역 ${i + 1} 이름`],
+        [`areas.${i}.desc`, `구역 ${i + 1} 설명`, "textarea"],
+        [`areas.${i}.image`, `구역 ${i + 1} 배경 이미지 경로`],
+        [areaImgRow(i), "", "raw"]
+      ]) },
+    { t: "간병인", keys: [["caregiver.title", "제목"], ["caregiver.body", "본문", "textarea"], ["caregiver.note", "강조 한 줄"]] },
+    { t: "하루 시간표", keys: (DATA.day || []).flatMap((d2, i) => [[`day.${i}.time`, `시간 ${i + 1}`], [`day.${i}.title`, `일정 ${i + 1}`], [`day.${i}.desc`, `설명 ${i + 1}`, "textarea"]]) }
+  ];
+  $("admSecTexts").innerHTML = groups.map((g, gi) => `
+    <details class="adm-group" ${gi === 0 ? "open" : ""}>
+      <summary>${esc(g.t)}</summary>
+      <div class="grp-body">${g.keys.map(k => k[2] === "raw" ? k[0] : field(k[0], k[1], k[2])).join("")}</div>
+    </details>`).join("");
+
+  /* links */
+  $("admSecLinks").querySelectorAll("[data-path]").forEach(inp => {
+    const v = getPath(DATA, inp.dataset.path);
+    inp.value = v == null ? "" : v;
+  });
+  $("admHeroPath").textContent = (DATA.hero && DATA.hero.image) ? DATA.hero.image.replace(/\?.*$/, "") : "배경 이미지 없음";
+}
+
+function cRef() {
+  const c = DATA.chars[ADMIN_CHAR];
+  return { imgX: Number($("admX").value), imgY: Number($("admY").value), imgZoom: Number($("admZ").value), motif: c.motif, sealKanji: c.sealKanji, name: c.name, image: c.image };
+}
+
+function field(path, label, kind) {
+  const v = getPath(DATA, path);
+  const val = v == null ? "" : Array.isArray(v) ? v.join(", ") : v;
+  if (kind === "textarea") {
+    return `<div class="adm-field"><label>${esc(label)}</label><textarea data-path="${path}">${esc(val)}</textarea></div>`;
+  }
+  return `<div class="adm-field"><label>${esc(label)}</label><input type="text" data-path="${path}" value="${esc(val)}" /></div>`;
+}
+
+function selectAdminChar(i) { ADMIN_CHAR = i; renderAdmin(); }
+
+function previewPos(prop, val) {
+  const c = DATA.chars[ADMIN_CHAR];
+  c[prop] = Number(val);
+  $(prop === "imgX" ? "admXv" : prop === "imgY" ? "admYv" : "admZv").textContent = val;
+  $("admCharThumb").innerHTML = portrait(c, ADMIN_CHAR, true);
+}
+
+function fileToResized(file, maxDim) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("파일을 읽지 못했습니다."));
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("이미지 형식을 확인해 주세요."));
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        const dataUrl = cv.toDataURL("image/jpeg", 0.9);
+        resolve({ base64: dataUrl.split(",")[1] });
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadCharImage(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const st = $("admFootStatus");
+  try {
+    st.textContent = "이미지 올리는 중…";
+    const { base64 } = await fileToResized(file, 1200);
+    const c = DATA.chars[ADMIN_CHAR];
+    const name = `char-${c.id || "c" + ADMIN_CHAR}.jpg`;
+    await ghPut(`${BASE_PATH}/images/${name}`, base64, `Update ${name} via chitosean admin`);
+    c.image = `images/${name}?v=${Date.now()}`;
+    await saveAll(true);
+    st.textContent = "이미지 저장 완료";
+  } catch (e) {
+    st.textContent = "";
+    toast("이미지 저장 실패: " + e.message, 4200);
+  } finally {
+    input.value = "";
+  }
+}
+
+function clearCharImage() {
+  DATA.chars[ADMIN_CHAR].image = "";
+  renderAdmin();
+  toast("이미지를 비웠습니다. 저장을 눌러 반영하세요.");
+}
+
+async function uploadHeroImage(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    $("admFootStatus").textContent = "배경 올리는 중…";
+    const { base64 } = await fileToResized(file, 1800);
+    await ghPut(`${BASE_PATH}/images/hero.jpg`, base64, "Update hero image via chitosean admin");
+    DATA.hero.image = `images/hero.jpg?v=${Date.now()}`;
+    await saveAll(true);
+    $("admFootStatus").textContent = "배경 저장 완료";
+    renderAdmin();
+  } catch (e) {
+    toast("배경 저장 실패: " + e.message, 4200);
+  } finally {
+    input.value = "";
+  }
+}
+function clearHeroImage() {
+  DATA.hero.image = "";
+  renderAdmin();
+  toast("배경 이미지를 비웠습니다. 저장을 눌러 반영하세요.");
+}
+
+function areaImgRow(i) {
+  return `<div class="adm-field" style="margin-top:-8px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button class="btn-s" type="button" onclick="document.getElementById('admAreaFile${i}').click()">구역 ${i + 1} 배경 올리기</button>
+      <button class="btn-s" type="button" onclick="clearAreaImage(${i})">비우기</button>
+      <span class="adm-status" style="margin:0" id="admAreaStatus${i}"></span>
+    </div>
+    <input type="file" id="admAreaFile${i}" accept="image/*" style="display:none" onchange="uploadAreaImage(${i}, this)" />
+  </div>`;
+}
+
+async function uploadAreaImage(idx, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const st = $("admAreaStatus" + idx);
+  try {
+    if (st) st.textContent = "올리는 중…";
+    const { base64 } = await fileToResized(file, 1600);
+    const name = `area-${idx + 1}.jpg`;
+    await ghPut(`${BASE_PATH}/images/${name}`, base64, `Update ${name} via chitosean admin`);
+    const p = `images/${name}?v=${Date.now()}`;
+    DATA.areas[idx].image = p;
+    const inp = document.querySelector(`[data-path="areas.${idx}.image"]`);
+    if (inp) inp.value = p;
+    await saveAll(true);
+    const st2 = $("admAreaStatus" + idx);
+    if (st2) st2.textContent = "저장 완료";
+  } catch (e) {
+    if (st) st.textContent = "";
+    toast("이미지 저장 실패: " + e.message, 4200);
+  } finally {
+    input.value = "";
+  }
+}
+
+function clearAreaImage(idx) {
+  DATA.areas[idx].image = "";
+  const inp = document.querySelector(`[data-path="areas.${idx}.image"]`);
+  if (inp) inp.value = "";
+  render();
+  toast("구역 배경을 비웠습니다. 저장을 눌러 반영하세요.");
+}
+
+function collectFields() {
+  document.querySelectorAll("#adminEditView [data-path]").forEach(inp => {
+    const path = inp.dataset.path;
+    let v = inp.value;
+    if (/\.tags$/.test(path)) v = v.split(",").map(s => s.trim()).filter(Boolean);
+    if (path === "bgm.volume") v = Number(v) || 0.4;
+    setPath(DATA, path, v);
+  });
+}
+
+let saving = false;
+async function saveAll(silent) {
+  if (!DATA || saving) return;
+  saving = true;
+  const st = $("admFootStatus");
+  try {
+    collectFields();
+    st.textContent = "저장 중…";
+    await ghPut(`${BASE_PATH}/data.json`, b64utf8(JSON.stringify(DATA, null, 2) + "\n"), "Update chitosean/data.json via admin");
+    st.textContent = "저장 완료 · " + new Date().toLocaleTimeString("ko-KR");
+    if (!silent) toast("저장했습니다. 1~2분 뒤 사이트에 반영됩니다.");
+    $("jsonEditor").value = JSON.stringify(DATA, null, 2);
+    render();
+    renderAdmin();
+  } catch (e) {
+    st.textContent = "";
+    toast("저장 실패: " + e.message, 5000);
+  } finally {
+    saving = false;
+  }
+}
+
+function loadJsonToEditor() {
+  $("jsonEditor").value = JSON.stringify(DATA, null, 2);
+}
+$("jsonEditor").addEventListener("change", () => {
+  try {
+    const parsed = JSON.parse($("jsonEditor").value);
+    DATA = parsed;
+    render();
+    toast("JSON을 반영했습니다. 저장을 눌러 확정하세요.");
+  } catch (e) {
+    toast("JSON 형식 오류: " + e.message, 5000);
+  }
+});
+
+  /* ── 도깨비불 ── */
+  function spawnFireflies(box, mobileN, deskN) {
+    if (!box) return;
+    const n = window.innerWidth < 640 ? mobileN : deskN;
+    let html = "";
+    for (let i = 0; i < n; i++) {
+      const blue = Math.random() < 0.42;
+      const size = (Math.random() * 3 + 2.2).toFixed(1);
+      const left = (Math.random() * 100).toFixed(2);
+      const top = (Math.random() * 80 + 8).toFixed(2);
+      const drift = (18 + Math.random() * 20).toFixed(1);
+      const glow = (4 + Math.random() * 4).toFixed(1);
+      const delay = (Math.random() * 24).toFixed(1);
+      html += `<i class="${blue ? "blue" : ""}" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;animation-duration:${drift}s,${glow}s;animation-delay:-${delay}s,-${delay}s"></i>`;
+    }
+    box.innerHTML = html;
+  }
+  spawnFireflies($("fireflies"), 13, 24);
+  spawnFireflies($("ctaFlies"), 8, 14);
+
+loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2제</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #0D0A18;
+      --panel: #171229;
+      --panel-2: #211A3B;
+      --inner: #0F0B1D;
+      --text: #F7F4FF;
+      --muted: #A59AC7;
+      --lav: #C4B5FD;
+      --mint: #5EEAD4;
+      --pink: #F9A8D4;
+      --border-dim: #453870;
+      --warn: #FBBF24;
+      --ok: #5EEAD4;
+      --danger: #FDA4AF;
+      --glow-lav: 0 0 18px rgba(196, 181, 253, 0.35);
+      --glow-mint: 0 0 16px rgba(94, 234, 212, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Galmuri11", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Y2K Pixel Grid + Subtle Scanlines + Twinkling Sparkles */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(196, 181, 253, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(94, 234, 212, 0.12), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(249, 168, 212, 0.06), transparent 60%),
+        linear-gradient(rgba(196, 181, 253, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196, 181, 253, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .bg-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.022) 0px,
+        rgba(255, 255, 255, 0.022) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-family: "Silkscreen", monospace;
+      font-size: 11px;
+      color: var(--mint);
+      opacity: 0;
+      animation: sparkleFloat 4.2s infinite ease-in-out;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { opacity: 0.12; transform: scale(0.85); }
+      50% { opacity: 0.85; transform: scale(1.25); text-shadow: var(--glow-mint); }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(196, 181, 253, 0.28), inset 0 0 12px rgba(196, 181, 253, 0.06); }
+      50% { box-shadow: 0 0 22px rgba(94, 234, 212, 0.35), inset 0 0 16px rgba(249, 168, 212, 0.08); }
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 12px calc(52px + env(safe-area-inset-bottom));
+    }
+
+    /* Y2K OS Top Window Bar */
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: linear-gradient(90deg, rgba(33, 26, 59, 0.94) 0%, rgba(23, 18, 41, 0.96) 100%);
+      border: 1.5px solid var(--lav);
+      box-shadow: 4px 4px 0 rgba(94, 234, 212, 0.25), var(--glow-lav);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+    }
+
+    .top-bar-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .top-bar-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-dim);
+      width: 100%;
+    }
+    .top-bar-links .rpg-btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes starGlow {
+      0%, 100% { opacity: 0.85; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--mint);
+      background: radial-gradient(circle at center, rgba(196, 181, 253, 0.2), rgba(23, 18, 41, 0.95));
+      box-shadow: var(--glow-mint);
+      flex-shrink: 0;
+    }
+    .brand-icon svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+    .brand-orbit {
+      transform-origin: 20px 20px;
+      animation: orbitSpin 10s linear infinite;
+    }
+    .brand-star {
+      transform-origin: 20px 20px;
+      animation: starGlow 2.4s ease-in-out infinite;
+    }
+    .brand-title {
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+    .brand-title span {
+      color: var(--pink);
+      text-shadow: 0 0 10px rgba(249, 168, 212, 0.6);
+    }
+    .brand-sub {
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--mint);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .rpg-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-dim);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .rpg-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .rpg-btn:active { transform: translate(1px, 1px); }
+    .rpg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .rpg-btn.xs { font-size: 10px; padding: 6px 10px; }
+    .rpg-btn.primary {
+      background: linear-gradient(135deg, var(--lav) 0%, var(--mint) 100%);
+      color: #0D0A18;
+      border-color: transparent;
+      box-shadow: var(--glow-mint);
+    }
+    .rpg-btn.unsafety {
+      background: rgba(249, 168, 212, 0.18);
+      color: #FBCFE8;
+      border-color: var(--pink);
+      box-shadow: 0 0 12px rgba(249, 168, 212, 0.25);
+    }
+    .rpg-btn.danger {
+      color: var(--danger);
+      border-color: rgba(253, 164, 175, 0.45);
+    }
+    .sfx-off { color: var(--muted); opacity: 0.7; }
+
+    /* Character List */
+    .list-section { margin-bottom: 16px; }
+    .list-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Silkscreen", monospace;
+      font-size: 11px;
+      color: var(--lav);
+      letter-spacing: 0.1em;
+      margin: 0 2px 10px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      color: var(--mint);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: rgba(94, 234, 212, 0.08);
+      padding: 2px 7px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--mint);
+      animation: blinkCursor 1s infinite;
+    }
+
+    .genre-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 2px 10px;
+      min-width: 0;
+    }
+    .gtab {
+      appearance: none;
+      border: 1px solid var(--border-dim);
+      background: var(--panel);
+      color: var(--muted);
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: normal;
+      word-break: keep-all;
+      text-align: left;
+      line-height: 1.35;
+      transition: all 0.15s ease;
+    }
+    .gtab.active {
+      background: rgba(196, 181, 253, 0.15);
+      border-color: var(--lav);
+      color: var(--text);
+      box-shadow: var(--glow-lav);
+    }
+    .gtab.active::before {
+      content: "▶ ";
+      color: var(--mint);
+      animation: blinkCursor 1s infinite;
+    }
+
+    .face-strip {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .face-strip::-webkit-scrollbar { display: none; }
+
+    .face-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-dim);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 4px;
+      width: 68px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 10px;
+      transition: all 0.15s ease;
+    }
+    .face-btn.active {
+      border-color: var(--mint);
+      color: var(--mint);
+      background: var(--panel-2);
+      box-shadow: var(--glow-mint);
+      transform: translateY(-2px);
+    }
+    .face-img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid rgba(196, 181, 253, 0.3);
+      background: var(--inner);
+      filter: grayscale(45%) brightness(0.85);
+    }
+    .face-btn.active .face-img {
+      filter: none;
+      border-color: var(--mint);
+    }
+    .face-name {
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    /* Y2K Cyber World Entry Bar */
+    .genre-play-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--mint);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.10), rgba(196, 181, 253, 0.08) 50%, rgba(23, 18, 41, 0.95));
+      box-shadow: 3px 3px 0 rgba(196, 181, 253, 0.25), var(--glow-mint);
+    }
+    .genre-play-label {
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 700;
+      word-break: keep-all;
+      line-height: 1.4;
+    }
+    .genre-play-sub {
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--mint);
+      letter-spacing: 0.04em;
+      margin-top: -4px;
+    }
+    .genre-play-sub::after {
+      content: "_";
+      animation: blinkCursor 1s infinite;
+    }
+    .genre-play-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .genre-play-actions .rpg-btn {
+      flex: 1;
+      text-align: center;
+      min-width: 115px;
+      padding: 8px 10px;
+    }
+
+    /* Main Cyber-Pixel Window Frame */
+    .rpg-frame {
+      position: relative;
+      background: linear-gradient(180deg, #1A1430 0%, #120E22 100%);
+      border: 1.5px solid var(--lav);
+      box-shadow: 5px 5px 0 rgba(196, 181, 253, 0.2), inset 0 0 0 2px var(--bg), animation;
+      animation: cardEnter 0.25s ease-out, neonPulse 5s infinite ease-in-out;
+      padding: 16px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--mint);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 5px; right: 5px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 5px; left: 5px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 440px) {
+      .hero-grid {
+        grid-template-columns: 42% 1fr;
+        gap: 11px;
+      }
+    }
+
+    .portrait-box {
+      position: relative;
+      border: 1.5px solid var(--lav);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(196, 181, 253, 0.16), rgba(13, 10, 24, 0.94)),
+        var(--inner);
+      min-height: 240px;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(94, 234, 212, 0.1);
+    }
+
+    .no-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--mint);
+      background: rgba(13, 10, 24, 0.88);
+      border: 1px solid var(--mint);
+      padding: 2px 6px;
+      z-index: 2;
+    }
+
+    .stamp-badge {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      font-family: "Silkscreen", monospace;
+      font-size: 8px;
+      color: var(--pink);
+      background: rgba(13, 10, 24, 0.82);
+      border: 1px solid rgba(249, 168, 212, 0.5);
+      padding: 2px 6px;
+      z-index: 2;
+      letter-spacing: 0.08em;
+    }
+
+    .char-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 4, 14, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      cursor: zoom-out;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border: 1.5px solid var(--lav);
+      box-shadow: 0 0 32px rgba(196, 181, 253, 0.35);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      right: 16px;
+      z-index: 81;
+    }
+
+    .status-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .selected-tag {
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--pink);
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+    .selected-tag::before {
+      content: "▶ ";
+      color: var(--mint);
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    .char-name {
+      font-family: "Pretendard", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 2px;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .char-name-en {
+      font-family: "Silkscreen", monospace;
+      font-size: 11px;
+      color: var(--mint);
+      letter-spacing: 0.08em;
+      margin: 0 0 7px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(94, 234, 212, 0.4);
+    }
+
+    .char-role {
+      display: inline-block;
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--lav);
+      border: 1px solid var(--border-dim);
+      background: rgba(196, 181, 253, 0.12);
+      padding: 2px 8px;
+      margin-bottom: 7px;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
+
+    /* Typing Effect Quote */
+    .char-hook {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.48;
+      min-height: 36px;
+    }
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 11px;
+      background: var(--mint);
+      vertical-align: -1.5px;
+      margin-left: 3px;
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    .stat-list {
+      border-top: 1px dashed var(--border-dim);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11px;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.1);
+      padding-bottom: 4px;
+    }
+    .stat-k { color: var(--lav); font-weight: 600; flex-shrink: 0; }
+    .stat-v { color: var(--text); font-weight: 700; text-align: right; word-break: keep-all; }
+
+    /* Cyber Pixel Tabs */
+    .detail-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .dtab {
+      appearance: none;
+      border: 1px solid var(--border-dim);
+      background: var(--inner);
+      color: var(--muted);
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .dtab.active {
+      border-color: var(--mint);
+      background: rgba(94, 234, 212, 0.12);
+      color: var(--mint);
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.2);
+    }
+
+    .detail-panel {
+      border: 1px solid var(--border-dim);
+      background: var(--inner);
+      padding: 13px;
+    }
+
+    .pref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .pref-grid { grid-template-columns: 1fr; }
+    }
+
+    .pref-box {
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 9px 11px;
+    }
+    .pref-k { font-size: 10px; font-weight: 700; color: var(--pink); margin-bottom: 3px; }
+    .pref-v { font-size: 12px; font-weight: 700; }
+
+    .quote-box {
+      border-left: 2px solid var(--mint);
+      background: rgba(94, 234, 212, 0.05);
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .rpg-tag {
+      font-family: "Galmuri11", "Pretendard", sans-serif;
+      font-size: 10px;
+      padding: 3px 8px;
+      border: 1px solid var(--border-dim);
+      background: var(--panel-2);
+      color: var(--lav);
+    }
+
+    /* Cyber Stat Gauge Bars */
+    .lore-box {
+      border: 1px solid var(--lav);
+      background: linear-gradient(180deg, rgba(196, 181, 253, 0.06) 0%, var(--inner) 100%);
+      padding: 13px 14px;
+      animation: cardEnter 0.2s ease-out;
+    }
+    .lore-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+      border-bottom: 1px dashed var(--border-dim);
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--mint);
+      letter-spacing: 0.08em;
+    }
+    .stats-list { display: flex; flex-direction: column; gap: 14px; }
+    .stat-meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-meter-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stat-meter-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .stat-track {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(165, 154, 199, 0.14);
+      overflow: hidden;
+    }
+    .stat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lav) 0%, var(--mint) 60%, var(--pink) 100%);
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.65);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stat-num {
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      color: var(--mint);
+    }
+
+    /* Caution Box */
+    .caution-box {
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, var(--inner) 100%);
+      padding: 13px 14px;
+      animation: cardEnter 0.2s ease-out;
+    }
+    .caution-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.4);
+      font-family: "Silkscreen", "Pretendard", monospace;
+      font-size: 10px;
+      color: var(--warn);
+      letter-spacing: 0.06em;
+    }
+    .caution-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--warn);
+      display: inline-block;
+      animation: blinkCursor 1s infinite;
+    }
+    .caution-body {
+      border-left: 2px solid var(--warn);
+      padding-left: 12px;
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      color: #FEF3C7;
+    }
+
+    /* Stat Editor */
+    .stat-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border-dim);
+      padding: 6px 8px;
+    }
+    .stat-editor-row .rpg-input {
+      border: none;
+      padding: 4px 6px;
+      flex: 1;
+      min-width: 80px;
+    }
+    .star-picker { display: flex; gap: 3px; flex-shrink: 0; }
+    .star-pick-btn {
+      appearance: none;
+      border: 1px solid var(--border-dim);
+      background: rgba(165, 154, 199, 0.1);
+      width: 22px;
+      height: 22px;
+      font-family: "Silkscreen", monospace;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .star-pick-btn.on {
+      background: linear-gradient(135deg, var(--lav), var(--mint));
+      color: #0D0A18;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* Admin Footer */
+    .admin-footer {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-toggle {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: "Galmuri11", sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 8px;
+      text-decoration: underline;
+    }
+    .admin-bar {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border-dim);
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .status-toast {
+      width: 100%;
+      border: 1px solid var(--border-dim);
+      background: var(--panel);
+      padding: 10px 12px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .status-toast.ok { border-color: var(--ok); color: var(--ok); }
+    .status-toast.err { border-color: var(--danger); color: var(--danger); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1.5px solid var(--lav);
+      box-shadow: var(--glow-lav);
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-dim);
+      margin-bottom: 14px;
+      color: var(--mint);
+    }
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    .form-label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; color: var(--lav); }
+    .rpg-input, .rpg-textarea {
+      width: 100%;
+      border: 1px solid var(--border-dim);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 10px;
+      font-family: "Pretendard", sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .rpg-input:focus, .rpg-textarea:focus { border-color: var(--mint); }
+    .rpg-textarea { min-height: 68px; resize: vertical; }
+    .step-box {
+      border: 1px solid var(--border-dim);
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-scanlines"></div>
+  <div id="sparkleLayer"></div>
+
+  <div class="wrap">
+    <!-- Top Y2K OS Bar -->
+    <header class="top-bar">
+      <div class="top-bar-main">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="y2kStarGrad" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C4B5FD"/>
+                  <stop offset="55%" stop-color="#5EEAD4"/>
+                  <stop offset="100%" stop-color="#F9A8D4"/>
+                </linearGradient>
+              </defs>
+              <g class="brand-orbit">
+                <ellipse cx="20" cy="20" rx="15" ry="6.5" transform="rotate(-28 20 20)" stroke="url(#y2kStarGrad)" stroke-width="1.3" stroke-opacity="0.85"/>
+                <circle cx="32.5" cy="13" r="1.6" fill="#5EEAD4"/>
+              </g>
+              <path class="brand-star" d="M20 7.5L22.3 17.7L32.5 20L22.3 22.3L20 32.5L17.7 22.3L7.5 20L17.7 17.7L20 7.5Z" fill="url(#y2kStarGrad)"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">2제 <span>★</span></h1>
+            <span class="brand-sub">2JE.OS // ARCHIVE</span>
+          </div>
+        </div>
+
+        <button class="rpg-btn xs" id="sfxToggleBtn" title="효과음 켜기/끄기">🔊 효과음 ON</button>
+      </div>
+
+      <div class="top-bar-links hidden" id="topBarLinks">
+        <a class="rpg-btn xs hidden" id="creatorCrackBtn" href="#" target="_blank" rel="noopener">✦ 크랙 제작자 홈 ↗</a>
+        <a class="rpg-btn xs hidden" id="creatorXBtn" href="#" target="_blank" rel="noopener">𝕏 트위터 ↗</a>
+      </div>
+    </header>
+
+    <!-- Character List -->
+    <section class="list-section" id="selectorWin">
+      <div class="list-heading">
+        <span id="listHeading">+ CHARACTER LIST (01) +</span>
+        <span class="live-pill"><span class="live-dot"></span>ONLINE</span>
+      </div>
+      <div class="genre-tabs" id="genreTabs"></div>
+      <div class="face-strip" id="faceStrip"></div>
+      <div class="genre-play-bar hidden" id="genrePlayBar">
+        <span class="genre-play-label" id="genrePlayLabel"></span>
+        <span class="genre-play-sub">WORLD ENTRY // 입장할 버전을 선택하세요</span>
+        <div class="genre-play-actions">
+          <a class="rpg-btn xs primary hidden" id="genreSafetyBtn" href="#" target="_blank" rel="noopener">🛡 세이프티 ↗</a>
+          <a class="rpg-btn xs unsafety hidden" id="genreUnsafetyBtn" href="#" target="_blank" rel="noopener">🔥 언세이프티 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="emptyBox" class="rpg-frame hidden" style="padding:36px 16px; text-align:center;">
+      <p style="margin:0; color:var(--muted);">등록된 캐릭터가 없어요.</p>
+    </div>
+
+    <!-- Main Cyber-Pixel Character Frame -->
+    <section class="rpg-frame" id="mainWin">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="hero-grid">
+        <div class="portrait-box">
+          <span class="no-badge" id="winCode">NO.01</span>
+          <span class="stamp-badge">2JE // VERIFIED</span>
+          <img id="charPortrait" class="char-portrait hidden" alt="캐릭터 이미지" />
+          <span id="charPortraitEmpty" style="color:var(--muted); font-size:11px;">이미지 없음</span>
+        </div>
+
+        <div class="status-col">
+          <div>
+            <div class="selected-tag">SELECTED</div>
+            <h2 class="char-name" id="charName"></h2>
+            <div class="char-name-en hidden" id="charNameEn"></div>
+            <span class="char-role" id="charRole"></span>
+            <p class="char-hook" id="charHook"></p>
+            <div class="tag-row" id="charTags"></div>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat-row"><span class="stat-k">나이 · 키</span><span class="stat-v" id="charAgeHeight"></span></div>
+            <div class="stat-row"><span class="stat-k">생일</span><span class="stat-v" id="charBirthday"></span></div>
+            <div class="stat-row"><span class="stat-k">MBTI</span><span class="stat-v" id="charMbti"></span></div>
+            <div class="stat-row"><span class="stat-k">직업 · 소속</span><span class="stat-v" id="charJob"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Tabs -->
+      <div class="detail-tabs">
+        <button class="dtab active" data-tab="profile">📋 프로필 · 취향</button>
+        <button class="dtab" data-tab="stats">📊 성격 스탯</button>
+        <button class="dtab" data-tab="caution">⚠️ 주의사항</button>
+      </div>
+
+      <div class="detail-panel" id="panelProfile">
+        <div class="pref-grid">
+          <div class="pref-box">
+            <div class="pref-k">♥ 좋아하는 것</div>
+            <div class="pref-v" id="charLikes"></div>
+          </div>
+          <div class="pref-box">
+            <div class="pref-k">✕ 싫어하는 것</div>
+            <div class="pref-v" id="charDislikes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel hidden" id="panelStats" style="padding:0; border:0; background:transparent;">
+        <div class="lore-box">
+          <div class="lore-header">
+            <span>◆ PERSONALITY STATS</span>
+            <span>✦ CYBER GAUGE</span>
+          </div>
+          <div class="stats-list" id="charStatsList"></div>
+        </div>
+      </div>
+
+      <div class="detail-panel hidden" id="panelCaution" style="padding:0; border:0; background:transparent;">
+        <div class="caution-box">
+          <div class="caution-header">
+            <span class="caution-dot"></span>
+            <span>SYSTEM CAUTION · 주의사항</span>
+          </div>
+          <div class="caution-body" id="charCaution"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Footer -->
+    <footer class="admin-footer">
+      <button class="admin-toggle" id="adminToggleBtn">⚙ 관리자</button>
+      <div id="statusToast" class="status-toast hidden"></div>
+      <div class="admin-bar hidden" id="adminBar">
+        <button class="rpg-btn primary" id="addBtn">+ 새 캐릭터</button>
+        <button class="rpg-btn" id="addGenreBtn">⚙ 장르 · 플레이 링크</button>
+        <button class="rpg-btn" id="creatorLinksBtn">🔗 제작자 링크</button>
+        <button class="rpg-btn" id="editBtn">현재 캐릭터 수정</button>
+        <button class="rpg-btn danger" id="delBtn">삭제</button>
+        <button class="rpg-btn" id="logoutBtn" style="font-size:10px; color:var(--muted);">연결 해제</button>
+      </div>
+      <div class="admin-bar hidden" id="creatorLinksRow" style="max-width:480px; flex-direction:column; align-items:stretch;">
+        <div style="font-size:11px; color:var(--mint); font-weight:700;">제작자 프로필 링크 (상단에 표시돼요)</div>
+        <input class="rpg-input" id="creatorCrackInput" type="url" placeholder="크랙 제작자 홈 링크 (https://...)" />
+        <input class="rpg-input" id="creatorXInput" type="url" placeholder="X (트위터) 링크 (https://...)" />
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="rpg-btn" id="cancelCreatorLinksBtn">취소</button>
+          <button class="rpg-btn primary" id="saveCreatorLinksBtn">저장하고 반영하기</button>
+        </div>
+      </div>
+      <div class="admin-bar hidden" id="genreAddRow" style="max-width:480px; flex-direction:column; align-items:stretch;">
+        <div style="font-size:11px; color:var(--mint); font-weight:700;">장르 추가 또는 플레이 링크 연결</div>
+        <input class="rpg-input" id="newGenreInput" list="genreOptions" placeholder="장르 이름 (예: 현대 로맨스, 학원물)" />
+        <datalist id="genreOptions"></datalist>
+        <input class="rpg-input" id="newGenreSafetyInput" type="url" placeholder="세이프티 링크 (https://...)" />
+        <input class="rpg-input" id="newGenreUnsafetyInput" type="url" placeholder="언세이프티 링크 (https://...)" />
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="rpg-btn" id="cancelGenreBtn">취소</button>
+          <button class="rpg-btn primary" id="saveGenreBtn">저장하고 반영하기</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox-backdrop" id="imgLightbox">
+    <button type="button" class="rpg-btn xs lightbox-close" id="closeLightboxBtn">✕ 닫기</button>
+    <img class="lightbox-img" id="lightboxImg" alt="캐릭터 원본 이미지" />
+  </div>
+
+  <!-- Admin Token Setup Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong>⚙ 관리자 키 연결 (최초 1회)</strong>
+        <button class="rpg-btn xs" id="closeAuthBtn">X</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <div class="step-box">
+          <strong>1단계:</strong> 아래 버튼을 눌러 GitHub에서 키(토큰)를 만드세요.<br/>
+          · <strong>Expiration(만료)</strong>을 <strong>No expiration(만료 없음)</strong>으로 고르고<br/>
+          · 맨 아래 초록색 <strong>Generate token</strong>을 누르면 <code>ghp_...</code>로 시작하는 키가 나와요.<br/><br/>
+          <a class="rpg-btn xs primary" href="https://github.com/settings/tokens/new?description=2je-admin&scopes=public_repo" target="_blank" rel="noopener">GitHub에서 키 만들기 ↗</a>
+        </div>
+        <div>
+          <label class="form-label">2단계: 복사한 키 붙여넣기</label>
+          <input class="rpg-input" id="tokenInput" type="password" required placeholder="ghp_..." autocomplete="off" />
+        </div>
+        <div id="authErr" class="hidden" style="font-size:12px; color:var(--danger);"></div>
+        <button type="submit" class="rpg-btn primary" id="authSubmitBtn" style="padding:10px; font-size:12px;">연결하고 저장 기능 켜기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="editTitle">새 캐릭터 등록</strong>
+        <button class="rpg-btn xs" id="closeEditBtn">X</button>
+      </div>
+      <form id="charForm" class="form-grid">
+        <input type="hidden" id="fId" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="form-label">이름 *</label>
+            <input class="rpg-input" id="fName" required placeholder="예: 서이현" />
+          </div>
+          <div>
+            <label class="form-label">영문 이름 (선택)</label>
+            <input class="rpg-input" id="fNameEn" placeholder="예: SEO IHYEON" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label">장르 / 분류</label>
+          <select class="rpg-input" id="fRoleSelect"></select>
+          <input class="rpg-input hidden" id="fRoleCustom" placeholder="새 장르 이름 입력" style="margin-top:6px;" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="form-label">나이</label>
+            <input class="rpg-input" id="fAge" placeholder="예: 29세" />
+          </div>
+          <div>
+            <label class="form-label">키</label>
+            <input class="rpg-input" id="fHeight" placeholder="예: 184cm" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label">생일</label>
+          <input class="rpg-input" id="fBirthday" placeholder="예: 11월 14일" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="form-label">성격유형 (MBTI)</label>
+            <input class="rpg-input" id="fMbti" placeholder="예: INTJ" />
+          </div>
+          <div>
+            <label class="form-label">직업 · 소속</label>
+            <input class="rpg-input" id="fJob" placeholder="예: 태성그룹 전략기획실 이사" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="form-label">좋아하는 것</label>
+            <input class="rpg-input" id="fLikes" placeholder="예: 블랙커피, 비 오는 날" />
+          </div>
+          <div>
+            <label class="form-label">싫어하는 것</label>
+            <input class="rpg-input" id="fDislikes" placeholder="예: 거짓말, 소란스러운 자리" />
+          </div>
+        </div>
+        <div>
+          <label class="form-label">한 줄 소개 *</label>
+          <input class="rpg-input" id="fHook" required placeholder="예: 3년 만에 다시 만난 전략기획실 이사" />
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label class="form-label" style="margin-bottom:0;">성격 스탯 (이름 수정 · 게이지 선택)</label>
+            <button type="button" class="rpg-btn xs" id="addStatRowBtn">+ 스탯 추가</button>
+          </div>
+          <div id="statEditorList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+        <div>
+          <label class="form-label">주의사항</label>
+          <textarea class="rpg-textarea" id="fCaution" placeholder="예: 과거 이야기를 직접 꺼내면 경계심이 높아집니다."></textarea>
+        </div>
+        <div>
+          <label class="form-label">태그 (쉼표 구분)</label>
+          <input class="rpg-input" id="fTags" placeholder="예: 냉미남, 재회물, 다정함" />
+        </div>
+        <div>
+          <label class="form-label">캐릭터 이미지</label>
+          <input class="rpg-input" type="file" id="fImgInput" accept="image/*" />
+          <div id="fImgPreviewWrap" class="hidden" style="display:flex; flex-direction:column; gap:10px; margin-top:10px; padding:10px; border:1px solid var(--border-dim); background:var(--bg);">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div style="width:66px; height:126px; border:1px solid var(--lav); overflow:hidden; flex-shrink:0; background:var(--inner);">
+                <img id="fImgPreview" style="width:100%; height:100%; object-fit:cover; object-position:50% 20%; transform-origin:50% 20%;" alt="큰 액자 미리보기" />
+              </div>
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
+                <div style="font-size:11px; color:var(--lav); font-weight:700;">큰 세로 액자 (가로 · 세로 · 확대)</div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">가로</span>
+                  <input type="range" id="fPortraitX" min="0" max="100" value="50" style="flex:1; accent-color:#5EEAD4;" />
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">세로</span>
+                  <input type="range" id="fPortraitY" min="0" max="100" value="20" style="flex:1; accent-color:#C4B5FD;" />
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">확대</span>
+                  <input type="range" id="fPortraitZoom" min="100" max="240" value="100" style="flex:1; accent-color:#F9A8D4;" />
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; padding-top:8px; border-top:1px dashed var(--border-dim);">
+              <div style="width:56px; height:56px; border:1.5px solid var(--mint); overflow:hidden; flex-shrink:0;">
+                <img id="fFacePreview" style="width:100%; height:100%; object-fit:cover; object-position:50% 15%; transform-origin:50% 15%;" alt="얼굴 미리보기" />
+              </div>
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
+                <div style="font-size:11px; color:var(--mint); font-weight:700;">작은 얼굴 네모 (가로 · 세로 · 확대)</div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">가로</span>
+                  <input type="range" id="fFaceX" min="0" max="100" value="50" style="flex:1; accent-color:#5EEAD4;" />
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">세로</span>
+                  <input type="range" id="fFaceY" min="0" max="100" value="15" style="flex:1; accent-color:#C4B5FD;" />
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted);">
+                  <span style="width:26px;">확대</span>
+                  <input type="range" id="fFaceZoom" min="100" max="240" value="130" style="flex:1; accent-color:#F9A8D4;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="rpg-btn primary" id="charSubmitBtn" style="padding:10px; font-size:12px;">저장하고 사이트 반영하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const REPO_OWNER = "under004";
+    const REPO_NAME = "2je";
+    const TOKEN_KEY = "gh_pat_2je";
+    const SFX_KEY = "sfx_enabled_2je";
+
+    // Spawn twinkling pixel sparkles
+    (function spawnSparkles() {
+      const layer = document.getElementById("sparkleLayer");
+      const glyphs = ["✦", "+", "✧", "·"];
+      const colors = ["#C4B5FD", "#5EEAD4", "#F9A8D4"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.color = colors[i % colors.length];
+        el.style.left = (4 + Math.random() * 92).toFixed(1) + "%";
+        el.style.top = (4 + Math.random() * 90).toFixed(1) + "%";
+        el.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+        layer.appendChild(el);
+      }
+    })();
+
+    let audioCtx = null;
+    let sfxEnabled = localStorage.getItem(SFX_KEY) !== "0";
+
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, delay, vol, type) {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.045, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSelectSfx() {
+      playTone(523.25, 0.07, 0, 0.04, "triangle");
+      playTone(659.25, 0.09, 0.05, 0.045, "sine");
+    }
+    function playTabSfx() {
+      playTone(480, 0.055, 0, 0.035, "sine");
+    }
+    function playConfirmSfx() {
+      playTone(523.25, 0.07, 0, 0.04, "sine");
+      playTone(659.25, 0.07, 0.06, 0.04, "sine");
+      playTone(783.99, 0.11, 0.12, 0.045, "sine");
+    }
+
+    const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+    function updateSfxBtn() {
+      sfxToggleBtn.textContent = sfxEnabled ? "🔊 효과음 ON" : "🔇 효과음 OFF";
+      sfxToggleBtn.classList.toggle("sfx-off", !sfxEnabled);
+    }
+    sfxToggleBtn.onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem(SFX_KEY, sfxEnabled ? "1" : "0");
+      updateSfxBtn();
+      if (sfxEnabled) playConfirmSfx();
+    };
+    updateSfxBtn();
+
+    let siteData = { genres: [], genreLinks: {}, creatorLinks: {}, chars: [] };
+    let activeIndex = 0;
+    let activeGenre = "전체";
+    let activeDetailTab = "profile";
+    let pendingImgDataUrl = "";
+    let pendingImgChanged = false;
+    let typingTimer = null;
+
+    function typeHook(el, text) {
+      if (typingTimer) clearInterval(typingTimer);
+      if (!text) {
+        el.innerHTML = "";
+        return;
+      }
+      let i = 0;
+      el.innerHTML = `<span class="type-cursor"></span>`;
+      typingTimer = setInterval(() => {
+        i++;
+        el.textContent = text.slice(0, i);
+        const cur = document.createElement("span");
+        cur.className = "type-cursor";
+        el.appendChild(cur);
+        if (i >= text.length) {
+          clearInterval(typingTimer);
+          typingTimer = null;
+        }
+      }, 24);
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+
+    function showToast(msg, kind) {
+      const el = document.getElementById("statusToast");
+      el.textContent = msg;
+      el.className = "status-toast " + (kind || "");
+      el.classList.remove("hidden");
+    }
+
+    function b64EncodeUnicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    async function ghPutFile(path, base64Content, message) {
+      const token = getToken();
+      if (!token) throw new Error("관리자 키가 없습니다.");
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha;
+      }
+      const body = { message, content: base64Content };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `저장 실패 (${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    async function saveSiteData(commitMsg) {
+      showToast("사이트에 저장 중이에요...", "");
+      const jsonText = JSON.stringify(siteData, null, 2) + "\n";
+      await ghPutFile("data.json", b64EncodeUnicode(jsonText), commitMsg || "Update character data");
+      playConfirmSfx();
+      showToast("저장 완료! 약 30초~1분 뒤 모든 사람 화면에 반영돼요.", "ok");
+    }
+
+    function switchDetailTab(tab) {
+      activeDetailTab = tab;
+      document.querySelectorAll(".dtab").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.getElementById("panelProfile").classList.toggle("hidden", tab !== "profile");
+      document.getElementById("panelStats").classList.toggle("hidden", tab !== "stats");
+      document.getElementById("panelCaution").classList.toggle("hidden", tab !== "caution");
+    }
+
+    document.querySelectorAll(".dtab").forEach(btn => {
+      btn.onclick = () => {
+        playTabSfx();
+        switchDetailTab(btn.dataset.tab);
+      };
+    });
+
+    function render() {
+      const cl = siteData.creatorLinks || {};
+      const crackBtn = document.getElementById("creatorCrackBtn");
+      const xBtn = document.getElementById("creatorXBtn");
+      const topBarLinks = document.getElementById("topBarLinks");
+      crackBtn.href = cl.crack || "#";
+      crackBtn.classList.toggle("hidden", !cl.crack);
+      xBtn.href = cl.x || "#";
+      xBtn.classList.toggle("hidden", !cl.x);
+      topBarLinks.classList.toggle("hidden", !cl.crack && !cl.x);
+
+      const chars = siteData.chars || [];
+      const customGenres = siteData.genres || [];
+      document.getElementById("listHeading").textContent = `+ CHARACTER LIST (${pad2(chars.length)}) +`;
+      const selectorWin = document.getElementById("selectorWin");
+      const genreTabs = document.getElementById("genreTabs");
+      const faceStrip = document.getElementById("faceStrip");
+      const emptyBox = document.getElementById("emptyBox");
+      const mainWin = document.getElementById("mainWin");
+
+      genreTabs.innerHTML = "";
+      faceStrip.innerHTML = "";
+      if (chars.length === 0 && customGenres.length === 0) {
+        selectorWin.classList.add("hidden");
+        emptyBox.classList.remove("hidden");
+        mainWin.classList.add("hidden");
+        return;
+      }
+
+      selectorWin.classList.remove("hidden");
+      emptyBox.classList.add("hidden");
+
+      const genres = [
+        "전체",
+        ...Array.from(new Set([
+          ...chars.map(c => (c.role || "기타").trim() || "기타"),
+          ...customGenres
+        ]))
+      ];
+      if (!genres.includes(activeGenre)) activeGenre = "전체";
+
+      const roleSelect = document.getElementById("fRoleSelect");
+      const genreChoices = genres.filter(g => g !== "전체");
+      roleSelect.innerHTML =
+        genreChoices.map(g => `<option value="${g}">${g}</option>`).join("") +
+        `<option value="__custom__">+ 새 장르 직접 입력...</option>`;
+
+      const dl = document.getElementById("genreOptions");
+      if (dl) dl.innerHTML = genreChoices.map(g => `<option value="${g}"></option>`).join("");
+
+      genres.forEach(g => {
+        const count = g === "전체" ? chars.length : chars.filter(c => ((c.role || "기타").trim() || "기타") === g).length;
+        const tbtn = document.createElement("button");
+        tbtn.className = "gtab" + (activeGenre === g ? " active" : "");
+        tbtn.textContent = `${g} (${count})`;
+        tbtn.onclick = () => {
+          playTabSfx();
+          activeGenre = g;
+          const firstIdx = chars.findIndex(c => g === "전체" || ((c.role || "기타").trim() || "기타") === g);
+          if (firstIdx >= 0) activeIndex = firstIdx;
+          render();
+        };
+        genreTabs.appendChild(tbtn);
+      });
+
+      const visibleChars = chars
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => activeGenre === "전체" || ((item.role || "기타").trim() || "기타") === activeGenre);
+
+      if (visibleChars.length === 0) {
+        faceStrip.innerHTML = `<span style="font-size:12px; color:var(--muted); padding:6px 4px;">이 장르에 아직 캐릭터가 없어요.</span>`;
+      } else {
+        visibleChars.forEach(({ item, idx }) => {
+          const fx = item.faceX !== undefined ? item.faceX : 50;
+          const fy = item.faceY !== undefined ? item.faceY : 15;
+          const fz = item.faceZoom !== undefined ? item.faceZoom : 100;
+          const btn = document.createElement("button");
+          btn.className = "face-btn" + (idx === activeIndex ? " active" : "");
+          btn.innerHTML = `
+            ${item.image ? `<div class="face-img" style="overflow:hidden;"><img src="${item.image}" style="width:100%; height:100%; object-fit:cover; object-position:${fx}% ${fy}%; transform:scale(${(fz/100).toFixed(2)}); transform-origin:${fx}% ${fy}%; display:block;" alt="${item.name}" /></div>` : `<div class="face-img"></div>`}
+            <span class="face-name">${item.name}</span>
+          `;
+          btn.onclick = () => {
+            playSelectSfx();
+            activeIndex = idx;
+            render();
+          };
+          faceStrip.appendChild(btn);
+        });
+      }
+
+      const genreLinks = siteData.genreLinks || {};
+      function getLinksFor(g) {
+        const raw = genreLinks[g];
+        if (!raw) return { safety: "", unsafety: "" };
+        if (typeof raw === "string") return { safety: raw, unsafety: "" };
+        return { safety: raw.safety || "", unsafety: raw.unsafety || "" };
+      }
+
+      const targetPlayGenre = activeGenre !== "전체"
+        ? activeGenre
+        : (chars[activeIndex] ? ((chars[activeIndex].role || "기타").trim() || "기타") : "");
+      const activeLinks = targetPlayGenre ? getLinksFor(targetPlayGenre) : { safety: "", unsafety: "" };
+      const playBar = document.getElementById("genrePlayBar");
+      const gSafetyBtn = document.getElementById("genreSafetyBtn");
+      const gUnsafetyBtn = document.getElementById("genreUnsafetyBtn");
+      if (activeLinks.safety || activeLinks.unsafety) {
+        document.getElementById("genrePlayLabel").textContent = `✦ ${targetPlayGenre}`;
+        gSafetyBtn.href = activeLinks.safety || "#";
+        gSafetyBtn.classList.toggle("hidden", !activeLinks.safety);
+        gUnsafetyBtn.href = activeLinks.unsafety || "#";
+        gUnsafetyBtn.classList.toggle("hidden", !activeLinks.unsafety);
+        playBar.classList.remove("hidden");
+      } else {
+        playBar.classList.add("hidden");
+      }
+
+      if (chars.length === 0) {
+        mainWin.classList.add("hidden");
+        return;
+      }
+      mainWin.classList.remove("hidden");
+
+      if (activeIndex >= chars.length) activeIndex = chars.length - 1;
+      if (activeIndex < 0) activeIndex = 0;
+
+      const c = chars[activeIndex];
+      document.getElementById("winCode").textContent = `NO.${pad2(activeIndex + 1)}`;
+      document.getElementById("charRole").textContent = c.role || "캐릭터";
+      document.getElementById("charName").textContent = c.name;
+      const nameEnEl = document.getElementById("charNameEn");
+      if (c.nameEn && c.nameEn.trim()) {
+        nameEnEl.textContent = c.nameEn.trim();
+        nameEnEl.classList.remove("hidden");
+      } else {
+        nameEnEl.textContent = "";
+        nameEnEl.classList.add("hidden");
+      }
+      typeHook(document.getElementById("charHook"), c.hook || "");
+      const ageHeightText = (c.age || c.height)
+        ? [c.age, c.height].filter(Boolean).join(" · ")
+        : (c.ageHeight || "-");
+      document.getElementById("charAgeHeight").textContent = ageHeightText;
+      document.getElementById("charBirthday").textContent = c.birthday || "-";
+      document.getElementById("charMbti").textContent = c.mbti || "-";
+      document.getElementById("charJob").textContent = c.job || "-";
+      document.getElementById("charLikes").textContent = c.likes || "-";
+      document.getElementById("charDislikes").textContent = c.dislikes || "-";
+
+      const statsListEl = document.getElementById("charStatsList");
+      const statsArr = Array.isArray(c.stats) ? c.stats.filter(s => s && s.label) : [];
+      if (statsArr.length === 0) {
+        statsListEl.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px 2px;">등록된 성격 스탯이 없어요.</div>`;
+      } else {
+        statsListEl.innerHTML = statsArr.map(s => {
+          const val = Math.max(0, Math.min(5, Number(s.value) || 0));
+          const pct = Math.round((val / 5) * 100);
+          return `
+            <div class="stat-meter-row">
+              <div class="stat-meter-top">
+                <span class="stat-meter-name">${s.label}</span>
+                <span class="stat-num">LV.${val}</span>
+              </div>
+              <div class="stat-track"><div class="stat-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("charCaution").textContent = c.caution || "-";
+      document.getElementById("charTags").innerHTML = (c.tags || []).map(t => `<span class="rpg-tag">#${t}</span>`).join("");
+
+      const img = document.getElementById("charPortrait");
+      const empty = document.getElementById("charPortraitEmpty");
+      if (c.image) {
+        const px = c.portraitX !== undefined ? c.portraitX : 50;
+        const py = c.portraitY !== undefined ? c.portraitY : 20;
+        const pz = c.portraitZoom !== undefined ? c.portraitZoom : 100;
+        img.src = c.image;
+        img.style.objectFit = "cover";
+        img.style.objectPosition = `${px}% ${py}%`;
+        img.style.transformOrigin = `${px}% ${py}%`;
+        img.style.transform = `scale(${(pz / 100).toFixed(2)})`;
+        img.classList.remove("hidden");
+        empty.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        empty.classList.remove("hidden");
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`);
+        if (res.ok) siteData = await res.json();
+      } catch {}
+      render();
+    }
+
+    const authModal = document.getElementById("authModal");
+    document.getElementById("adminToggleBtn").onclick = () => {
+      playTabSfx();
+      if (getToken()) {
+        document.getElementById("adminBar").classList.toggle("hidden");
+      } else {
+        document.getElementById("authErr").classList.add("hidden");
+        authModal.classList.add("open");
+      }
+    };
+    document.getElementById("closeAuthBtn").onclick = () => authModal.classList.remove("open");
+    authModal.addEventListener("click", e => { if (e.target === authModal) authModal.classList.remove("open"); });
+
+    document.getElementById("authForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const token = document.getElementById("tokenInput").value.trim();
+      const errEl = document.getElementById("authErr");
+      const btn = document.getElementById("authSubmitBtn");
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "확인 중...";
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("키가 올바르지 않거나 저장소 권한이 없어요.");
+        const repo = await res.json();
+        if (!repo.permissions || !repo.permissions.push) {
+          throw new Error("키에 public_repo 권한이 체크되어 있는지 확인해 주세요.");
+        }
+        localStorage.setItem(TOKEN_KEY, token);
+        authModal.classList.remove("open");
+        document.getElementById("adminBar").classList.remove("hidden");
+        playConfirmSfx();
+        showToast("관리자 연결 완료! 이제 수정하고 저장하면 바로 반영돼요.", "ok");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "연결하고 저장 기능 켜기";
+      }
+    });
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById("adminBar").classList.add("hidden");
+      document.getElementById("genreAddRow").classList.add("hidden");
+      document.getElementById("creatorLinksRow").classList.add("hidden");
+      showToast("관리자 연결이 해제되었어요.", "");
+    };
+
+    const creatorLinksRow = document.getElementById("creatorLinksRow");
+    const creatorCrackInput = document.getElementById("creatorCrackInput");
+    const creatorXInput = document.getElementById("creatorXInput");
+    document.getElementById("creatorLinksBtn").onclick = () => {
+      playTabSfx();
+      creatorLinksRow.classList.toggle("hidden");
+      if (!creatorLinksRow.classList.contains("hidden")) {
+        const cl = siteData.creatorLinks || {};
+        creatorCrackInput.value = cl.crack || "";
+        creatorXInput.value = cl.x || "";
+        creatorCrackInput.focus();
+      }
+    };
+    document.getElementById("cancelCreatorLinksBtn").onclick = () => {
+      creatorLinksRow.classList.add("hidden");
+    };
+    document.getElementById("saveCreatorLinksBtn").onclick = async () => {
+      siteData.creatorLinks = {
+        crack: creatorCrackInput.value.trim(),
+        x: creatorXInput.value.trim()
+      };
+      creatorLinksRow.classList.add("hidden");
+      render();
+      try { await saveSiteData("Update creator links"); } catch (err) { showToast(err.message, "err"); }
+    };
+
+    const genreAddRow = document.getElementById("genreAddRow");
+    const newGenreInput = document.getElementById("newGenreInput");
+    const newGenreSafetyInput = document.getElementById("newGenreSafetyInput");
+    const newGenreUnsafetyInput = document.getElementById("newGenreUnsafetyInput");
+
+    function fillGenreLinkInputs(g) {
+      const raw = siteData.genreLinks && g ? siteData.genreLinks[g] : null;
+      if (!raw) {
+        newGenreSafetyInput.value = "";
+        newGenreUnsafetyInput.value = "";
+      } else if (typeof raw === "string") {
+        newGenreSafetyInput.value = raw;
+        newGenreUnsafetyInput.value = "";
+      } else {
+        newGenreSafetyInput.value = raw.safety || "";
+        newGenreUnsafetyInput.value = raw.unsafety || "";
+      }
+    }
+
+    document.getElementById("addGenreBtn").onclick = () => {
+      playTabSfx();
+      genreAddRow.classList.toggle("hidden");
+      if (!genreAddRow.classList.contains("hidden")) {
+        const prefillGenre = activeGenre !== "전체" ? activeGenre : "";
+        newGenreInput.value = prefillGenre;
+        fillGenreLinkInputs(prefillGenre);
+        newGenreInput.focus();
+      }
+    };
+    newGenreInput.addEventListener("input", () => {
+      fillGenreLinkInputs(newGenreInput.value.trim());
+    });
+    document.getElementById("cancelGenreBtn").onclick = () => {
+      genreAddRow.classList.add("hidden");
+      newGenreInput.value = "";
+      newGenreSafetyInput.value = "";
+      newGenreUnsafetyInput.value = "";
+    };
+    document.getElementById("saveGenreBtn").onclick = async () => {
+      const name = newGenreInput.value.trim();
+      if (!name) return;
+      const safety = newGenreSafetyInput.value.trim();
+      const unsafety = newGenreUnsafetyInput.value.trim();
+      if (!siteData.genres) siteData.genres = [];
+      if (!siteData.genres.includes(name)) siteData.genres.push(name);
+      if (!siteData.genreLinks) siteData.genreLinks = {};
+      if (safety || unsafety) {
+        siteData.genreLinks[name] = { safety, unsafety };
+      } else {
+        delete siteData.genreLinks[name];
+      }
+      activeGenre = name;
+      newGenreInput.value = "";
+      newGenreSafetyInput.value = "";
+      newGenreUnsafetyInput.value = "";
+      genreAddRow.classList.add("hidden");
+      render();
+      try { await saveSiteData(`Update genre & safety/unsafety links: ${name}`); } catch (err) { showToast(err.message, "err"); }
+    };
+
+    document.getElementById("delBtn").onclick = async () => {
+      const c = siteData.chars[activeIndex];
+      if (!c) return;
+      siteData.chars.splice(activeIndex, 1);
+      render();
+      try { await saveSiteData(`Delete character: ${c.name}`); } catch (err) { showToast(err.message, "err"); }
+    };
+
+    function resizeImage(file, cb) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const editModal = document.getElementById("editModal");
+    const fImgPreviewWrap = document.getElementById("fImgPreviewWrap");
+    const fImgPreview = document.getElementById("fImgPreview");
+    const fPortraitX = document.getElementById("fPortraitX");
+    const fPortraitY = document.getElementById("fPortraitY");
+    const fPortraitZoom = document.getElementById("fPortraitZoom");
+    const fFacePreview = document.getElementById("fFacePreview");
+    const fFaceX = document.getElementById("fFaceX");
+    const fFaceY = document.getElementById("fFaceY");
+    const fFaceZoom = document.getElementById("fFaceZoom");
+    const fRoleSelect = document.getElementById("fRoleSelect");
+
+    function updatePortraitPreviewStyle() {
+      const x = fPortraitX.value;
+      const y = fPortraitY.value;
+      const z = (Number(fPortraitZoom.value) / 100).toFixed(2);
+      fImgPreview.style.objectPosition = `${x}% ${y}%`;
+      fImgPreview.style.transformOrigin = `${x}% ${y}%`;
+      fImgPreview.style.transform = `scale(${z})`;
+    }
+    fPortraitX.addEventListener("input", updatePortraitPreviewStyle);
+    fPortraitY.addEventListener("input", updatePortraitPreviewStyle);
+    fPortraitZoom.addEventListener("input", updatePortraitPreviewStyle);
+
+    function updateFacePreviewStyle() {
+      const x = fFaceX.value;
+      const y = fFaceY.value;
+      const z = (Number(fFaceZoom.value) / 100).toFixed(2);
+      fFacePreview.style.objectPosition = `${x}% ${y}%`;
+      fFacePreview.style.transformOrigin = `${x}% ${y}%`;
+      fFacePreview.style.transform = `scale(${z})`;
+    }
+    fFaceX.addEventListener("input", updateFacePreviewStyle);
+    fFaceY.addEventListener("input", updateFacePreviewStyle);
+    fFaceZoom.addEventListener("input", updateFacePreviewStyle);
+    const fRoleCustom = document.getElementById("fRoleCustom");
+    const statEditorList = document.getElementById("statEditorList");
+
+    fRoleSelect.addEventListener("change", () => {
+      if (fRoleSelect.value === "__custom__") {
+        fRoleCustom.classList.remove("hidden");
+        fRoleCustom.focus();
+      } else {
+        fRoleCustom.classList.add("hidden");
+        fRoleCustom.value = "";
+      }
+    });
+
+    function addStatEditorRow(label, value) {
+      const row = document.createElement("div");
+      row.className = "stat-editor-row";
+      let currentVal = Math.max(0, Math.min(5, Number(value) || 0));
+
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "rpg-input";
+      nameInput.placeholder = "스탯 이름 (예: 다정함)";
+      nameInput.value = label || "";
+
+      const picker = document.createElement("div");
+      picker.className = "star-picker";
+
+      function refreshSegs() {
+        picker.querySelectorAll(".star-pick-btn").forEach((b, idx) => {
+          const on = idx < currentVal;
+          b.classList.toggle("on", on);
+          b.textContent = String(idx + 1);
+        });
+      }
+
+      for (let i = 1; i <= 5; i++) {
+        const sBtn = document.createElement("button");
+        sBtn.type = "button";
+        sBtn.className = "star-pick-btn";
+        sBtn.onclick = () => {
+          playTabSfx();
+          currentVal = (currentVal === i) ? 0 : i;
+          row.dataset.val = String(currentVal);
+          refreshSegs();
+        };
+        picker.appendChild(sBtn);
+      }
+      row.dataset.val = String(currentVal);
+      refreshSegs();
+
+      const delRowBtn = document.createElement("button");
+      delRowBtn.type = "button";
+      delRowBtn.className = "rpg-btn xs danger";
+      delRowBtn.textContent = "×";
+      delRowBtn.onclick = () => row.remove();
+
+      row.appendChild(nameInput);
+      row.appendChild(picker);
+      row.appendChild(delRowBtn);
+      statEditorList.appendChild(row);
+    }
+
+    document.getElementById("addStatRowBtn").onclick = () => {
+      playTabSfx();
+      addStatEditorRow("", 3);
+    };
+
+    function openEdit(c) {
+      playTabSfx();
+      document.getElementById("editTitle").textContent = c ? "캐릭터 수정" : "새 캐릭터 등록";
+      document.getElementById("fId").value = c ? c.id : "";
+      document.getElementById("fName").value = c ? c.name : "";
+      document.getElementById("fNameEn").value = c ? (c.nameEn || "") : "";
+      const targetRole = c ? (c.role || "") : (activeGenre !== "전체" ? activeGenre : "");
+      const hasOption = Array.from(fRoleSelect.options).some(o => o.value === targetRole);
+      if (targetRole && hasOption) {
+        fRoleSelect.value = targetRole;
+        fRoleCustom.classList.add("hidden");
+        fRoleCustom.value = "";
+      } else if (targetRole) {
+        fRoleSelect.value = "__custom__";
+        fRoleCustom.classList.remove("hidden");
+        fRoleCustom.value = targetRole;
+      } else {
+        fRoleSelect.selectedIndex = 0;
+        if (fRoleSelect.value === "__custom__") {
+          fRoleCustom.classList.remove("hidden");
+        } else {
+          fRoleCustom.classList.add("hidden");
+        }
+        fRoleCustom.value = "";
+      }
+      if (c) {
+        if (c.age !== undefined || c.height !== undefined) {
+          document.getElementById("fAge").value = c.age || "";
+          document.getElementById("fHeight").value = c.height || "";
+        } else if (c.ageHeight) {
+          const parts = c.ageHeight.split("·").map(s => s.trim());
+          document.getElementById("fAge").value = parts[0] || "";
+          document.getElementById("fHeight").value = parts[1] || "";
+        } else {
+          document.getElementById("fAge").value = "";
+          document.getElementById("fHeight").value = "";
+        }
+      } else {
+        document.getElementById("fAge").value = "";
+        document.getElementById("fHeight").value = "";
+      }
+      document.getElementById("fBirthday").value = c ? (c.birthday || "") : "";
+      document.getElementById("fMbti").value = c ? (c.mbti || "") : "";
+      document.getElementById("fJob").value = c ? (c.job || "") : "";
+      document.getElementById("fLikes").value = c ? (c.likes || "") : "";
+      document.getElementById("fDislikes").value = c ? (c.dislikes || "") : "";
+      document.getElementById("fHook").value = c ? (c.hook || "") : "";
+      statEditorList.innerHTML = "";
+      const initialStats = (c && Array.isArray(c.stats) && c.stats.length > 0)
+        ? c.stats
+        : [
+            { label: "다정함", value: 3 },
+            { label: "능글", value: 3 },
+            { label: "집착", value: 2 },
+            { label: "위험도", value: 2 }
+          ];
+      initialStats.forEach(s => addStatEditorRow(s.label, s.value));
+      document.getElementById("fCaution").value = c ? (c.caution || "") : "";
+      document.getElementById("fTags").value = c ? (c.tags || []).join(", ") : "";
+      document.getElementById("fImgInput").value = "";
+      pendingImgDataUrl = c ? (c.image || "") : "";
+      pendingImgChanged = false;
+      const px = (c && c.portraitX !== undefined) ? c.portraitX : 50;
+      const py = (c && c.portraitY !== undefined) ? c.portraitY : 20;
+      const pz = (c && c.portraitZoom !== undefined) ? c.portraitZoom : 100;
+      fPortraitX.value = String(px);
+      fPortraitY.value = String(py);
+      fPortraitZoom.value = String(pz);
+      updatePortraitPreviewStyle();
+
+      const fx = (c && c.faceX !== undefined) ? c.faceX : 50;
+      const fy = (c && c.faceY !== undefined) ? c.faceY : 15;
+      const fz = (c && c.faceZoom !== undefined) ? c.faceZoom : 130;
+      fFaceX.value = String(fx);
+      fFaceY.value = String(fy);
+      fFaceZoom.value = String(fz);
+      updateFacePreviewStyle();
+      if (pendingImgDataUrl) {
+        fImgPreview.src = pendingImgDataUrl;
+        fFacePreview.src = pendingImgDataUrl;
+        fImgPreviewWrap.classList.remove("hidden");
+      } else {
+        fImgPreviewWrap.classList.add("hidden");
+      }
+      editModal.classList.add("open");
+    }
+
+    document.getElementById("addBtn").onclick = () => openEdit(null);
+    document.getElementById("editBtn").onclick = () => openEdit(siteData.chars[activeIndex]);
+    document.getElementById("closeEditBtn").onclick = () => editModal.classList.remove("open");
+    editModal.addEventListener("click", e => { if (e.target === editModal) editModal.classList.remove("open"); });
+
+    document.getElementById("fImgInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      resizeImage(file, dataUrl => {
+        pendingImgDataUrl = dataUrl;
+        pendingImgChanged = true;
+        fImgPreview.src = dataUrl;
+        fFacePreview.src = dataUrl;
+        fImgPreviewWrap.classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("charForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("charSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "저장 중...";
+      try {
+        const existingId = document.getElementById("fId").value;
+        const id = existingId || ("c_" + Date.now());
+        let imagePath = pendingImgDataUrl;
+
+        if (pendingImgChanged && pendingImgDataUrl.startsWith("data:image/")) {
+          const b64 = pendingImgDataUrl.split(",")[1];
+          const filePath = `images/${id}.jpg`;
+          await ghPutFile(filePath, b64, `Upload image for ${id}`);
+          imagePath = `${filePath}?v=${Date.now()}`;
+        }
+
+        const selectedRole = fRoleSelect.value === "__custom__"
+          ? fRoleCustom.value.trim()
+          : fRoleSelect.value.trim();
+
+        const ageVal = document.getElementById("fAge").value.trim();
+        const heightVal = document.getElementById("fHeight").value.trim();
+
+        const collectedStats = [];
+        statEditorList.querySelectorAll(".stat-editor-row").forEach(row => {
+          const lbl = row.querySelector("input").value.trim();
+          const val = Number(row.dataset.val || 0);
+          if (lbl) collectedStats.push({ label: lbl, value: val });
+        });
+
+        const obj = {
+          id,
+          name: document.getElementById("fName").value.trim(),
+          nameEn: document.getElementById("fNameEn").value.trim(),
+          role: selectedRole || "기타",
+          age: ageVal,
+          height: heightVal,
+          ageHeight: [ageVal, heightVal].filter(Boolean).join(" · "),
+          birthday: document.getElementById("fBirthday").value.trim(),
+          mbti: document.getElementById("fMbti").value.trim(),
+          job: document.getElementById("fJob").value.trim(),
+          likes: document.getElementById("fLikes").value.trim(),
+          dislikes: document.getElementById("fDislikes").value.trim(),
+          hook: document.getElementById("fHook").value.trim(),
+          stats: collectedStats,
+          caution: document.getElementById("fCaution").value.trim(),
+          tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
+          image: imagePath,
+          portraitX: Number(fPortraitX.value),
+          portraitY: Number(fPortraitY.value),
+          portraitZoom: Number(fPortraitZoom.value),
+          faceX: Number(fFaceX.value),
+          faceY: Number(fFaceY.value),
+          faceZoom: Number(fFaceZoom.value)
+        };
+
+        const idx = siteData.chars.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          siteData.chars[idx] = obj;
+          activeIndex = idx;
+        } else {
+          siteData.chars.push(obj);
+          activeIndex = siteData.chars.length - 1;
+        }
+
+        editModal.classList.remove("open");
+        render();
+        await saveSiteData(`Save character: ${obj.name}`);
+      } catch (err) {
+        showToast(err.message, "err");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "저장하고 사이트 반영하기";
+      }
+    });
+
+    const imgLightbox = document.getElementById("imgLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.getElementById("charPortrait").onclick = () => {
+      const src = document.getElementById("charPortrait").src;
+      if (!src) return;
+      playTabSfx();
+      lightboxImg.src = src;
+      imgLightbox.classList.add("open");
+    };
+    function closeLightbox() {
+      imgLightbox.classList.remove("open");
+    }
+    imgLightbox.onclick = closeLightbox;
+    document.getElementById("closeLightboxBtn").onclick = e => {
+      e.stopPropagation();
+      closeLightbox();
+    };
+
+    init();
+  </script>
+</body>
+</html>
