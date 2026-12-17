@@ -2030,12 +2030,6 @@
         const q = new URLSearchParams(location.search).get("lang");
         if (q === "ko" || q === "en") picked = q;
       } catch {}
-      if (!picked) {
-        try {
-          const saved = localStorage.getItem(LANG_KEY);
-          if (saved === "ko" || saved === "en") picked = saved;
-        } catch {}
-      }
       LANG = picked || "ko";
     })();
 
