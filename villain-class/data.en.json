@@ -1,0 +1,264 @@
+{
+  "siteTitle": "VILLAIN CLASS",
+  "siteSub": "ST. CROW ACADEMY · GRAYHAVEN",
+  "tagline": "Where the heroes' light never reaches, the most elegant shadows grow.",
+  "poeticLead": [
+    "The Hero Association 〈SOLIS〉.",
+    "Grayhaven — a city where justice and order alike are held in a single hand.",
+    "There are people that radiant light has pushed aside. People wounded by a hero's blunder and arrogance; people whose life a villain saved at the worst moment, who came to adore the one who saved them.",
+    "Each reached the cliff island for their own reason, and here they sharpen their strength and are reborn as the counterweight to SOLIS's monopoly — St. Crow Academy, an elite boarding school for villains."
+  ],
+  "lore": {
+    "origin": {
+      "location": "The academy stands on a cliff island off the edge of Grayhaven, joined to the mainland by a single stone bridge. Dense sea fog and a signal-shielding veil keep outside eyes away, so there is no risk of exposure.",
+      "whatItDoes": "Every student here wears a black tactical uniform lined in violet, drilling live power duels, tactics and stratagems — an elite boarding school for villains. It is not a crime ring that moves in the dark. Its graduates grow into an independent power whose name carries well beyond the city.",
+      "whyVillains": "In a world where heroes hold absolute power, someone is always wounded by their blunders and arrogance. Some come to hate heroes; some were saved by a villain in a moment of crisis and came to admire him. Their reasons differ, but every applicant who reaches this academy is reborn as the counterweight to SOLIS's monopoly."
+    },
+    "rules": [
+      {
+        "no": "Article I · Admiration & Admission",
+        "title": "Admiration for a villain or a grievance against heroes is a legitimate reason to enroll",
+        "desc": "This place does not demand the act of a hypocritical model student. A grudge against the hero order, or fandom and reverence for a particular villain, is a reason in its own right here."
+      },
+      {
+        "no": "Article II · Open Confrontation",
+        "title": "Engagements with SOLIS heroes are settled by skill",
+        "desc": "Frequent urban war games and exchange bouts bring the academy face to face with SOLIS heroes. Wins and losses, and tactical superiority, become the reputation of the individual student — and of the academy itself."
+      },
+      {
+        "no": "Article III · Duelling Discipline",
+        "title": "Private killing gives way to the verdict of the 〈Colosseum〉",
+        "desc": "Conflicts between students are settled not by assassination but by duels in the official arena, the 〈Colosseum〉 — or by meticulous schemes, with rank on the line."
+      },
+      {
+        "no": "Article IV · Rank Before All",
+        "title": "Every right and every privilege follows the Crow Rank",
+        "desc": "Dormitory, private lounge and operational command divide clearly by the S–F rank earned through combat skill, tactics and contribution to operations. Ranks are reissued every month — the seat you hold now is not your last."
+      },
+      {
+        "no": "Article V · Villain Dignity",
+        "title": "Good-Deed Demerit System — pity and good deeds unbecoming of a villain are forbidden",
+        "desc": "Letting an enemy off too easily, kneeling before a hero, or any act that stains the academy's honor adds demerits. Past a set total it means expulsion, so pity and good deeds are forbidden here."
+      }
+    ]
+  },
+  "dorms": [
+    {
+      "rank": "S ~ A RANK",
+      "name": "Crown Tower",
+      "desc": "Home to the student council president and the top rankers. A single room on the highest floor, a private terrace, a velvet lounge, exemption from curfew, command of urban operations and access to classified files — every privilege the academy can grant is gathered here."
+    },
+    {
+      "rank": "B ~ C RANK",
+      "name": "Black Wing",
+      "desc": "Where those who fell just short of S–A settle in. Two to a room, a shared hideout, priority loan of tactical equipment, the campus black market and weekend leave into the city."
+    },
+    {
+      "rank": "D ~ F RANK",
+      "name": "Underdog",
+      "desc": "The starting point for new students and those who lost their rank. Shared rooms below ground, with basic discipline to keep — but results in the month-end duels and war games can carry a student straight up to a higher dormitory."
+    }
+  ],
+  "curriculum": [
+    {
+      "code": "01",
+      "title": "Tactics & Stratagems",
+      "summary": "Operation design · psychological warfare · information control",
+      "detail": "Read SOLIS's response patterns to design an operation, and make the psychological play that flips a losing board second nature."
+    },
+    {
+      "code": "02",
+      "title": "Live Power Duels",
+      "summary": "Personnel suppression inside the 〈Colosseum〉 arena",
+      "detail": "Learn to strike the weak point in any ability matchup using the heroes' combat data. Front-line training to overpower an opponent in open confrontation."
+    },
+    {
+      "code": "03",
+      "title": "Mass Psychology & Propaganda",
+      "summary": "Public opinion · building a fandom · charisma",
+      "detail": "Learn to pry at a hero's hypocrisy and draw the support of citizens and fans — and to build a fandom that belongs to villains alone. In this world, public opinion weighs as much as skill."
+    },
+    {
+      "code": "04",
+      "title": "Security & Black Market Practice",
+      "summary": "Evading surveillance · jamming comms · procuring equipment",
+      "detail": "A practical course in breaking the city's security networks and procuring special equipment and classified intelligence from the Grayhaven black market. It is also the course where a team that cannot move as one is caught first."
+    }
+  ],
+  "schedule": [
+    {
+      "month": "March",
+      "title": "Entrance Ceremony & Placement Trial",
+      "desc": "The entrance ceremony opens with the first placement trial. Its results set your Crow Rank and dormitory for the first time, and you receive your uniform and dormitory key along with them."
+    },
+    {
+      "month": "April",
+      "title": "First Colosseum Duel",
+      "desc": "The day new students first stand in the Colosseum. The results of this live assessment decide the first round of dormitory reassignment."
+    },
+    {
+      "month": "May",
+      "title": "Night Operation Drill",
+      "desc": "Plan the operation in the tactics hall, then break through the cliff island's outer defense line overnight as a team."
+    },
+    {
+      "month": "June",
+      "title": "First Urban Confrontation",
+      "desc": "The first simulated engagement with the Hero Association inside the city. Combat results and public-opinion scores are weighed together."
+    },
+    {
+      "month": "July",
+      "title": "Summer Survival",
+      "desc": "A special assessment before the summer break, where alliances and betrayals come and go. For forty-eight hours the whole island is the stage."
+    },
+    {
+      "month": "August",
+      "title": "Black Market & Fandom Soiree",
+      "desc": "A private social event that invites outside patrons and villain supporters. The black market is at its busiest on this night too."
+    },
+    {
+      "month": "September",
+      "title": "Hero vs Villain Public Duel",
+      "desc": "One-on-one rival clashes staged in a special district of Grayhaven, broadcast live to the entire city."
+    },
+    {
+      "month": "October",
+      "title": "Crow Masquerade",
+      "desc": "The academy's greatest night, when anonymous deals and secret alliances are made."
+    },
+    {
+      "month": "November",
+      "title": "Grayhaven Blackout Operation",
+      "desc": "Cut the old quarter's power and security grid and seize the strongpoints — the largest combined operation assessment of the term."
+    },
+    {
+      "month": "December",
+      "title": "Year-End Rank Settlement",
+      "desc": "The day the year's ranks are settled for good. The S-rank graduating class is confirmed and the next student council is elected."
+    }
+  ],
+  "villains": [
+    {
+      "rank": "S-RANK",
+      "code": "IMPERA",
+      "name": "Valen Lang",
+      "spec": "21 · 190cm · 09/14 · S-Rank Student Council President · INTJ",
+      "look": "Black undercut · ice-blue eyes · chain-embroidered eyepatch",
+      "power": "[Absolute Obedience (Command)] Commands spoken while eye contact holds cannot be disobeyed.",
+      "keywords": "#ControlFreak #StudentCouncilPresident #ColdObsession #Composed",
+      "rival": "Ethan Cross",
+      "quote": "“If you are tired of the false justice heroes have built, come and stand under my rules for a while.”"
+    },
+    {
+      "rank": "S-RANK",
+      "code": "COLLAPSE",
+      "name": "Jagger Hawke",
+      "spec": "22 · 196cm · 01/22 · S-Rank Top Combatant · ENTP",
+      "look": "Wine-red wolf cut · ruby eyes · scar by the eye",
+      "power": "[Gravity Control] Crushes space itself, or drags an opponent into his arms.",
+      "keywords": "#BattleJunkie #TopCombatant #Rivalry #Combat",
+      "rival": "Kai Donovan",
+      "quote": "“Don't make me laugh. I'm the only one who can flatten those smug hero faces.”"
+    },
+    {
+      "rank": "A-RANK",
+      "code": "BELLADONNA",
+      "name": "Florian Laurent",
+      "spec": "20 · 184cm · 05/08 · A-Rank Society Star · ENTP",
+      "motif": "Norse myth 〈Loki〉 — the outsider who mocks the gods with illusion and allure",
+      "look": "Champagne blond × violet two-tone · pink amethyst eyes · a sly smile",
+      "power": "[Sense Amplification · Allure Pheromone] Numbs the senses and enchants through scent and gaze.",
+      "keywords": "#SocietyStar #SlyAllure #DangerousTemptation #DazzlingSmile",
+      "rival": "Claire Winters",
+      "quote": "“Aren't I far more charming than a shining hero? Everyone was looking at me, after all.”"
+    },
+    {
+      "rank": "A-RANK",
+      "code": "NULL",
+      "name": "Mori Klein",
+      "spec": "20 · 182cm · 11/30 · Security Office Gen-Z Hacker · INTJ",
+      "motif": "Norse myth 〈Niflheim〉 — the eternal world of mist where every light and sound goes out",
+      "look": "Ice-mint messy crop · teal eyes · lollipop · violet × mint headset",
+      "power": "[Blackout] Stops every electronic device and city surveillance network within a 10m radius in 0.1 seconds.",
+      "keywords": "#GenZHackerProdigy #CityBlackout #CandyAddict #Easygoing",
+      "rival": "Rain Hart",
+      "quote": "“…Cracking the Hero Association servers takes me three seconds. Want me to build you a fan club site too?”"
+    }
+  ],
+  "heroes": [
+    {
+      "rank": "S-CLASS ACE",
+      "code": "SOLIS-01",
+      "name": "Ethan Cross",
+      "spec": "Male · 22 · 191cm · SOLIS S-Class Ace · ESFJ",
+      "look": "White hair · pale violet eyes · black cross tattoo on the right cheek · white fur × gold uniform",
+      "power": "[Light · Mental Defense] A sanctuary shield that nullifies all mental interference and commands.",
+      "keywords": "#NationalAce #AngelSmile #ClearEyedDevotion #CrossTattoo #Perfectionist",
+      "personality": "A perfectionist who hides a chilling clear-eyed intensity behind a national-idol angel smile.",
+      "rival": "Valen Lang",
+      "quote": "“We are the ones who decide what order is. Student council president of St. Crow.”"
+    },
+    {
+      "rank": "A-CLASS ASSAULT",
+      "code": "SOLIS-02",
+      "name": "Kai Donovan",
+      "spec": "Male · 20 · SOLIS Assault Division Ace",
+      "look": "Brown hair · amber eyes · goggles at the neck · bandage on the cheek · orange × white sporty jacket",
+      "power": "[Superheat Flame · Explosion] Explosive mobility that burns through even a defense.",
+      "keywords": "#BigDogHero #FanServiceMaster #HotBloodedAssault #GoodDeeds",
+      "personality": "A tail-wagging big dog who winks at everyone — until combat starts and his eyes go dark.",
+      "rival": "Jagger Hawke",
+      "quote": "“Hey, chin up! I'm the one finishing this duel first, too.”"
+    },
+    {
+      "rank": "S-CLASS CRYO",
+      "code": "SOLIS-03",
+      "name": "Claire Winters",
+      "spec": "Female · 24 · SOLIS Special Task Force Commander",
+      "look": "Silver-violet waves · snowflake eyes · black beret · white uniform with snowflake gold trim",
+      "power": "[Absolute Zero] Freezes the heat and sensory stimuli of a space itself, leaving it inert.",
+      "keywords": "#GirlCrush #ChicStraightShooter #AbsoluteZero #IceQueen",
+      "personality": "Proud, chic and blunt to the bone — yet she will not yield an inch where her convictions stand.",
+      "rival": "Florian Laurent",
+      "quote": "“That is enough dazzling wordplay. Before you freeze over.”"
+    },
+    {
+      "rank": "A-CLASS INTELLIGENCE",
+      "code": "SOLIS-04",
+      "name": "Rain Hart",
+      "spec": "Female · 18 · Gen-Z prodigy agent, Association Intelligence Bureau",
+      "look": "Blond twintails · neon cat-ear headset · heterochromia · silver × yellow cropped techwear",
+      "power": "[Signal Empathy · Power Manipulation] Pulls residual signal from a blacked-out network, plus drone and satellite lines, and generates power in 0.1 seconds.",
+      "keywords": "#GenZAgent #MischiefMaker #CatEarHeadset #CheekyGenius",
+      "personality": "A cheeky Gen-Z genius whose hobby is sticking her tongue out to wind people up. She cracks jokes in the gravest moments, but her skill is top-tier in the Association.",
+      "rival": "Mori Klein",
+      "quote": "“Huh~ Did you think I'd be useless just because you cut the power? lol legendary waste of effort~ 😝”"
+    }
+  ],
+  "uniforms": {
+    "emblem": {
+      "title": "St. Crow Official Crest",
+      "desc": "A silver crow and crown that do not waver even in darkness. The face of St. Crow, stamped on the student council seal, the collar of every tactical uniform and every official document on campus."
+    },
+    "male": {
+      "title": "Boys' Official Uniform & Arrangements",
+      "desc": "The base is a high-collar black long coat with a flowing violet lining. Riders, leather jackets and shoulder coats can be added as arrangements, as many as you like.",
+      "slots": [
+        { "label": "Base Uniform" },
+        { "label": "Rider Fit" },
+        { "label": "Leather Jacket" },
+        { "label": "Shoulder Coat" }
+      ]
+    },
+    "female": {
+      "title": "Girls' Official Uniform & Arrangements",
+      "desc": "The base is a high-collar short jacket with a violet-lined cape. Coats, blousons and harnesses are all freely permitted.",
+      "slots": [
+        { "label": "Base Uniform" },
+        { "label": "Jumper Fit" },
+        { "label": "Blouson Fit" },
+        { "label": "Long Outer" }
+      ]
+    }
+  }
+}

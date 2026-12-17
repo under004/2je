@@ -156,6 +156,45 @@
     .u-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
     .u-btn.gold { border-color: rgba(224, 194, 132, 0.45); color: var(--gold); }
 
+    /* KO / EN Language Toggle */
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 2px; border-radius: 999px; flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 13, 23, 0.62);
+    }
+    .lang-toggle button {
+      appearance: none; border: none; background: transparent;
+      font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; line-height: 1.4;
+      color: rgba(240, 238, 248, 0.55);
+      padding: 3px 8px; border-radius: 999px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-toggle button:hover { color: var(--gold); }
+    .lang-toggle button.on {
+      background: rgba(224, 194, 132, 0.18);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(224, 194, 132, 0.35);
+    }
+    .gate-top .lang-toggle { background: rgba(14, 13, 23, 0.72); }
+    .gate-top .lang-toggle button { font-size: 11px; padding: 4px 11px; }
+    .gate-top-right { display: inline-flex; align-items: center; gap: 10px; }
+    @media (max-width: 640px) {
+      .gate-top-right .gate-sector { display: none; }
+    }
+    /* Keep the language switch reachable while the index strip scrolls sideways */
+    .strip-tail {
+      margin-left: auto; display: flex; align-items: center; gap: 6px;
+      flex-shrink: 0; padding-left: 10px;
+      position: sticky; right: 0; z-index: 2;
+      background: linear-gradient(90deg, rgba(13, 12, 21, 0) 0%, rgba(13, 12, 21, 0.96) 30%);
+    }
+    @media (max-width: 780px) {
+      .strip-tail { gap: 4px; padding-left: 6px; }
+      .strip-tail .lang-toggle button { font-size: 10px; padding: 3px 6px; }
+    }
+
     /* Main Editorial Container */
     .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px 110px; }
 
@@ -1111,21 +1150,24 @@
   <div class="gate-overlay" id="gateOverlay">
     <div class="gate-top">
       <span>✦ ST. CROW ACADEMY</span>
-      <span>GRAYHAVEN · SECTOR 09</span>
+      <span class="gate-top-right">
+        <span class="gate-sector">GRAYHAVEN · SECTOR 09</span>
+        <div class="lang-toggle" data-lang-slot aria-label="Language"></div>
+      </span>
     </div>
     <div class="gate-center">
-      <img class="gate-crest" src="images/crest.png" alt="세인트 크로우 문장" />
+      <img class="gate-crest" src="images/crest.png" alt="세인트 크로우 문장" data-i18n-alt="gate.crestAlt" />
       <p class="gate-eyebrow">CROW ADMISSIONS 2026</p>
-      <h1 class="gate-title">입학통지서가 도착했습니다</h1>
-      <p class="gate-sub">히어로 협회 〈솔리스〉가 정의도 질서도 독점한 도시, 그레이헤이븐. 그 빛을 거부한 이들이 모여드는 절벽 섬의 엘리트 빌런 기숙학교, 세인트 크로우 아카데미의 문을 열어 보세요.</p>
+      <h1 class="gate-title" data-i18n="gate.title">입학통지서가 도착했습니다</h1>
+      <p class="gate-sub" data-i18n="gate.sub">히어로 협회 〈솔리스〉가 정의도 질서도 독점한 도시, 그레이헤이븐. 그 빛을 거부한 이들이 모여드는 절벽 섬의 엘리트 빌런 기숙학교, 세인트 크로우 아카데미의 문을 열어 보세요.</p>
       <div class="gate-actions">
-        <button class="gate-btn-primary" id="enterBtn" type="button">확인하기</button>
-        <button class="gate-btn-ghost" id="enterSilentBtn" type="button">BGM 끄고 입장하기</button>
+        <button class="gate-btn-primary" id="enterBtn" type="button" data-i18n="gate.enter">확인하기</button>
+        <button class="gate-btn-ghost" id="enterSilentBtn" type="button" data-i18n="gate.silent">BGM 끄고 입장하기</button>
       </div>
     </div>
     <div class="gate-bottom">
       <span>VILLAIN CLASS ARCHIVE</span>
-      <span>악은 재능이 아니라, 이곳의 교칙이다.</span>
+      <span data-i18n="gate.footer">악은 재능이 아니라, 이곳의 교칙이다.</span>
     </div>
   </div>
 
@@ -1134,68 +1176,71 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top"><img src="images/crest.png" alt="" />VILLAIN CLASS</a>
-      <nav class="nav-links" aria-label="섹션 이동">
-        <a href="#sec1">아카데미</a>
-        <a href="#sec-notice">학사 공지</a>
-        <a href="#sec-uniform">교복·로고</a>
-        <a href="#sec2">교과·규칙</a>
-        <a href="#sec-campus">교내 지도</a>
-        <a href="#sec4">랭크·일정</a>
-        <a href="#sec6">등장인물</a>
-        <a href="#sec8">빌런 카드</a>
+      <nav class="nav-links" aria-label="섹션 이동" data-i18n-aria="nav.aria">
+        <a href="#sec1" data-i18n="nav.academy">아카데미</a>
+        <a href="#sec-notice" data-i18n="nav.notice">학사 공지</a>
+        <a href="#sec-uniform" data-i18n="nav.uniform">교복·로고</a>
+        <a href="#sec2" data-i18n="nav.curriculum">교과·규칙</a>
+        <a href="#sec-campus" data-i18n="nav.campus">교내 지도</a>
+        <a href="#sec4" data-i18n="nav.ranks">랭크·일정</a>
+        <a href="#sec6" data-i18n="nav.cast">등장인물</a>
+        <a href="#sec8" data-i18n="nav.card">빌런 카드</a>
       </nav>
       <div class="top-actions">
         <a class="u-btn" href="../">2JE ↗</a>
-        <a class="u-btn gold" id="playBtn" href="https://crack.wrtn.ai/detail/6b210555965ebb83182a9a3a" target="_blank" rel="noopener">작품 하러 가기 ↗</a>
+        <a class="u-btn gold" id="playBtn" href="https://crack.wrtn.ai/detail/6b210555965ebb83182a9a3a" target="_blank" rel="noopener" data-i18n="nav.play">작품 하러 가기 ↗</a>
       </div>
     </div>
   </header>
 
   <div class="quick-strip">
-    <nav class="quick-strip-inner" aria-label="빠른 구간 이동">
-      <a class="quick-pill" href="#sec1"><b>01</b>아카데미</a>
-      <a class="quick-pill" href="#sec-notice"><b>N</b>학사 공지</a>
-      <a class="quick-pill" href="#sec-uniform"><b>U</b>교복·로고</a>
-      <a class="quick-pill" href="#sec2"><b>02</b>교과·규칙</a>
-      <a class="quick-pill" href="#sec-campus"><b>03</b>교내 지도</a>
-      <a class="quick-pill" href="#sec4"><b>04</b>랭크·일정</a>
-      <a class="quick-pill" href="#sec6"><b>05</b>인물 명부</a>
-      <a class="quick-pill" href="#sec8"><b>06</b>빌런 카드</a>
-      <button id="adminOpenBtn" type="button" title="관리자" aria-label="관리자" style="margin-left:auto; appearance:none; border:none; background:transparent; color:rgba(255,255,255,0.22); font-size:12px; padding:8px 6px; cursor:pointer; flex-shrink:0;">⚙</button>
+    <nav class="quick-strip-inner" aria-label="빠른 구간 이동" data-i18n-aria="nav.quickAria">
+      <a class="quick-pill" href="#sec1"><b>01</b><span data-i18n="nav.academy">아카데미</span></a>
+      <a class="quick-pill" href="#sec-notice"><b>N</b><span data-i18n="nav.notice">학사 공지</span></a>
+      <a class="quick-pill" href="#sec-uniform"><b>U</b><span data-i18n="nav.uniform">교복·로고</span></a>
+      <a class="quick-pill" href="#sec2"><b>02</b><span data-i18n="nav.curriculum">교과·규칙</span></a>
+      <a class="quick-pill" href="#sec-campus"><b>03</b><span data-i18n="nav.campus">교내 지도</span></a>
+      <a class="quick-pill" href="#sec4"><b>04</b><span data-i18n="nav.ranks">랭크·일정</span></a>
+      <a class="quick-pill" href="#sec6"><b>05</b><span data-i18n="nav.castList">인물 명부</span></a>
+      <a class="quick-pill" href="#sec8"><b>06</b><span data-i18n="nav.card">빌런 카드</span></a>
+      <div class="strip-tail">
+        <div class="lang-toggle" data-lang-slot aria-label="Language"></div>
+        <button id="adminOpenBtn" type="button" title="관리자" aria-label="관리자" data-i18n-title="nav.admin" data-i18n-aria="nav.admin" style="appearance:none; border:none; background:transparent; color:rgba(255,255,255,0.22); font-size:12px; padding:8px 6px; cursor:pointer; flex-shrink:0;">⚙</button>
+      </div>
     </nav>
   </div>
 
   <main class="wrap" id="top">
     <section class="hero">
-      <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" />
+      <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" data-i18n-alt="gate.crestAlt2" />
       <p class="hero-kicker" id="heroKicker">ST. CROW ACADEMY · GRAYHAVEN</p>
       <h1 class="hero-title" id="heroTitle">VILLAIN CLASS</h1>
       <p class="hero-slogan" id="heroSlogan">히어로의 빛이 닿지 않는 곳, 가장 우아한 그림자가 자란다.</p>
       <div class="stats-bar">
-        <div class="stat-item"><strong>240명</strong><span>재학생 정원 · 기숙사 3개 동</span></div>
-        <div class="stat-item"><strong>S ~ F</strong><span>크로우 랭크 (S가 최상위)</span></div>
-        <div class="stat-item"><strong>3년</strong><span>정규 빌런 육성 과정</span></div>
-        <div class="stat-item"><strong>3월 · 9월</strong><span>정규 · 편입 입학</span></div>
+        <div class="stat-item"><strong data-i18n="stats.v1">240명</strong><span data-i18n="stats.l1">재학생 정원 · 기숙사 3개 동</span></div>
+        <div class="stat-item"><strong>S ~ F</strong><span data-i18n="stats.l2">크로우 랭크 (S가 최상위)</span></div>
+        <div class="stat-item"><strong data-i18n="stats.v3">3년</strong><span data-i18n="stats.l3">정규 빌런 육성 과정</span></div>
+        <div class="stat-item"><strong data-i18n="stats.v4">3월 · 9월</strong><span data-i18n="stats.l4">정규 · 편입 입학</span></div>
       </div>
     </section>
 
     <!-- 01 Origin & Purpose (English Subheadings) -->
     <section class="sec" id="sec1">
       <p class="sec-num">01</p>
-      <h2 class="sec-h2">위치와 설립 이유</h2>
+      <h2 class="sec-h2" data-i18n="sec1.h2">위치와 설립 이유</h2>
       <p class="sec-en">Origin &amp; Worldview</p>
       <div id="loreLead" class="lore-lead"></div>
       <div id="loreProse" class="lore-grid"></div>
       <div class="wide-img" onclick="openLightbox('images/lore-island.png')">
-        <img src="images/lore-island.png" alt="그레이헤이븐 절벽 섬 아카데미" />
-        <div class="wide-cap">GRAYHAVEN ISLAND · 솔리스의 감시망도 닿지 않는 절벽 섬의 요새</div>
+        <img src="images/lore-island.png" alt="그레이헤이븐 절벽 섬 아카데미" data-i18n-alt="sec1.imgAlt" />
+        <div class="wide-cap" data-i18n="sec1.cap">GRAYHAVEN ISLAND · 솔리스의 감시망도 닿지 않는 절벽 섬의 요새</div>
       </div>
     </section>
 
     <!-- Academy Notice Board -->
     <section class="sec" id="sec-notice">
       <p class="sec-num">NOTICE</p>
-      <h2 class="sec-h2">학사 공지</h2>
+      <h2 class="sec-h2" data-i18n="notice.h2">학사 공지</h2>
       <p class="sec-en">Academy Bulletin</p>
       <div class="open-list" id="noticeList"></div>
     </section>
@@ -1203,37 +1248,37 @@
     <!-- Uniform & Official Emblem -->
     <section class="sec" id="sec-uniform">
       <p class="sec-num">UNIFORM &amp; EMBLEM</p>
-      <h2 class="sec-h2">공식 제복 &amp; 학교 로고</h2>
+      <h2 class="sec-h2" data-i18n="uniform.h2">공식 제복 &amp; 학교 로고</h2>
       <p class="sec-en">St. Crow Dress Code &amp; Crest</p>
       <div id="emblemBox"></div>
       <div class="cast-tabs" style="margin-bottom:14px;">
-        <button class="cast-tab active" data-ugender="male" onclick="switchUniform('male', this)" type="button">남자 교복</button>
-        <button class="cast-tab" data-ugender="female" onclick="switchUniform('female', this)" type="button">여자 교복</button>
+        <button class="cast-tab active" data-ugender="male" onclick="switchUniform('male', this)" type="button" data-i18n="uniform.male">남자 교복</button>
+        <button class="cast-tab" data-ugender="female" onclick="switchUniform('female', this)" type="button" data-i18n="uniform.female">여자 교복</button>
       </div>
       <p id="uniformDesc" style="margin:0 0 14px; font-size:13px; color:#C5BED8;"></p>
       <div class="uniform-trio" id="uniformGrid"></div>
       <div class="uniform-rule-card">
         <div class="uniform-rule-head">
           <span class="uniform-rule-badge">ARRANGE FREE</span>
-          <p class="uniform-rule-title">우리 학교는 수많은 교복의 어레인지를 허용합니다.</p>
+          <p class="uniform-rule-title" data-i18n="uniform.ruleTitle">우리 학교는 수많은 교복의 어레인지를 허용합니다.</p>
         </div>
-        <p class="uniform-rule-sub">저희 세인트 크로우 아카데미는 학생 한 명 한 명의 개성과 스타일을 존중합니다. 블랙 제복과 보라색 안감, 은빛 까마귀 휘장만 지키면 코트·라이더·블루종·하네스 등 어떤 어레인지도 마음대로 입을 수 있어요. 교실에서는 규율을, 복장에서는 개성을 — 이 학교의 방식입니다.</p>
-        <div class="uniform-palette" aria-label="교복 주요 색상">
+        <p class="uniform-rule-sub" data-i18n="uniform.ruleSub">저희 세인트 크로우 아카데미는 학생 한 명 한 명의 개성과 스타일을 존중합니다. 블랙 제복과 보라색 안감, 은빛 까마귀 휘장만 지키면 코트·라이더·블루종·하네스 등 어떤 어레인지도 마음대로 입을 수 있어요. 교실에서는 규율을, 복장에서는 개성을 — 이 학교의 방식입니다.</p>
+        <div class="uniform-palette" aria-label="교복 주요 색상" data-i18n-aria="uniform.paletteAria">
           <div class="u-swatch">
             <span class="u-swatch-dot" style="background:#14131A;"></span>
-            <div class="u-swatch-meta"><strong>옵시디언 블랙</strong><span>메인 제복·코트</span></div>
+            <div class="u-swatch-meta"><strong data-i18n="uniform.sw1">옵시디언 블랙</strong><span data-i18n="uniform.sw1s">메인 제복·코트</span></div>
           </div>
           <div class="u-swatch">
             <span class="u-swatch-dot" style="background:#7B3FE4;"></span>
-            <div class="u-swatch-meta"><strong>크로우 퍼플</strong><span>안감·넥타이 포인트</span></div>
+            <div class="u-swatch-meta"><strong data-i18n="uniform.sw2">크로우 퍼플</strong><span data-i18n="uniform.sw2s">안감·넥타이 포인트</span></div>
           </div>
           <div class="u-swatch">
             <span class="u-swatch-dot" style="background:#C7CBD6;"></span>
-            <div class="u-swatch-meta"><strong>스틸 실버</strong><span>휘장·체인·버클</span></div>
+            <div class="u-swatch-meta"><strong data-i18n="uniform.sw3">스틸 실버</strong><span data-i18n="uniform.sw3s">휘장·체인·버클</span></div>
           </div>
           <div class="u-swatch">
             <span class="u-swatch-dot" style="background:#2F313B;"></span>
-            <div class="u-swatch-meta"><strong>다크 차콜</strong><span>셔츠·스커트</span></div>
+            <div class="u-swatch-meta"><strong data-i18n="uniform.sw4">다크 차콜</strong><span data-i18n="uniform.sw4s">셔츠·스커트</span></div>
           </div>
         </div>
       </div>
@@ -1242,9 +1287,9 @@
     <!-- 02 Curriculum & Rules -->
     <section class="sec" id="sec2">
       <p class="sec-num">02</p>
-      <h2 class="sec-h2">4대 교과 &amp; 교내 학칙</h2>
+      <h2 class="sec-h2" data-i18n="sec2.h2">4대 교과 &amp; 교내 학칙</h2>
       <p class="sec-en">Curriculum &amp; Code of Conduct</p>
-      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">수업은 히어로와 싸워 이기기 위한 네 과목으로 짜여 있고, 학교 생활은 다섯 조의 학칙으로 움직입니다.</p>
+      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;" data-i18n="sec2.lead">수업은 히어로와 싸워 이기기 위한 네 과목으로 짜여 있고, 학교 생활은 다섯 조의 학칙으로 움직입니다.</p>
       <div class="curr-grid" id="currList"></div>
       <div class="charter-box" id="ruleList"></div>
     </section>
@@ -1252,15 +1297,15 @@
     <!-- 03 Interactive Campus Map (6 Empty Locations, ZERO people!) -->
     <section class="sec" id="sec-campus">
       <p class="sec-num">03</p>
-      <h2 class="sec-h2">교내 지도</h2>
+      <h2 class="sec-h2" data-i18n="campus.h2">교내 지도</h2>
       <p class="sec-en">Campus Guide (6 Sectors)</p>
       <div class="campus-tabs">
-        <button class="campus-tab active" onclick="pickCampus(0, this)" type="button">본관 · 절벽 요새</button>
-        <button class="campus-tab" onclick="pickCampus(1, this)" type="button">전술 강의실</button>
-        <button class="campus-tab" onclick="pickCampus(2, this)" type="button">지하 콜로세움</button>
-        <button class="campus-tab" onclick="pickCampus(3, this)" type="button">구관 유리온실</button>
-        <button class="campus-tab" onclick="pickCampus(4, this)" type="button">크라운 타워 라운지</button>
-        <button class="campus-tab" onclick="pickCampus(5, this)" type="button">블랙 윙 기숙사</button>
+        <button class="campus-tab active" data-campus="0" onclick="pickCampus(0, this)" type="button" data-i18n="campus.t0">본관 · 절벽 요새</button>
+        <button class="campus-tab" data-campus="1" onclick="pickCampus(1, this)" type="button" data-i18n="campus.t1">전술 강의실</button>
+        <button class="campus-tab" data-campus="2" onclick="pickCampus(2, this)" type="button" data-i18n="campus.t2">지하 콜로세움</button>
+        <button class="campus-tab" data-campus="3" onclick="pickCampus(3, this)" type="button" data-i18n="campus.t3">구관 유리온실</button>
+        <button class="campus-tab" data-campus="4" onclick="pickCampus(4, this)" type="button" data-i18n="campus.t4">크라운 타워 라운지</button>
+        <button class="campus-tab" data-campus="5" onclick="pickCampus(5, this)" type="button" data-i18n="campus.t5">블랙 윙 기숙사</button>
       </div>
       <div class="campus-view" id="campusView"></div>
     </section>
@@ -1268,16 +1313,16 @@
     <!-- 04 Ranks & Dorms + Timeline -->
     <section class="sec" id="sec4">
       <p class="sec-num">04</p>
-      <h2 class="sec-h2">크로우 랭크 &amp; 학사 일정</h2>
+      <h2 class="sec-h2" data-i18n="sec4.h2">크로우 랭크 &amp; 학사 일정</h2>
       <p class="sec-en">Ranks, Dormitories &amp; Calendar</p>
-      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">크로우 랭크는 실기·전술·작전 기여도로 매달 다시 매기는 S~F 실력 서열입니다. 이 랭크 하나로 사는 방도, 누릴 수 있는 특권도 갈립니다.</p>
+      <p style="margin:-8px 0 18px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;" data-i18n="sec4.lead">크로우 랭크는 실기·전술·작전 기여도로 매달 다시 매기는 S~F 실력 서열입니다. 이 랭크 하나로 사는 방도, 누릴 수 있는 특권도 갈립니다.</p>
       <div id="dormList"></div>
       <div style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted);">
-        <span>휘장·랭크 엠블럼 투명 PNG 저장:</span>
-        <a href="images/crest.png" download="st-crow-crest.png" style="color:#D4CFE3;text-decoration:none;border:1px solid var(--hairline);padding:2px 8px;border-radius:4px;">학교 휘장</a>
-        <button type="button" onclick="downloadRankPng('top')" style="appearance:none;background:transparent;color:#E0C284;border:1px solid rgba(224,194,132,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">S·A 크라운</button>
-        <button type="button" onclick="downloadRankPng('mid')" style="appearance:none;background:transparent;color:#B3A2F5;border:1px solid rgba(179,162,245,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">B·C 블랙 윙</button>
-        <button type="button" onclick="downloadRankPng('low')" style="appearance:none;background:transparent;color:#A8A1C4;border:1px solid rgba(160,154,185,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;">D·F 언더독</button>
+        <span data-i18n="sec4.png">휘장·랭크 엠블럼 투명 PNG 저장:</span>
+        <a href="images/crest.png" download="st-crow-crest.png" style="color:#D4CFE3;text-decoration:none;border:1px solid var(--hairline);padding:2px 8px;border-radius:4px;" data-i18n="sec4.crest">학교 휘장</a>
+        <button type="button" onclick="downloadRankPng('top')" style="appearance:none;background:transparent;color:#E0C284;border:1px solid rgba(224,194,132,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;" data-i18n="sec4.top">S·A 크라운</button>
+        <button type="button" onclick="downloadRankPng('mid')" style="appearance:none;background:transparent;color:#B3A2F5;border:1px solid rgba(179,162,245,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;" data-i18n="sec4.mid">B·C 블랙 윙</button>
+        <button type="button" onclick="downloadRankPng('low')" style="appearance:none;background:transparent;color:#A8A1C4;border:1px solid rgba(160,154,185,0.35);padding:2px 8px;border-radius:4px;font-size:11px;cursor:pointer;" data-i18n="sec4.low">D·F 언더독</button>
       </div>
       <div style="height: 26px;"></div>
       <div class="tl-list" id="timelineList"></div>
@@ -1286,12 +1331,12 @@
     <!-- 05 Cast Gallery & Spotlight -->
     <section class="sec" id="sec6">
       <p class="sec-num">05</p>
-      <h2 class="sec-h2">주요 인물 명부</h2>
+      <h2 class="sec-h2" data-i18n="sec6.h2">주요 인물 명부</h2>
       <p class="sec-en">Villains &amp; Solis Heroes</p>
-      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">크로우 빌런 4인과, 각자의 1:1 라이벌인 솔리스 히어로 4인. 카드의 대립 상대 버튼을 누르면 맞수에게로 넘어갑니다.</p>
+      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;" data-i18n="sec6.lead">크로우 빌런 4인과, 각자의 1:1 라이벌인 솔리스 히어로 4인. 카드의 대립 상대 버튼을 누르면 맞수에게로 넘어갑니다.</p>
       <div class="cast-tabs">
-        <button class="cast-tab active" data-side="villains" onclick="switchSide('villains', this)">크로우 빌런 (4)</button>
-        <button class="cast-tab" data-side="heroes" onclick="switchSide('heroes', this)">솔리스 히어로 (4)</button>
+        <button class="cast-tab active" data-side="villains" onclick="switchSide('villains', this)" data-i18n="sec6.villains">크로우 빌런 (4)</button>
+        <button class="cast-tab" data-side="heroes" onclick="switchSide('heroes', this)" data-i18n="sec6.heroes">솔리스 히어로 (4)</button>
       </div>
       <div class="cast-grid" id="castGrid"></div>
       <div class="spotlight" id="spotlight"></div>
@@ -1300,14 +1345,14 @@
     <!-- 06 2-Panel Trading Villain Card Issuance -->
     <section class="sec" id="sec8">
       <p class="sec-num">06</p>
-      <h2 class="sec-h2">빌런 카드 발급소</h2>
+      <h2 class="sec-h2" data-i18n="card.h2">빌런 카드 발급소</h2>
       <p class="sec-en">Villain Profile Card</p>
-      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;">이름과 빌런명, 이능력, 랭크에 성별·학년, 몰래 덕질 중인 히어로까지 고르면 나만의 크로우 빌런 카드가 완성됩니다. 사진을 올리고 PNG로 저장하거나, 아래 <b style="color:var(--gold);font-weight:600;">크랙 페소(프로필)</b>를 그대로 복사해 가세요.</p>
+      <p style="margin:-8px 0 16px; font-size:13px; line-height:1.85; color:#C5BED8; max-width:760px;" data-i18n-html="card.leadHtml">이름과 빌런명, 이능력, 랭크에 성별·학년, 몰래 덕질 중인 히어로까지 고르면 나만의 크로우 빌런 카드가 완성됩니다. 사진을 올리고 PNG로 저장하거나, 아래 <b style="color:var(--gold);font-weight:600;">크랙 페소(프로필)</b>를 그대로 복사해 가세요.</p>
       <div class="vcard-wrap">
         <div class="vcard-controls">
           <div>
-            <span class="ws-label">기본 정보 &amp; 크로우 랭크</span>
-            <div class="rank-btn-row" role="group" aria-label="크로우 랭크">
+            <span class="ws-label" data-i18n="card.rankLabel">기본 정보 &amp; 크로우 랭크</span>
+            <div class="rank-btn-row" role="group" aria-label="크로우 랭크" data-i18n-aria="card.rankAria">
               <button type="button" class="rank-pick-btn" onclick="pickRank('S', this)">S</button>
               <button type="button" class="rank-pick-btn" onclick="pickRank('A', this)">A</button>
               <button type="button" class="rank-pick-btn active" onclick="pickRank('B', this)">B</button>
@@ -1316,60 +1361,60 @@
               <button type="button" class="rank-pick-btn" onclick="pickRank('F', this)">F</button>
             </div>
             <div class="gender-pick-wrap">
-              <span class="gender-pick-label">성별</span>
-              <div class="gender-btn-row" role="group" aria-label="성별">
-                <button type="button" class="gender-pick-btn active" data-gender="여성" onclick="pickGender('여성', this)">♀ 여성</button>
-                <button type="button" class="gender-pick-btn" data-gender="남성" onclick="pickGender('남성', this)">♂ 남성</button>
-                <button type="button" class="gender-pick-btn" data-gender="비공개" onclick="pickGender('비공개', this)">◇ 비공개</button>
+              <span class="gender-pick-label" data-i18n="card.gender">성별</span>
+              <div class="gender-btn-row" role="group" aria-label="성별" data-i18n-aria="card.gender">
+                <button type="button" class="gender-pick-btn active" data-gender="여성" onclick="pickGender('여성', this)" data-i18n="card.female">♀ 여성</button>
+                <button type="button" class="gender-pick-btn" data-gender="남성" onclick="pickGender('남성', this)" data-i18n="card.male">♂ 남성</button>
+                <button type="button" class="gender-pick-btn" data-gender="비공개" onclick="pickGender('비공개', this)" data-i18n="card.hidden">◇ 비공개</button>
               </div>
             </div>
             <div class="grade-pick-wrap">
-              <span class="gender-pick-label">학년</span>
-              <div class="gender-btn-row" role="group" aria-label="학년">
-                <button type="button" class="gender-pick-btn grade-pick-btn active" data-grade="1" onclick="pickGrade(1, this)">1학년</button>
-                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="2" onclick="pickGrade(2, this)">2학년</button>
-                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="3" onclick="pickGrade(3, this)">3학년</button>
+              <span class="gender-pick-label" data-i18n="card.grade">학년</span>
+              <div class="gender-btn-row" role="group" aria-label="학년" data-i18n-aria="card.grade">
+                <button type="button" class="gender-pick-btn grade-pick-btn active" data-grade="1" onclick="pickGrade(1, this)" data-i18n="card.grade1">1학년</button>
+                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="2" onclick="pickGrade(2, this)" data-i18n="card.grade2">2학년</button>
+                <button type="button" class="gender-pick-btn grade-pick-btn" data-grade="3" onclick="pickGrade(3, this)" data-i18n="card.grade3">3학년</button>
               </div>
             </div>
-            <span class="grade-hint">1학년은 ‘신입생’으로 함께 표기됩니다</span>
+            <span class="grade-hint" data-i18n="card.gradeHint">1학년은 ‘신입생’으로 함께 표기됩니다</span>
             <div style="display:grid; gap:7px;">
-              <input class="ws-input" id="idName" placeholder="이름을 입력하세요" oninput="renderIdCard()" />
-              <input class="ws-input" id="idCode" placeholder="빌런명 (예: NOCTIS)" oninput="renderIdCard()" />
-              <input class="ws-input" id="idPower" placeholder="이능력 (예: 그림자 조종)" oninput="renderIdCard()" />
-              <input class="ws-input" id="idBio" placeholder="한 줄 소개 (예: 솔리스의 빛을 거부한 검은 그림자)" oninput="renderIdCard()" />
+              <input class="ws-input" id="idName" placeholder="이름을 입력하세요" data-i18n-ph="card.namePh" oninput="renderIdCard()" />
+              <input class="ws-input" id="idCode" placeholder="빌런명 (예: NOCTIS)" data-i18n-ph="card.codePh" oninput="renderIdCard()" />
+              <input class="ws-input" id="idPower" placeholder="이능력 (예: 그림자 조종)" data-i18n-ph="card.powerPh" oninput="renderIdCard()" />
+              <input class="ws-input" id="idBio" placeholder="한 줄 소개 (예: 솔리스의 빛을 거부한 검은 그림자)" data-i18n-ph="card.bioPh" oninput="renderIdCard()" />
             </div>
             <div style="margin-top:10px;">
-              <span class="ws-label">몰래 덕질 중인 히어로 (선택)</span>
+              <span class="ws-label" data-i18n="card.stanLabel">몰래 덕질 중인 히어로 (선택)</span>
               <select class="ws-input" id="idStan" onchange="renderIdCard()">
-                <option value="">선택 안 함</option>
+                <option value="" data-i18n="card.stanNone">선택 안 함</option>
               </select>
-              <span class="stan-hint">고르면 페소에 ‘몰래 덕질’ 비밀 설정 한 줄이 자동으로 붙습니다.</span>
+              <span class="stan-hint" data-i18n="card.stanHint">고르면 페소에 ‘몰래 덕질’ 비밀 설정 한 줄이 자동으로 붙습니다.</span>
             </div>
             <div class="upload-pair" style="grid-template-columns:1fr;">
               <label class="id-upload-drop">
-                🪪 왼쪽 내 프로필 사진 올리기
+                <span data-i18n="card.upload">🪪 왼쪽 내 프로필 사진 올리기</span>
                 <input type="file" accept="image/*" style="display:none;" onchange="loadSmallPhoto(event)" />
               </label>
             </div>
             <!-- Photo Position & Zoom Sliders -->
             <div id="photoAdjustBox" style="margin-top:8px; padding:10px 12px; border:1px solid rgba(224,194,132,0.35); border-radius:6px; background:rgba(224,194,132,0.04);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span style="font-size:11.5px; font-weight:700; color:var(--gold);">사진 위치 &amp; 확대 조절</span>
-                <button type="button" onclick="resetPhotoTransform()" style="appearance:none; border:none; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; text-decoration:underline;">초기화</button>
+                <span style="font-size:11.5px; font-weight:700; color:var(--gold);" data-i18n="card.photoAdj">사진 위치 &amp; 확대 조절</span>
+                <button type="button" onclick="resetPhotoTransform()" style="appearance:none; border:none; background:transparent; color:var(--muted); font-size:11px; cursor:pointer; text-decoration:underline;" data-i18n="card.reset">초기화</button>
               </div>
               <div style="display:grid; gap:6px;">
                 <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
-                  <span>가로(X)</span>
+                  <span data-i18n="card.x">가로(X)</span>
                   <input type="range" id="photoPosX" min="0" max="100" value="50" oninput="updatePhotoTransform()" />
                   <b id="lblPosX">50%</b>
                 </div>
                 <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
-                  <span>세로(Y)</span>
+                  <span data-i18n="card.y">세로(Y)</span>
                   <input type="range" id="photoPosY" min="0" max="100" value="30" oninput="updatePhotoTransform()" />
                   <b id="lblPosY">30%</b>
                 </div>
                 <div class="stat-slider-row" style="grid-template-columns:52px 1fr 38px;">
-                  <span>확대</span>
+                  <span data-i18n="card.zoom">확대</span>
                   <input type="range" id="photoZoom" min="100" max="250" value="100" oninput="updatePhotoTransform()" />
                   <b id="lblZoom">100%</b>
                 </div>
@@ -1378,11 +1423,11 @@
           </div>
 
           <div>
-            <span class="ws-label">오른쪽 카드 캐릭터 선택 (빌런 · 히어로)</span>
+            <span class="ws-label" data-i18n="card.rightLabel">오른쪽 카드 캐릭터 선택 (빌런 · 히어로)</span>
             <div class="campus-tabs" id="cardCharBtns" style="margin-bottom:12px;"></div>
-            <span class="ws-label">빌런 스탯 (6가지 직접 설정)</span>
+            <span class="ws-label" data-i18n="card.statLabel">빌런 스탯 (6가지 직접 설정)</span>
             <div class="stat-sliders" id="statSliders"></div>
-            <button class="ws-btn" style="width:100%;margin-top:14px;" type="button" onclick="downloadIdCard()">↓ 가로형 빌런 카드 저장 (PNG)</button>
+            <button class="ws-btn" style="width:100%;margin-top:14px;" type="button" onclick="downloadIdCard()" data-i18n="card.save">↓ 가로형 빌런 카드 저장 (PNG)</button>
           </div>
         </div>
 
@@ -1395,7 +1440,7 @@
                 <div class="vc-left-head">
                   <div class="vc-name-wrap">
                     <strong id="pName" class="is-empty">미입력</strong>
-                    <em class="vc-gender-chip" id="pGenderChip">♀ 여성</em>
+                    <em class="vc-gender-chip" id="pGenderChip" data-i18n="card.female">♀ 여성</em>
                   </div>
                   <span id="pRankTag">B-RANK · 블랙 윙 · 1학년</span>
                 </div>
@@ -1442,14 +1487,14 @@
           <div class="vc-persona-head">
             <div>
               <span class="vc-persona-kicker">CRACK PERSONA FILE</span>
-              <strong class="vc-persona-title">🎭 크랙 내 페소(프로필)</strong>
+              <strong class="vc-persona-title" data-i18n="card.personaTitle">🎭 크랙 내 페소(프로필)</strong>
             </div>
             <span class="vc-persona-badge" id="personaBadge">LIVE</span>
           </div>
           <pre class="vc-persona-text" id="personaText">✦ 세인트 크로우 아카데미 · 빌런 프로필</pre>
           <div class="vc-persona-foot">
             <span class="vc-persona-count" id="personaCount">0자 · 크랙 프로필 권장 400자 이내</span>
-            <button type="button" class="vc-persona-copy" id="personaCopyBtn" onclick="copyPersona()">📋 페소 복사하기</button>
+            <button type="button" class="vc-persona-copy" id="personaCopyBtn" onclick="copyPersona()" data-i18n="card.copy">📋 페소 복사하기</button>
           </div>
         </div>
       </div>
@@ -1459,11 +1504,11 @@
   </main>
 
   <!-- Floating BGM Player -->
-  <div class="bgm-float" aria-label="배경음악 플레이어">
+  <div class="bgm-float" aria-label="배경음악 플레이어" data-i18n-aria="bgm.label">
     <div class="bgm-main-row">
-      <button id="bgmToggleBtn" type="button" title="재생/일시정지">▶</button>
+      <button id="bgmToggleBtn" type="button" title="재생/일시정지" data-i18n-title="bgm.playPause">▶</button>
       <span id="bgmTitleLabel" style="color:var(--muted);">LO-FI NOCTURNE</span>
-      <input id="bgmVol" type="range" min="0" max="100" value="35" aria-label="음량" />
+      <input id="bgmVol" type="range" min="0" max="100" value="35" aria-label="음량" data-i18n-aria="bgm.volume" />
       <button id="sfxToggleBtn" class="bgm-sfx-btn" type="button" aria-pressed="true" title="버튼 효과음 끄기" aria-label="버튼 효과음 켜기/끄기">SFX</button>
     </div>
   </div>
@@ -1473,7 +1518,7 @@
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="nModalTitle"></h3>
-        <button class="u-btn" type="button" onclick="document.getElementById('noticeModal').classList.remove('open')">닫기</button>
+        <button class="u-btn" type="button" onclick="document.getElementById('noticeModal').classList.remove('open')" data-i18n="modal.close">닫기</button>
       </div>
       <p id="nModalBody" style="margin:0;color:#D8D2EA;line-height:1.8;"></p>
     </div>
@@ -1481,7 +1526,7 @@
 
   <!-- Lightbox Modal -->
   <div class="modal-bg" id="lightboxModal" onclick="this.classList.remove('open')">
-    <img class="lb-img" id="lbImg" src="" alt="확대 이미지" />
+    <img class="lb-img" id="lbImg" src="" alt="확대 이미지" data-i18n-alt="lb.alt" />
   </div>
 
   <!-- Locked Admin Modal -->
@@ -1578,9 +1623,506 @@
   </div>
 
   <script>
-    let DATA = null;
+    /* ══════════════════════════════════════════════════════════
+       i18n — KO / EN dictionary + language switch
+       ══════════════════════════════════════════════════════════ */
+    const LANG_KEY = "stcrow-lang";
+
+    const I18N = {
+      ko: {
+        "doc.title": "VILLAIN CLASS — 세인트 크로우 아카데미",
+        "gate.crestAlt": "세인트 크로우 문장",
+        "gate.crestAlt2": "세인트 크로우 아카데미 문장",
+        "gate.title": "입학통지서가 도착했습니다",
+        "gate.sub": "히어로 협회 〈솔리스〉가 정의도 질서도 독점한 도시, 그레이헤이븐. 그 빛을 거부한 이들이 모여드는 절벽 섬의 엘리트 빌런 기숙학교, 세인트 크로우 아카데미의 문을 열어 보세요.",
+        "gate.enter": "확인하기",
+        "gate.silent": "BGM 끄고 입장하기",
+        "gate.footer": "악은 재능이 아니라, 이곳의 교칙이다.",
+        "nav.aria": "섹션 이동",
+        "nav.quickAria": "빠른 구간 이동",
+        "nav.academy": "아카데미",
+        "nav.notice": "학사 공지",
+        "nav.uniform": "교복·로고",
+        "nav.curriculum": "교과·규칙",
+        "nav.campus": "교내 지도",
+        "nav.ranks": "랭크·일정",
+        "nav.cast": "등장인물",
+        "nav.castList": "인물 명부",
+        "nav.card": "빌런 카드",
+        "nav.play": "작품 하러 가기 ↗",
+        "nav.admin": "관리자",
+        "stats.v1": "240명",
+        "stats.l1": "재학생 정원 · 기숙사 3개 동",
+        "stats.l2": "크로우 랭크 (S가 최상위)",
+        "stats.v3": "3년",
+        "stats.l3": "정규 빌런 육성 과정",
+        "stats.v4": "3월 · 9월",
+        "stats.l4": "정규 · 편입 입학",
+        "sec1.h2": "위치와 설립 이유",
+        "sec1.imgAlt": "그레이헤이븐 절벽 섬 아카데미",
+        "sec1.cap": "GRAYHAVEN ISLAND · 솔리스의 감시망도 닿지 않는 절벽 섬의 요새",
+        "notice.h2": "학사 공지",
+        "uniform.h2": "공식 제복 & 학교 로고",
+        "uniform.male": "남자 교복",
+        "uniform.female": "여자 교복",
+        "uniform.ruleTitle": "우리 학교는 수많은 교복의 어레인지를 허용합니다.",
+        "uniform.ruleSub": "저희 세인트 크로우 아카데미는 학생 한 명 한 명의 개성과 스타일을 존중합니다. 블랙 제복과 보라색 안감, 은빛 까마귀 휘장만 지키면 코트·라이더·블루종·하네스 등 어떤 어레인지도 마음대로 입을 수 있어요. 교실에서는 규율을, 복장에서는 개성을 — 이 학교의 방식입니다.",
+        "uniform.paletteAria": "교복 주요 색상",
+        "uniform.sw1": "옵시디언 블랙",
+        "uniform.sw1s": "메인 제복·코트",
+        "uniform.sw2": "크로우 퍼플",
+        "uniform.sw2s": "안감·넥타이 포인트",
+        "uniform.sw3": "스틸 실버",
+        "uniform.sw3s": "휘장·체인·버클",
+        "uniform.sw4": "다크 차콜",
+        "uniform.sw4s": "셔츠·스커트",
+        "sec2.h2": "4대 교과 & 교내 학칙",
+        "sec2.lead": "수업은 히어로와 싸워 이기기 위한 네 과목으로 짜여 있고, 학교 생활은 다섯 조의 학칙으로 움직입니다.",
+        "campus.h2": "교내 지도",
+        "campus.t0": "본관 · 절벽 요새",
+        "campus.t1": "전술 강의실",
+        "campus.t2": "지하 콜로세움",
+        "campus.t3": "구관 유리온실",
+        "campus.t4": "크라운 타워 라운지",
+        "campus.t5": "블랙 윙 기숙사",
+        "sec4.h2": "크로우 랭크 & 학사 일정",
+        "sec4.lead": "크로우 랭크는 실기·전술·작전 기여도로 매달 다시 매기는 S~F 실력 서열입니다. 이 랭크 하나로 사는 방도, 누릴 수 있는 특권도 갈립니다.",
+        "sec4.png": "휘장·랭크 엠블럼 투명 PNG 저장:",
+        "sec4.crest": "학교 휘장",
+        "sec4.top": "S·A 크라운",
+        "sec4.mid": "B·C 블랙 윙",
+        "sec4.low": "D·F 언더독",
+        "sec6.h2": "주요 인물 명부",
+        "sec6.lead": "크로우 빌런 4인과, 각자의 1:1 라이벌인 솔리스 히어로 4인. 카드의 대립 상대 버튼을 누르면 맞수에게로 넘어갑니다.",
+        "sec6.villains": "크로우 빌런 (4)",
+        "sec6.heroes": "솔리스 히어로 (4)",
+        "card.h2": "빌런 카드 발급소",
+        "card.leadHtml": "이름과 빌런명, 이능력, 랭크에 성별·학년, 몰래 덕질 중인 히어로까지 고르면 나만의 크로우 빌런 카드가 완성됩니다. 사진을 올리고 PNG로 저장하거나, 아래 <b style=\"color:var(--gold);font-weight:600;\">크랙 페소(프로필)</b>를 그대로 복사해 가세요.",
+        "card.rankLabel": "기본 정보 & 크로우 랭크",
+        "card.rankAria": "크로우 랭크",
+        "card.gender": "성별",
+        "card.female": "♀ 여성",
+        "card.male": "♂ 남성",
+        "card.hidden": "◇ 비공개",
+        "card.grade": "학년",
+        "card.grade1": "1학년",
+        "card.grade2": "2학년",
+        "card.grade3": "3학년",
+        "card.gradeHint": "1학년은 ‘신입생’으로 함께 표기됩니다",
+        "card.namePh": "이름을 입력하세요",
+        "card.codePh": "빌런명 (예: NOCTIS)",
+        "card.powerPh": "이능력 (예: 그림자 조종)",
+        "card.bioPh": "한 줄 소개 (예: 솔리스의 빛을 거부한 검은 그림자)",
+        "card.stanLabel": "몰래 덕질 중인 히어로 (선택)",
+        "card.stanNone": "선택 안 함",
+        "card.stanHint": "고르면 페소에 ‘몰래 덕질’ 비밀 설정 한 줄이 자동으로 붙습니다.",
+        "card.upload": "🪪 왼쪽 내 프로필 사진 올리기",
+        "card.photoAdj": "사진 위치 & 확대 조절",
+        "card.reset": "초기화",
+        "card.x": "가로(X)",
+        "card.y": "세로(Y)",
+        "card.zoom": "확대",
+        "card.rightLabel": "오른쪽 카드 캐릭터 선택 (빌런 · 히어로)",
+        "card.statLabel": "빌런 스탯 (6가지 직접 설정)",
+        "card.save": "↓ 가로형 빌런 카드 저장 (PNG)",
+        "card.personaTitle": "🎭 크랙 내 페소(프로필)",
+        "card.copy": "📋 페소 복사하기",
+        "card.copied": "✅ 복사 완료!",
+        "card.copyFail": "⚠ 길게 눌러 직접 복사해 주세요",
+        "card.count": "{n}자 · 크랙 프로필 권장 400자 이내",
+        "card.noName": "미입력",
+        "card.defaultCode": "NOCTIS",
+        "card.defaultPower": "그림자 조종",
+        "card.defaultBio": "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.",
+        "card.pickNone": "✦ 선택 안 함 (세인트 크로우 기본)",
+        "card.pickVillains": "✦ 크로우 빌런 (ST. CROW)",
+        "card.pickHeroes": "✦ 솔리스 히어로 (SOLIS)",
+        "cast.profile": "프로필",
+        "cast.villainName": "빌런명",
+        "cast.heroName": "히어로명",
+        "cast.ability": "이능력",
+        "cast.keywords": "키워드",
+        "cast.rival": "⚔️ 대립 상대: {name} →",
+        "charter.sub": "세인트 크로우 공식 학칙 · 제1조 ~ 제5조 · 벌점 100점이면 퇴학",
+        "charter.art": "제{n}조",
+        "dorm.top": "크라운 타워",
+        "dorm.mid": "블랙 윙",
+        "dorm.low": "언더독",
+        "grade.short": "{n}학년",
+        "grade.long1": "1학년(신입생)",
+        "gender.female": "여성",
+        "gender.male": "남성",
+        "gender.hidden": "비공개",
+        "tl.more": "상세 ▾",
+        "tl.less": "접기 ▴",
+        "uni.dl": "↓ 로고 PNG",
+        "uni.alt": "학교 로고",
+        "uni.whole": "전신 스타일",
+        "uni.detail1": "디테일 1",
+        "uni.detail2": "디테일 2",
+        "uni.detail3": "디테일 3",
+        "bgm.label": "배경음악 플레이어",
+        "bgm.playPause": "재생/일시정지",
+        "bgm.volume": "음량",
+        "bgm.sfxOff": "버튼 효과음 끄기",
+        "bgm.sfxOn": "버튼 효과음 켜기",
+        "modal.close": "닫기",
+        "lb.alt": "확대 이미지",
+        "stat.0": "파워",
+        "stat.1": "스피드",
+        "stat.2": "지능",
+        "stat.3": "전술",
+        "stat.4": "이능력",
+        "stat.5": "악명",
+        "persona.head": "✦ 세인트 크로우 아카데미 · 빌런 프로필",
+        "persona.name": "이름: {name} · 빌런명 {code} ({icon} {gender})",
+        "persona.org": "소속: 세인트 크로우 아카데미 {grade} · {rank}-RANK · {dorm} 기숙사",
+        "persona.power": "이능력: {power}",
+        "persona.bio": "한 줄 설정: {bio}",
+        "persona.secretHero": "비밀 설정: 솔리스 히어로 〈{name}〉를 몰래 덕질 중",
+        "persona.secretVillain": "비밀 설정: 세인트 크로우 〈{name}〉의 찐팬 (몰래 덕질 중)",
+        "persona.needName": "(입력 필요)"
+      },
+      en: {
+        "doc.title": "VILLAIN CLASS — St. Crow Academy",
+        "gate.crestAlt": "St. Crow crest",
+        "gate.crestAlt2": "St. Crow Academy crest",
+        "gate.title": "Your admission notice has arrived",
+        "gate.sub": "Grayhaven — a city where the Hero Association 〈SOLIS〉 has monopolized both justice and order. Open the gate of St. Crow Academy, an elite boarding school for villains on a cliff island where those who refused that light gather.",
+        "gate.enter": "Enter",
+        "gate.silent": "Enter without music",
+        "gate.footer": "Evil is not a talent here. It is school policy.",
+        "nav.aria": "Section navigation",
+        "nav.quickAria": "Quick section navigation",
+        "nav.academy": "Academy",
+        "nav.notice": "Bulletin",
+        "nav.uniform": "Uniform",
+        "nav.curriculum": "Curriculum",
+        "nav.campus": "Campus",
+        "nav.ranks": "Ranks",
+        "nav.cast": "Cast",
+        "nav.castList": "Cast List",
+        "nav.card": "Villain Card",
+        "nav.play": "Read the story ↗",
+        "nav.admin": "Admin",
+        "stats.v1": "240",
+        "stats.l1": "students enrolled · 3 dormitories",
+        "stats.l2": "Crow Rank (S is highest)",
+        "stats.v3": "3 years",
+        "stats.l3": "Standard villain training course",
+        "stats.v4": "March · September",
+        "stats.l4": "Regular · transfer admission",
+        "sec1.h2": "Where the academy stands, and why it was founded",
+        "sec1.imgAlt": "St. Crow Academy on the Grayhaven cliff island",
+        "sec1.cap": "GRAYHAVEN ISLAND · a cliff fortress beyond the reach of SOLIS surveillance",
+        "notice.h2": "Academy Bulletin",
+        "uniform.h2": "Official Uniform & Academy Crest",
+        "uniform.male": "Boys' uniform",
+        "uniform.female": "Girls' uniform",
+        "uniform.ruleTitle": "This school permits almost any arrangement of the uniform.",
+        "uniform.ruleSub": "St. Crow Academy respects the individuality and style of every single student. As long as the black uniform, the violet lining and the silver crow crest are kept, any arrangement is yours to wear — coats, riders, blousons, harnesses. Discipline in the classroom, individuality in what you wear: that is how this school works.",
+        "uniform.paletteAria": "Uniform colour palette",
+        "uniform.sw1": "Obsidian Black",
+        "uniform.sw1s": "Main uniform · coat",
+        "uniform.sw2": "Crow Purple",
+        "uniform.sw2s": "Lining · tie accent",
+        "uniform.sw3": "Steel Silver",
+        "uniform.sw3s": "Crest · chain · buckle",
+        "uniform.sw4": "Dark Charcoal",
+        "uniform.sw4s": "Shirt · skirt",
+        "sec2.h2": "Four Courses & School Code",
+        "sec2.lead": "Classes are built from four courses for beating heroes in the field, and school life runs on five articles of conduct.",
+        "campus.h2": "Campus Guide",
+        "campus.t0": "Main Building · Cliff Fortress",
+        "campus.t1": "Tactics Hall",
+        "campus.t2": "Underground Colosseum",
+        "campus.t3": "Old Wing Greenhouse",
+        "campus.t4": "Crown Tower Lounge",
+        "campus.t5": "Black Wing Dorms",
+        "sec4.h2": "Crow Rank & Academic Calendar",
+        "sec4.lead": "The Crow Rank is an S–F order of ability, reissued every month on combat skill, tactics and contribution to operations. That single rank decides the room you live in and the privileges you hold.",
+        "sec4.png": "Download crest & rank emblems as transparent PNG:",
+        "sec4.crest": "Academy crest",
+        "sec4.top": "S·A Crown",
+        "sec4.mid": "B·C Black Wing",
+        "sec4.low": "D·F Underdog",
+        "sec6.h2": "Cast List",
+        "sec6.lead": "Four Crow villains, and the four SOLIS heroes each of them is locked in a 1:1 rivalry with. Press the rival button on a card to jump to their counterpart.",
+        "sec6.villains": "Crow Villains (4)",
+        "sec6.heroes": "Solis Heroes (4)",
+        "card.h2": "Villain Card Issuance",
+        "card.leadHtml": "Enter a name, a villain name, an ability and a rank — pick gender, year and the hero you secretly stan — and your own Crow villain card is complete. Upload a photo and save it as a PNG, or copy the <b style=\"color:var(--gold);font-weight:600;\">Crack persona (profile)</b> below as it is.",
+        "card.rankLabel": "Basic Info & Crow Rank",
+        "card.rankAria": "Crow Rank",
+        "card.gender": "Gender",
+        "card.female": "♀ Female",
+        "card.male": "♂ Male",
+        "card.hidden": "◇ Hidden",
+        "card.grade": "Year",
+        "card.grade1": "Year 1",
+        "card.grade2": "Year 2",
+        "card.grade3": "Year 3",
+        "card.gradeHint": "Year 1 students are also marked as ‘freshman’",
+        "card.namePh": "Your name",
+        "card.codePh": "Villain name (e.g. NOCTIS)",
+        "card.powerPh": "Ability (e.g. Shadow Control)",
+        "card.bioPh": "One-line concept (e.g. the black shadow that refused SOLIS's light)",
+        "card.stanLabel": "The hero you secretly stan (optional)",
+        "card.stanNone": "No one",
+        "card.stanHint": "Pick one and a secret ‘secretly stanning’ line is added to your persona automatically.",
+        "card.upload": "🪪 Upload your photo for the left panel",
+        "card.photoAdj": "Photo position & zoom",
+        "card.reset": "Reset",
+        "card.x": "X (horiz.)",
+        "card.y": "Y (vert.)",
+        "card.zoom": "Zoom",
+        "card.rightLabel": "Pick the right-hand character (villains · heroes)",
+        "card.statLabel": "Villain stats (set all six yourself)",
+        "card.save": "↓ Save landscape villain card (PNG)",
+        "card.personaTitle": "🎭 Crack persona (profile)",
+        "card.copy": "📋 Copy persona",
+        "card.copied": "✅ Copied!",
+        "card.copyFail": "⚠ Press and hold to copy manually",
+        "card.count": "{n} chars · Crack profiles read best under 400",
+        "card.noName": "NO NAME",
+        "card.defaultCode": "NOCTIS",
+        "card.defaultPower": "Shadow Control",
+        "card.defaultBio": "The black shadow that refused SOLIS's light. Plays his own game under the discipline of St. Crow Academy.",
+        "card.pickNone": "✦ None (St. Crow default)",
+        "card.pickVillains": "✦ Crow Villains (ST. CROW)",
+        "card.pickHeroes": "✦ Solis Heroes (SOLIS)",
+        "cast.profile": "Profile",
+        "cast.villainName": "Villain name",
+        "cast.heroName": "Hero name",
+        "cast.ability": "Ability",
+        "cast.keywords": "Keywords",
+        "cast.rival": "⚔️ Rival: {name} →",
+        "charter.sub": "St. Crow official code of conduct · Articles 1–5 · 100 demerits means expulsion",
+        "charter.art": "Art. {n}",
+        "dorm.top": "Crown Tower",
+        "dorm.mid": "Black Wing",
+        "dorm.low": "Underdog",
+        "grade.short": "Year {n}",
+        "grade.long1": "Year 1 (freshman)",
+        "gender.female": "Female",
+        "gender.male": "Male",
+        "gender.hidden": "Hidden",
+        "tl.more": "Details ▾",
+        "tl.less": "Close ▴",
+        "uni.dl": "↓ Crest PNG",
+        "uni.alt": "Academy crest",
+        "uni.whole": "Full outfit",
+        "uni.detail1": "Detail 1",
+        "uni.detail2": "Detail 2",
+        "uni.detail3": "Detail 3",
+        "bgm.label": "Background music player",
+        "bgm.playPause": "Play / pause",
+        "bgm.volume": "Volume",
+        "bgm.sfxOff": "Turn button sounds off",
+        "bgm.sfxOn": "Turn button sounds on",
+        "modal.close": "Close",
+        "lb.alt": "Enlarged image",
+        "stat.0": "Power",
+        "stat.1": "Speed",
+        "stat.2": "Mind",
+        "stat.3": "Tactics",
+        "stat.4": "Ability",
+        "stat.5": "Fame",
+        "persona.head": "✦ ST. CROW ACADEMY · Villain Profile",
+        "persona.name": "Name: {name} · Codename {code} ({icon} {gender})",
+        "persona.org": "Affiliation: St. Crow Academy, {grade} · {rank}-RANK · {dorm} Dormitory",
+        "persona.power": "Ability: {power}",
+        "persona.bio": "One-line concept: {bio}",
+        "persona.secretHero": "Secret: secretly stanning SOLIS hero 〈{name}〉",
+        "persona.secretVillain": "Secret: a devoted fan of St. Crow's 〈{name}〉 (secretly stanning)",
+        "persona.needName": "(name needed)"
+      }
+    };
+
+    /* Notice board / campus guide / timeline notes — page copy kept beside the dictionary */
+    const NOTICES_I18N = {
+      ko: [
+        { tag: "긴급", warn: true, title: "솔리스 협회 합동 순찰 경보 — 해무 외곽 경계 유지", date: "2026.03.02",
+          body: "솔리스 히어로 선발대가 그레이헤이븐 남쪽 해상 경계까지 접근했습니다. 외출 허가증을 지닌 B랭크 이상 학생이라도 야간 단독 교전은 자제해 주세요. 마주친 경우 즉시 학생회에 위치를 보고하면 됩니다." },
+        { tag: "입학", warn: false, title: "신입생 크로우 랭크 1차 배치고사 및 기숙사 입소 안내", date: "2026.03.01",
+          body: "모든 신입생은 배치고사 결과에 따라 크라운 타워(S~A) · 블랙 윙(B~C) · 언더독(D~F)에 배정됩니다. 첫 성적이 곧 첫 방이니, 첫 대련부터 진심으로 임하시길. 월말 대련에서 성과를 내면 언제든 상위 기숙사로 올라갈 수 있습니다." },
+        { tag: "보안", warn: false, title: "구관 유리온실 전파 사각지대 출입 유의사항", date: "2026.03.03",
+          body: "구관 유리온실은 감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 구역입니다. 이 안에서 오가는 거래와 결투에는 아카데미가 개입하지 않는다는 점, 미리 알아 두시기 바랍니다." },
+        { tag: "팬덤", warn: false, title: "교내 블랙마켓 — 빌런 굿즈 및 전술 장비 거래 개시", date: "2026.03.05",
+          body: "시민 팬덤의 인기를 한몸에 받는 상위 랭커들의 비공식 아카이브 사진과 커스텀 전술 장비가 블랙 윙 라운지에서 거래됩니다. 이 학교에서는 명성도 실력의 하나니까요." }
+      ],
+      en: [
+        { tag: "Alert", warn: true, title: "SOLIS Joint Patrol Warning — Hold the Outer Sea-Fog Boundary", date: "2026.03.02",
+          body: "A SOLIS hero vanguard has approached Grayhaven's southern maritime boundary. Even B-Rank students holding an outing pass should refrain from solo engagements at night. If you make contact, report your position to the student council at once." },
+        { tag: "Admission", warn: false, title: "First Placement Trial & Dormitory Move-In for New Students", date: "2026.03.01",
+          body: "All new students are assigned to Crown Tower (S–A), Black Wing (B–C) or Underdog (D–F) by their placement trial results. Your first score is your first room, so take the very first duel seriously. Results at the month-end duels can lift you into a higher dormitory at any time." },
+        { tag: "Security", warn: false, title: "Guidance on the Old Wing Greenhouse Signal Dead Zone", date: "2026.03.03",
+          body: "The old wing greenhouse is the only sector the surveillance drone 〈Crow's Eye〉 cannot reach. Please know in advance that the academy does not intervene in any deal or duel made inside it." },
+        { tag: "Fandom", warn: false, title: "Campus Black Market — Villain Goods & Tactical Gear Trading Opens", date: "2026.03.05",
+          body: "Unofficial archive photos of top rankers carrying the citizen fandom's affection, and custom tactical gear, are traded in the Black Wing lounge. In this school, fame counts as part of ability." }
+      ]
+    };
+
+    const CAMPUS_I18N = {
+      ko: [
+        { img: "images/lore-island.png", title: "본관 · 그레이헤이븐 절벽 요새",
+          desc: "짙은 해무와 절벽이 둘러싼 세인트 크로우의 심장부입니다. 전술 강의실과 학생회장 발렌 랭의 집무실이 이곳에 있습니다." },
+        { img: "images/campus-lecture.png", title: "전술·모략 강의실",
+          desc: "이능력 상성 분석, 솔리스 협회 작전의 역이용, 여론전 설계를 배우는 계단식 마법공학 강의실입니다. 창밖으로는 늘 해무가 흐릅니다." },
+        { img: "images/campus-colosseum.png", title: "지하 원형 경기장 〈콜로세움〉",
+          desc: "매월 배치고사와 공식 랭크 결투가 벌어지는 지하 석조 아레나입니다. 사적인 갈등도 이곳의 룰 아래에서는 실력으로만 겨룰 수 있습니다." },
+        { img: "images/campus-greenhouse.png", title: "구관 유리온실 · 전파 사각지대",
+          desc: "감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 맹점입니다. 비밀 거래와 밀담은 대개 이곳에서 이뤄진다." },
+        { img: "images/campus-lounge.png", title: "크라운 타워 · S~A랭크 라운지",
+          desc: "최상위 랭커에게만 열리는 전용 펜트하우스 라운지입니다. 밤마다 그레이헤이븐의 불빛을 내려다보며 다음 작전을 그린다." },
+        { img: "images/campus-dorm.png", title: "블랙 윙 기숙사 복도",
+          desc: "B~C랭크 학생들이 머무는 기숙사 동입니다. 호실마다 금장 명패가 붙어 있고, 복도 끝 아지트에서는 전술 장비를 정비합니다." }
+      ],
+      en: [
+        { img: "images/lore-island.png", title: "Main Building · Grayhaven Cliff Fortress",
+          desc: "The heart of St. Crow, ringed by dense sea fog and cliffs. The tactics hall and student council president Valen Lang's office are here." },
+        { img: "images/campus-lecture.png", title: "Tactics & Stratagem Lecture Hall",
+          desc: "A tiered arcanomechanical hall for ability-matchup analysis, turning SOLIS operations against them and designing public-opinion campaigns. Sea fog drifts past the windows all year." },
+        { img: "images/campus-colosseum.png", title: "Underground Arena 〈Colosseum〉",
+          desc: "A stone arena below ground where the monthly placement trials and official rank duels are held. Even private conflicts are settled by skill alone under its rules." },
+        { img: "images/campus-greenhouse.png", title: "Old Wing Greenhouse · Signal Dead Zone",
+          desc: "The one blind spot the surveillance drone 〈Crow's Eye〉 cannot see. Secret deals and whispered meetings usually happen here." },
+        { img: "images/campus-lounge.png", title: "Crown Tower · S–A Rank Lounge",
+          desc: "A private penthouse lounge open only to the top rankers. Every night they look down over Grayhaven's lights and plan the next operation." },
+        { img: "images/campus-dorm.png", title: "Black Wing Dormitory Corridor",
+          desc: "The dormitory wing where B–C rank students stay. Every door carries a gold nameplate, and tactical gear is serviced in the hideout at the end of the hall." }
+      ]
+    };
+
+    const TIMELINE_I18N = {
+      ko: [
+        { place: "절벽 본관 대강당", detail: "전교생이 모여 치르는 입학식과 첫 실전 배치고사입니다. 이날의 성적에 따라 S~F 크로우 랭크와 기숙사 동(크라운 타워 · 블랙 윙 · 언더독)이 정해지고, 보라색 안감의 블랙 택티컬 제복이 지급됩니다." },
+        { place: "지하 콜로세움", detail: "신입생이 처음으로 이능력을 맞부딪치는 공식 1:1 실전 평가입니다. 승리한 학생은 곧바로 상위 랭크로 승격하고, 관람석의 선배 빌런들에게 스카우트될 기회도 열립니다." },
+        { place: "전술 강의실 · 섬 외곽", detail: "전술 강의실에서 작전 지도를 짠 뒤, 밤사이 절벽 섬의 경계 감시망을 뚫고 목표 거점을 탈취하는 팀 단위 야간 잠입 실습입니다." },
+        { place: "그레이헤이븐 도심 구역", detail: "솔리스 협회와 처음으로 마주하는 도심 모의 교전입니다. 물리적 제압만이 아니라, 시민과 팬에게 빌런의 존재감을 각인시키는 여론전까지 함께 평가됩니다." },
+        { place: "구관 유리온실 · 해무 숲", detail: "통신과 전파가 끊기는 사각지대 온실과 섬 전역을 무대로, 48시간 동안 이어지는 서바이벌 평가입니다. 누구와 손을 잡고 누구를 배신할지가 승패를 가른다." },
+        { place: "크라운 타워 벨벳 라운지", detail: "외부 후원자와 빌런 팬덤 대표가 초대되는 비공개 사교 행사입니다. 교내 블랙마켓에서는 희귀 전술 장비와 정보 거래가 가장 활발하게 열립니다." },
+        { place: "그레이헤이븐 특설 아레나", detail: "아카데미와 솔리스 협회가 공식 생중계 아래 격돌하는 하이라이트입니다. 발렌 · 재거 · 플로리안 · 모리와 각자의 라이벌 히어로가 1:1 정면 승부를 벌입니다." },
+        { place: "본관 대연회장", detail: "실명 대신 코드네임과 가면만 허락되는 아카데미 최대의 밤 행사입니다. 비밀 동맹과 위험한 거래, 뜻밖의 라이벌 조우가 모두 이 밤에 일어난다." },
+        { place: "그레이헤이븐 구시가지", detail: "모의 정전 시나리오 속에서 도시 전력과 보안망을 차단하고 주요 거점을 점령하는, 2학기 최대 규모의 종합 작전 평가입니다." },
+        { place: "본관 회의실 · 기숙사", detail: "한 해 동안 쌓은 작전 성과와 선행 벌점을 최종 결산하는 자리입니다. 최상위 S랭크 졸업생과 차기 세인트 크로우 학생회가 이날 공식 선출됩니다." }
+      ],
+      en: [
+        { place: "Main Building · Grand Hall", detail: "The entrance ceremony and first live placement trial, with the whole school assembled. The results of the day set your S–F Crow Rank and dormitory wing (Crown Tower · Black Wing · Underdog), and your violet-lined black tactical uniform is issued." },
+        { place: "Underground Colosseum", detail: "The first official 1:1 live assessment in which new students pit their abilities against each other. A winning student rises to a higher rank at once, and may be scouted by the senior villains in the stands." },
+        { place: "Tactics Hall · Island Outskirts", detail: "Plan on the operation map in the tactics hall, then break the cliff island's boundary surveillance overnight and seize the target strongpoint as a team night-infiltration drill." },
+        { place: "Grayhaven City Sector", detail: "The first simulated urban engagement against the Hero Association. Judged not only on physical suppression but on the public-opinion campaign that brands the villains' presence into citizens and fans." },
+        { place: "Old Wing Greenhouse · Sea-Fog Forest", detail: "A 48-hour survival assessment across the dead-zone greenhouse, where comms and signals fail, and the whole island. Who you take by the hand and whom you betray decides the outcome." },
+        { place: "Crown Tower Velvet Lounge", detail: "A private social event that invites outside patrons and representatives of the villain fandom. Rare tactical gear and information change hands most briskly at the campus black market." },
+        { place: "Grayhaven Special Arena", detail: "The highlight of the year, where the academy and the Hero Association clash under an official live broadcast. Valen, Jagger, Florian and Mori each face their rival hero one on one." },
+        { place: "Main Building · Grand Banquet Hall", detail: "The academy's greatest night, where only codenames and masks are allowed in place of real names. Secret alliances, dangerous deals and unexpected rival encounters all happen on this night." },
+        { place: "Grayhaven Old Quarter", detail: "Inside a simulated blackout scenario, cut the city's power and security grid and seize the key strongpoints — the largest combined operation assessment of the second term." },
+        { place: "Main Building · Council Room & Dormitories", detail: "The final settlement of the year's operational results and good-deed demerits. The top S-rank graduates and the next St. Crow student council are officially named on this day." }
+      ]
+    };
+
+    let LANG = "ko";
+    (function initLang() {
+      let picked = "";
+      try {
+        const q = new URLSearchParams(location.search).get("lang");
+        if (q === "ko" || q === "en") picked = q;
+      } catch {}
+      if (!picked) {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved === "ko" || saved === "en") picked = saved;
+        } catch {}
+      }
+      LANG = picked || "ko";
+    })();
+
+    function t(key, vars) {
+      const dict = I18N[LANG] || I18N.ko;
+      let s = dict[key];
+      if (s === undefined) s = I18N.ko[key];
+      if (s === undefined) return "";
+      if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== null ? vars[k] : m));
+      return s;
+    }
+    function langList(key) {
+      const bag = { notices: NOTICES_I18N, campus: CAMPUS_I18N, timeline: TIMELINE_I18N }[key];
+      return (bag && bag[LANG]) || (bag && bag.ko) || [];
+    }
+
+    /* KO data.json + EN data.en.json → one view object (images, crops and links always from data.json) */
+    let KO = null, EN = null, DATA = null;
+    function mergeEn(ko, en) {
+      if (Array.isArray(ko)) {
+        if (!Array.isArray(en)) return ko;
+        return ko.map((v, i) => (i < en.length ? mergeEn(v, en[i]) : v));
+      }
+      if (ko && typeof ko === "object") {
+        if (!en || typeof en !== "object" || Array.isArray(en)) return ko;
+        const out = {};
+        Object.keys(ko).forEach(k => { out[k] = Object.prototype.hasOwnProperty.call(en, k) ? mergeEn(ko[k], en[k]) : ko[k]; });
+        return out;
+      }
+      if (typeof ko === "string" && typeof en === "string" && en.trim()) return en;
+      return ko;
+    }
+    function rebuildView() {
+      DATA = (LANG === "en" && KO && EN) ? mergeEn(KO, EN) : KO;
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = LANG;
+      document.title = t("doc.title");
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+      document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.setAttribute("alt", t(el.dataset.i18nAlt)); });
+    }
+
+    function renderLangToggles() {
+      document.querySelectorAll("[data-lang-slot]").forEach(slot => {
+        const ko = LANG === "ko", en = LANG === "en";
+        slot.innerHTML = `<button type="button" data-set-lang="ko" class="${ko ? "on" : ""}" aria-pressed="${ko}" title="한국어">KO</button>`
+          + `<button type="button" data-set-lang="en" class="${en ? "on" : ""}" aria-pressed="${en}" title="English">EN</button>`;
+      });
+    }
+
+    function setLang(lang, opts = {}) {
+      const next = lang === "en" ? "en" : "ko";
+      LANG = next;
+      try { localStorage.setItem(LANG_KEY, next); } catch {}
+      if (!opts.skipUrl) {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", next);
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch {}
+      }
+      applyStaticI18n();
+      renderLangToggles();
+      paintSfxToggle();
+      rebuildView();
+      renderAll();
+      renderNotices();
+      pickCampus(currentCampus);
+      renderSliders();
+      renderIdCard();
+      updatePhotoTransform();
+    }
+
+    document.addEventListener("click", e => {
+      const el = e.target instanceof Element ? e.target.closest("[data-set-lang]") : null;
+      if (el) setLang(el.dataset.setLang);
+    });
+
+    applyStaticI18n();
+    renderLangToggles();
+
     let currentSide = "villains";
     let currentIndex = 0;
+    let currentCampus = 0;
 
     /* Subtle Shooting Star Trails Background */
     (function initShootingStars() {
@@ -1826,7 +2368,7 @@
     const sfxToggleBtn = document.getElementById("sfxToggleBtn");
     function paintSfxToggle() {
       sfxToggleBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
-      sfxToggleBtn.title = sfxEnabled ? "버튼 효과음 끄기" : "버튼 효과음 켜기";
+      sfxToggleBtn.title = sfxEnabled ? t("bgm.sfxOff") : t("bgm.sfxOn");
     }
     paintSfxToggle();
     sfxToggleBtn.addEventListener("click", () => {
@@ -1837,18 +2379,9 @@
     });
 
     /* Notices */
-    const NOTICES = [
-      { tag: "긴급", warn: true, title: "솔리스 협회 합동 순찰 경보 — 해무 외곽 경계 유지", date: "2026.03.02",
-        body: "솔리스 히어로 선발대가 그레이헤이븐 남쪽 해상 경계까지 접근했습니다. 외출 허가증을 지닌 B랭크 이상 학생이라도 야간 단독 교전은 자제해 주세요. 마주친 경우 즉시 학생회에 위치를 보고하면 됩니다." },
-      { tag: "입학", warn: false, title: "신입생 크로우 랭크 1차 배치고사 및 기숙사 입소 안내", date: "2026.03.01",
-        body: "모든 신입생은 배치고사 결과에 따라 크라운 타워(S~A) · 블랙 윙(B~C) · 언더독(D~F)에 배정됩니다. 첫 성적이 곧 첫 방이니, 첫 대련부터 진심으로 임하시길. 월말 대련에서 성과를 내면 언제든 상위 기숙사로 올라갈 수 있습니다." },
-      { tag: "보안", warn: false, title: "구관 유리온실 전파 사각지대 출입 유의사항", date: "2026.03.03",
-        body: "구관 유리온실은 감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 구역입니다. 이 안에서 오가는 거래와 결투에는 아카데미가 개입하지 않는다는 점, 미리 알아 두시기 바랍니다." },
-      { tag: "팬덤", warn: false, title: "교내 블랙마켓 — 빌런 굿즈 및 전술 장비 거래 개시", date: "2026.03.05",
-        body: "시민 팬덤의 인기를 한몸에 받는 상위 랭커들의 비공식 아카이브 사진과 커스텀 전술 장비가 블랙 윙 라운지에서 거래됩니다. 이 학교에서는 명성도 실력의 하나니까요." }
-    ];
     function renderNotices() {
-      document.getElementById("noticeList").innerHTML = NOTICES.map((n, i) => `
+      const list = langList("notices");
+      document.getElementById("noticeList").innerHTML = list.map((n, i) => `
         <div class="notice-row" onclick="openNotice(${i})">
           <span class="notice-tag ${n.warn ? 'warn' : ''}">${n.tag}</span>
           <span class="notice-title">${n.title}</span>
@@ -1856,30 +2389,21 @@
         </div>`).join("");
     }
     function openNotice(i) {
-      document.getElementById("nModalTitle").textContent = NOTICES[i].title;
-      document.getElementById("nModalBody").textContent = NOTICES[i].body;
+      const n = langList("notices")[i];
+      if (!n) return;
+      document.getElementById("nModalTitle").textContent = n.title;
+      document.getElementById("nModalBody").textContent = n.body;
       document.getElementById("noticeModal").classList.add("open");
     }
 
     /* Interactive Campus Map (6 Empty Locations, No People!) */
-    const CAMPUS = [
-      { img: "images/lore-island.png", title: "본관 · 그레이헤이븐 절벽 요새",
-        desc: "짙은 해무와 절벽이 둘러싼 세인트 크로우의 심장부입니다. 전술 강의실과 학생회장 발렌 랭의 집무실이 이곳에 있습니다." },
-      { img: "images/campus-lecture.png", title: "전술·모략 강의실",
-        desc: "이능력 상성 분석, 솔리스 협회 작전의 역이용, 여론전 설계를 배우는 계단식 마법공학 강의실입니다. 창밖으로는 늘 해무가 흐릅니다." },
-      { img: "images/campus-colosseum.png", title: "지하 원형 경기장 〈콜로세움〉",
-        desc: "매월 배치고사와 공식 랭크 결투가 벌어지는 지하 석조 아레나입니다. 사적인 갈등도 이곳의 룰 아래에서는 실력으로만 겨룰 수 있습니다." },
-      { img: "images/campus-greenhouse.png", title: "구관 유리온실 · 전파 사각지대",
-        desc: "감시 드론 〈까마귀의 눈〉의 신호가 닿지 않는 유일한 맹점입니다. 비밀 거래와 밀담은 대개 이곳에서 이뤄진다." },
-      { img: "images/campus-lounge.png", title: "크라운 타워 · S~A랭크 라운지",
-        desc: "최상위 랭커에게만 열리는 전용 펜트하우스 라운지입니다. 밤마다 그레이헤이븐의 불빛을 내려다보며 다음 작전을 그린다." },
-      { img: "images/campus-dorm.png", title: "블랙 윙 기숙사 복도",
-        desc: "B~C랭크 학생들이 머무는 기숙사 동입니다. 호실마다 금장 명패가 붙어 있고, 복도 끝 아지트에서는 전술 장비를 정비합니다." }
-    ];
     function pickCampus(idx, btn) {
-      document.querySelectorAll(".campus-tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const c = CAMPUS[idx];
+      const list = langList("campus");
+      const n = Number(idx) || 0;
+      currentCampus = n;
+      document.querySelectorAll("[data-campus]").forEach(b => b.classList.toggle("active", Number(b.dataset.campus) === n));
+      const c = list[n];
+      if (!c) return;
       document.getElementById("campusView").innerHTML = `
         <img src="${c.img}" alt="${c.title}" onclick="openLightbox('${c.img}')" />
         <div class="campus-info"><h3>${c.title}</h3><p>${c.desc}</p></div>`;
@@ -1903,6 +2427,7 @@
     }
     function renderCast() {
       const list = (DATA && DATA[currentSide]) || [];
+      const koList = (KO && KO[currentSide]) || [];
       const isHero = currentSide === "heroes";
       document.getElementById("castGrid").innerHTML = list.map((c, idx) => {
         const ix = c.imgX !== undefined ? c.imgX : 50;
@@ -1924,21 +2449,24 @@
 
       const c = list[currentIndex] || list[0];
       if (!c) return;
+      const koChar = koList[currentIndex] || {};
+      /* In English the second line shows the Korean original name, in Korean the romanized one */
+      const altName = LANG === "en" ? (koChar.name || "") : (c.en || "");
       const oppositeSide = isHero ? "villains" : "heroes";
       document.getElementById("spotlight").innerHTML = `
         <div class="spot-img" onclick="openLightbox('${c.img}')"><img src="${getImgSrc(c.img)}" alt="${c.name}" /></div>
         <div>
           <span class="spot-kicker">${c.rank || ''} · ${c.code || (isHero ? 'SOLIS HERO' : 'VILLAIN')}</span>
           <h3 class="spot-name">${c.name}</h3>
-          <div class="spot-en">${c.en || ''}</div>
+          <div class="spot-en">${altName}</div>
           <dl class="spot-dl">
-            <div><dt>프로필</dt><dd>${c.spec || ''}</dd></div>
-            ${c.code ? `<div><dt>${isHero ? '히어로명' : '빌런명'}</dt><dd>${c.code}</dd></div>` : ''}
-            <div><dt>이능력</dt><dd>${c.power || ''}</dd></div>
-            ${c.keywords ? `<div><dt>키워드</dt><dd>${c.keywords}</dd></div>` : ''}
+            <div><dt>${t("cast.profile")}</dt><dd>${c.spec || ''}</dd></div>
+            ${c.code ? `<div><dt>${isHero ? t("cast.heroName") : t("cast.villainName")}</dt><dd>${c.code}</dd></div>` : ''}
+            <div><dt>${t("cast.ability")}</dt><dd>${c.power || ''}</dd></div>
+            ${c.keywords ? `<div><dt>${t("cast.keywords")}</dt><dd>${c.keywords}</dd></div>` : ''}
           </dl>
           <div class="spot-quote">${(() => { const q = (c.quote || "").trim(); if (!q) return ""; return /^[“\"']/.test(q) ? q : `“${q}”`; })()}</div>
-          ${c.rival ? `<button class="rival-jump" type="button" onclick="jumpToRival('${oppositeSide}','${c.rival.replace(/'/g,"")}')">⚔️ 대립 상대: ${c.rival.split("(")[0].trim()} →</button>` : ''}
+          ${c.rival ? `<button class="rival-jump" type="button" onclick="jumpToRival('${oppositeSide}','${c.rival.replace(/'/g,"")}')">${t("cast.rival", { name: c.rival.split("(")[0].trim() })}</button>` : ''}
         </div>`;
     }
 
@@ -1947,18 +2475,22 @@
     let selectedGender = "여성";
     let selectedGrade = 1;
     const GENDER_META = {
-      "여성": { icon: "♀", en: "FEMALE" },
-      "남성": { icon: "♂", en: "MALE" },
-      "비공개": { icon: "◇", en: "HIDDEN" }
+      "여성": { icon: "♀", en: "FEMALE", key: "female", labelKey: "card.female" },
+      "남성": { icon: "♂", en: "MALE", key: "male", labelKey: "card.male" },
+      "비공개": { icon: "◇", en: "HIDDEN", key: "hidden", labelKey: "card.hidden" }
     };
+    function genderChipLabel(g) {
+      const m = GENDER_META[g] || GENDER_META["비공개"];
+      return `${m.icon} ${t("gender." + m.key)}`;
+    }
     function pickGender(g, btn) {
       if (!GENDER_META[g]) return;
       selectedGender = g;
       document.querySelectorAll(".gender-pick-btn[data-gender]").forEach(b => b.classList.toggle("active", b.dataset.gender === g));
       renderIdCard();
     }
-    function gradeLabel(g) { return `${g}학년`; }
-    function gradeLongLabel(g) { return g === 1 ? "1학년(신입생)" : `${g}학년`; }
+    function gradeLabel(g) { return t("grade.short", { n: g }); }
+    function gradeLongLabel(g) { return g === 1 ? t("grade.long1") : t("grade.short", { n: g }); }
     function pickGrade(g, btn) {
       const n = +g;
       if (![1, 2, 3].includes(n)) return;
@@ -1971,7 +2503,7 @@
       if (!sel) return;
       const heroes = (DATA && DATA.heroes) || [];
       const prev = sel.value;
-      sel.innerHTML = `<option value="">선택 안 함</option>`
+      sel.innerHTML = `<option value="">${t("card.stanNone")}</option>`
         + heroes.map(c => `<option value="hero:${c.name}">${c.name}</option>`).join("");
       if (prev && prev.startsWith("hero:")) sel.value = prev;
     }
@@ -1989,23 +2521,23 @@
     const crestImg = new Image(); crestImg.src = "images/crest.png";
     const STAT_GRADES = ["F", "D", "C", "B", "A", "S"];
     const STATS = [
-      { key: "파워", val: 5 },
-      { key: "스피드", val: 4 },
-      { key: "지능", val: 6 },
-      { key: "전술", val: 5 },
-      { key: "이능력", val: 6 },
-      { key: "악명", val: 4 }
+      { key: "stat.0", val: 5 },
+      { key: "stat.1", val: 4 },
+      { key: "stat.2", val: 6 },
+      { key: "stat.3", val: 5 },
+      { key: "stat.4", val: 6 },
+      { key: "stat.5", val: 4 }
     ];
 
     function renderSliders() {
       document.getElementById("statSliders").innerHTML = STATS.map((s, i) => `
         <div class="stat-slider-row">
-          <span>${s.key}</span>
+          <span>${t(s.key)}</span>
           <input type="range" min="1" max="6" value="${s.val}" oninput="STATS[${i}].val=+this.value;renderSliders();renderIdCard();" />
           <b>${STAT_GRADES[s.val - 1]}</b>
         </div>`).join("");
     }
-    function getDormByRank(r) { return (r === "S" || r === "A") ? "크라운 타워" : (r === "B" || r === "C") ? "블랙 윙" : "언더독"; }
+    function getDormByRank(r) { return (r === "S" || r === "A") ? t("dorm.top") : (r === "B" || r === "C") ? t("dorm.mid") : t("dorm.low"); }
     function pickRank(r, btn) {
       selectedRank = r;
       document.querySelectorAll(".rank-pick-btn").forEach(b => b.classList.remove("active"));
@@ -2052,21 +2584,23 @@
       const heroes = (DATA && DATA.heroes) || [];
       window._CARD_PRESETS = [...villains, ...heroes];
       const vHtml = villains.map((c, idx) =>
-        `<button type="button" class="campus-tab" onclick="pickCardChar(${idx}, this)">${c.name}</button>`
+        `<button type="button" class="campus-tab" data-card-idx="${idx}" onclick="pickCardChar(${idx}, this)">${c.name}</button>`
       ).join("");
       const hHtml = heroes.map((c, idx) =>
-        `<button type="button" class="campus-tab" style="border-color:rgba(140,211,255,0.3);color:#A8DCFF;" onclick="pickCardChar(${villains.length + idx}, this)">${c.name}</button>`
+        `<button type="button" class="campus-tab" style="border-color:rgba(140,211,255,0.3);color:#A8DCFF;" data-card-idx="${villains.length + idx}" onclick="pickCardChar(${villains.length + idx}, this)">${c.name}</button>`
       ).join("");
       document.getElementById("cardCharBtns").innerHTML = `
         <div style="width:100%;">
           <div style="margin-bottom:8px;">
-            <button type="button" class="campus-tab active" onclick="pickCardChar(-1, this)" style="border-color:rgba(224,194,132,0.5);color:var(--gold);">✦ 선택 안 함 (세인트 크로우 기본)</button>
+            <button type="button" class="campus-tab active" data-card-idx="-1" onclick="pickCardChar(-1, this)" style="border-color:rgba(224,194,132,0.5);color:var(--gold);">${t("card.pickNone")}</button>
           </div>
-          <div style="font-size:10.5px;color:var(--gold);margin-bottom:4px;letter-spacing:0.08em;">✦ 크로우 빌런 (ST. CROW)</div>
+          <div style="font-size:10.5px;color:var(--gold);margin-bottom:4px;letter-spacing:0.08em;">${t("card.pickVillains")}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">${vHtml}</div>
-          <div style="font-size:10.5px;color:#8CD3FF;margin-bottom:4px;letter-spacing:0.08em;">✦ 솔리스 히어로 (SOLIS)</div>
+          <div style="font-size:10.5px;color:#8CD3FF;margin-bottom:4px;letter-spacing:0.08em;">${t("card.pickHeroes")}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">${hHtml}</div>
         </div>`;
+      const picked = typeof window._pickedCharIdx === "number" ? window._pickedCharIdx : -1;
+      document.querySelectorAll("#cardCharBtns [data-card-idx]").forEach(b => b.classList.toggle("active", Number(b.dataset.cardIdx) === picked));
     }
     function pickCardChar(idx, btn) {
       window._pickedCharIdx = idx;
@@ -2114,7 +2648,7 @@
         const ang = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
         const lx = cx + (R + 17) * Math.cos(ang);
         const ly = cy + (R + 13) * Math.sin(ang);
-        return `<text x="${lx}" y="${ly}" fill="#E5DFFA" font-size="9" font-weight="600" text-anchor="middle" dominant-baseline="middle">${s.key} <tspan fill="#E0C284">${STAT_GRADES[s.val - 1]}</tspan></text>`;
+        return `<text x="${lx}" y="${ly}" fill="#E5DFFA" font-size="9" font-weight="600" text-anchor="middle" dominant-baseline="middle">${t(s.key)} <tspan fill="#E0C284">${STAT_GRADES[s.val - 1]}</tspan></text>`;
       }).join("");
       const axes = outer.map(([x, y]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>`).join("");
       return `<svg viewBox="0 0 184 164">
@@ -2132,10 +2666,10 @@
     };
     function renderIdCard() {
       const rawName = document.getElementById("idName").value.trim();
-      const name = rawName || "미입력";
-      const code = document.getElementById("idCode").value.trim() || "NOCTIS";
-      const power = document.getElementById("idPower").value.trim() || "그림자 조종";
-      const bio = document.getElementById("idBio").value.trim() || "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.";
+      const name = rawName || t("card.noName");
+      const code = document.getElementById("idCode").value.trim() || t("card.defaultCode");
+      const power = document.getElementById("idPower").value.trim() || t("card.defaultPower");
+      const bio = document.getElementById("idBio").value.trim() || t("card.defaultBio");
       const nameEl = document.getElementById("pName");
       nameEl.textContent = name;
       nameEl.classList.toggle("is-empty", !rawName);
@@ -2150,9 +2684,8 @@
       const tier = getRankTier(selectedRank);
       const sealEl = document.getElementById("pRankEmblem");
       if (sealEl) sealEl.innerHTML = `${RANK_EMBLEMS_SM[tier]}<span>${selectedRank}-RANK SEAL</span>`;
-      const gmeta = GENDER_META[selectedGender] || GENDER_META["비공개"];
       const gChip = document.getElementById("pGenderChip");
-      if (gChip) gChip.textContent = `${gmeta.icon} ${selectedGender}`;
+      if (gChip) gChip.textContent = genderChipLabel(selectedGender);
       renderPersona();
     }
 
@@ -2164,22 +2697,22 @@
     }
     function buildPersonaText() {
       const rawName = (document.getElementById("idName").value || "").trim();
-      const code = cardField("idCode", "NOCTIS");
-      const power = cardField("idPower", "그림자 조종");
-      const bio = cardField("idBio", "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.");
+      const code = cardField("idCode", t("card.defaultCode"));
+      const power = cardField("idPower", t("card.defaultPower"));
+      const bio = cardField("idBio", t("card.defaultBio"));
       const g = GENDER_META[selectedGender] || GENDER_META["비공개"];
       const lines = [
-        "✦ 세인트 크로우 아카데미 · 빌런 프로필",
-        `이름: ${rawName || "(입력 필요)"} · 빌런명 ${code} (${g.icon} ${selectedGender})`,
-        `소속: 세인트 크로우 아카데미 ${gradeLongLabel(selectedGrade)} · ${selectedRank}-RANK · ${getDormByRank(selectedRank)} 기숙사`,
-        `이능력: ${power}`,
-        `한 줄 설정: ${bio}`
+        t("persona.head"),
+        t("persona.name", { name: rawName || t("persona.needName"), code, icon: g.icon, gender: t("gender." + g.key) }),
+        t("persona.org", { grade: gradeLongLabel(selectedGrade), rank: selectedRank, dorm: getDormByRank(selectedRank) }),
+        t("persona.power", { power }),
+        t("persona.bio", { bio })
       ];
       const stan = getStanPick();
       if (stan) {
         lines.push(stan.side === "hero"
-          ? `비밀 설정: 솔리스 히어로 〈${stan.name}〉를 몰래 덕질 중`
-          : `비밀 설정: 세인트 크로우 〈${stan.name}〉의 찐팬 (몰래 덕질 중)`);
+          ? t("persona.secretHero", { name: stan.name })
+          : t("persona.secretVillain", { name: stan.name }));
       }
       return lines.join("\n");
     }
@@ -2191,7 +2724,7 @@
       const countEl = document.getElementById("personaCount");
       if (countEl) {
         const len = text.length;
-        countEl.textContent = `${len}자 · 크랙 프로필 권장 400자 이내`;
+        countEl.textContent = t("card.count", { n: len });
         countEl.style.color = len > 400 ? "var(--crimson)" : "";
       }
     }
@@ -2247,25 +2780,25 @@
       }
       if (ok) {
         btn.classList.add("copied");
-        btn.textContent = "✅ 복사 완료!";
+        btn.textContent = t("card.copied");
         flashPersonaBox(false, "COPIED");
       } else {
-        btn.textContent = "⚠ 길게 눌러 직접 복사해 주세요";
+        btn.textContent = t("card.copyFail");
       }
       clearTimeout(window._personaCopyTimer);
       window._personaCopyTimer = setTimeout(() => {
         btn.classList.remove("copied");
-        btn.textContent = "📋 페소 복사하기";
+        btn.textContent = t("card.copy");
       }, 1900);
     }
     function downloadIdCard() {
       const c = document.createElement("canvas"); c.width = 1080; c.height = 740;
       const ctx = c.getContext("2d");
       const rawName = document.getElementById("idName").value.trim();
-      const name = rawName || "미입력";
-      const code = document.getElementById("idCode").value.trim() || "NOCTIS";
-      const power = document.getElementById("idPower").value.trim() || "그림자 조종";
-      const bio = document.getElementById("idBio").value.trim() || "솔리스의 빛을 거부한 검은 그림자. 세인트 크로우 아카데미의 규율 아래 자신만의 판을 설계한다.";
+      const name = rawName || t("card.noName");
+      const code = document.getElementById("idCode").value.trim() || t("card.defaultCode");
+      const power = document.getElementById("idPower").value.trim() || t("card.defaultPower");
+      const bio = document.getElementById("idBio").value.trim() || t("card.defaultBio");
 
       // Notebook Spread Card (Left 540x740 Portrait + Right 540x740 Portrait)
       const grad = ctx.createLinearGradient(0, 0, 1080, 740);
@@ -2290,8 +2823,7 @@
       ctx.fillText(nameDraw, 36, 62);
 
       // Gender chip beside the name
-      const gmeta = GENDER_META[selectedGender] || GENDER_META["비공개"];
-      const chipLabel = `${gmeta.icon} ${selectedGender}`;
+      const chipLabel = genderChipLabel(selectedGender);
       ctx.font = "bold 12px sans-serif";
       const chipW = Math.round(ctx.measureText(chipLabel).width) + 18;
       const chipX = 36 + nameW + 12, chipY = 40, chipH = 25, chipR = chipH / 2;
@@ -2366,7 +2898,7 @@
       ctx.fillStyle = "#E5DFFA"; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
       STATS.forEach((s, i) => {
         const a = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
-        ctx.fillText(`${s.key} ${STAT_GRADES[s.val - 1]}`, rcx + (rR + 24) * Math.cos(a), rcy + (rR + 18) * Math.sin(a));
+        ctx.fillText(`${t(s.key)} ${STAT_GRADES[s.val - 1]}`, rcx + (rR + 24) * Math.cos(a), rcy + (rR + 18) * Math.sin(a));
       });
       ctx.textAlign = "left";
 
@@ -2543,9 +3075,10 @@
     }
 
     async function saveDataJson(message) {
-      const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2) + "\n")));
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(KO, null, 2) + "\n")));
       await ghPutRawFile("villain-class/data.json", content, message || "Update villain-class/data.json via admin");
-      document.getElementById("jsonEditor").value = JSON.stringify(DATA, null, 2);
+      document.getElementById("jsonEditor").value = JSON.stringify(KO, null, 2);
+      rebuildView();
       renderAll();
     }
 
@@ -2594,11 +3127,11 @@
       }
       if (tab === "uniforms") renderAdminUniforms();
       if (tab === "links") {
-        document.getElementById("admPlayUrl").value = (DATA && (DATA.crackUrl || DATA.crackSafetyUrl)) || "";
+        document.getElementById("admPlayUrl").value = (KO && (KO.crackUrl || KO.crackSafetyUrl)) || "";
         document.getElementById("admLinksStatus").textContent = "";
       }
-      if (tab === "json" && DATA) {
-        document.getElementById("jsonEditor").value = JSON.stringify(DATA, null, 2);
+      if (tab === "json" && KO) {
+        document.getElementById("jsonEditor").value = JSON.stringify(KO, null, 2);
       }
     }
 
@@ -2625,8 +3158,8 @@
     }
 
     function renderAdminChars() {
-      if (!DATA) return;
-      const list = DATA[adminCharSide] || [];
+      if (!KO) return;
+      const list = KO[adminCharSide] || [];
       const tabsEl = document.getElementById("admCharTabs");
       const boxEl = document.getElementById("admCharFocusBox");
       if (!tabsEl || !boxEl) return;
@@ -2702,8 +3235,8 @@
     }
 
     function previewAdminCharPos(side, idx, prop, val) {
-      if (!DATA || !DATA[side] || !DATA[side][idx]) return;
-      const c = DATA[side][idx];
+      if (!KO || !KO[side] || !KO[side][idx]) return;
+      const c = KO[side][idx];
       c[prop] = Number(val);
       const ix = c.imgX !== undefined ? c.imgX : 50;
       const iy = c.imgY !== undefined ? c.imgY : 20;
@@ -2731,8 +3264,8 @@
     }
 
     async function saveAdminCharPos(side, idx) {
-      if (!DATA || !DATA[side] || !DATA[side][idx]) return;
-      const c = DATA[side][idx];
+      if (!KO || !KO[side] || !KO[side][idx]) return;
+      const c = KO[side][idx];
       const statusEl = document.getElementById("admFocusStatus");
       try {
         if (statusEl) {
@@ -2754,10 +3287,10 @@
 
     async function uploadAdminCharImg(side, idx, inputEl) {
       const file = inputEl.files && inputEl.files[0];
-      if (!file || !DATA || !DATA[side] || !DATA[side][idx]) return;
+      if (!file || !KO || !KO[side] || !KO[side][idx]) return;
       const statusEl = document.getElementById("admFocusStatus");
       const thumbEl = document.getElementById("admFocusThumb");
-      const charItem = DATA[side][idx];
+      const charItem = KO[side][idx];
       try {
         if (statusEl) {
           statusEl.textContent = "이미지 업로드 및 반영 중...";
@@ -2789,9 +3322,9 @@
     }
 
     function renderAdminUniforms() {
-      if (!DATA || !DATA.uniforms) return;
-      const emb = DATA.uniforms.emblem || { img: "images/crest.png", title: "공식 휘장" };
-      const cur = DATA.uniforms[adminUniformGender];
+      if (!KO || !KO.uniforms) return;
+      const emb = KO.uniforms.emblem || { img: "images/crest.png", title: "공식 휘장" };
+      const cur = KO.uniforms[adminUniformGender];
       const slots = (cur && cur.slots) || [];
       const rows = [
         `<div class="adm-row">
@@ -2828,7 +3361,7 @@
 
     async function uploadAdminEmblemImg(inputEl) {
       const file = inputEl.files && inputEl.files[0];
-      if (!file || !DATA || !DATA.uniforms) return;
+      if (!file || !KO || !KO.uniforms) return;
       const statusEl = document.getElementById("admEmbStatus");
       const thumbEl = document.getElementById("admEmbThumb");
       try {
@@ -2837,8 +3370,8 @@
         const { dataUrl, base64 } = await fileToResizedBase64(file, true);
         thumbEl.src = dataUrl;
         await ghPutRawFile("villain-class/images/crest.png", base64, "Update crest.png via admin");
-        DATA.uniforms.emblem.img = `images/crest.png?v=${Date.now()}`;
-        localImgPreview[DATA.uniforms.emblem.img] = dataUrl;
+        KO.uniforms.emblem.img = `images/crest.png?v=${Date.now()}`;
+        localImgPreview[KO.uniforms.emblem.img] = dataUrl;
         await saveDataJson("Update emblem path via admin");
         statusEl.textContent = "✓ 저장 완료! (30초 뒤 반영됩니다)";
         statusEl.style.color = "#8CE99A";
@@ -2852,8 +3385,8 @@
 
     async function uploadAdminUniformImg(gender, idx, inputEl) {
       const file = inputEl.files && inputEl.files[0];
-      if (!file || !DATA || !DATA.uniforms || !DATA.uniforms[gender]) return;
-      const slot = DATA.uniforms[gender].slots[idx];
+      if (!file || !KO || !KO.uniforms || !KO.uniforms[gender]) return;
+      const slot = KO.uniforms[gender].slots[idx];
       const statusEl = document.getElementById(`admUniStatus_${gender}_${idx}`);
       const thumbEl = document.getElementById(`admUniThumb_${gender}_${idx}`);
       try {
@@ -2879,15 +3412,15 @@
     async function saveAdminLinks() {
       const btn = document.getElementById("admSaveLinksBtn");
       const st = document.getElementById("admLinksStatus");
-      if (!DATA) return;
+      if (!KO) return;
       btn.disabled = true;
       st.textContent = "저장 중...";
       try {
         const pUrl = document.getElementById("admPlayUrl").value.trim();
         if (pUrl) {
-          DATA.crackUrl = pUrl;
-          DATA.crackSafetyUrl = pUrl;
-          DATA.crackUnsafetyUrl = pUrl;
+          KO.crackUrl = pUrl;
+          KO.crackSafetyUrl = pUrl;
+          KO.crackUnsafetyUrl = pUrl;
         }
         await saveDataJson("Update Crack play links via admin");
         st.textContent = "✓ 저장 완료! 상단 버튼에 반영되었습니다.";
@@ -2915,11 +3448,11 @@
       return admEsc(v).replace(/"/g, "&quot;");
     }
     function admGetVal(path) {
-      return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), DATA);
+      return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), KO);
     }
     function admSetVal(path, val) {
       const parts = path.split(".");
-      let o = DATA;
+      let o = KO;
       for (let i = 0; i < parts.length - 1; i++) {
         if (o == null) return;
         o = o[parts[i]];
@@ -2958,7 +3491,7 @@
     }
 
     function renderAdminTexts() {
-      if (!DATA) return;
+      if (!KO) return;
       const navMap = { basic: "admTextNavBasic", rules: "admTextNavRules", curr: "admTextNavCurr", cast: "admTextNavCast" };
       Object.keys(navMap).forEach(k => {
         const el = document.getElementById(navMap[k]);
@@ -2990,8 +3523,8 @@
     }
 
     function admTextsRules() {
-      const rules = (DATA.lore && DATA.lore.rules) || [];
-      const dorms = DATA.dorms || [];
+      const rules = (KO.lore && KO.lore.rules) || [];
+      const dorms = KO.dorms || [];
       const divTop = i => `padding-top:${i ? "10px" : "0"}; border-top:${i ? "1px dashed rgba(255,255,255,0.08)" : "none"};`;
       return `
         <div class="adm-card-block">
@@ -3015,8 +3548,8 @@
     }
 
     function admTextsCurr() {
-      const curr = DATA.curriculum || [];
-      const sched = DATA.schedule || [];
+      const curr = KO.curriculum || [];
+      const sched = KO.schedule || [];
       const divTop = i => `padding-top:${i ? "10px" : "0"}; border-top:${i ? "1px dashed rgba(255,255,255,0.08)" : "none"};`;
       return `
         <div class="adm-card-block">
@@ -3043,7 +3576,7 @@
     }
 
     function admTextsCast() {
-      const list = DATA[adminTextSide] || [];
+      const list = KO[adminTextSide] || [];
       if (adminTextIdx >= list.length) adminTextIdx = 0;
       const c = list[adminTextIdx] || {};
       const isHero = adminTextSide === "heroes";
@@ -3083,7 +3616,7 @@
     async function saveAdminTexts() {
       const btn = document.getElementById("admSaveTextsBtn");
       const st = document.getElementById("admTextsStatus");
-      if (!DATA) return;
+      if (!KO) return;
       if (btn) btn.disabled = true;
       if (st) { st.textContent = "저장 중..."; st.style.color = "var(--gold)"; }
       try {
@@ -3105,11 +3638,12 @@
       if (!confirm("저장하지 않은 수정 내용을 버리고 마지막으로 저장된 상태로 되돌릴까요?")) return;
       try {
         const res = await fetch("data.json?v=" + Date.now());
-        DATA = await res.json();
+        KO = await res.json();
+        rebuildView();
         renderAll();
         renderAdminTexts();
         const je = document.getElementById("jsonEditor");
-        if (je) je.value = JSON.stringify(DATA, null, 2);
+        if (je) je.value = JSON.stringify(KO, null, 2);
         if (st) { st.textContent = "✓ 마지막 저장 상태로 되돌렸습니다."; st.style.color = "#8CE99A"; }
       } catch (err) {
         if (st) { st.textContent = "오류: " + err.message; st.style.color = "var(--crimson)"; }
@@ -3171,7 +3705,7 @@
     document.getElementById("saveGithubBtn").addEventListener("click", async () => {
       let parsed; try { parsed = JSON.parse(document.getElementById("jsonEditor").value); } catch { return alert("JSON 형식을 확인해 주세요."); }
       try {
-        DATA = parsed;
+        KO = parsed;
         await saveDataJson("Update villain-class/data.json via admin JSON");
         alert("저장되었습니다! 30초 뒤 반영됩니다.");
       } catch (err) {
@@ -3205,11 +3739,11 @@
       document.getElementById("ruleList").innerHTML = `
         <div class="charter-head">
           <strong>ST. CROW ACADEMY · CODE OF CONDUCT</strong>
-          <span>세인트 크로우 공식 학칙 · 제1조 ~ 제5조 · 벌점 100점이면 퇴학</span>
+          <span>${t("charter.sub")}</span>
         </div>
         ${(DATA.lore?.rules || []).map((r, i) => `
           <div class="charter-row">
-            <span class="charter-art">제${i + 1}조</span>
+            <span class="charter-art">${t("charter.art", { n: i + 1 })}</span>
             <div class="charter-body"><strong>${r.title}</strong><p>${r.desc}</p></div>
           </div>
         `).join("")}
@@ -3223,27 +3757,19 @@
         const tier = d.tier || "low";
         return `<div class="dorm-row"><div class="dorm-emblem ${tier}">${RANK_EMBLEMS[tier] || RANK_EMBLEMS.low}</div><div><span class="dorm-tier">${d.rank}</span><h3>${d.name}</h3><p>${d.desc}</p></div></div>`;
       }).join("");
-      const TL_DETAILS = [
-        { img: "images/sched-03.png", place: "절벽 본관 대강당", detail: "전교생이 모여 치르는 입학식과 첫 실전 배치고사입니다. 이날의 성적에 따라 S~F 크로우 랭크와 기숙사 동(크라운 타워 · 블랙 윙 · 언더독)이 정해지고, 보라색 안감의 블랙 택티컬 제복이 지급됩니다." },
-        { img: "images/sched-04.png", place: "지하 콜로세움", detail: "신입생이 처음으로 이능력을 맞부딪치는 공식 1:1 실전 평가입니다. 승리한 학생은 곧바로 상위 랭크로 승격하고, 관람석의 선배 빌런들에게 스카우트될 기회도 열립니다." },
-        { img: "images/sched-05.png", place: "전술 강의실 · 섬 외곽", detail: "전술 강의실에서 작전 지도를 짠 뒤, 밤사이 절벽 섬의 경계 감시망을 뚫고 목표 거점을 탈취하는 팀 단위 야간 잠입 실습입니다." },
-        { img: "images/sched-06.png", place: "그레이헤이븐 도심 구역", detail: "솔리스 협회와 처음으로 마주하는 도심 모의 교전입니다. 물리적 제압만이 아니라, 시민과 팬에게 빌런의 존재감을 각인시키는 여론전까지 함께 평가됩니다." },
-        { img: "images/sched-07.png", place: "구관 유리온실 · 해무 숲", detail: "통신과 전파가 끊기는 사각지대 온실과 섬 전역을 무대로, 48시간 동안 이어지는 서바이벌 평가입니다. 누구와 손을 잡고 누구를 배신할지가 승패를 가른다." },
-        { img: "images/sched-08.png", place: "크라운 타워 벨벳 라운지", detail: "외부 후원자와 빌런 팬덤 대표가 초대되는 비공개 사교 행사입니다. 교내 블랙마켓에서는 희귀 전술 장비와 정보 거래가 가장 활발하게 열립니다." },
-        { img: "images/sched-09.png", place: "그레이헤이븐 특설 아레나", detail: "아카데미와 솔리스 협회가 공식 생중계 아래 격돌하는 하이라이트입니다. 발렌 · 재거 · 플로리안 · 모리와 각자의 라이벌 히어로가 1:1 정면 승부를 벌입니다." },
-        { img: "images/sched-10.png", place: "본관 대연회장", detail: "실명 대신 코드네임과 가면만 허락되는 아카데미 최대의 밤 행사입니다. 비밀 동맹과 위험한 거래, 뜻밖의 라이벌 조우가 모두 이 밤에 일어난다." },
-        { img: "images/sched-11.png", place: "그레이헤이븐 구시가지", detail: "모의 정전 시나리오 속에서 도시 전력과 보안망을 차단하고 주요 거점을 점령하는, 2학기 최대 규모의 종합 작전 평가입니다." },
-        { img: "images/sched-12.png", place: "본관 회의실 · 기숙사", detail: "한 해 동안 쌓은 작전 성과와 선행 벌점을 최종 결산하는 자리입니다. 최상위 S랭크 졸업생과 차기 세인트 크로우 학생회가 이날 공식 선출됩니다." }
-      ];
-      document.getElementById("timelineList").innerHTML = (DATA.schedule || []).map((t, idx) => {
-        const d = TL_DETAILS[idx] || { img: "images/lore-island.png", place: "세인트 크로우 아카데미", detail: t.desc };
-        return `<div class="tl-item ${idx === 0 ? 'open' : ''}">
-          <div class="tl-head" onclick="const item=this.parentElement; item.classList.toggle('open'); this.querySelector('.tl-chevron').textContent=item.classList.contains('open')?'접기 ▴':'상세 ▾';">
-            <div><h4><span>${t.month}</span>${t.title}</h4><p>${t.desc}</p></div>
-            <span class="tl-chevron">${idx === 0 ? '접기 ▴' : '상세 ▾'}</span>
+      const TL_IMGS = ["images/sched-03.png", "images/sched-04.png", "images/sched-05.png", "images/sched-06.png", "images/sched-07.png", "images/sched-08.png", "images/sched-09.png", "images/sched-10.png", "images/sched-11.png", "images/sched-12.png"];
+      const TL_DETAILS = langList("timeline");
+      document.getElementById("timelineList").innerHTML = (DATA.schedule || []).map((t2, idx) => {
+        const d = TL_DETAILS[idx] || { place: "ST. CROW ACADEMY", detail: t2.desc };
+        const dimg = TL_IMGS[idx] || "images/lore-island.png";
+        const open = idx === 0;
+        return `<div class="tl-item ${open ? 'open' : ''}">
+          <div class="tl-head" onclick="tlToggle(this)">
+            <div><h4><span>${t2.month}</span>${t2.title}</h4><p>${t2.desc}</p></div>
+            <span class="tl-chevron">${open ? t("tl.less") : t("tl.more")}</span>
           </div>
           <div class="tl-detail">
-            <img src="${d.img}" alt="${t.title}" />
+            <img src="${dimg}" alt="${t2.title}" />
             <div><span class="tl-detail-place">${d.place}</span><div class="tl-detail-body">${d.detail}</div></div>
           </div>
         </div>`;
@@ -3261,23 +3787,30 @@
       if (btn) btn.classList.add('active');
       renderUniforms();
     }
+    function tlToggle(head) {
+      const item = head.parentElement;
+      if (!item) return;
+      item.classList.toggle("open");
+      const chev = head.querySelector(".tl-chevron");
+      if (chev) chev.textContent = item.classList.contains("open") ? t("tl.less") : t("tl.more");
+    }
     function renderUniforms() {
       const u = (DATA && DATA.uniforms) || {};
-      const emb = u.emblem || { img: "images/crest.png", title: "세인트 크로우 공식 휘장", desc: "" };
+      const emb = u.emblem || { img: "images/crest.png", title: "", desc: "" };
       document.getElementById("emblemBox").innerHTML = `
         <div class="emblem-banner">
-          <img src="${getImgSrc(emb.img)}" alt="학교 로고" onclick="openLightbox('${emb.img}')" style="cursor:pointer;" />
+          <img src="${getImgSrc(emb.img)}" alt="${t("uni.alt")}" onclick="openLightbox('${emb.img}')" style="cursor:pointer;" />
           <div><h3>${emb.title}</h3><p>${emb.desc}</p></div>
-          <a href="${getImgSrc(emb.img)}" download="st-crow-crest.png" class="u-btn gold">↓ 로고 PNG</a>
+          <a href="${getImgSrc(emb.img)}" download="st-crow-crest.png" class="u-btn gold">${t("uni.dl")}</a>
         </div>`;
       const cur = u[currentUniformGender] || u.male;
       if (!cur) return;
       document.getElementById("uniformDesc").textContent = cur.desc || "";
       const s = cur.slots || [];
-      const main = s[0] || { label: "전신 스타일", img: "" };
-      const sub1 = s[1] || { label: "디테일 1", img: "" };
-      const sub2 = s[2] || { label: "디테일 2", img: "" };
-      const sub3 = s[3] || { label: "디테일 3", img: "" };
+      const main = s[0] || { label: t("uni.whole"), img: "" };
+      const sub1 = s[1] || { label: t("uni.detail1"), img: "" };
+      const sub2 = s[2] || { label: t("uni.detail2"), img: "" };
+      const sub3 = s[3] || { label: t("uni.detail3"), img: "" };
       const mainHtml = `
         <div class="uniform-main" onclick="openLightbox('${main.img}')">
           <img src="${getImgSrc(main.img)}" alt="${main.label}" />
@@ -3306,10 +3839,18 @@
     }
 
     renderNotices();
-    pickCampus(0, document.querySelector(".campus-tab"));
+    pickCampus(0);
     renderSliders();
     renderIdCard();
-    fetch("data.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => { DATA = d; renderAll(); });
+    Promise.all([
+      fetch("data.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()),
+      fetch("data.en.json?v=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([ko, en]) => {
+      KO = ko;
+      EN = en;
+      rebuildView();
+      renderAll();
+    }).catch(() => {});
   </script>
 </body>
 </html>
