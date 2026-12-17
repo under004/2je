@@ -1465,7 +1465,7 @@
             <!-- Right Large Character Panel (Preset Characters Only) -->
             <div class="vc-right">
               <div class="vc-right-placeholder" id="bigPhotoPlaceholder">
-                <img src="images/crest.png" alt="세인트 크로우 문장" />
+                <img src="images/crest.png" alt="세인트 크로우 문장" data-i18n-alt="gate.crestAlt" />
                 <span>ST. CROW OFFICIAL</span>
               </div>
               <img class="vc-right-img" id="bigPhotoImg" src="" alt="" style="display:none;" />
@@ -1509,7 +1509,7 @@
       <button id="bgmToggleBtn" type="button" title="재생/일시정지" data-i18n-title="bgm.playPause">▶</button>
       <span id="bgmTitleLabel" style="color:var(--muted);">LO-FI NOCTURNE</span>
       <input id="bgmVol" type="range" min="0" max="100" value="35" aria-label="음량" data-i18n-aria="bgm.volume" />
-      <button id="sfxToggleBtn" class="bgm-sfx-btn" type="button" aria-pressed="true" title="버튼 효과음 끄기" aria-label="버튼 효과음 켜기/끄기">SFX</button>
+      <button id="sfxToggleBtn" class="bgm-sfx-btn" type="button" aria-pressed="true" title="버튼 효과음 끄기" aria-label="버튼 효과음 켜기/끄기" data-i18n-title="bgm.sfxOff" data-i18n-aria="bgm.sfxAria">SFX</button>
     </div>
   </div>
 
@@ -1766,6 +1766,7 @@
         "bgm.volume": "음량",
         "bgm.sfxOff": "버튼 효과음 끄기",
         "bgm.sfxOn": "버튼 효과음 켜기",
+        "bgm.sfxAria": "버튼 효과음 켜기/끄기",
         "modal.close": "닫기",
         "lb.alt": "확대 이미지",
         "stat.0": "파워",
@@ -1920,6 +1921,7 @@
         "bgm.volume": "Volume",
         "bgm.sfxOff": "Turn button sounds off",
         "bgm.sfxOn": "Turn button sounds on",
+        "bgm.sfxAria": "Toggle button sounds",
         "modal.close": "Close",
         "lb.alt": "Enlarged image",
         "stat.0": "Power",
@@ -2369,6 +2371,7 @@
     function paintSfxToggle() {
       sfxToggleBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
       sfxToggleBtn.title = sfxEnabled ? t("bgm.sfxOff") : t("bgm.sfxOn");
+      sfxToggleBtn.setAttribute("aria-label", t("bgm.sfxAria"));
     }
     paintSfxToggle();
     sfxToggleBtn.addEventListener("click", () => {
