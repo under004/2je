@@ -109,8 +109,8 @@
     .gate-hint { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
 
     /* Sticky Top Navigation */
+    .top-dock { position: sticky; top: 0; z-index: 40; }
     .topbar {
-      position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(12px);
       background: rgba(14, 13, 23, 0.84);
       border-bottom: 1px solid var(--hairline);
@@ -144,7 +144,6 @@
       .nav-links { display: none; }
       .top-actions { gap: 4px; flex-wrap: nowrap; }
       .top-actions .u-btn { font-size: 10px; padding: 4px 6.5px; white-space: nowrap; }
-      .quick-strip { top: 41px; }
       .quick-pill { padding: 8px 10px; font-size: 11px; }
     }
     .u-btn {
@@ -183,15 +182,15 @@
     @media (max-width: 640px) {
       .gate-top-right .gate-sector { display: none; }
     }
-    /* Keep the language switch reachable while the index strip scrolls sideways */
+    /* Keep the language switch separate from the horizontally scrollable index strip */
     .strip-tail {
-      margin-left: auto; display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 6px;
       flex-shrink: 0; padding-left: 10px;
-      position: sticky; right: 0; z-index: 2;
-      background: linear-gradient(90deg, rgba(13, 12, 21, 0) 0%, rgba(13, 12, 21, 0.96) 30%);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
     }
     @media (max-width: 780px) {
-      .strip-tail { gap: 4px; padding-left: 6px; }
+      .quick-strip-wrap { padding: 0 8px 0 10px; gap: 4px; }
+      .strip-tail { gap: 4px; padding-left: 8px; }
       .strip-tail .lang-toggle button { font-size: 10px; padding: 3px 6px; }
     }
 
@@ -204,17 +203,21 @@
 
     /* Refined Editorial Index Strip under Topbar */
     .quick-strip {
-      position: sticky;
-      top: 49px;
-      z-index: 39;
       background: linear-gradient(180deg, rgba(14, 13, 23, 0.94), rgba(11, 10, 18, 0.88));
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(224, 194, 132, 0.18);
     }
-    .quick-strip-inner {
+    .quick-strip-wrap {
       max-width: 980px;
       margin: 0 auto;
       padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-strip-inner {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       overflow-x: auto;
@@ -1173,6 +1176,7 @@
 
   <audio id="bgmAudio" src="bgm-nocturne.mp3" loop preload="auto"></audio>
 
+  <div class="top-dock">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top"><img src="images/crest.png" alt="" />VILLAIN CLASS</a>
@@ -1194,20 +1198,23 @@
   </header>
 
   <div class="quick-strip">
-    <nav class="quick-strip-inner" aria-label="빠른 구간 이동" data-i18n-aria="nav.quickAria">
-      <a class="quick-pill" href="#sec1"><b>01</b><span data-i18n="nav.academy">아카데미</span></a>
-      <a class="quick-pill" href="#sec-notice"><b>N</b><span data-i18n="nav.notice">학사 공지</span></a>
-      <a class="quick-pill" href="#sec-uniform"><b>U</b><span data-i18n="nav.uniform">교복·로고</span></a>
-      <a class="quick-pill" href="#sec2"><b>02</b><span data-i18n="nav.curriculum">교과·규칙</span></a>
-      <a class="quick-pill" href="#sec-campus"><b>03</b><span data-i18n="nav.campus">교내 지도</span></a>
-      <a class="quick-pill" href="#sec4"><b>04</b><span data-i18n="nav.ranks">랭크·일정</span></a>
-      <a class="quick-pill" href="#sec6"><b>05</b><span data-i18n="nav.castList">인물 명부</span></a>
-      <a class="quick-pill" href="#sec8"><b>06</b><span data-i18n="nav.card">빌런 카드</span></a>
+    <div class="quick-strip-wrap">
+      <nav class="quick-strip-inner" aria-label="빠른 구간 이동" data-i18n-aria="nav.quickAria">
+        <a class="quick-pill" href="#sec1"><b>01</b><span data-i18n="nav.academy">아카데미</span></a>
+        <a class="quick-pill" href="#sec-notice"><b>N</b><span data-i18n="nav.notice">학사 공지</span></a>
+        <a class="quick-pill" href="#sec-uniform"><b>U</b><span data-i18n="nav.uniform">교복·로고</span></a>
+        <a class="quick-pill" href="#sec2"><b>02</b><span data-i18n="nav.curriculum">교과·규칙</span></a>
+        <a class="quick-pill" href="#sec-campus"><b>03</b><span data-i18n="nav.campus">교내 지도</span></a>
+        <a class="quick-pill" href="#sec4"><b>04</b><span data-i18n="nav.ranks">랭크·일정</span></a>
+        <a class="quick-pill" href="#sec6"><b>05</b><span data-i18n="nav.castList">인물 명부</span></a>
+        <a class="quick-pill" href="#sec8"><b>06</b><span data-i18n="nav.card">빌런 카드</span></a>
+      </nav>
       <div class="strip-tail">
         <div class="lang-toggle" data-lang-slot aria-label="Language"></div>
         <button id="adminOpenBtn" type="button" title="관리자" aria-label="관리자" data-i18n-title="nav.admin" data-i18n-aria="nav.admin" style="appearance:none; border:none; background:transparent; color:rgba(255,255,255,0.22); font-size:12px; padding:8px 6px; cursor:pointer; flex-shrink:0;">⚙</button>
       </div>
-    </nav>
+    </div>
+  </div>
   </div>
 
   <main class="wrap" id="top">
