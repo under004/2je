@@ -1144,6 +1144,231 @@
       border-top: 1px solid var(--hairline); padding: 28px 0 40px; text-align: center;
       font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em; color: var(--muted);
     }
+
+    /* ── 시네마틱 모션 & 8인 필름 스트립 레이어 ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/hero-anim.webp") center/cover no-repeat;
+      opacity: 0.34;
+      filter: saturate(1.08) contrast(1.04);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, rgba(11,10,20,0.22) 0%, rgba(11,10,20,0.88) 78%, rgba(11,10,20,0.98) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-crest {
+      animation: vcCrestFloat 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(224,194,132,0.34));
+    }
+    @keyframes vcCrestFloat {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 16px rgba(224,194,132,0.30)); }
+      50% { transform: translateY(-6px) scale(1.025); filter: drop-shadow(0 0 28px rgba(224,194,132,0.58)); }
+    }
+    .hero-title {
+      animation: vcTitleGlow 4.6s ease-in-out infinite;
+    }
+    @keyframes vcTitleGlow {
+      0%, 100% { text-shadow: 0 0 22px rgba(224,194,132,0.22), 0 6px 24px rgba(0,0,0,0.7); }
+      50% { text-shadow: 0 0 38px rgba(224,194,132,0.48), 0 6px 26px rgba(0,0,0,0.85); }
+    }
+
+    /* 금박 마퀴 티커 */
+    .vc-ticker {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(224,194,132,0.20);
+      border-bottom: 1px solid rgba(224,194,132,0.20);
+      background: linear-gradient(90deg, rgba(16,13,28,0.85), rgba(26,20,44,0.92), rgba(16,13,28,0.85));
+      padding: 9px 0;
+      margin: 18px 0 6px;
+      user-select: none;
+    }
+    .vc-ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      animation: vcTickerRun 34s linear infinite;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: rgba(224,194,132,0.84);
+      white-space: nowrap;
+    }
+    .vc-ticker.rev .vc-ticker-track { animation-direction: reverse; animation-duration: 40s; }
+    .vc-ticker-track span::after {
+      content: "✦";
+      margin-left: 28px;
+      color: rgba(196,174,238,0.55);
+    }
+    @keyframes vcTickerRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 8인 가로 필름 스트립 */
+    .eight-strip-wrap {
+      margin: 22px 0 8px;
+      padding: 14px 12px 16px;
+      border: 1px solid rgba(224,194,132,0.20);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(19,16,32,0.86), rgba(12,10,21,0.92));
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .eight-strip-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 12px;
+    }
+    .eight-strip-head b {
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 0.20em;
+      color: rgba(224,194,132,0.92);
+    }
+    .eight-strip-head span {
+      font-size: 11px;
+      color: #A89EC4;
+    }
+    .eight-strip {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      .eight-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+      }
+    }
+    .eight-cell {
+      position: relative;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0d0b16;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s;
+    }
+    .eight-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 15%;
+      display: block;
+      animation: vcMiniBreath 9s ease-in-out infinite;
+      transition: transform .45s ease;
+    }
+    .eight-cell:nth-child(even) img { animation-delay: -4.5s; }
+    @keyframes vcMiniBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .eight-cell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,9,18,0) 42%, rgba(10,9,18,0.92) 100%);
+      pointer-events: none;
+    }
+    .eight-cell[data-side="villains"]:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224,194,132,0.75);
+      box-shadow: 0 8px 22px rgba(224,194,132,0.22), 0 0 18px rgba(176,142,238,0.22);
+    }
+    .eight-cell[data-side="heroes"]:hover {
+      transform: translateY(-4px);
+      border-color: rgba(145,222,208,0.78);
+      box-shadow: 0 8px 22px rgba(145,222,208,0.22);
+    }
+    .eight-cell:hover img { transform: scale(1.09); }
+    .eight-meta {
+      position: absolute;
+      left: 6px; right: 6px; bottom: 6px;
+      z-index: 2;
+    }
+    .eight-meta i {
+      display: block;
+      font-style: normal;
+      font-family: "Cinzel", serif;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: rgba(224,194,132,0.88);
+    }
+    .eight-cell[data-side="heroes"] .eight-meta i { color: rgba(145,222,208,0.90); }
+    .eight-meta b {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #F4F0FA;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 스포트라이트 초상 살아 있는 호흡 + 대각선 시머 */
+    .spotlight-img-wrap, .spot-photo { position: relative; overflow: hidden; }
+    .spotlight img {
+      animation: vcPortraitBreath 11s ease-in-out infinite;
+    }
+    @keyframes vcPortraitBreath {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.038) translateY(-4px); }
+    }
+    .cast-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .cast-card::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -75%;
+      width: 45%; height: 200%;
+      background: linear-gradient(110deg, transparent, rgba(255,244,214,0.13), transparent);
+      transform: rotate(18deg);
+      transition: left .65s ease;
+      pointer-events: none;
+    }
+    .cast-card:hover::after { left: 135%; }
+    .cast-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45), 0 0 14px rgba(224,194,132,0.16);
+    }
+
+    /* 스크롤 리빌 */
+    .vc-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .vc-reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-crest, .hero-title, .vc-ticker-track, .eight-cell img, .spotlight img { animation: none !important; }
+      .vc-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1230,6 +1455,54 @@
         <div class="stat-item"><strong data-i18n="stats.v4">3월 · 9월</strong><span data-i18n="stats.l4">정규 · 편입 입학</span></div>
       </div>
     </section>
+
+    <div class="vc-ticker" aria-hidden="true">
+      <div class="vc-ticker-track">
+        <span>ST. CROW ACADEMY</span><span>GRAYHAVEN ISLAND</span><span>VILLAIN CLASS</span><span>SOLIS HEROES</span><span>S-RANK</span><span>NOCTURNE</span>
+        <span>ST. CROW ACADEMY</span><span>GRAYHAVEN ISLAND</span><span>VILLAIN CLASS</span><span>SOLIS HEROES</span><span>S-RANK</span><span>NOCTURNE</span>
+      </div>
+    </div>
+
+    <div class="eight-strip-wrap vc-reveal" id="eightStripWrap">
+      <div class="eight-strip-head">
+        <b>8 CHARACTERS · CROW &amp; SOLIS</b>
+        <span>클릭하면 인물 상세로 이동</span>
+      </div>
+      <div class="eight-strip" id="eightStrip">
+        <button class="eight-cell" type="button" data-side="villains" onclick="jumpFromStrip('villains',0)">
+          <img src="images/valen-lang.jpg" alt="발렌 랑" />
+          <div class="eight-meta"><i>CROW · 01</i><b>발렌 랑</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="villains" onclick="jumpFromStrip('villains',1)">
+          <img src="images/kai-donovan.jpg" alt="카이 도노반" />
+          <div class="eight-meta"><i>CROW · 02</i><b>카이 도노반</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="villains" onclick="jumpFromStrip('villains',2)">
+          <img src="images/ethan-cross.jpg" alt="이든 크로스" />
+          <div class="eight-meta"><i>CROW · 03</i><b>이든 크로스</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="villains" onclick="jumpFromStrip('villains',3)">
+          <img src="images/mori-klein.jpg" alt="모리 클라인" />
+          <div class="eight-meta"><i>CROW · 04</i><b>모리 클라인</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="heroes" onclick="jumpFromStrip('heroes',0)">
+          <img src="images/leo-hart.jpg" alt="레오 하트" />
+          <div class="eight-meta"><i>SOLIS · 01</i><b>레오 하트</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="heroes" onclick="jumpFromStrip('heroes',1)">
+          <img src="images/claire-winters.jpg" alt="클레어 윈터스" />
+          <div class="eight-meta"><i>SOLIS · 02</i><b>클레어 윈터스</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="heroes" onclick="jumpFromStrip('heroes',2)">
+          <img src="images/florian-laurent.jpg" alt="플로리안 로랑" />
+          <div class="eight-meta"><i>SOLIS · 03</i><b>플로리안 로랑</b></div>
+        </button>
+        <button class="eight-cell" type="button" data-side="heroes" onclick="jumpFromStrip('heroes',3)">
+          <img src="images/jagger-hawke.jpg" alt="재거 호크" />
+          <div class="eight-meta"><i>SOLIS · 04</i><b>재거 호크</b></div>
+        </button>
+      </div>
+    </div>
 
     <!-- 01 Origin & Purpose (English Subheadings) -->
     <section class="sec" id="sec1">
@@ -3855,6 +4128,32 @@
       rebuildView();
       renderAll();
     }).catch(() => {});
+
+    /* ── 8인 필름 스트립 점프 & 스크롤 리빌 ── */
+    function jumpFromStrip(side, idx) {
+      const btn = document.querySelector(`.cast-tab[data-side="${side}"]`);
+      if (typeof switchSide === "function") switchSide(side, btn);
+      if (typeof selectChar === "function") selectChar(idx);
+      const sec = document.getElementById("sec6");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    (function initReveal() {
+      const targets = document.querySelectorAll(".sec, .wide-img, .vc-reveal");
+      targets.forEach(el => el.classList.add("vc-reveal"));
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach(el => el.classList.add("is-in"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      targets.forEach(el => io.observe(el));
+    })();
   </script>
 </body>
 </html>
