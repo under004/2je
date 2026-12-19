@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>chitosean 390 mobile check (temp v13)</title>
+<style>
+  html,body{margin:0;padding:0;background:#d8cfbd}
+  #f{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var enter = q.get("enter") || "";
+  var tab = q.get("tab") || "";
+  var call = q.get("call") || "";
+  var check = q.get("check") || "";
+  var scroll = q.get("scroll") || "";
+  try { sessionStorage.removeItem("chitosean_entered"); } catch(e){}
+  var f = document.getElementById("f");
+  f.addEventListener("load", function(){
+    var w, d;
+    try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return; }
+    setTimeout(function(){
+      try { if (enter) { var gb = d.getElementById(enter); if (gb) gb.click(); } } catch(e){}
+      setTimeout(function(){
+        try {
+          if (tab !== "") { var tb = d.querySelector('.chars-tab[data-idx="' + tab + '"]'); if (tb) tb.click(); }
+          if (call) { var cb = d.querySelector('.char-slot[data-ck="' + call + '"] .call-btn'); if (cb) cb.click(); }
+          if (check) { var ck = d.querySelector('.char-slot[data-ck="' + check + '"] .form-check'); if (ck) ck.click(); }
+          if (scroll) {
+            var el = d.getElementById(scroll) || d.querySelector(scroll);
+            if (el) setTimeout(function(){ try { var r = el.getBoundingClientRect(); w.scrollTo(0, r.top + w.scrollY - 6); } catch(e){} }, 400);
+          }
+        } catch(e){}
+      }, 1300);
+    }, 1700);
+  });
+  f.src = "./index.html?v=13&m=1";
+})();
+</script>
+</body>
+</html>
