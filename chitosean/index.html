@@ -1221,6 +1221,275 @@
     .chars-tab{font-size:11px;padding:5px 7px}
   }
 
+  /* ══════════ v10 · 존재 결속 도식 & 료칸 境内図 ══════════ */
+
+  /* ── 법칙: 짧은 리드 · 핵심 카드 · 3단계 ── */
+  .law-lead{max-width:46em;margin:0 0 clamp(16px,2.6vw,24px)}
+  .law-lead p{margin:0;font-size:15px;line-height:2.02;color:var(--sumi-2)}
+  .law-lead p+p{margin-top:10px}
+  .law-lead p:first-child::first-letter{font-family:var(--mincho);font-size:38px;line-height:1;color:var(--beni);
+    padding-right:7px;float:left;margin-top:3px}
+
+  .law-bond-wrap{margin:0 0 clamp(20px,3vw,30px)}
+  .law-bond{position:relative;width:100%;max-width:820px;margin:0 auto;aspect-ratio:760/560;
+    border:1px solid rgba(176,138,69,.32);border-radius:2px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(58% 52% at 50% 47%, rgba(240,201,119,.17), rgba(240,201,119,0) 72%),
+      radial-gradient(72% 70% at 50% 50%, rgba(156,192,218,.11), transparent 72%),
+      linear-gradient(180deg, rgba(255,253,247,.74), rgba(246,239,224,.5));
+    box-shadow:inset 0 0 0 5px rgba(255,253,247,.34), 0 26px 54px -44px rgba(28,22,16,.85)}
+  .law-bond::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,138,69,.17);pointer-events:none;z-index:4;border-radius:1px}
+  .bond-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;overflow:visible}
+  .barrier-ring{fill:none;stroke:rgba(111,124,140,.5);stroke-linecap:round}
+  .barrier-ring.r1{stroke-width:1.1;stroke-dasharray:1 8;opacity:.8;animation:bondDash 60s linear infinite}
+  .barrier-ring.r2{stroke-width:1;stroke-dasharray:18 9 3 9;opacity:.6;animation:bondDash 95s linear infinite reverse}
+  .barrier-ring.r3{stroke-width:.9;stroke-dasharray:30 14;opacity:.4;animation:bondDash 120s linear infinite}
+  @keyframes bondDash{to{stroke-dashoffset:-320}}
+  .bond-halo{fill:none;stroke:rgba(220,192,138,.34);stroke-width:9;filter:blur(6px)}
+  .bond-thread{fill:none;stroke:#c9a45d;stroke-width:1.7;stroke-linecap:round;opacity:.78;transition:opacity .5s ease,stroke-dasharray .5s ease}
+  .bond-edge{fill:none;stroke:rgba(201,164,93,.7);stroke-width:1.3;stroke-linecap:round;transition:opacity .5s ease}
+  .bond-flow{fill:none;stroke:#f7d98f;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:2 12;
+    opacity:.95;transition:opacity .4s ease;animation:bondFlow 3.4s linear infinite}
+  @keyframes bondFlow{to{stroke-dashoffset:-42}}
+  .bond-core{fill:rgba(240,201,119,.2);stroke:rgba(201,164,93,.35);stroke-width:1}
+  .bond-spark{fill:#f7d98f;opacity:.9;animation:bondSpark 3.6s ease-in-out infinite}
+  .bond-spark.s2{animation-delay:-1.8s}
+  @keyframes bondSpark{0%,100%{opacity:.15}50%{opacity:.9}}
+  .bond-crack{fill:none;stroke:#c8625a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:0;
+    transition:opacity .45s ease;filter:drop-shadow(0 0 5px rgba(200,98,90,.85))}
+  .law-bond.is-broken .bond-crack{opacity:1;animation:crackPulse 2.6s ease-in-out infinite}
+  @keyframes crackPulse{0%,100%{stroke-opacity:.65}50%{stroke-opacity:1}}
+  .bond-creep{opacity:0;transition:opacity .8s ease .15s}
+  .law-bond.is-broken .bond-creep{opacity:1}
+  .creep-line{fill:none;stroke:rgba(120,40,36,.75);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:3 7;animation:bondFlow 4.4s linear infinite}
+  .creep-smoke{fill:rgba(38,51,63,.5);filter:blur(8px);animation:creepDrift 5s ease-in-out infinite alternate}
+  @keyframes creepDrift{from{transform:translate(0,0)}to{transform:translate(-10px,10px)}}
+  .law-bond.is-broken .bond-th-hazuki{opacity:.15;stroke-dasharray:4 9}
+  .law-bond.is-broken .bond-flow-hazuki{opacity:0}
+  .law-bond.is-broken .bond-edge.e0,
+  .law-bond.is-broken .bond-edge.e1{opacity:.16;stroke-dasharray:4 8}
+  .law-bond.is-broken .bond-flow.e0-f,
+  .law-bond.is-broken .bond-flow.e1-f{opacity:0}
+
+  .bond-node{--bn:clamp(52px,7.6vw,72px);position:absolute;width:0;height:0;z-index:2;pointer-events:none}
+  .bond-node.pos-0{left:50%;top:15%}
+  .bond-node.pos-1{left:83.95%;top:40%}
+  .bond-node.pos-2{left:71.05%;top:76.07%}
+  .bond-node.pos-3{left:28.95%;top:76.07%}
+  .bond-node.pos-4{left:16.05%;top:40%}
+  .bond-human{--bn:clamp(62px,9vw,86px);left:50%;top:46.96%;z-index:3}
+  .bn-ring{position:absolute;left:0;top:0;width:var(--bn);height:var(--bn);
+    transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 34%,#fbf3e1,#e6d3b3);border:1.5px solid rgba(176,138,69,.88);
+    box-shadow:0 0 0 4px rgba(253,248,238,.66),0 0 0 5px rgba(176,138,69,.22),0 10px 20px -12px rgba(28,22,16,.8),0 0 20px rgba(240,201,119,.34);
+    transition:filter .55s ease,opacity .55s ease}
+  .bn-ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;border-radius:50%}
+  .bn-ring::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,242,214,.5),inset 0 -10px 16px -8px rgba(20,24,36,.35)}
+  .bn-seal{position:absolute;right:-7px;bottom:-3px;z-index:1;width:23px;height:23px;display:grid;place-items:center;border-radius:2px;
+    font-family:var(--mincho);font-size:12px;line-height:1;color:#fdf2df;transform:rotate(-4deg);
+    background:linear-gradient(160deg,#b8402f,#8c241e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 5px 10px -6px rgba(90,20,14,.9)}
+  .bn-txt{position:absolute;left:0;top:calc(var(--bn) / 2 + 5px);transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.25}
+  .bn-txt b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(11.5px,1.15vw,13px);color:#22242b;
+    text-shadow:0 0 10px rgba(253,248,238,.95),0 0 4px rgba(253,248,238,.95)}
+  .bn-txt span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:1px;
+    text-shadow:0 0 8px rgba(253,248,238,.95),0 0 3px rgba(253,248,238,.95)}
+  .bond-human .bn-ring{background:radial-gradient(circle at 50% 36%,#3a5064,#1c2836);
+    border-color:rgba(220,192,138,.92);color:#f7e8c9;font-family:var(--mincho);font-weight:600;font-size:clamp(22px,3.1vw,30px);
+    box-shadow:0 0 0 4px rgba(253,248,238,.72),0 0 0 5px rgba(220,192,138,.4),0 14px 26px -12px rgba(12,18,30,.95),0 0 30px rgba(240,201,119,.5);
+    animation:humanGlow 4.6s ease-in-out infinite}
+  .bond-human .bn-ring::after{box-shadow:inset 0 0 0 1px rgba(220,192,138,.45),inset 0 0 18px rgba(8,12,22,.5)}
+  @keyframes humanGlow{0%,100%{box-shadow:0 0 0 4px rgba(253,248,238,.72),0 0 0 5px rgba(220,192,138,.36),0 14px 26px -12px rgba(12,18,30,.95),0 0 22px rgba(240,201,119,.4)}
+    50%{box-shadow:0 0 0 4px rgba(253,248,238,.8),0 0 0 5px rgba(220,192,138,.55),0 14px 26px -12px rgba(12,18,30,.95),0 0 38px rgba(244,206,132,.72)}}
+  .bond-human .bn-txt b{color:#1d2530;font-size:clamp(11.5px,1.2vw,13.5px)}
+  .hb-warn{display:none;color:var(--beni)!important;font-weight:700}
+  .law-bond.is-broken .bond-human .bn-ring{filter:grayscale(.85);opacity:.66;animation:nameFade 2.4s ease-in-out infinite}
+  .law-bond.is-broken .bond-human .hb-sub{display:none}
+  .law-bond.is-broken .bond-human .hb-warn{display:block}
+  .law-bond.is-broken .bond-node.pos-1 .bn-ring{filter:grayscale(1) opacity(.5)}
+  @keyframes nameFade{0%,100%{opacity:.66}50%{opacity:.3}}
+  .bond-tag{position:absolute;z-index:2;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--muted);pointer-events:none;line-height:1}
+  .bond-tag.t-out{left:15px;top:14px;opacity:.85}
+  .bond-tag.t-crack{right:15px;top:14px;color:var(--beni);font-weight:700;opacity:0;transition:opacity .45s ease}
+  .law-bond.is-broken .bond-tag.t-crack{opacity:1}
+  .law-bond-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;max-width:820px;margin:12px auto 0;padding:0 3px}
+  .bond-legend{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:0;font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.7}
+  .bond-legend .lg{display:inline-block;width:20px;height:0;vertical-align:middle;margin-right:6px;border-top:2px solid #c9a45d;font-style:normal}
+  .bond-legend .lg-mist{border-top:2px dashed rgba(111,124,140,.6)}
+  .bond-toggle{font-family:var(--serif);font-weight:700;font-size:12.5px;letter-spacing:.01em;color:var(--beni);
+    background:rgba(168,49,42,.06);border:1px solid rgba(168,49,42,.34);border-radius:999px;padding:7px 14px;cursor:pointer;
+    white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .bond-toggle:hover{background:rgba(168,49,42,.12);box-shadow:0 8px 16px -12px rgba(120,30,24,.7)}
+  .bond-toggle[aria-pressed="true"]{background:linear-gradient(165deg,#b8402f,#8a241e);color:#fdf2df;border-color:rgba(168,49,42,.8)}
+  .bond-toggle:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:2px}
+
+  .law-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 clamp(24px,3.6vw,34px)}
+  .lcard{position:relative;padding:19px 18px 18px 20px;border:1px solid rgba(176,138,69,.28);border-radius:2px;overflow:hidden;
+    background:linear-gradient(170deg,rgba(255,253,247,.88),rgba(249,241,226,.62));
+    box-shadow:0 18px 36px -34px rgba(28,22,16,.7),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .lcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(185deg,rgba(168,49,42,.62),rgba(168,49,42,0))}
+  .lcard:hover{transform:translateY(-2px);border-color:rgba(176,138,69,.46);box-shadow:0 24px 40px -34px rgba(28,22,16,.8),inset 0 1px 0 rgba(255,255,255,.85)}
+  .lcard-tag{display:block;font-family:var(--mincho);font-size:11px;letter-spacing:.26em;color:var(--gold);margin-bottom:7px}
+  .lcard h3{margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.5;color:#1f2129;letter-spacing:-.005em}
+  .lcard p{margin:0;font-size:13px;line-height:1.9;color:var(--sumi-2)}
+
+  .law-stages-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid rgba(176,138,69,.28)}
+  .law-stages-head span{font-family:var(--mincho);font-size:11px;letter-spacing:.3em;color:var(--beni);opacity:.9}
+  .law-stages-head b{font-family:var(--serif);font-weight:700;font-size:15.5px;color:#1f2129}
+  .law-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .law-stage{position:relative;padding:16px 16px 15px;border:1px solid rgba(176,138,69,.26);border-radius:2px;overflow:hidden;
+    background:rgba(255,253,247,.56);transition:transform .25s ease,background .25s ease,border-color .25s ease}
+  .law-stage:hover{transform:translateY(-2px);background:rgba(255,254,250,.92);border-color:rgba(176,138,69,.46)}
+  .law-stage-orb{position:absolute;right:8px;bottom:-12px;font-family:var(--mincho);font-size:74px;line-height:1;color:var(--beni);
+    opacity:.1;pointer-events:none;user-select:none}
+  .law-stage.st-1 .law-stage-orb{opacity:.06}
+  .law-stage.st-2 .law-stage-orb{opacity:.03}
+  .law-stage-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .law-stage-no{font-family:var(--mincho);font-size:12px;letter-spacing:.12em;color:var(--gold)}
+  .law-stage-dots{display:flex;gap:4px}
+  .law-stage-dots i{width:7px;height:7px;border-radius:50%;background:transparent;border:1px solid rgba(176,138,69,.55)}
+  .law-stage-dots i.on{border-color:transparent}
+  .law-stage.st-0 .law-stage-dots i.on{background:var(--moss)}
+  .law-stage.st-1 .law-stage-dots i.on{background:var(--gold)}
+  .law-stage.st-2 .law-stage-dots i.on{background:#b0a68f}
+  .law-stage h4{margin:0 0 5px;font-family:var(--serif);font-weight:700;font-size:15px;color:#1f2129;letter-spacing:-.005em}
+  .law-stage p{margin:0;font-size:12.8px;line-height:1.86;color:var(--sumi-2)}
+  .law-note{margin-top:22px!important}
+
+  /* ── 료칸 境内図 · 인터랙티브 도면 ── */
+  .ryo-wrap{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+  .ryo-map-col{min-width:0}
+  .ryo-map{position:relative;aspect-ratio:900/620;border:1px solid rgba(176,138,69,.34);border-radius:2px;overflow:hidden;isolation:isolate;user-select:none;
+    background:linear-gradient(180deg,rgba(255,253,247,.68),rgba(246,238,223,.46));
+    box-shadow:0 26px 52px -42px rgba(28,22,16,.85),inset 0 0 0 5px rgba(255,253,247,.32)}
+  .ryo-map::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,138,69,.2);pointer-events:none;z-index:4}
+  .ryo-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+  .ryo-compass{position:absolute;left:13px;top:15px;z-index:3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(176,138,69,.5);background:rgba(253,248,238,.82);font-family:var(--mincho);font-size:12px;color:var(--wood-d);
+    box-shadow:0 5px 12px -8px rgba(28,22,16,.7)}
+  .ryo-compass::before{content:"↑";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:10px;color:var(--beni)}
+  .ryo-svg text{font-family:var(--mincho),serif}
+  .map-lantern-glow{animation:mapLantern 4.6s ease-in-out infinite}
+  .map-lantern-glow.l2{animation-delay:-2.3s}
+  @keyframes mapLantern{0%,100%{opacity:.55}50%{opacity:1}}
+  .map-steam{fill:none;stroke:#fffdf6;stroke-width:2.4;stroke-linecap:round;opacity:.75;animation:mapSteam 5.6s ease-in-out infinite}
+  .map-steam.s2{animation-delay:-1.9s}.map-steam.s3{animation-delay:-3.7s}
+  @keyframes mapSteam{0%,100%{transform:translateY(2px);opacity:.35}50%{transform:translateY(-6px);opacity:.85}}
+  .map-mist{fill:rgba(255,253,247,.4);animation:mapMist 26s ease-in-out infinite alternate}
+  .map-mist.m2{animation-delay:-12s}
+  @keyframes mapMist{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+  .ryo-echo{fill:none;stroke:rgba(168,49,42,.75);stroke-width:2;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
+  .ryo-echo.is-ping{animation:ryoEcho 1.3s cubic-bezier(.22,.61,.36,1) forwards}
+  @keyframes ryoEcho{0%{opacity:.9;transform:scale(.35)}65%{opacity:.4}100%{opacity:0;transform:scale(3)}}
+
+  .ryo-pin{position:absolute;z-index:6;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+    background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .ryo-pin:focus-visible{outline:none}
+  .ryo-pin:focus-visible .ryo-pin-dot{outline:2px solid rgba(168,49,42,.8);outline-offset:3px}
+  .ryo-pin-dot{position:relative;width:clamp(34px,3.5vw,42px);height:clamp(34px,3.5vw,42px);border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(170deg,#fffdf7,#f3e6cd);border:1.5px solid rgba(176,138,69,.88);color:var(--sumi);
+    box-shadow:0 0 0 3px rgba(253,248,238,.72),0 0 0 4px rgba(176,138,69,.16),0 10px 18px -10px rgba(28,22,16,.78);
+    font-family:var(--mincho);font-weight:600;font-size:clamp(15px,1.66vw,19px);line-height:1;
+    transition:background .3s ease,color .3s ease,border-color .3s ease,transform .25s ease,box-shadow .3s ease}
+  .ryo-pin:hover .ryo-pin-dot{transform:translateY(-2px);border-color:var(--beni);color:var(--beni);
+    box-shadow:0 0 0 3px rgba(253,248,238,.82),0 0 18px rgba(240,201,119,.55),0 14px 22px -10px rgba(28,22,16,.82)}
+  .ryo-pin-lab{font-family:var(--serif);font-weight:700;font-size:clamp(10px,1vw,11.5px);line-height:1.32;letter-spacing:-.01em;color:#2c2e35;
+    max-width:106px;white-space:normal;word-break:keep-all;text-align:center;padding:2px 8px 3px;border-radius:2px;
+    background:rgba(253,248,238,.88);border:1px solid rgba(176,138,69,.3);box-shadow:0 5px 10px -7px rgba(28,22,16,.7);
+    transition:background .3s ease,color .3s ease,border-color .3s ease}
+  .ryo-pin.is-active{z-index:8}
+  .ryo-pin.is-active .ryo-pin-dot{background:linear-gradient(165deg,#bd4232,#8a241e);border-color:rgba(255,222,182,.6);color:#fdf2df;
+    transform:translateY(-2px) scale(1.05);
+    box-shadow:0 0 0 3px rgba(253,248,238,.86),0 12px 22px -10px rgba(90,20,14,.92),0 0 28px rgba(226,120,90,.62)}
+  .ryo-pin.is-active .ryo-pin-lab{background:var(--beni);color:#fdf2df;border-color:var(--beni)}
+  .ryo-pin.is-active .ryo-pin-dot::before,.ryo-pin.is-active .ryo-pin-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;
+    border:1.5px solid rgba(214,170,98,.92);pointer-events:none;animation:ryoPinPulse 2.2s cubic-bezier(.22,.61,.36,1) infinite}
+  .ryo-pin.is-active .ryo-pin-dot::after{animation-delay:1.1s}
+  @keyframes ryoPinPulse{0%{transform:scale(.86);opacity:.9}75%{opacity:0}100%{transform:scale(2.55);opacity:0}}
+
+  .ryo-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .ryo-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-weight:700;font-size:12px;letter-spacing:.005em;
+    color:var(--sumi-2);background:rgba(255,252,244,.72);border:1px solid rgba(176,138,69,.36);border-radius:999px;
+    padding:5px 12px 5px 5px;cursor:pointer;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .ryo-chip i{font-style:normal;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;flex:none;
+    background:linear-gradient(170deg,#fffdf7,#f0e2c8);border:1px solid rgba(176,138,69,.5);
+    font-family:var(--mincho);font-size:11.5px;line-height:1;color:var(--wood-d);transition:.25s ease}
+  .ryo-chip:hover{border-color:rgba(176,138,69,.78);color:var(--wood-d)}
+  .ryo-chip:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:2px}
+  .ryo-chip.is-active{background:linear-gradient(180deg,#2f3e52,#1a2432);color:#f7ebd0;border-color:rgba(220,192,138,.5);
+    box-shadow:0 10px 18px -12px rgba(12,18,30,.95)}
+  .ryo-chip.is-active i{background:linear-gradient(160deg,#bd4232,#8a241e);color:#fdf2df;border-color:rgba(255,222,182,.4)}
+
+  .ryo-card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid rgba(176,138,69,.34);border-radius:2px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,253,247,.95),rgba(247,239,225,.9));
+    box-shadow:0 28px 54px -44px rgba(28,22,16,.9),inset 0 1px 0 rgba(255,255,255,.8);
+    transition:opacity .19s ease,transform .19s ease}
+  .ryo-card.is-swapping{opacity:0;transform:translateY(8px)}
+  .ryo-photo{position:relative;display:block;width:100%;aspect-ratio:1240/698;border:0;padding:0;margin:0;cursor:zoom-in;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%,#f3e7d1,#e3d2b3);-webkit-tap-highlight-color:transparent}
+  .ryo-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .7s ease}
+  .ryo-photo:hover img{transform:scale(1.028)}
+  .ryo-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,250,238,.3),inset 0 -52px 44px -36px rgba(18,20,28,.6)}
+  .ryo-photo:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:-4px}
+  .ryo-photo-hint{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--sans);font-size:10px;letter-spacing:.05em;color:#f7ecd6;background:rgba(24,29,40,.6);
+    border:1px solid rgba(220,192,138,.36);border-radius:999px;padding:4px 9px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .ryo-photo-ix{position:absolute;left:10px;top:10px;z-index:2;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:2px;
+    background:linear-gradient(160deg,rgba(189,66,50,.94),rgba(138,36,30,.94));color:#fdf2df;font-family:var(--mincho);font-size:12px;letter-spacing:.08em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 6px 12px -8px rgba(20,10,10,.9);transform:rotate(-2deg)}
+  .ryo-info{padding:17px 19px 19px;display:flex;flex-direction:column;gap:7px}
+  .ryo-info-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ryo-jp{font-family:var(--mincho);font-size:12px;letter-spacing:.28em;color:var(--beni)}
+  .ryo-who{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--beni);
+    background:rgba(168,49,42,.07);border:1px solid rgba(168,49,42,.24);border-radius:2px;padding:3px 8px}
+  .ryo-who::before{content:"담당";font-size:9px;letter-spacing:.1em;color:var(--muted)}
+  .ryo-name{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.1vw,22px);line-height:1.45;letter-spacing:-.01em;color:#1d2028}
+  .ryo-desc{margin:0;font-size:13.8px;line-height:1.92;color:var(--sumi-2);word-break:keep-all}
+
+  @media (max-width:900px){
+    .ryo-wrap{grid-template-columns:1fr}
+    .ryo-info{padding:15px 16px 17px}
+  }
+  @media (max-width:820px){
+    .law-cards{grid-template-columns:1fr;gap:10px}
+    .law-stage-grid{grid-template-columns:1fr;gap:10px}
+    .lcard{padding:15px 15px 14px 17px}
+    .lcard h3{font-size:14.5px}
+    .lcard p{font-size:12.8px;line-height:1.85}
+    .law-stage{padding:14px 15px 13px}
+    .law-bond{aspect-ratio:760/620}
+  }
+  @media (max-width:760px){
+    .ryo-pin-lab{display:none}
+    .ryo-pin.is-active .ryo-pin-lab{display:block;position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:10px;padding:1px 6px 2px;max-width:120px}
+    .ryo-pin-dot{width:34px;height:34px;font-size:15px}
+    .ryo-pin::after{content:"";position:absolute;left:50%;top:17px;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%}
+    .ryo-compass{width:26px;height:26px;font-size:11px;left:9px;top:11px}
+    .ryo-chips{gap:6px;margin-top:10px}
+    .ryo-chip{font-size:11.5px;padding:4px 10px 4px 4px;gap:5px}
+    .ryo-chip i{width:21px;height:21px;font-size:10.5px}
+  }
+  @media (max-width:560px){
+    .bond-node{--bn:50px}
+    .bond-human{--bn:60px}
+    .bond-node .bn-txt span{display:none}
+    .bn-txt{top:calc(var(--bn) / 2 + 4px)}
+    .bn-txt b{font-size:11.5px}
+    .bn-seal{width:20px;height:20px;font-size:10.5px;right:-5px}
+    .bond-human .bn-ring{font-size:22px}
+    .bond-tag{font-size:9px;letter-spacing:.1em}
+    .law-lead p{font-size:14.1px;line-height:1.95}
+    .law-lead p:first-child::first-letter{font-size:32px}
+    .bond-legend{font-size:10.3px}
+    .bond-toggle{font-size:12px;padding:6px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .barrier-ring,.bond-flow,.bond-spark,.bond-creep .creep-line,.creep-smoke,.map-lantern-glow,.map-steam,.map-mist,
+    .bond-human .bn-ring,.ryo-pin.is-active .ryo-pin-dot::before,.ryo-pin.is-active .ryo-pin-dot::after{animation:none!important}
+    .ryo-echo.is-ping{animation:none!important;opacity:0}
+  }
+
 </style>
 </head>
 <body>
@@ -1375,13 +1644,18 @@
           <p class="sec-desc">문을 열기 전에, 이 료칸이 무엇을 기다려 왔는지부터.</p>
         </div>
       </div>
-      <div class="law-grid">
-        <div class="law-body reveal">
-          <div id="lawBody"></div>
-          <p class="law-note" id="lawNote"></p>
+      <div class="law-lead reveal" id="lawBody"></div>
+      <div class="law-bond-wrap reveal">
+        <div class="law-bond" id="lawBond" role="img" aria-label="다섯 요괴와 인간 간병인이 금빛 실로 이어져 안개 결계를 이루는 존재 결속 도식"></div>
+        <div class="law-bond-foot">
+          <p class="bond-legend"><span><i class="lg"></i>금실 — 이름을 불러 주는 기억</span><span><i class="lg lg-mist"></i>안개 고리 — 다섯 이름으로 짠 결계</span></p>
+          <button class="bond-toggle" id="bondBreakBtn" type="button" aria-pressed="false">이름 하나가 끊기면?</button>
         </div>
-        <div class="stages reveal" id="lawStages"></div>
       </div>
+      <div class="law-cards reveal" id="lawCards"></div>
+      <div class="law-stages-head reveal"><span>三つの段階</span><b>존재가 옅어지는 세 단계</b></div>
+      <div class="law-stage-grid reveal" id="lawStages"></div>
+      <p class="law-note reveal" id="lawNote"></p>
     </div>
   </section>
 
@@ -1412,7 +1686,7 @@
           <p class="sec-desc">문을 열면 어디로 이어지는지. 다섯은 대개 여섯 곳 중 하나에 있죠.</p>
         </div>
       </div>
-      <div class="areas reveal" id="areasBox"></div>
+      <div class="ryo reveal" id="areasBox"></div>
     </div>
   </section>
 
@@ -1599,7 +1873,7 @@
   </div>
 </div>
 
-<script type="application/json" id="bootData">{"site":{"name":"치토세안","nameJp":"千歳庵","subtitle":"요괴 온천 료칸","eyebrow":"京都外縁 · 안개의 결계","sideLeft":"京都外縁 霧の結界","sideRight":"妖怪温泉旅館 入居案内"},"hero":{"lead":"잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간","sub":"산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.\n오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.","image":"images/hero-bg.jpg?v=1","ctaMain":"작품 하러 가기","ctaSub":"2JE 캐릭터 쇼케이스","note":"京都 外れ · 千歳庵"},"charsNote":"이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.","law":{"jp":"存在結縛","title":"이곳의 법칙 — 존재 결속","body":"옛날부터 산속 깊은 안개 너머엔, 인간에게 잊혀 종이처럼 옅어져 가는 요괴들이 마지막으로 몸을 담그는 온천 료칸이 하나 있었다고 전해져요.\n요괴끼리는 서로의 존재를 붙잡아 줄 수가 없습니다. 다섯은 안개 너머로 매일 그 이름을 불러 줄 단 한 명의 인간을 오래 기다려 왔답니다.\n그런데 이 집의 법칙은 요괴에게만 걸려 있지 않아요. 안개 결계는 다섯의 이름을 한 올씩 엮어 짠 천 같은 것이라, 이름 하나가 끊기면 결계에도 금이 가죠.\n금이 간 자리로는 바깥의 것이 먼저 기어듭니다. 그리고 바로 그 순간, 결계를 잇고 있던 인간의 이름도 바깥에서 조용히 지워져요. 이 료칸을 나가도 돌아갈 곳이 남지 않는다는 뜻이랍니다.","stages":[{"label":"기억되는 요괴","text":"이름과 얼굴이 또렷해요. 뜰을 걸을 때 그림자도 진하고, 온천 김이 그를 한 번 더 불러 주죠."},{"label":"잊히는 요괴","text":"손끝부터 종이처럼 비치기 시작해요. 어제 일을 오늘 잊고, 같은 이야기를 세 번씩 한답니다."},{"label":"소멸 직전","text":"이름을 불러도 대답이 반 박자 늦어요. 이 단계까지 오면 대청마루의 등불이 하나 꺼지고, 결계 가장자리에 금이 가기 시작하죠. 점호 때는 조금 더 오래 붙잡고 있어야 합니다."}],"note":"이름 하나가 잊히는 동안, 이 집의 방도 하나씩 조용히 비어 가요. 그리고 금이 간 결계는, 끝내 당신의 이름까지 함께 지워 버린답니다."},"rules":[{"no":"壱","title":"결계 밖 무단 외출 금지","desc":"쇠약해진 몸으로 안개를 지나면 소멸이 빨라지거나 사고가 나요. 특히 밤에는 문을 잠그고 열쇠를 대청마루에 놓아 두세요.","tag":"무라쿠모 늘 지켜볼 것"},{"no":"弐","title":"동족의 꿈과 기운 섭식 금지","desc":"인간의 꿈은 귀한 회복제예요. 하지만 요괴끼리 주고받으면 받은 쪽이 급격히 약해지죠. 배고픈 자가 있으면 반드시 간병인에게 먼저 말할 것.","tag":"네무 야간 순찰"},{"no":"参","title":"매일 한 번 이름 부르며 안부 점호","desc":"인간의 기억과 시선이 존재를 붙잡아 둬요. 다섯 이름을 다 부를 때까지, 누구도 대답을 건너뛰면 안 됩니다.","tag":"간병인의 본업"}],"areas":[{"jp":"大広間","name":"안채 대청마루","desc":"식사와 차, 그리고 점호가 벌어지는 공용 거실이에요. 다섯이 하루에 한 번은 여기서 부딪히죠.","who":"전원","icon":"大","image":"images/area-1.jpg?v=3"},{"jp":"苔庭","name":"이끼 정원 & 작은 온실","desc":"베어지고 다시 자란 고목과 오래된 분재들. 하즈키가 화분을 안고 햇볕을 쬐는 자리랍니다.","who":"하즈키","icon":"苔","image":"images/area-2.jpg?v=3"},{"jp":"工房","name":"공방 & 창고","desc":"부서진 문짝과 고철이 쌓인 수리실이에요. 밤새 망치 소리가 나도 놀라지 마세요.","who":"간테츠","icon":"工","image":"images/area-3.jpg?v=3"},{"jp":"茶室","name":"붉은 등불 별채 다실","desc":"카스미가 차를 끓이며 사람을 불러들이는 공간이죠. 차를 받으면 무슨 말이든 한 번은 의심하세요.","who":"카스미","icon":"茶","image":"images/area-4.jpg?v=3"},{"jp":"薬湯","name":"노천 약초 온천 & 의무실","desc":"요력을 가라앉히고 상처를 씻는 탕입니다. 쇠약한 요괴일수록 오래 담그지는 못해요.","who":"전원 · 순번제","icon":"湯","image":"images/area-5.jpg?v=3"},{"jp":"夜廊","name":"야간 복도 & 당직실","desc":"해가 지면 종이 등불만 남아요. 문틈으로 무언가 기웃거리면 대개 네무입니다.","who":"네무","icon":"夜","image":"images/area-6.jpg?v=3"}],"chars":[{"id":"gantetsu","name":"간테츠","nameJp":"頑鉄","species":"츠쿠모가미","role":"입주자 대표 · 공방 주인","age":"추정 340년 · 외형 30대 중반","height":"193cm","gender":"남성","oneLiner":"투박한 손이 결국 다 고쳐 놓는, 이 료칸의 살림꾼","lore":"옛사람들은 물건에도 백 년이 지나면 혼이 깃든다고 믿었지요. 그렇게 태어난 요괴를 츠쿠모가미라고 부른답니다. 대장간에서 버려진 망치 하나와 녹슨 정 한 묶음이 어느 날 한 몸으로 깨어났고, 그를 쓰던 장인은 이미 이 세상에 없었어요. 쓰이지 않는 도구는 천천히 잊히기 마련이죠. 그런데 간테츠는 잊히는 대신 스스로 문을 두드렸습니다. '고쳐 줄 게 있는 집'이라는 말 하나에 끌려서요.","desc":"말은 퉁명스럽고 잔소리가 많지만, 문짝이 삐걱이면 제일 먼저 망치를 들고 오죠. 무라쿠모와는 만나기만 하면 으르렁대면서도, 그가 밖으로 나가려는 밤이면 제일 먼저 문 앞에 서 있어요. 이 료칸에 제일 먼저 온 주인이라, 다섯의 자리 배치도 그가 정했답니다.","quote":"…또 부서뜨렸어? 비켜 봐. 네가 만지면 더 망가져.","records":[{"k":"본체","v":"무쇠 망치 한 자루와 녹슨 정 한 묶음. 도구를 오래 놓으면 몸이 무거워집니다."},{"k":"특기","v":"무엇이든 고치는 일. 요괴의 몸이 상해도 도구처럼 꿰매 붙입니다."},{"k":"좋아하는 것","v":"기름 먹인 헝겊 냄새, 불 끈 대장간, 말없이 옆에 있어 주는 사람"},{"k":"간병인 주의","v":"칭찬을 받으면 손이 굳습니다. 고맙다고 말하면 다음 날 창고 문이 저절로 고쳐져 있습니다."}],"tags":["무뚝뚝","손재주","잔소리","입주자 대표"],"motif":"hammer","sealKanji":"鉄","image":"images/char-gantetsu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"hazuki","name":"하즈키","nameJp":"葉月","species":"코다마","role":"이끼 정원 관리 · 고목의 아이","age":"추정 300년 · 외형 25세","height":"168cm","gender":"남성","oneLiner":"다섯 중에 제일 상냥하고, 제일 먼저 사라질 아이","lore":"산과 나무의 혼을 맡은 작은 신, 코다마. 옛이야기에서는 나무가 베이면 그 안의 코다마도 함께 사라진다고 전해져요. 하즈키의 나무는 신사를 넓히는 공사에 베였고, 마지막 그루터기에 깃든 채로 오래도록 떠돌았답니다. 이 료칸의 이끼 정원에 그 그루터기가 옮겨 심긴 날, 아이는 처음으로 자기 이름을 얻었어요. 이름이 생기면 존재가 생긴다는 것을, 이 집에서는 아이가 먼저 알고 있었죠.","desc":"말수가 적고, 대신 화분을 안고 하루 종일 햇볕을 따라 움직여요. 몸이 옅어지는 걸 감추려고 늘 긴 소매를 입습니다. 잊히는 속도가 다섯 중 가장 빨라서, 간병인이 하루에 두 번은 이름을 불러 줘야 하죠. 본인은 그 사실을 알고도 아무에게도 말하지 않은답니다.","quote":"…아, 응. 나 여기 있어. 안 잊었지?","records":[{"k":"본체","v":"이끼 정원 한쪽의 그루터기. 본체의 이끼가 마르면 몸도 함께 마릅니다."},{"k":"특기","v":"식물 살리기. 시든 분재도 하루면 잎을 폅니다."},{"k":"좋아하는 것","v":"오후 두 시의 햇볕, 새로 돋은 싹, 이름을 두 번 불러 주는 목소리"},{"k":"간병인 주의","v":"웃으면서 대답하지 않으면 이미 흐려진 것입니다. 소매를 잡고 이름을 세 번 불러 주세요."}],"tags":["말수 적음","선량","느긋","가장 위태로움"],"motif":"sprout","sealKanji":"木","image":"images/char-hazuki.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"kasumi","name":"카스미","nameJp":"霞","species":"조로구모","role":"별채 다실 주인 · 거미 요괴","age":"추정 480년 · 외형 22세","height":"172cm","heightAlt":"190cm","gender":"여성","genderAlt":"남성 · 본모습","oneLiner":"웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기","lore":"기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.","desc":"본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.","quote":"거기 서 있어요. 그 얼굴, 한 번 더 보여 주세요.","records":[{"k":"본체","v":"별채 다실의 거미줄. 줄이 끊기면 본모습을 오래 유지하지 못합니다."},{"k":"특기","v":"변모, 사람 홀리기, 그리고 생각보다 정말 잘하는 차 우리기"},{"k":"좋아하는 것","v":"겨울 등불, 새로 온 사람의 당황한 얼굴, 자기 이야기를 끝까지 듣는 사람"},{"k":"간병인 주의","v":"차에 손을 대기 전에 목소리를 확인하세요. 목소리가 바뀌어 있으면 이미 걸린 겁니다."}],"tags":["능글","장난","변모","위험"],"motif":"spider","sealKanji":"蜘","image":"images/char-kasumi.jpg?v=3","imageAlt":"images/char-kasumi-m.jpg?v=2","formLabel":"본모습","imgX":50,"imgY":50,"imgZoom":100},{"id":"murakumo","name":"무라쿠모","nameJp":"叢雲","species":"오로치","role":"전설의 대요괴 · 쇠약한 몸","age":"추정 1,200년 이상 · 외형 20대 후반","height":"200cm (본모습은 산을 덮습니다)","gender":"남성","oneLiner":"천 년을 군림했으나 지금은 자기 이름조차 자주 잊는 뱀","lore":"여덟 머리와 여덟 꼬리를 가진 뱀, 오로치. 산을 삼키고 제물을 요구하던 그 이름은 이제 신화책 한 줄로만 남아 있죠. 사람들이 더는 그를 두려워하지 않게 되자 머리는 하나둘 사라지고, 지금은 인간의 모습 하나만 남았습니다. 그런데 잊힌 건 머리뿐만이 아니에요. 요즘 그는 자기 이름조차 자주 잊고, 왜 이 집에 있는지도 가끔 묻습니다. 그래도 이름을 또박또박 불러 주면, 아직 그 소리를 좋아한답니다.","desc":"산을 통째로 삼키던 힘이 이제 없다는 사실이 제일 견디기 어려운 모양이에요. 오만하고 사납고, 가끔 자기가 왜 여기 있는지 잊고 결계 밖으로 나가려 합니다. 그때마다 간병인이 앞을 막아서야 하죠. 문을 잠그는 것보다 이름을 부르는 쪽이 효과가 좋은 이유는, 그가 자기 이름을 아직 좋아하기 때문입니다.","quote":"내가 언제… 네놈 집에 들어왔지.","records":[{"k":"본체","v":"남은 머리 하나와 꼬리 하나. 나머지 일곱은 이미 잊혔습니다."},{"k":"특기","v":"위압, 결계를 밀어내는 힘(지금은 문고리를 부수는 정도)"},{"k":"좋아하는 것","v":"예전 이야기, 폭우, 자기 이름을 정확히 발음해 주는 사람"},{"k":"간병인 주의","v":"문을 열려고 하면 말리지 말고 이름부터 부르세요. 그는 명령보다 이름을 견딥니다."}],"tags":["오만","사나움","폭력적","망각"],"motif":"serpent","sealKanji":"蛇","image":"images/char-murakumo.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"nemu","name":"네무","nameJp":"眠","species":"바쿠","role":"야간 순찰 대상 · 꿈 도둑","age":"추정 700년 · 외형 21세","height":"170cm","gender":"남성","oneLiner":"늘 졸리고, 늘 남의 꿈을 훔치러 다니는 몽롱한 요괴","lore":"꿈을 먹는 짐승, 바쿠. 잠든 사람의 곁에서 악몽을 물어 가 주는 요괴로, 옛 그림에는 조용히 앉아 있는 모습으로 그려져요. 그런데 어느 밤부터 사람들의 꿈이 얕아졌습니다. 꿈을 꾸지 않는 사람이 늘어난 탓이었죠. 배고픈 채로 떠돌던 아이는 온천 김 냄새를 따라 이 문을 열었고, 그날부터 야간 순찰의 표적이 되었다고 해요. 억울하다고 말하면서도, 자다 깨우면 화는 안 낸답니다.","desc":"\"네무네무…\" 하고 하품부터 하는 요괴예요. 밤마다 몰래 다른 요괴들의 방을 돌며 꿈을 훔쳐 먹으려 하죠. 인간의 꿈은 괜찮지만 요괴의 꿈은 회복의 근거라서, 야간 당직 때 제일 자주 마주치는 게 이 아이입니다. 잡히면 도망가지 않고 그 자리에서 다시 잠들어요.","quote":"네무… 네 꿈은 괜찮아. 그러니까 조금만, 옆에서 자도 돼?","records":[{"k":"본체","v":"꿈의 잔해. 사흘을 굶으면 몸이 반쯤 잠에 잠깁니다."},{"k":"특기","v":"잠들게 하기, 남의 꿈 냄새 맡기, 어디서든 3초 만에 자기"},{"k":"좋아하는 것","v":"따뜻한 이불, 사람의 얕은 꿈, 등 두드려 주는 손"},{"k":"간병인 주의","v":"자다 깨워도 화내지 않습니다. 대신 눈을 감은 채 손을 잡아 오니, 잡히기 전에 다른 손을 내미세요."}],"tags":["졸림","몽롱","교활","야간"],"motif":"dream","sealKanji":"夢","image":"images/char-nemu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100}],"day":[{"time":"05:30","jp":"卯の刻","title":"아침 점호","desc":"대청마루에 다섯 이름을 불러요. 대답이 늦는 자리부터 오늘의 순서가 정해집니다."},{"time":"07:30","jp":"朝餉","title":"아침상과 약","desc":"간테츠는 죽을, 카스미는 차를 맡습니다. 하즈키의 그릇에는 조금 더 담아 두죠."},{"time":"11:00","jp":"巡検","title":"순찰과 수리","desc":"부서진 곳을 살피고, 결계의 안개가 얇아진 곳은 없는지 확인해요."},{"time":"15:00","jp":"薬湯","title":"약초 온천 준비","desc":"탕의 온도와 약초를 새로 넣습니다. 쇠약한 이는 오래 담그지 못하게 지켜야 하죠."},{"time":"19:00","jp":"晩茶","title":"저녁 차","desc":"다섯이 한자리에 모이는 유일한 시간이에요. 싸움이 나면 대개 여기서 시작됩니다."},{"time":"22:00","jp":"夜直","title":"야간 당직","desc":"등불을 낮추고 복도를 돌아요. 외출 시도와 꿈 섭식을 막는 것이 당직의 전부입니다."}],"caregiver":{"jp":"新入介護","title":"당신의 첫 출근","body":"당신이 이 문을 두드린 이유는 대단한 게 아니에요. 나갈 곳이 없었고, 주머니는 가벼웠고, 바깥은 등을 계속 떠밀었죠. 그래서 안개 너머에서 온 제안서에 서명했습니다. 숙식 제공, 말도 안 되는 급여, 업무는 '하루 다섯 번, 이름 부르기' 하나뿐이라고 적힌.\n문을 열자 그 제안이 거짓말은 아니었다는 걸 알게 됩니다. 다만 설명이 아주 많이 생략되어 있었을 뿐이에요. 대청마루의 등불 다섯 중 하나가 꺼져 있었고, 누군가의 손끝이 종이처럼 비쳐 보였으니까요.\n그래도 물러설 곳은 없습니다. 여기서 이름을 부르지 못하면 다섯이 사라지고, 다섯이 사라지면 결계가 갈라지고, 결계가 갈라지면 당신이라는 사람도 바깥에서 지워지죠. 오늘부터 당신의 하루는 그 다섯 이름을 지키는 일이 된답니다.","duties":[{"label":"점호","text":"하루 한 번, 다섯 이름을 부릅니다. 대답이 반 박자 늦는 자리부터 오늘의 순서가 정해지죠."},{"label":"수발","text":"식사, 목욕, 약, 산책. 사소한 일이 곧 존재의 증명이 됩니다."},{"label":"단속","text":"외출과 꿈 섭식. 싸움은 중재가 아니라 분리로 끝내면 돼요."},{"label":"결계","text":"이름이 끊긴 자리의 안개를 살핍니다. 금이 간 곳은 당신의 이름으로 임시로 꿰매야 한답니다."}],"note":"계약서 맨 끝 조항은 이래요. '이름 하나가 끊길 경우, 그 대가는 간병인이 치른다.'"},"links":{"crackUrl":"","hubUrl":"../","soonMsg":"〈치토세안〉은 아직 준비 중입니다. 공개되면 이 버튼으로 바로 이어집니다.","hubLabel":"2JE 캐릭터 쇼케이스"},"bgm":{"title":"千歳庵 湯けむり","volume":0.4}}</script>
+<script type="application/json" id="bootData">{"site":{"name":"치토세안","nameJp":"千歳庵","subtitle":"요괴 온천 료칸","eyebrow":"京都外縁 · 안개의 결계","sideLeft":"京都外縁 霧の結界","sideRight":"妖怪温泉旅館 入居案内"},"hero":{"lead":"잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간","sub":"산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.\n오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.","image":"images/hero-bg.jpg?v=1","ctaMain":"작품 하러 가기","ctaSub":"2JE 캐릭터 쇼케이스","note":"京都 外れ · 千歳庵"},"charsNote":"이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.","law":{"jp":"存在結縛","title":"이곳의 법칙 — 존재 결속","body":"인간에게 잊힌 요괴는 종이처럼 옅어져 갑니다. 요괴끼리는 서로를 붙잡아 줄 수 없어서, 이 집의 다섯은 늘 자기 이름을 불러 줄 단 한 명의 인간을 기다려 왔어요.","cards":[{"tag":"存在","title":"이름이 곧 몸","text":"인간이 이름을 불러 주고 기억할수록 요괴는 또렷해져요. 잊히면 손끝부터 종이처럼 비쳐 보이고요."},{"tag":"同伴","title":"요괴끼리는 못 붙잡아요","text":"같은 요괴끼리 돌보면 자존심 싸움만 번져요. 그래서 진짜로 믿어 주고 불러 주는 인간이 필요하답니다."},{"tag":"結界","title":"한 올이 끊기면","text":"다섯 이름을 금빛 실로 한 올씩 엮어 짠 것이 안개 결계예요. 하나가 끊기면 결계에 금이 가고, 바깥의 것이 먼저 기어들죠."}],"stages":[{"label":"기억되는 요괴","text":"이름과 얼굴이 또렷해요. 뜰을 걸을 때 그림자도 진하고, 온천 김이 한 번 더 이름을 불러 주죠."},{"label":"잊히는 요괴","text":"손끝부터 종이처럼 비치기 시작해요. 어제 일을 오늘 잊고, 같은 이야기를 세 번씩 한답니다."},{"label":"소멸 직전","text":"이름을 불러도 대답이 반 박자 늦어요. 대청마루의 등불이 하나 꺼지고, 결계 가장자리에 금이 가기 시작하죠."}],"note":"이름 하나가 잊히는 동안, 이 집의 방도 하나씩 조용히 비어 가요. 그리고 금이 간 결계는, 끝내 당신의 이름까지 함께 지워 버린답니다."},"rules":[{"no":"壱","title":"결계 밖 무단 외출 금지","desc":"쇠약해진 몸으로 안개를 지나면 소멸이 빨라지거나 사고가 나요. 특히 밤에는 문을 잠그고 열쇠를 대청마루에 놓아 두세요.","tag":"무라쿠모 늘 지켜볼 것"},{"no":"弐","title":"동족의 꿈과 기운 섭식 금지","desc":"인간의 꿈은 귀한 회복제예요. 하지만 요괴끼리 주고받으면 받은 쪽이 급격히 약해지죠. 배고픈 자가 있으면 반드시 간병인에게 먼저 말할 것.","tag":"네무 야간 순찰"},{"no":"参","title":"매일 한 번 이름 부르며 안부 점호","desc":"인간의 기억과 시선이 존재를 붙잡아 둬요. 다섯 이름을 다 부를 때까지, 누구도 대답을 건너뛰면 안 됩니다.","tag":"간병인의 본업"}],"areas":[{"jp":"大広間","name":"안채 대청마루","desc":"식사와 차, 그리고 점호가 벌어지는 공용 거실이에요. 다섯이 하루에 한 번은 여기서 부딪히죠.","who":"전원","icon":"大","image":"images/area-1.jpg?v=3"},{"jp":"苔庭","name":"이끼 정원 & 작은 온실","desc":"베어지고 다시 자란 고목과 오래된 분재들. 하즈키가 화분을 안고 햇볕을 쬐는 자리랍니다.","who":"하즈키","icon":"苔","image":"images/area-2.jpg?v=3"},{"jp":"工房","name":"공방 & 창고","desc":"부서진 문짝과 고철이 쌓인 수리실이에요. 밤새 망치 소리가 나도 놀라지 마세요.","who":"간테츠","icon":"工","image":"images/area-3.jpg?v=3"},{"jp":"茶室","name":"붉은 등불 별채 다실","desc":"카스미가 차를 끓이며 사람을 불러들이는 공간이죠. 차를 받으면 무슨 말이든 한 번은 의심하세요.","who":"카스미","icon":"茶","image":"images/area-4.jpg?v=3"},{"jp":"薬湯","name":"노천 약초 온천 & 의무실","desc":"요력을 가라앉히고 상처를 씻는 탕입니다. 쇠약한 요괴일수록 오래 담그지는 못해요.","who":"전원 · 순번제","icon":"湯","image":"images/area-5.jpg?v=3"},{"jp":"夜廊","name":"야간 복도 & 당직실","desc":"해가 지면 종이 등불만 남아요. 문틈으로 무언가 기웃거리면 대개 네무입니다.","who":"네무","icon":"夜","image":"images/area-6.jpg?v=3"}],"chars":[{"id":"gantetsu","name":"간테츠","nameJp":"頑鉄","species":"츠쿠모가미","role":"입주자 대표 · 공방 주인","age":"추정 340년 · 외형 30대 중반","height":"193cm","gender":"남성","oneLiner":"투박한 손이 결국 다 고쳐 놓는, 이 료칸의 살림꾼","lore":"옛사람들은 물건에도 백 년이 지나면 혼이 깃든다고 믿었지요. 그렇게 태어난 요괴를 츠쿠모가미라고 부른답니다. 대장간에서 버려진 망치 하나와 녹슨 정 한 묶음이 어느 날 한 몸으로 깨어났고, 그를 쓰던 장인은 이미 이 세상에 없었어요. 쓰이지 않는 도구는 천천히 잊히기 마련이죠. 그런데 간테츠는 잊히는 대신 스스로 문을 두드렸습니다. '고쳐 줄 게 있는 집'이라는 말 하나에 끌려서요.","desc":"말은 퉁명스럽고 잔소리가 많지만, 문짝이 삐걱이면 제일 먼저 망치를 들고 오죠. 무라쿠모와는 만나기만 하면 으르렁대면서도, 그가 밖으로 나가려는 밤이면 제일 먼저 문 앞에 서 있어요. 이 료칸에 제일 먼저 온 주인이라, 다섯의 자리 배치도 그가 정했답니다.","quote":"…또 부서뜨렸어? 비켜 봐. 네가 만지면 더 망가져.","records":[{"k":"본체","v":"무쇠 망치 한 자루와 녹슨 정 한 묶음. 도구를 오래 놓으면 몸이 무거워집니다."},{"k":"특기","v":"무엇이든 고치는 일. 요괴의 몸이 상해도 도구처럼 꿰매 붙입니다."},{"k":"좋아하는 것","v":"기름 먹인 헝겊 냄새, 불 끈 대장간, 말없이 옆에 있어 주는 사람"},{"k":"간병인 주의","v":"칭찬을 받으면 손이 굳습니다. 고맙다고 말하면 다음 날 창고 문이 저절로 고쳐져 있습니다."}],"tags":["무뚝뚝","손재주","잔소리","입주자 대표"],"motif":"hammer","sealKanji":"鉄","image":"images/char-gantetsu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"hazuki","name":"하즈키","nameJp":"葉月","species":"코다마","role":"이끼 정원 관리 · 고목의 아이","age":"추정 300년 · 외형 25세","height":"168cm","gender":"남성","oneLiner":"다섯 중에 제일 상냥하고, 제일 먼저 사라질 아이","lore":"산과 나무의 혼을 맡은 작은 신, 코다마. 옛이야기에서는 나무가 베이면 그 안의 코다마도 함께 사라진다고 전해져요. 하즈키의 나무는 신사를 넓히는 공사에 베였고, 마지막 그루터기에 깃든 채로 오래도록 떠돌았답니다. 이 료칸의 이끼 정원에 그 그루터기가 옮겨 심긴 날, 아이는 처음으로 자기 이름을 얻었어요. 이름이 생기면 존재가 생긴다는 것을, 이 집에서는 아이가 먼저 알고 있었죠.","desc":"말수가 적고, 대신 화분을 안고 하루 종일 햇볕을 따라 움직여요. 몸이 옅어지는 걸 감추려고 늘 긴 소매를 입습니다. 잊히는 속도가 다섯 중 가장 빨라서, 간병인이 하루에 두 번은 이름을 불러 줘야 하죠. 본인은 그 사실을 알고도 아무에게도 말하지 않은답니다.","quote":"…아, 응. 나 여기 있어. 안 잊었지?","records":[{"k":"본체","v":"이끼 정원 한쪽의 그루터기. 본체의 이끼가 마르면 몸도 함께 마릅니다."},{"k":"특기","v":"식물 살리기. 시든 분재도 하루면 잎을 폅니다."},{"k":"좋아하는 것","v":"오후 두 시의 햇볕, 새로 돋은 싹, 이름을 두 번 불러 주는 목소리"},{"k":"간병인 주의","v":"웃으면서 대답하지 않으면 이미 흐려진 것입니다. 소매를 잡고 이름을 세 번 불러 주세요."}],"tags":["말수 적음","선량","느긋","가장 위태로움"],"motif":"sprout","sealKanji":"木","image":"images/char-hazuki.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"kasumi","name":"카스미","nameJp":"霞","species":"조로구모","role":"별채 다실 주인 · 거미 요괴","age":"추정 480년 · 외형 22세","height":"172cm","heightAlt":"190cm","gender":"여성","genderAlt":"남성 · 본모습","oneLiner":"웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기","lore":"기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.","desc":"본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.","quote":"거기 서 있어요. 그 얼굴, 한 번 더 보여 주세요.","records":[{"k":"본체","v":"별채 다실의 거미줄. 줄이 끊기면 본모습을 오래 유지하지 못합니다."},{"k":"특기","v":"변모, 사람 홀리기, 그리고 생각보다 정말 잘하는 차 우리기"},{"k":"좋아하는 것","v":"겨울 등불, 새로 온 사람의 당황한 얼굴, 자기 이야기를 끝까지 듣는 사람"},{"k":"간병인 주의","v":"차에 손을 대기 전에 목소리를 확인하세요. 목소리가 바뀌어 있으면 이미 걸린 겁니다."}],"tags":["능글","장난","변모","위험"],"motif":"spider","sealKanji":"蜘","image":"images/char-kasumi.jpg?v=3","imageAlt":"images/char-kasumi-m.jpg?v=2","formLabel":"본모습","imgX":50,"imgY":50,"imgZoom":100},{"id":"murakumo","name":"무라쿠모","nameJp":"叢雲","species":"오로치","role":"전설의 대요괴 · 쇠약한 몸","age":"추정 1,200년 이상 · 외형 20대 후반","height":"200cm (본모습은 산을 덮습니다)","gender":"남성","oneLiner":"천 년을 군림했으나 지금은 자기 이름조차 자주 잊는 뱀","lore":"여덟 머리와 여덟 꼬리를 가진 뱀, 오로치. 산을 삼키고 제물을 요구하던 그 이름은 이제 신화책 한 줄로만 남아 있죠. 사람들이 더는 그를 두려워하지 않게 되자 머리는 하나둘 사라지고, 지금은 인간의 모습 하나만 남았습니다. 그런데 잊힌 건 머리뿐만이 아니에요. 요즘 그는 자기 이름조차 자주 잊고, 왜 이 집에 있는지도 가끔 묻습니다. 그래도 이름을 또박또박 불러 주면, 아직 그 소리를 좋아한답니다.","desc":"산을 통째로 삼키던 힘이 이제 없다는 사실이 제일 견디기 어려운 모양이에요. 오만하고 사납고, 가끔 자기가 왜 여기 있는지 잊고 결계 밖으로 나가려 합니다. 그때마다 간병인이 앞을 막아서야 하죠. 문을 잠그는 것보다 이름을 부르는 쪽이 효과가 좋은 이유는, 그가 자기 이름을 아직 좋아하기 때문입니다.","quote":"내가 언제… 네놈 집에 들어왔지.","records":[{"k":"본체","v":"남은 머리 하나와 꼬리 하나. 나머지 일곱은 이미 잊혔습니다."},{"k":"특기","v":"위압, 결계를 밀어내는 힘(지금은 문고리를 부수는 정도)"},{"k":"좋아하는 것","v":"예전 이야기, 폭우, 자기 이름을 정확히 발음해 주는 사람"},{"k":"간병인 주의","v":"문을 열려고 하면 말리지 말고 이름부터 부르세요. 그는 명령보다 이름을 견딥니다."}],"tags":["오만","사나움","폭력적","망각"],"motif":"serpent","sealKanji":"蛇","image":"images/char-murakumo.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"nemu","name":"네무","nameJp":"眠","species":"바쿠","role":"야간 순찰 대상 · 꿈 도둑","age":"추정 700년 · 외형 21세","height":"170cm","gender":"남성","oneLiner":"늘 졸리고, 늘 남의 꿈을 훔치러 다니는 몽롱한 요괴","lore":"꿈을 먹는 짐승, 바쿠. 잠든 사람의 곁에서 악몽을 물어 가 주는 요괴로, 옛 그림에는 조용히 앉아 있는 모습으로 그려져요. 그런데 어느 밤부터 사람들의 꿈이 얕아졌습니다. 꿈을 꾸지 않는 사람이 늘어난 탓이었죠. 배고픈 채로 떠돌던 아이는 온천 김 냄새를 따라 이 문을 열었고, 그날부터 야간 순찰의 표적이 되었다고 해요. 억울하다고 말하면서도, 자다 깨우면 화는 안 낸답니다.","desc":"\"네무네무…\" 하고 하품부터 하는 요괴예요. 밤마다 몰래 다른 요괴들의 방을 돌며 꿈을 훔쳐 먹으려 하죠. 인간의 꿈은 괜찮지만 요괴의 꿈은 회복의 근거라서, 야간 당직 때 제일 자주 마주치는 게 이 아이입니다. 잡히면 도망가지 않고 그 자리에서 다시 잠들어요.","quote":"네무… 네 꿈은 괜찮아. 그러니까 조금만, 옆에서 자도 돼?","records":[{"k":"본체","v":"꿈의 잔해. 사흘을 굶으면 몸이 반쯤 잠에 잠깁니다."},{"k":"특기","v":"잠들게 하기, 남의 꿈 냄새 맡기, 어디서든 3초 만에 자기"},{"k":"좋아하는 것","v":"따뜻한 이불, 사람의 얕은 꿈, 등 두드려 주는 손"},{"k":"간병인 주의","v":"자다 깨워도 화내지 않습니다. 대신 눈을 감은 채 손을 잡아 오니, 잡히기 전에 다른 손을 내미세요."}],"tags":["졸림","몽롱","교활","야간"],"motif":"dream","sealKanji":"夢","image":"images/char-nemu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100}],"day":[{"time":"05:30","jp":"卯の刻","title":"아침 점호","desc":"대청마루에 다섯 이름을 불러요. 대답이 늦는 자리부터 오늘의 순서가 정해집니다."},{"time":"07:30","jp":"朝餉","title":"아침상과 약","desc":"간테츠는 죽을, 카스미는 차를 맡습니다. 하즈키의 그릇에는 조금 더 담아 두죠."},{"time":"11:00","jp":"巡検","title":"순찰과 수리","desc":"부서진 곳을 살피고, 결계의 안개가 얇아진 곳은 없는지 확인해요."},{"time":"15:00","jp":"薬湯","title":"약초 온천 준비","desc":"탕의 온도와 약초를 새로 넣습니다. 쇠약한 이는 오래 담그지 못하게 지켜야 하죠."},{"time":"19:00","jp":"晩茶","title":"저녁 차","desc":"다섯이 한자리에 모이는 유일한 시간이에요. 싸움이 나면 대개 여기서 시작됩니다."},{"time":"22:00","jp":"夜直","title":"야간 당직","desc":"등불을 낮추고 복도를 돌아요. 외출 시도와 꿈 섭식을 막는 것이 당직의 전부입니다."}],"caregiver":{"jp":"新入介護","title":"당신의 첫 출근","body":"당신이 이 문을 두드린 이유는 대단한 게 아니에요. 나갈 곳이 없었고, 주머니는 가벼웠고, 바깥은 등을 계속 떠밀었죠. 그래서 안개 너머에서 온 제안서에 서명했습니다. 숙식 제공, 말도 안 되는 급여, 업무는 '하루 다섯 번, 이름 부르기' 하나뿐이라고 적힌.\n문을 열자 그 제안이 거짓말은 아니었다는 걸 알게 됩니다. 다만 설명이 아주 많이 생략되어 있었을 뿐이에요. 대청마루의 등불 다섯 중 하나가 꺼져 있었고, 누군가의 손끝이 종이처럼 비쳐 보였으니까요.\n그래도 물러설 곳은 없습니다. 여기서 이름을 부르지 못하면 다섯이 사라지고, 다섯이 사라지면 결계가 갈라지고, 결계가 갈라지면 당신이라는 사람도 바깥에서 지워지죠. 오늘부터 당신의 하루는 그 다섯 이름을 지키는 일이 된답니다.","duties":[{"label":"점호","text":"하루 한 번, 다섯 이름을 부릅니다. 대답이 반 박자 늦는 자리부터 오늘의 순서가 정해지죠."},{"label":"수발","text":"식사, 목욕, 약, 산책. 사소한 일이 곧 존재의 증명이 됩니다."},{"label":"단속","text":"외출과 꿈 섭식. 싸움은 중재가 아니라 분리로 끝내면 돼요."},{"label":"결계","text":"이름이 끊긴 자리의 안개를 살핍니다. 금이 간 곳은 당신의 이름으로 임시로 꿰매야 한답니다."}],"note":"계약서 맨 끝 조항은 이래요. '이름 하나가 끊길 경우, 그 대가는 간병인이 치른다.'"},"links":{"crackUrl":"","hubUrl":"../","soonMsg":"〈치토세안〉은 아직 준비 중입니다. 공개되면 이 버튼으로 바로 이어집니다.","hubLabel":"2JE 캐릭터 쇼케이스"},"bgm":{"title":"千歳庵 湯けむり","volume":0.4}}</script>
 <script>
 /* ───────────────────────── data & render ───────────────────────── */
 const REPO = "under004/2je";
@@ -1895,6 +2169,468 @@ function toggleAltForm(idx, checked) {
   toast((c.name || "") + " · " + (on ? fl.alt : fl.base));
 }
 
+/* ───────────────────────── v10 · 존재 결속 도식 & 료칸 境内図 ───────────────────────── */
+const BOND_IDS = ["gantetsu", "hazuki", "kasumi", "murakumo", "nemu"];
+const BOND_FALLBACK = [
+  { name: "간테츠", species: "츠쿠모가미", sealKanji: "鉄" },
+  { name: "하즈키", species: "코다마", sealKanji: "木" },
+  { name: "카스미", species: "조로구모", sealKanji: "蜘" },
+  { name: "무라쿠모", species: "오로치", sealKanji: "蛇" },
+  { name: "네무", species: "바쿠", sealKanji: "夢" }
+];
+const BOND_P = [[380, 84], [638, 224], [540, 426], [220, 426], [122, 224]];
+const BOND_C = [380, 263];
+const LAW_CARDS_FALLBACK = [
+  { tag: "存在", title: "이름이 곧 몸", text: "인간이 이름을 불러 주고 기억할수록 요괴는 또렷해져요. 잊히면 손끝부터 종이처럼 비쳐 보이고요." },
+  { tag: "同伴", title: "요괴끼리는 못 붙잡아요", text: "같은 요괴끼리 돌보면 자존심 싸움만 번져요. 그래서 진짜로 믿어 주고 불러 주는 인간이 필요하답니다." },
+  { tag: "結界", title: "한 올이 끊기면", text: "다섯 이름을 금빛 실로 한 올씩 엮어 짠 것이 안개 결계예요. 하나가 끊기면 결계에 금이 가고, 바깥의 것이 먼저 기어들죠." }
+];
+
+function bondSVG() {
+  const edges = [
+    [0, 1, "e0", [535, 132]],
+    [1, 2, "e1", [620, 334]],
+    [2, 3, "e2", [380, 458]],
+    [3, 4, "e3", [140, 334]],
+    [4, 0, "e4", [227, 133]]
+  ];
+  const edgeStr = edges.map(([a, b, cl, c], k) => {
+    const d = `M${BOND_P[a][0]} ${BOND_P[a][1]} Q${c[0]} ${c[1]} ${BOND_P[b][0]} ${BOND_P[b][1]}`;
+    return `<path class="bond-edge ${cl}" d="${d}"/><path class="bond-flow ${cl}-f" d="${d}" style="animation-delay:-${(k * 0.8).toFixed(1)}s"/>`;
+  }).join("");
+  const radialStr = BOND_P.map(([x, y], i) => {
+    const d = `M${BOND_C[0]} ${BOND_C[1]} L${x} ${y}`;
+    const tc = i === 1 ? "bond-th-hazuki" : `bond-t${i}`;
+    const fc = i === 1 ? "bond-flow bond-flow-hazuki" : "bond-flow";
+    return `<path class="bond-thread ${tc}" d="${d}"/><path class="${fc}" d="${d}" style="animation-delay:-${(i * 0.65).toFixed(1)}s"/>`;
+  }).join("");
+  const sparks = [[474, 132], [578, 322], [300, 393], [156, 322], [292, 128]].map(([x, y], i) =>
+    `<circle class="bond-spark${i % 2 ? " s2" : ""}" cx="${x}" cy="${y}" r="2.4"/>`).join("");
+  return `<svg class="bond-svg" viewBox="0 0 760 560" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="bondCoreG" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f6d891" stop-opacity=".55"/><stop offset=".55" stop-color="#f0c977" stop-opacity=".18"/><stop offset="1" stop-color="#f0c977" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="380" cy="263" r="150" fill="url(#bondCoreG)"/>
+    <ellipse class="bond-halo" cx="380" cy="263" rx="326" ry="234"/>
+    <ellipse class="barrier-ring r1" cx="380" cy="263" rx="332" ry="240"/>
+    <ellipse class="barrier-ring r2" cx="380" cy="263" rx="316" ry="226"/>
+    <ellipse class="barrier-ring r3" cx="380" cy="263" rx="298" ry="210"/>
+    ${edgeStr}
+    ${radialStr}
+    ${sparks}
+    <circle class="bond-core" cx="380" cy="263" r="54"/>
+    <g class="bond-creep" aria-hidden="true">
+      <circle class="creep-smoke" cx="728" cy="38" r="24"/>
+      <circle class="creep-smoke" cx="704" cy="64" r="14" style="animation-delay:-2s"/>
+      <path class="creep-line" d="M742 20 C 710 34, 696 62, 672 96"/>
+      <path class="creep-line" d="M716 12 C 692 30, 684 56, 664 88" style="animation-delay:-2.2s"/>
+    </g>
+    <path class="bond-crack" d="M630 96 L648 106 L640 118 L660 122 L650 136 L672 144 L662 160 M660 122 L678 112 M648 106 L656 92"/>
+  </svg>`;
+}
+
+function buildBondHTML(d) {
+  const chars = (d && d.chars) || [];
+  const byId = {};
+  chars.forEach(c => { if (c && c.id) byId[c.id] = c; });
+  const nodes = BOND_IDS.map((id, i) => {
+    const c = byId[id] || chars[i] || {};
+    const fb = BOND_FALLBACK[i];
+    const name = c.name || fb.name;
+    const sp = c.species || fb.species;
+    const seal = c.sealKanji || fb.sealKanji;
+    const img = c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy" />` : "";
+    return `<div class="bond-node pos-${i}" data-id="${esc(id)}">
+      <div class="bn-ring">${img}<span class="bn-seal">${esc(seal)}</span></div>
+      <div class="bn-txt"><b>${esc(name)}</b><span>${esc(sp)}</span></div>
+    </div>`;
+  }).join("");
+  return `${bondSVG()}${nodes}
+    <div class="bond-node bond-human">
+      <div class="bn-ring">人</div>
+      <div class="bn-txt"><b>인간 · 간병인</b><span class="hb-sub">이름을 부르는 자</span><span class="hb-warn">이름이 지워집니다…</span></div>
+    </div>
+    <span class="bond-tag t-out">結界の外 · 바깥</span>
+    <span class="bond-tag t-crack">금이 간 자리</span>`;
+}
+
+function renderLaw(d) {
+  const law = d.law || {};
+  $("lawTitle").textContent = law.title || "";
+  $("lawBody").innerHTML = String(law.body || "").split("\n").filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
+  $("lawNote").textContent = law.note || "";
+  const bond = $("lawBond");
+  if (bond) {
+    const wasBroken = bond.classList.contains("is-broken");
+    bond.innerHTML = buildBondHTML(d);
+    bond.classList.toggle("is-broken", wasBroken);
+  }
+  const cards = (Array.isArray(law.cards) && law.cards.length) ? law.cards : LAW_CARDS_FALLBACK;
+  const cardsBox = $("lawCards");
+  if (cardsBox) cardsBox.innerHTML = cards.map((c, i) => `
+    <article class="lcard">
+      <span class="lcard-tag">${esc(c.tag || "")}</span>
+      <h3>${esc(c.title || "")}</h3>
+      <p>${esc(c.text || c.desc || "")}</p>
+    </article>`).join("");
+  const stagesBox = $("lawStages");
+  if (stagesBox) stagesBox.innerHTML = (law.stages || []).map((s, i) => {
+    const lv = [3, 1, 0][i] != null ? [3, 1, 0][i] : Math.max(0, 3 - i);
+    const dots = [0, 1, 2].map(j => `<i class="${j < lv ? "on" : ""}"></i>`).join("");
+    return `<article class="law-stage st-${i}">
+      <span class="law-stage-orb" aria-hidden="true">名</span>
+      <div class="law-stage-top">
+        <span class="law-stage-no">${["壱", "弐", "参"][i] || (i + 1)}</span>
+        <span class="law-stage-dots" aria-hidden="true">${dots}</span>
+      </div>
+      <h4>${esc(s.label || "")}</h4>
+      <p>${esc(s.text || "")}</p>
+    </article>`;
+  }).join("");
+}
+
+/* ── 료칸 境内図 ── */
+const RYO_POS = [[33.1, 31.3], [44.4, 75.8], [14.8, 77.4], [83.9, 25.5], [82.4, 75.8], [70.4, 50.0]];
+const RYO_ECHO = [[298, 194], [400, 470], [133, 480], [755, 158], [742, 470], [634, 310]];
+let areaIdx = 0;
+
+function ryoMapSVG() {
+  const gold = "#b08a45";
+  let t = "";
+  for (let x = 86; x < 546; x += 13) t += `M${x} 298V326`;
+  for (let y = 88; y < 288; y += 13) t += `M512 ${y}H544`;
+  let tA = "";
+  for (let y = 88; y < 232; y += 12) tA += `M678 ${y}H698`;
+  let cA = "";
+  for (let x = 562; x < 668; x += 9) cA += `M${x} 150V174`;
+  let cB = "";
+  for (let y = 180; y < 352; y += 9) cB += `M622 ${y}H646`;
+  let cC = "";
+  for (let x = 650; x < 694; x += 9) cC += `M${x} 328V352`;
+  let fence = "";
+  for (let i = 0; i <= 18; i++) {
+    const x = 666 + i * 9.8, y = 403 - i * 0.55;
+    fence += `M${x.toFixed(1)} ${(y - 7).toFixed(1)}V${(y + 5).toFixed(1)}`;
+  }
+  let gh = "";
+  for (const x of [522, 546, 570]) gh += `M${x} 416V482`;
+  gh += "M504 449H590";
+  const tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M0 0 C1 -8 1 -14 0 -20" fill="none" stroke="rgba(95,107,75,.45)" stroke-width="1.4"/>
+    <g fill="rgba(95,107,75,.22)" stroke="rgba(95,107,75,.3)" stroke-width=".8">
+      <circle cx="0" cy="-24" r="8"/><circle cx="-6" cy="-19" r="6"/><circle cx="6" cy="-19" r="6"/>
+    </g>
+  </g>`;
+  const bracket = (x, y, w, h, l) => `<path d="M${x} ${y + l}V${y}H${x + l} M${x + w - l} ${y}H${x + w}V${y + l} M${x + w} ${y + h - l}V${y + h}H${x + w - l} M${x + l} ${y + h}H${x}V${y + h - l}" fill="none" stroke="${gold}" stroke-width="1.2" opacity=".65"/>`;
+  return `<svg class="ryo-svg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="ryoPaper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fefaf1"/><stop offset="1" stop-color="#f3e9d5"/>
+      </linearGradient>
+      <radialGradient id="ryoWater" cx="48%" cy="44%" r="62%">
+        <stop offset="0" stop-color="#eaf3ee"/><stop offset=".62" stop-color="#d8e6df"/><stop offset="1" stop-color="#c4d5cc"/>
+      </radialGradient>
+      <radialGradient id="ryoWin" cx="50%" cy="38%" r="62%">
+        <stop offset="0" stop-color="#97a3bd"/><stop offset=".55" stop-color="#5f6f8c"/><stop offset="1" stop-color="#263447"/>
+      </radialGradient>
+      <radialGradient id="ryoLamp" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffdba4" stop-opacity=".95"/><stop offset=".45" stop-color="#e09a44" stop-opacity=".5"/><stop offset="1" stop-color="#e09a44" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="ryoTatami" width="48" height="36" patternUnits="userSpaceOnUse">
+        <path d="M0 0H48M0 36H48M0 0V36M24 0V36M48 0V36M0 18H24M36 0V36" fill="none" stroke="#b08a45" stroke-width=".7" opacity=".42"/>
+      </pattern>
+    </defs>
+
+    <path d="M0 118 L86 62 L158 94 L232 38 L312 94 L384 58 L454 110 L526 68 L616 112 L704 64 L792 114 L900 72 V0 H0 Z" fill="rgba(156,192,218,.13)"/>
+    <path d="M0 142 L112 100 L196 126 L286 84 L388 132 L470 102 L568 140 L672 98 L774 138 L900 104 V0 H0 Z" fill="rgba(156,192,218,.07)"/>
+    <ellipse class="map-mist" cx="180" cy="86" rx="150" ry="40"/>
+    <ellipse class="map-mist m2" cx="740" cy="520" rx="160" ry="46"/>
+
+    <path d="M42 306 C34 160 150 62 332 54 C520 46 756 42 836 104 C882 168 876 430 830 520 C762 592 520 600 332 594 C162 588 48 524 42 386 Z"
+      fill="url(#ryoPaper)" stroke="rgba(176,138,69,.5)" stroke-width="1.2"/>
+    <path d="M56 310 C50 172 160 76 334 68 C516 60 748 56 822 114 C864 174 860 424 816 510 C752 578 518 586 334 580 C172 574 62 514 56 386 Z"
+      fill="none" stroke="rgba(176,138,69,.28)" stroke-width=".9" stroke-dasharray="1 6"/>
+
+    ${tree(36, 140, 1.15)}${tree(862, 250, 1)}${tree(52, 470, .9)}${tree(864, 440, .95)}${tree(120, 24, .8)}${tree(792, 26, .8)}
+
+    <!-- 本館 · 大広間 -->
+    <g>
+      <rect x="70" y="74" width="486" height="262" rx="2" fill="#fffbf2" stroke="#2c2e35" stroke-width="2"/>
+      <rect x="78" y="82" width="470" height="246" fill="none" stroke="${gold}" stroke-width="1" opacity=".5"/>
+      <rect x="78" y="298" width="470" height="30" fill="#f1e3c8"/>
+      <rect x="512" y="82" width="32" height="246" fill="#f1e3c8"/>
+      <path d="${t}" fill="none" stroke="rgba(122,86,54,.3)" stroke-width=".7"/>
+      <path d="M78 298H548M512 82V328" fill="none" stroke="#2c2e35" stroke-width="1.1" opacity=".75"/>
+      <rect x="178" y="100" width="248" height="190" fill="#fdf7ea" stroke="#2c2e35" stroke-width="1.7"/>
+      <rect x="178" y="100" width="248" height="190" fill="url(#ryoTatami)"/>
+      <rect x="86" y="100" width="80" height="86" fill="#fbf4e5" stroke="#2c2e35" stroke-width="1.2"/>
+      <rect x="86" y="194" width="80" height="96" fill="#fbf4e5" stroke="#2c2e35" stroke-width="1.2"/>
+      <rect x="438" y="100" width="66" height="86" fill="#fbf4e5" stroke="#2c2e35" stroke-width="1.2"/>
+      <rect x="438" y="194" width="66" height="96" fill="#fbf4e5" stroke="#2c2e35" stroke-width="1.2"/>
+      <path d="M126 100V186M126 194V290M471 100V186M471 194V290" fill="none" stroke="#2c2e35" stroke-width=".7" opacity=".5"/>
+      <g fill="#fffdf8" stroke="#2c2e35" stroke-width=".6">
+        <rect x="190" y="283" width="52" height="7"/><rect x="246" y="283" width="52" height="7"/><rect x="302" y="283" width="52" height="7"/><rect x="358" y="283" width="52" height="7"/>
+      </g>
+      <rect x="268" y="336" width="84" height="46" fill="#f6ead2" stroke="#2c2e35" stroke-width="1.4"/>
+      <path d="M258 374H362M254 381H366M250 388H370" fill="none" stroke="rgba(44,46,53,.7)" stroke-width="1.1"/>
+      <text x="310" y="262" text-anchor="middle" font-size="15" letter-spacing="5" fill="rgba(44,46,53,.3)">大広間</text>
+      <text x="310" y="362" text-anchor="middle" font-size="8.5" letter-spacing="2.5" fill="rgba(44,46,53,.5)">玄関</text>
+    </g>
+    ${bracket(64, 68, 498, 274, 13)}
+
+    <!-- 別館 茶室 -->
+    <g>
+      <rect x="668" y="78" width="178" height="162" rx="2" fill="#fffbf2" stroke="#2c2e35" stroke-width="2"/>
+      <rect x="676" y="86" width="162" height="146" fill="none" stroke="${gold}" stroke-width=".8" opacity=".5"/>
+      <rect x="678" y="88" width="20" height="144" fill="#f1e3c8"/>
+      <path d="${tA}" fill="none" stroke="rgba(122,86,54,.3)" stroke-width="1.3" opacity=".8"/>
+      <rect x="724" y="96" width="112" height="128" fill="#fdf7ea" stroke="#2c2e35" stroke-width="1.3"/>
+      <rect x="724" y="96" width="112" height="128" fill="url(#ryoTatami)"/>
+      <circle cx="768" cy="154" r="27" fill="url(#ryoWin)" stroke="#2c2e35" stroke-width="1.4"/>
+      <circle cx="768" cy="154" r="23" fill="none" stroke="${gold}" stroke-width=".7" opacity=".7"/>
+      <path d="M752 168 q9 -13 21 -17 q8 7 15 3 M760 174 q4 -8 10 -10" fill="none" stroke="#1f2c39" stroke-width="1.2" opacity=".55"/>
+      <circle cx="784" cy="141" r="3" fill="#efe4c8" opacity=".8"/>
+      <circle class="map-lantern-glow" cx="707" cy="122" r="20" fill="url(#ryoLamp)"/>
+      <circle cx="707" cy="122" r="4" fill="#c8473b"/>
+      <circle class="map-lantern-glow l2" cx="822" cy="208" r="20" fill="url(#ryoLamp)"/>
+      <circle cx="822" cy="208" r="4" fill="#c8473b"/>
+    </g>
+    ${bracket(662, 72, 190, 174, 12)}
+
+    <!-- 工房 & 창고 -->
+    <g>
+      <rect x="58" y="402" width="154" height="160" rx="2" fill="#fffbf2" stroke="#2c2e35" stroke-width="1.8"/>
+      <rect x="66" y="410" width="138" height="144" fill="none" stroke="${gold}" stroke-width=".8" opacity=".45"/>
+      <path d="M156 410V554" fill="none" stroke="#2c2e35" stroke-width="1.2" opacity=".7"/>
+      <rect x="74" y="498" width="68" height="22" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1"/>
+      <path d="M76 424H142M80 424V450M92 424V450M104 424V450M116 424V450M128 424V450" fill="none" stroke="rgba(44,46,53,.55)" stroke-width=".9"/>
+      <rect x="168" y="428" width="15" height="15" fill="#f5e9d0" stroke="#2c2e35" stroke-width=".9"/>
+      <rect x="185" y="428" width="15" height="15" fill="#f5e9d0" stroke="#2c2e35" stroke-width=".9"/>
+      <rect x="176" y="474" width="16" height="16" fill="#f5e9d0" stroke="#2c2e35" stroke-width=".9"/>
+      <circle cx="184" cy="524" r="9" fill="#f5e9d0" stroke="#2c2e35" stroke-width=".9"/>
+      <text x="112" y="548" text-anchor="middle" font-size="10" letter-spacing="3" fill="rgba(44,46,53,.4)">工房</text>
+    </g>
+    ${bracket(52, 396, 166, 172, 12)}
+
+    <!-- 苔庭 & 온실 -->
+    <g>
+      <path d="M236 468 C244 436 292 424 326 442 C346 452 348 484 326 506 C300 528 246 522 234 494 Z" fill="rgba(170,190,130,.36)" stroke="rgba(95,107,75,.5)" stroke-width="1"/>
+      <path d="M232 536 C250 512 296 510 318 532 C332 548 316 566 288 568 C256 568 224 554 232 536 Z" fill="rgba(170,190,130,.32)" stroke="rgba(95,107,75,.45)" stroke-width="1"/>
+      <ellipse cx="286" cy="458" rx="17" ry="11" fill="#ead9b8" stroke="#6f5236" stroke-width="1.2"/>
+      <ellipse cx="286" cy="458" rx="9" ry="5.5" fill="none" stroke="#6f5236" stroke-width="1.1" opacity=".7"/>
+      <path d="M262 480l3 -7 3 7 M270 484l3 -6 3 6 M306 522l3 -7 3 7 M252 548l3 -6 3 6 M300 550l3 -6 3 6 M356 512l3 -6 3 6" fill="none" stroke="rgba(95,107,75,.55)" stroke-width="1"/>
+      <g fill="#efe5d1" stroke="rgba(122,86,54,.42)" stroke-width=".9">
+        <ellipse cx="430" cy="552" rx="14" ry="8" transform="rotate(-20 430 552)"/>
+        <ellipse cx="412" cy="524" rx="14" ry="8" transform="rotate(-15 412 524)"/>
+        <ellipse cx="394" cy="498" rx="14" ry="8" transform="rotate(-8 394 498)"/>
+        <ellipse cx="368" cy="478" rx="14" ry="8" transform="rotate(12 368 478)"/>
+        <ellipse cx="350" cy="452" rx="14" ry="8" transform="rotate(20 350 452)"/>
+        <ellipse cx="336" cy="424" rx="14" ry="8" transform="rotate(8 336 424)"/>
+        <ellipse cx="322" cy="398" rx="14" ry="8"/>
+      </g>
+      <g fill="#e9dcc0" stroke="#6f5236" stroke-width="1">
+        <rect x="446" y="478" width="14" height="9"/><rect x="449" y="464" width="8" height="14"/>
+        <path d="M440 464 L453 451 L466 464 Z"/>
+      </g>
+      <circle cx="453" cy="461" r="2.4" fill="#e09a44"/>
+      <rect x="498" y="410" width="98" height="78" fill="rgba(214,231,226,.6)" stroke="#5f7269" stroke-width="1.4"/>
+      <rect x="504" y="416" width="86" height="66" fill="none" stroke="rgba(95,114,105,.6)" stroke-width=".8"/>
+      <path d="${gh}" fill="none" stroke="#5f7269" stroke-width="1.3" opacity=".8"/>
+      <path d="M498 410 L512 398 H582 L596 410" fill="none" stroke="#5f7269" stroke-width="1.2"/>
+      <circle cx="514" cy="474" r="4.5" fill="rgba(95,107,75,.4)" stroke="rgba(95,107,75,.6)" stroke-width=".7"/>
+      <circle cx="528" cy="476" r="3.6" fill="rgba(95,107,75,.35)" stroke="rgba(95,107,75,.55)" stroke-width=".7"/>
+      <circle cx="540" cy="473" r="4" fill="rgba(168,49,42,.28)" stroke="rgba(168,49,42,.5)" stroke-width=".7"/>
+      <text x="547" y="502" text-anchor="middle" font-size="9" letter-spacing="2.5" fill="rgba(44,46,53,.4)">温室</text>
+    </g>
+
+    <!-- 薬湯 · 노천 약초 온천 -->
+    <g>
+      <path d="M666 404 Q752 388 842 394" fill="none" stroke="#8a7a5c" stroke-width="1.4" opacity=".8"/>
+      <path d="${fence}" fill="none" stroke="#8a7a5c" stroke-width="1.1" opacity=".65"/>
+      <path d="M656 452 C668 414 720 396 776 404 C824 410 852 442 846 484 C840 528 800 556 748 554 C696 552 648 518 656 452 Z"
+        fill="url(#ryoWater)" stroke="#6f8179" stroke-width="1.4"/>
+      <path d="M690 470 q12 -7 24 0 t24 0 t24 0 M704 498 q12 -7 24 0 t24 0 t24 0 M756 446 q12 -7 24 0 t24 0" fill="none" stroke="rgba(122,150,138,.7)" stroke-width="1" stroke-linecap="round"/>
+      <path class="map-steam" d="M706 452 q-9 -15 1 -28 q9 -11 0 -23"/>
+      <path class="map-steam s2" d="M752 438 q-9 -15 1 -28 q9 -11 -1 -22"/>
+      <path class="map-steam s3" d="M800 460 q-8 -15 2 -27 q8 -11 0 -22"/>
+      <g fill="#d5ccba" stroke="#6b665c" stroke-width=".9">
+        <ellipse cx="674" cy="430" rx="13" ry="9" transform="rotate(-28 674 430)"/>
+        <ellipse cx="712" cy="405" rx="14" ry="8" transform="rotate(-10 712 405)"/>
+        <ellipse cx="762" cy="399" rx="14" ry="8" transform="rotate(4 762 399)"/>
+        <ellipse cx="812" cy="414" rx="13" ry="8" transform="rotate(24 812 414)"/>
+        <ellipse cx="846" cy="454" rx="10" ry="14" transform="rotate(10 846 454)"/>
+        <ellipse cx="840" cy="506" rx="12" ry="14" transform="rotate(-16 840 506)"/>
+        <ellipse cx="810" cy="542" rx="14" ry="9" transform="rotate(-34 810 542)"/>
+        <ellipse cx="748" cy="556" rx="15" ry="7"/>
+        <ellipse cx="696" cy="532" rx="13" ry="9" transform="rotate(34 696 532)"/>
+        <ellipse cx="660" cy="492" rx="10" ry="13" transform="rotate(16 660 492)"/>
+      </g>
+      <circle cx="806" cy="526" r="10" fill="#eddcc0" stroke="#6f5236" stroke-width="1.1"/>
+      <circle cx="806" cy="526" r="6" fill="none" stroke="#6f5236" stroke-width="1" opacity=".6"/>
+      <text x="742" y="488" text-anchor="middle" font-size="11" letter-spacing="4" fill="rgba(44,60,54,.35)">薬湯</text>
+    </g>
+
+    <!-- 夜廊 & 当直室 -->
+    <g>
+      <rect x="556" y="150" width="112" height="24" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1.2"/>
+      <path d="${cA}" fill="none" stroke="rgba(122,86,54,.35)" stroke-width=".9"/>
+      <rect x="622" y="174" width="24" height="178" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1.2"/>
+      <path d="${cB}" fill="none" stroke="rgba(122,86,54,.35)" stroke-width=".9"/>
+      <rect x="646" y="328" width="48" height="24" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1.2"/>
+      <path d="${cC}" fill="none" stroke="rgba(122,86,54,.35)" stroke-width=".9"/>
+      <rect x="562" y="266" width="54" height="64" rx="1" fill="#fffbf2" stroke="#2c2e35" stroke-width="1.5"/>
+      <rect x="567" y="271" width="44" height="54" fill="none" stroke="${gold}" stroke-width=".9" opacity=".5"/>
+      <rect x="616" y="290" width="7" height="16" fill="#f3e6cc" stroke="#2c2e35" stroke-width=".8"/>
+      <circle class="map-lantern-glow" cx="589" cy="296" r="17" fill="url(#ryoLamp)"/>
+      <circle cx="589" cy="296" r="3.6" fill="#c8473b"/>
+      <text x="589" y="324" text-anchor="middle" font-size="7.5" letter-spacing="1.5" fill="rgba(44,46,53,.55)">当直室</text>
+      <g fill="#e09a44">
+        <circle cx="580" cy="162" r="2.6"/><circle cx="610" cy="162" r="2.6"/><circle cx="646" cy="162" r="2.6"/>
+        <circle cx="634" cy="208" r="2.6"/><circle cx="634" cy="252" r="2.6"/><circle cx="634" cy="340" r="2.6"/><circle cx="678" cy="340" r="2.6"/>
+      </g>
+    </g>
+
+    <!-- 山門 -->
+    <g>
+      <rect x="424" y="580" width="8" height="24" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1.1"/>
+      <rect x="462" y="580" width="8" height="24" fill="#f3e6cc" stroke="#2c2e35" stroke-width="1.1"/>
+      <path d="M414 580 H480" fill="none" stroke="#2c2e35" stroke-width="2"/>
+      <text x="447" y="615" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="rgba(44,46,53,.5)">山門</text>
+    </g>
+
+    <path d="M14 36V14H36 M864 14H886V36 M886 584V606H864 M36 606H14V584" fill="none" stroke="${gold}" stroke-width="1.6" opacity=".7"/>
+    <circle class="ryo-echo" id="ryoEcho" cx="298" cy="194" r="16"/>
+  </svg>`;
+}
+
+function buildAreasHTML(d) {
+  const areas = (d && d.areas) || [];
+  return `<div class="ryo-wrap">
+    <div class="ryo-map-col">
+      <div class="ryo-map" role="group" aria-label="치토세안 경내 약도 — 구역 핀을 눌러 살펴보세요">
+        ${ryoMapSVG()}
+        <span class="ryo-compass" aria-hidden="true">北</span>
+        ${areas.map((a, i) => `<button class="ryo-pin" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc((a.icon || "") + " " + (a.name || ""))}" style="left:${RYO_POS[i] ? RYO_POS[i][0] : 50}%;top:${RYO_POS[i] ? RYO_POS[i][1] : 50}%">
+            <span class="ryo-pin-dot">${esc(a.icon || "庵")}</span>
+            <span class="ryo-pin-lab">${esc(a.name || "")}</span>
+          </button>`).join("")}
+      </div>
+      <div class="ryo-chips" role="group" aria-label="구역 빠른 선택">
+        ${areas.map((a, i) => `<button class="ryo-chip" type="button" data-i="${i}" aria-pressed="false"><i>${esc(a.icon || "庵")}</i><span>${esc(a.name || "")}</span></button>`).join("")}
+      </div>
+    </div>
+    <article class="ryo-card" id="ryoCard" aria-live="polite">
+      <button class="ryo-photo" id="ryoPhoto" type="button" aria-label="구역 사진 크게 보기">
+        <img id="ryoImg" src="" alt="" />
+        <span class="ryo-photo-ix" id="ryoIx" aria-hidden="true">壱</span>
+        <span class="ryo-photo-hint" aria-hidden="true">누르면 크게 보기 ⤢</span>
+      </button>
+      <div class="ryo-info">
+        <div class="ryo-info-top"><span class="ryo-jp" id="ryoJp"></span><span class="ryo-who" id="ryoWho"></span></div>
+        <h3 class="ryo-name" id="ryoName"></h3>
+        <p class="ryo-desc" id="ryoDesc"></p>
+      </div>
+    </article>
+  </div>`;
+}
+
+function paintAreaPreview(i) {
+  const areas = (DATA && DATA.areas) || [];
+  const a = areas[i];
+  if (!a) return;
+  const img = $("ryoImg");
+  if (img) {
+    if (a.image) { img.style.display = ""; img.src = a.image; }
+    else { img.style.display = "none"; img.removeAttribute("src"); }
+    img.alt = (a.name || "") + (a.jp ? " — " + a.jp : "");
+  }
+  if ($("ryoIx")) $("ryoIx").textContent = ["壱", "弐", "参", "肆", "伍", "陸"][i] || String(i + 1);
+  if ($("ryoJp")) $("ryoJp").textContent = a.jp || "";
+  if ($("ryoWho")) { $("ryoWho").textContent = a.who || ""; $("ryoWho").style.display = a.who ? "" : "none"; }
+  if ($("ryoName")) $("ryoName").textContent = a.name || "";
+  if ($("ryoDesc")) $("ryoDesc").textContent = a.desc || "";
+  const photo = $("ryoPhoto");
+  if (photo) photo.setAttribute("aria-label", (a.name || "구역") + " 사진 크게 보기");
+}
+
+function paintAreaControls(i) {
+  document.querySelectorAll("#areasBox .ryo-pin, #areasBox .ryo-chip").forEach(el => {
+    const on = Number(el.dataset.i) === i;
+    el.classList.toggle("is-active", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function pingAreaEcho(i) {
+  const e = $("ryoEcho"), p = RYO_ECHO[i];
+  if (!e || !p) return;
+  e.setAttribute("cx", p[0]);
+  e.setAttribute("cy", p[1]);
+  e.classList.remove("is-ping");
+  void e.getBoundingClientRect();
+  e.classList.add("is-ping");
+}
+
+function selectArea(i, opts) {
+  const areas = (DATA && DATA.areas) || [];
+  if (!areas[i]) return;
+  if (i === areaIdx && !(opts && opts.force)) { pingAreaEcho(i); return; }
+  areaIdx = i;
+  paintAreaControls(i);
+  pingAreaEcho(i);
+  const card = $("ryoCard");
+  if (!card) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { paintAreaPreview(i); return; }
+  card.classList.add("is-swapping");
+  clearTimeout(selectArea._t);
+  selectArea._t = setTimeout(() => {
+    paintAreaPreview(areaIdx);
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("is-swapping")));
+  }, 190);
+}
+
+function renderAreas(d) {
+  const box = $("areasBox");
+  if (!box) return;
+  const areas = d.areas || [];
+  if (areaIdx >= areas.length) areaIdx = 0;
+  clearTimeout(selectArea._t);
+  box.innerHTML = buildAreasHTML(d);
+  paintAreaControls(areaIdx);
+  paintAreaPreview(areaIdx);
+}
+
+function openAreaLightbox(i) {
+  const a = DATA && DATA.areas && DATA.areas[i];
+  if (!a || !a.image) { toast("이 구역 사진은 아직 준비 중입니다."); return; }
+  const cap = [a.jp, a.name, a.who].filter(Boolean).join(" · ");
+  showLightbox(a.image, (a.name || "") + (a.jp ? " " + a.jp : ""), cap, true);
+}
+
+(function initV10UI() {
+  const box = $("areasBox");
+  if (box) box.addEventListener("click", (e) => {
+    const pin = e.target.closest && e.target.closest(".ryo-pin");
+    if (pin && box.contains(pin)) { selectArea(Number(pin.dataset.i)); return; }
+    const chip = e.target.closest && e.target.closest(".ryo-chip");
+    if (chip && box.contains(chip)) { selectArea(Number(chip.dataset.i)); return; }
+    const photo = e.target.closest && e.target.closest("#ryoPhoto");
+    if (photo && box.contains(photo)) { openAreaLightbox(areaIdx); return; }
+  });
+  const btn = $("bondBreakBtn");
+  if (btn) btn.addEventListener("click", () => {
+    const bond = $("lawBond");
+    if (!bond) return;
+    const on = !bond.classList.contains("is-broken");
+    bond.classList.toggle("is-broken", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "다시 이어 보기" : "이름 하나가 끊기면?";
+  });
+})();
+
 function render() {
   if (!DATA) return;
   const d = DATA;
@@ -1924,11 +2660,7 @@ function render() {
   const hc = $("heroCta"); if (hc) hc.textContent = cta;
 
   /* law */
-  $("lawTitle").textContent = d.law.title || "";
-  $("lawBody").innerHTML = String(d.law.body || "").split("\n").filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("");
-  $("lawNote").textContent = d.law.note || "";
-  $("lawStages").innerHTML = (d.law.stages || []).map((s, i) => `
-    <div class="stage"><div class="dot">${i + 1}</div><div><b>${esc(s.label)}</b><span>${esc(s.text)}</span></div></div>`).join("");
+  renderLaw(d);
 
   /* rules */
   $("rulesBox").innerHTML = (d.rules || []).map(r => `
@@ -1940,16 +2672,7 @@ function render() {
     </article>`).join("");
 
   /* areas */
-  $("areasBox").innerHTML = (d.areas || []).map(a => `
-    <article class="area${a.image ? " has-img" : ""}">
-      ${a.image ? `<span class="area-ph" style="background-image:url('${esc(a.image)}')" aria-hidden="true"></span><span class="area-veil" aria-hidden="true"></span>` : ""}
-      <div class="area-ico">${esc(a.icon || "庵")}</div>
-      <div class="area-txt">
-        <h3>${esc(a.name)}<span class="jp">${esc(a.jp || "")}</span></h3>
-        <p>${esc(a.desc)}</p>
-        ${a.who ? `<span class="who">${esc(a.who)}</span>` : ""}
-      </div>
-    </article>`).join("");
+  renderAreas(d);
 
   /* chars */
   const charsDesc = $("charsDesc");
@@ -2264,7 +2987,8 @@ function renderAdmin() {
   /* texts */
   const groups = [
     { t: "히어로", keys: [["hero.lead", "한 줄 캐치 (히어로)"], ["hero.sub", "소개 문단", "textarea"], ["hero.eyebrow", "상단 작은 문구"], ["hero.note", "좌하단 각인"], ["site.sideLeft", "왼쪽 세로 문구"], ["site.sideRight", "오른쪽 세로 문구"]] },
-    { t: "법칙", keys: [["law.title", "제목"], ["law.body", "본문", "textarea"], ["law.note", "강조 한 줄"]] },
+    { t: "법칙", keys: [["law.title", "제목"], ["law.body", "본문 (짧은 리드)", "textarea"], ["law.note", "강조 한 줄"],
+        ...((DATA.law && DATA.law.cards) || []).flatMap((c, i) => [[`law.cards.${i}.tag`, `핵심 카드 ${i + 1} 한자 태그`], [`law.cards.${i}.title`, `핵심 카드 ${i + 1} 제목`], [`law.cards.${i}.text`, `핵심 카드 ${i + 1} 설명`, "textarea"]])] },
     { t: "입주 요괴", keys: [["charsNote", "명부 소개 문구", "textarea"]] },
     { t: "세 가지 약속", keys: [["rules.0.title", "약속 1 제목"], ["rules.0.desc", "약속 1 설명", "textarea"], ["rules.1.title", "약속 2 제목"], ["rules.1.desc", "약속 2 설명", "textarea"], ["rules.2.title", "약속 3 제목"], ["rules.2.desc", "약속 3 설명", "textarea"]] },
     { t: "구역 6곳", keys: (DATA.areas || []).flatMap((a, i) => [
