@@ -3402,8 +3402,8 @@ function renderScenes(d) {
         <img src="${esc(sd.img)}" alt="${esc(name)} 명장면 화보" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" data-cap="${esc(cap)}" />
         <span class="scene-no"><i>名場面</i> SCENE ${String(i + 1).padStart(2, "0")} / 05</span>
         <span class="scene-seal">${esc(c.sealKanji || "庵")}</span>
-        <figcaption class="scene-meta"><b>${esc(name)}</b>${jp ? `<i>${esc(jp)}</i>` : ""}<span>${esc(c.role || "")}</span></figcaption>
       </button>
+      <figcaption class="scene-meta"><b>${esc(name)}</b>${jp ? `<i>${esc(jp)}</i>` : ""}<span>${esc(c.role || "")}</span></figcaption>
     </figure>`;
   }).join("");
   sceneIdx = 0;
