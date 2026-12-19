@@ -1410,7 +1410,7 @@
   }
   @media (max-width:760px){
     .ryo-pin-lab{display:none}
-    .ryo-pin.is-active .ryo-pin-lab{display:block;position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:10px;padding:1px 6px 2px;max-width:120px}
+    .ryo-pin.is-active .ryo-pin-lab{display:block;position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:10px;padding:1px 6px 2px;white-space:nowrap;width:max-content;max-width:none}
     .ryo-pin-dot{width:34px;height:34px;font-size:15px}
     .ryo-pin::after{content:"";position:absolute;left:50%;top:17px;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%}
     .ryo-compass{width:26px;height:26px;font-size:11px;left:9px;top:11px}
@@ -1475,7 +1475,8 @@
     .cc-media .cc-vname{top:8px;right:6px;font-size:10px;letter-spacing:.14em;padding:6px 3px}
     .cc-media .cc-seal{left:6px;bottom:6px;width:26px;height:26px;font-size:14px;padding:0}
     .cc-media .cc-seal .seal-jp{font-size:8px}
-    .cc-media .form-check{right:4px;bottom:4px;gap:4px;padding:3px 8px 3px 4px;font-size:10px}
+    .cc-media .form-check{right:4px;bottom:4px;gap:4px;padding:4px 9px 4px 5px;font-size:10px}
+    .cc-media .form-check::after{content:"";position:absolute;inset:-9px -4px}
     .cc-media .form-check .fc-box{width:15px;height:15px}
     .cc-media .form-check .fc-box::after{width:7px;height:4px}
     .char-slot .call-btn{left:21%;top:14px;font-size:11.5px;padding:6px 11px 6px 6px;gap:5px}
