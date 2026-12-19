@@ -13,32 +13,45 @@
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var enter = q.get("enter") || "";
+  var enter = q.get("enter");
+  if (enter === null) enter = "gateEnterQuiet";
   var tab = q.get("tab") || "";
   var call = q.get("call") || "";
   var check = q.get("check") || "";
   var scroll = q.get("scroll") || "";
   try { sessionStorage.removeItem("chitosean_entered"); } catch(e){}
   var f = document.getElementById("f");
-  f.addEventListener("load", function(){
+  f.src = "./index.html?v=13&m=1";
+  var step = enter ? 0 : 1;
+  var mark = Date.now();
+  var iv = setInterval(function(){
     var w, d;
     try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return; }
-    setTimeout(function(){
-      try { if (enter) { var gb = d.getElementById(enter); if (gb) gb.click(); } } catch(e){}
-      setTimeout(function(){
-        try {
-          if (tab !== "") { var tb = d.querySelector('.chars-tab[data-idx="' + tab + '"]'); if (tb) tb.click(); }
-          if (call) { var cb = d.querySelector('.char-slot[data-ck="' + call + '"] .call-btn'); if (cb) cb.click(); }
-          if (check) { var ck = d.querySelector('.char-slot[data-ck="' + check + '"] .form-check'); if (ck) ck.click(); }
-          if (scroll) {
-            var el = d.getElementById(scroll) || d.querySelector(scroll);
-            if (el) setTimeout(function(){ try { var r = el.getBoundingClientRect(); w.scrollTo(0, r.top + w.scrollY - 6); } catch(e){} }, 400);
-          }
-        } catch(e){}
-      }, 1300);
-    }, 1700);
-  });
-  f.src = "./index.html?v=13&m=1";
+    if (!d) return;
+    if (step === 0) {
+      var gb = d.getElementById(enter);
+      if (gb && d.readyState !== "loading") { gb.click(); step = 1; mark = Date.now(); }
+      return;
+    }
+    if (step === 1 && Date.now() - mark > 1500) {
+      try {
+        if (tab !== "") { var tb = d.querySelector('.chars-tab[data-idx="' + tab + '"]'); if (tb) tb.click(); }
+        if (call) { var cb = d.querySelector('.char-slot[data-ck="' + call + '"] .call-btn'); if (cb) cb.click(); }
+        if (check) { var ck = d.querySelector('.char-slot[data-ck="' + check + '"] .form-check'); if (ck) ck.click(); }
+      } catch(e){}
+      step = 2; mark = Date.now();
+      return;
+    }
+    if (step === 2 && Date.now() - mark > 700) {
+      try {
+        var el = scroll ? (d.getElementById(scroll) || d.querySelector(scroll)) : null;
+        if (el) { var r = el.getBoundingClientRect(); w.scrollTo(0, r.top + w.scrollY - 6); }
+      } catch(e){}
+      step = 3;
+      clearInterval(iv);
+    }
+  }, 250);
+  setTimeout(function(){ clearInterval(iv); }, 20000);
 })();
 </script>
 </body>
