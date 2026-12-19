@@ -1732,6 +1732,7 @@
 
   /* ── 히어로: 밤 료칸 등불 시네마틱 ── */
   .hero{background:#100e14}
+  .hero .steam{mix-blend-mode:soft-light;filter:blur(30px)}
   .hero-bg{background-position:50% 46%}
   .hero-bg::after,.hero-bg.has-img::after{
     background:
@@ -3398,7 +3399,7 @@ function renderScenes(d) {
     const cap = `${name}${jp ? " · " + jp : ""} — ${c.oneLiner || c.role || ""}`;
     return `<figure class="scene-slide${i === 0 ? " is-active" : ""}" data-i="${i}">
       <button class="scene-btn" type="button" onclick="openSceneLightbox(${i})" aria-label="${esc(name)} 명장면 화보 크게 보기">
-        <img src="${esc(sd.img)}" alt="${esc(name)} 명장면 화보" loading="lazy" decoding="async" data-cap="${esc(cap)}" />
+        <img src="${esc(sd.img)}" alt="${esc(name)} 명장면 화보" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" data-cap="${esc(cap)}" />
         <span class="scene-no"><i>名場面</i> SCENE ${String(i + 1).padStart(2, "0")} / 05</span>
         <span class="scene-seal">${esc(c.sealKanji || "庵")}</span>
         <figcaption class="scene-meta"><b>${esc(name)}</b>${jp ? `<i>${esc(jp)}</i>` : ""}<span>${esc(c.role || "")}</span></figcaption>
