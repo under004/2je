@@ -146,8 +146,8 @@
       ],
       "motif": "hammer",
       "sealKanji": "鉄",
-      "image": "images/char-gantetsu.jpg?v=1",
-      "imgX": 53,
+      "image": "images/char-gantetsu.jpg?v=2",
+      "imgX": 50,
       "imgY": 30,
       "imgZoom": 100
     },
@@ -190,9 +190,9 @@
       ],
       "motif": "sprout",
       "sealKanji": "木",
-      "image": "images/char-hazuki.jpg?v=1",
-      "imgX": 62,
-      "imgY": 34,
+      "image": "images/char-hazuki.jpg?v=2",
+      "imgX": 50,
+      "imgY": 30,
       "imgZoom": 100
     },
     {
@@ -202,8 +202,10 @@
       "species": "조로구모",
       "role": "별채 다실 주인 · 거미 요괴",
       "age": "추정 480년 · 외형 22세",
-      "height": "190cm (여자 모습 172cm)",
-      "gender": "남성 (변신 시 여성)",
+      "height": "172cm",
+      "heightAlt": "190cm",
+      "gender": "여성",
+      "genderAlt": "남성 · 본모습",
       "oneLiner": "웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기",
       "lore": "기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.",
       "desc": "본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.",
@@ -234,10 +236,11 @@
       ],
       "motif": "spider",
       "sealKanji": "蜘",
-      "image": "images/char-kasumi.jpg?v=1",
-      "imageAlt": "images/char-kasumi-f.jpg?v=1",
-      "imgX": 42,
-      "imgY": 34,
+      "image": "images/char-kasumi.jpg?v=2",
+      "imageAlt": "images/char-kasumi-m.jpg?v=2",
+      "formLabel": "본모습",
+      "imgX": 50,
+      "imgY": 30,
       "imgZoom": 100
     },
     {
@@ -279,9 +282,9 @@
       ],
       "motif": "serpent",
       "sealKanji": "蛇",
-      "image": "images/char-murakumo.jpg?v=1",
+      "image": "images/char-murakumo.jpg?v=2",
       "imgX": 50,
-      "imgY": 30,
+      "imgY": 26,
       "imgZoom": 100
     },
     {
@@ -323,9 +326,9 @@
       ],
       "motif": "dream",
       "sealKanji": "夢",
-      "image": "images/char-nemu.jpg?v=1",
+      "image": "images/char-nemu.jpg?v=2",
       "imgX": 50,
-      "imgY": 44,
+      "imgY": 28,
       "imgZoom": 100
     }
   ],
