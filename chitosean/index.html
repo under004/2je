@@ -1167,6 +1167,60 @@
   .lb.wide img{max-width:min(1180px,94vw);max-height:86vh}
   .lb-cap{margin:0;font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:.04em;color:#f0dcb9;text-align:center;padding:0 12px}
 
+  /* ══════════ v9 · 입주 요괴 가로 캐러셀 ══════════ */
+  .chars-nav{display:flex;align-items:center;gap:10px;margin:0 0 clamp(14px,2vw,20px)}
+  .chars-tabs{display:flex;flex:1 1 auto;min-width:0;gap:6px;justify-content:center;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+  .chars-tabs::-webkit-scrollbar{display:none}
+  .chars-tab{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.02em;line-height:1.2;
+    color:var(--sumi-2);background:rgba(255,252,244,.6);border:1px solid rgba(176,138,69,.36);
+    border-radius:999px;padding:8px 15px;cursor:pointer;white-space:nowrap;
+    transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .chars-tab:hover{border-color:rgba(176,138,69,.75);color:var(--wood-d)}
+  .chars-tab[aria-pressed="true"]{background:linear-gradient(180deg,#2f3e52,#1a2432);color:#f7ebd0;
+    border-color:rgba(220,192,138,.55);box-shadow:0 10px 18px -12px rgba(12,18,30,.95),inset 0 0 0 1px rgba(220,192,138,.2)}
+  .chars-tab:focus-visible,.chars-arrow:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:2px}
+  .chars-arrow{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;
+    border:1px solid rgba(176,138,69,.5);background:rgba(255,252,244,.72);color:var(--wood-d);cursor:pointer;
+    transition:background .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+  .chars-arrow svg{width:14px;height:14px;display:block}
+  .chars-arrow:hover:not(:disabled){background:linear-gradient(180deg,#2f3e52,#1a2432);border-color:rgba(220,192,138,.5);color:#f6e8c8}
+  .chars-arrow:disabled{opacity:.26;cursor:default}
+
+  .chars{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:clamp(14px,2vw,24px);
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;position:relative;padding:6px 0 16px}
+  .chars::-webkit-scrollbar{display:none}
+  .char-slot{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-width:0;display:flex}
+  .char-slot .char{width:100%}
+  .chars-swipe{margin:2px 0 0;text-align:center;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--muted);opacity:.7}
+  @media (min-width:760px) and (max-width:1039px){
+    .char-slot{flex-basis:min(100%,480px)}
+    .chars{padding-inline:calc((100% - min(100%,480px)) / 2)}
+  }
+  @media (min-width:1040px){
+    .char-slot{--media-w:clamp(300px,25vw,352px);flex-basis:min(100%,940px)}
+    .chars{padding-inline:calc((100% - min(100%,940px)) / 2)}
+    .char{display:grid;grid-template-columns:var(--media-w) minmax(0,1fr);flex-direction:row;align-items:stretch}
+    .cc-media{width:100%;align-self:center}
+    .char-slot .call-btn{left:calc(var(--media-w) / 2)}
+    .cc-body{padding:26px 30px 28px}
+    .cc-records{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+    .cc-records .rec+.rec{border-top:0}
+    .cc-records .rec:nth-child(n+3){border-top:1px dotted rgba(122,86,54,.22)}
+    .cc-tags{margin-top:14px}
+  }
+  @media (max-width:520px){
+    .chars-nav{gap:6px}
+    .chars-arrow{width:32px;height:32px}
+    .chars-tabs{gap:4px}
+    .chars-tab{font-size:11.5px;padding:6px 9px}
+    .chars{gap:12px;padding:4px 0 12px}
+  }
+  @media (max-width:380px){
+    .chars-tab{font-size:11px;padding:5px 7px}
+  }
+
 </style>
 </head>
 <body>
@@ -1374,7 +1428,17 @@
           <p class="sec-desc" id="charsDesc">이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.</p>
         </div>
       </div>
-      <div class="chars" id="charsBox"></div>
+      <div class="chars-nav reveal" id="charsNav">
+        <button class="chars-arrow" id="charsPrev" type="button" aria-label="이전 요괴 카드">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.8 8 10 13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chars-tabs" id="charsTabs" role="group" aria-label="입주 요괴 선택"></div>
+        <button class="chars-arrow" id="charsNext" type="button" aria-label="다음 요괴 카드">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.2 8 6 13.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="chars" id="charsBox" tabindex="0" aria-label="입주 요괴 카드 — 좌우 탭이나 화살표로 넘겨 보세요"></div>
+      <p class="chars-swipe" aria-hidden="true">← 옆으로 넘겨 보세요 →</p>
     </div>
   </section>
 
@@ -1930,6 +1994,10 @@ function render() {
     <button class="call-btn" type="button" aria-pressed="${isCalled ? "true" : "false"}" aria-label="${esc(c.name || "")}의 이름을 불러 주세요"><span class="call-k" aria-hidden="true">名</span><span class="call-tx">이름을 불러 주세요</span></button>
     </div>`;
   }).join("");
+  $("charsTabs").innerHTML = (d.chars || []).map((c, i) =>
+    `<button class="chars-tab" type="button" data-idx="${i}" aria-pressed="false">${esc(c.name)}</button>`).join("");
+  if (charIdx >= (d.chars || []).length) charIdx = 0;
+  requestAnimationFrame(() => jumpToChar(charIdx, false));
 
   /* caregiver */
   $("careTitle").textContent = d.caregiver.title || "";
@@ -2488,6 +2556,75 @@ $("charsBox").addEventListener("click", (e) => {
     callName(Number(slot.dataset.idx));
   }
 }, true);
+
+/* ───────────────────────── 입주 요괴 가로 캐러셀 ───────────────────────── */
+let charIdx = 0;
+let charScrollLock = 0;
+function charSlots() { const box = $("charsBox"); return box ? Array.from(box.querySelectorAll(".char-slot")) : []; }
+function paintCharsNav() {
+  const tabs = $("charsTabs");
+  if (tabs) tabs.querySelectorAll(".chars-tab").forEach((t, i) => {
+    const on = i === charIdx;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const n = charSlots().length;
+  const prev = $("charsPrev"), next = $("charsNext");
+  if (prev) prev.disabled = charIdx <= 0;
+  if (next) next.disabled = charIdx >= n - 1;
+}
+function charTargetLeft(idx) {
+  const box = $("charsBox");
+  const slot = box && box.querySelector(`.char-slot[data-idx="${idx}"]`);
+  if (!box || !slot) return 0;
+  const br = box.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+  return Math.max(0, box.scrollLeft + (sr.left + sr.width / 2) - (br.left + br.width / 2));
+}
+function jumpToChar(idx, smooth) {
+  const box = $("charsBox"); const n = charSlots().length;
+  if (!box || !n) return;
+  idx = Math.max(0, Math.min(n - 1, idx));
+  charIdx = idx; paintCharsNav();
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  charScrollLock = Date.now() + 750;
+  box.scrollTo({ left: charTargetLeft(idx), behavior: (smooth && !reduce) ? "smooth" : "auto" });
+}
+function goToChar(idx) { jumpToChar(idx, true); }
+(function initCharsCarousel() {
+  const box = $("charsBox"), tabs = $("charsTabs"), prev = $("charsPrev"), next = $("charsNext");
+  if (!box) return;
+  let raf = 0;
+  box.addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (Date.now() < charScrollLock) return;
+      const br = box.getBoundingClientRect();
+      const cx = br.left + br.width / 2;
+      let best = 0, bd = Infinity;
+      charSlots().forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - cx);
+        if (d < bd) { bd = d; best = i; }
+      });
+      if (best !== charIdx) { charIdx = best; paintCharsNav(); }
+    });
+  }, { passive: true });
+  if (tabs) tabs.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".chars-tab");
+    if (b) goToChar(Number(b.dataset.idx));
+  });
+  if (prev) prev.addEventListener("click", () => goToChar(charIdx - 1));
+  if (next) next.addEventListener("click", () => goToChar(charIdx + 1));
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); goToChar(charIdx - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); goToChar(charIdx + 1); }
+  });
+  window.addEventListener("resize", () => {
+    clearTimeout(initCharsCarousel._t);
+    initCharsCarousel._t = setTimeout(() => jumpToChar(charIdx, false), 150);
+  });
+})();
 
 /* ───────────────────────── 동백꽃잎 · 도깨비불 · 맑은 물결 ───────────────────────── */
 function spawnFx() {
