@@ -1438,6 +1438,85 @@
     .ryo-echo.is-ping{animation:none!important;opacity:0}
   }
 
+  /* ══════════ v11 · 입주 요괴 카드: 사진 왼쪽 + 설명 오른쪽 (모바일 포함) ══════════ */
+  .cc-hero{display:block}
+  .cc-head{min-width:0;padding:20px 20px 0}
+  .cc-body{padding:0 20px 22px}
+  .cc-more > summary{display:none}
+  .cc-more-in{display:block}
+  .cc-more-hint{display:none}
+
+  @media (min-width:1040px){
+    .cc-hero{display:contents}
+    .char{grid-template-columns:var(--media-w) minmax(0,1fr)}
+    .cc-media{grid-column:1;grid-row:1 / span 2;width:100%;align-self:center}
+    .cc-head{grid-column:2;grid-row:1;padding:26px 30px 0}
+    .cc-body{grid-column:2;grid-row:2;padding:0 30px 28px}
+  }
+
+  @media (max-width:760px){
+    .cc-hero{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:start;padding:13px 13px 0}
+    .cc-media{width:100%;aspect-ratio:832/1216;align-self:start;border:1px solid rgba(176,138,69,.28);border-radius:2px}
+    .cc-media.has-photo{aspect-ratio:832/1216}
+    .cc-head{padding:0;min-width:0}
+    .cc-top{gap:4px 6px;margin-bottom:2px}
+    .cc-name{font-size:20px;line-height:1.25}
+    .cc-jp{font-size:10.5px;letter-spacing:.12em}
+    .cc-species{font-size:9.5px;padding:1px 6px;border-radius:2px}
+    .cc-role{font-size:10.5px;line-height:1.5;margin:0 0 6px}
+    .cc-oneline{font-size:12.6px;line-height:1.62;margin:0 0 7px}
+    .cc-spec{grid-template-columns:1fr;gap:0;margin:0;background:none;border:0;border-top:1px solid rgba(176,138,69,.24)}
+    .cc-spec div{display:flex;align-items:baseline;gap:8px;background:none;padding:4px 0;border-top:1px dotted rgba(176,138,69,.2)}
+    .cc-spec div:first-child{border-top:0}
+    .cc-spec dt{width:28px;flex:none;font-size:9px;letter-spacing:.08em;margin:0}
+    .cc-spec dd{font-size:11.3px;line-height:1.45}
+    .cc-media .cc-no{left:6px;top:6px;font-size:7.5px;letter-spacing:.08em;padding:2px 4px}
+    .cc-media .cc-vname{top:8px;right:6px;font-size:10px;letter-spacing:.14em;padding:6px 3px}
+    .cc-media .cc-seal{left:6px;bottom:6px;width:26px;height:26px;font-size:14px;padding:0}
+    .cc-media .cc-seal .seal-jp{font-size:8px}
+    .cc-media .form-check{right:4px;bottom:4px;gap:4px;padding:3px 8px 3px 4px;font-size:10px}
+    .cc-media .form-check .fc-box{width:15px;height:15px}
+    .cc-media .form-check .fc-box::after{width:7px;height:4px}
+    .char-slot .call-btn{left:21%;top:14px;font-size:11.5px;padding:6px 11px 6px 6px;gap:5px}
+    .char-slot .call-btn .call-k{width:19px;height:19px;font-size:10.5px}
+    .cc-body{padding:11px 13px 15px;gap:0}
+
+    .cc-more{border:1px solid rgba(176,138,69,.28);border-radius:2px;background:rgba(255,252,245,.58);margin:0 0 9px}
+    .cc-more > summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;cursor:pointer;list-style:none;
+      font-family:var(--serif);font-weight:700;font-size:12.5px;letter-spacing:-.005em;color:var(--wood-d);user-select:none}
+    .cc-more > summary::-webkit-details-marker{display:none}
+    .cc-more > summary::before{content:"＋";display:grid;place-items:center;width:17px;height:17px;flex:none;border-radius:2px;
+      border:1px solid rgba(168,49,42,.4);color:var(--beni);font-family:var(--sans);font-size:11px;line-height:1;transition:transform .25s ease,background .25s ease,color .25s ease}
+    .cc-more > summary{justify-content:flex-start}
+    .cc-more-tx{flex:none}
+    .cc-more-hint{display:block;margin-left:auto;font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+    .cc-more[open] > summary::before{content:"－";background:var(--beni);color:#fdf2df;border-color:var(--beni);transform:rotate(180deg)}
+    .cc-more[open] > summary{border-bottom:1px solid rgba(176,138,69,.22)}
+    .cc-more[open] > summary .cc-more-hint{visibility:hidden}
+    .cc-more-in{padding:2px 11px 11px;border-top:0}
+    .cc-more .cc-lore-wrap{margin:8px 0 9px;padding-top:10px;border-top:0;column-gap:9px;row-gap:7px}
+    .cc-more .cc-plaque{width:46px;height:56px}
+    .cc-more .plq-mark{width:32px;height:36px}
+    .cc-more .plq-hanko{width:14px;height:14px;font-size:8px;right:-5px;bottom:-4px}
+    .cc-more .cc-lore-label{font-size:9px;letter-spacing:.14em}
+    .cc-more .cc-lore,.cc-more .cc-desc{font-size:12.2px;line-height:1.82;margin:0 0 9px}
+    .cc-more .cc-quote{font-size:12.2px;line-height:1.7;margin:0;padding:9px 10px 9px 16px}
+    .cc-more .cc-quote::before{left:3px;top:3px;font-size:18px}
+
+    .cc-records{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0 0 9px;padding:8px 9px;background:rgba(255,252,246,.66)}
+    .cc-records .rec{display:block;padding:0;border-top:0!important;font-size:11px;line-height:1.55}
+    .cc-records dt{width:auto;padding:0;margin:0 0 1px;font-size:9px;letter-spacing:.06em;text-align:left}
+    .cc-records dd{font-size:11px;line-height:1.58}
+    .cc-tags{gap:4px}
+    .cc-tags span{font-size:9.5px;padding:2px 7px}
+  }
+  @media (max-width:380px){
+    .cc-hero{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:10px;padding:11px 11px 0}
+    .cc-name{font-size:18px}
+    .cc-oneline{font-size:12px}
+    .cc-body{padding:10px 11px 13px}
+  }
+
 </style>
 </head>
 <body>
@@ -2153,6 +2232,7 @@ function renderLaw(d) {
 /* ── 료칸 境内図 ── */
 const RYO_POS = [[33.1, 31.3], [44.4, 75.8], [14.8, 77.4], [83.9, 25.5], [82.4, 75.8], [70.4, 50.0]];
 const RYO_ECHO = [[298, 194], [400, 470], [133, 480], [755, 158], [742, 470], [634, 310]];
+const RYO_LABELS = ["안채 대청마루", "이끼 정원 & 온실", "공방 & 창고", "붉은 등불 별채 다실", "노천 약초 온천", "야간 복도 & 당직실"];
 let areaIdx = 0;
 
 function ryoMapSVG() {
@@ -2373,7 +2453,7 @@ function buildAreasHTML(d) {
         <span class="ryo-compass" aria-hidden="true">北</span>
         ${areas.map((a, i) => `<button class="ryo-pin" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc((a.icon || "") + " " + (a.name || ""))}" style="left:${RYO_POS[i] ? RYO_POS[i][0] : 50}%;top:${RYO_POS[i] ? RYO_POS[i][1] : 50}%">
             <span class="ryo-pin-dot">${esc(a.icon || "庵")}</span>
-            <span class="ryo-pin-lab">${esc(a.name || "")}</span>
+            <span class="ryo-pin-lab">${esc(RYO_LABELS[i] || a.name || "")}</span>
           </button>`).join("")}
       </div>
       <div class="ryo-chips" role="group" aria-label="구역 빠른 선택">
@@ -2490,6 +2570,10 @@ function openAreaLightbox(i) {
   });
 })();
 
+function charMoreOpen() {
+  return window.matchMedia ? window.matchMedia("(min-width:761px)").matches : true;
+}
+
 function render() {
   if (!DATA) return;
   const d = DATA;
@@ -2542,31 +2626,40 @@ function render() {
     return `
     <div class="char-slot${isCalled ? " called" : ""}" data-idx="${i}" data-ck="${esc(ck)}">
     <article class="char" data-idx="${i}">
-      <div class="cc-media${(c.image || c.imageAlt) ? " has-photo" : ""}${formOn(c, i) ? " alt-on" : ""}" onclick="openLightbox(${i})">
-        ${mediaInnerHTML(c, i)}
+      <div class="cc-hero">
+        <div class="cc-media${(c.image || c.imageAlt) ? " has-photo" : ""}${formOn(c, i) ? " alt-on" : ""}" onclick="openLightbox(${i})">
+          ${mediaInnerHTML(c, i)}
+        </div>
+        <div class="cc-head">
+          <div class="cc-top">
+            <h3 class="cc-name">${esc(c.name)}</h3>
+            <span class="cc-jp">${esc(c.nameJp || "")}</span>
+            <span class="cc-species">${esc(c.species || "")}</span>
+          </div>
+          <p class="cc-role">${esc(c.role || "")}</p>
+          <p class="cc-oneline">${esc(c.oneLiner || "")}</p>
+          <dl class="cc-spec">
+            <div><dt>나이</dt><dd>${esc(c.age || "—")}</dd></div>
+            <div><dt>키</dt><dd data-spec="height">${esc(shownSpec(c, i, "height"))}</dd></div>
+            <div><dt>성별</dt><dd data-spec="gender">${esc(shownSpec(c, i, "gender"))}</dd></div>
+          </dl>
+        </div>
       </div>
       <div class="cc-body">
-        <div class="cc-top">
-          <h3 class="cc-name">${esc(c.name)}</h3>
-          <span class="cc-jp">${esc(c.nameJp || "")}</span>
-          <span class="cc-species">${esc(c.species || "")}</span>
-        </div>
-        <p class="cc-role">${esc(c.role || "")}</p>
-        <p class="cc-oneline">${esc(c.oneLiner || "")}</p>
-        <dl class="cc-spec">
-          <div><dt>나이</dt><dd>${esc(c.age || "—")}</dd></div>
-          <div><dt>키</dt><dd data-spec="height">${esc(shownSpec(c, i, "height"))}</dd></div>
-          <div><dt>성별</dt><dd data-spec="gender">${esc(shownSpec(c, i, "gender"))}</dd></div>
-        </dl>
-        ${c.lore ? `<div class="cc-lore-wrap">
-          ${plaque(c)}
-          <div class="cc-lore-head">
-            <span class="cc-lore-label">어떤 요괴인가 · 伝承</span>
+        <details class="cc-more"${charMoreOpen() ? " open" : ""}>
+          <summary><span class="cc-more-tx">전설과 이야기</span><span class="cc-more-hint">펼쳐 보기</span></summary>
+          <div class="cc-more-in">
+            ${c.lore ? `<div class="cc-lore-wrap">
+              ${plaque(c)}
+              <div class="cc-lore-head">
+                <span class="cc-lore-label">어떤 요괴인가 · 伝承</span>
+              </div>
+              <p class="cc-lore">${esc(c.lore)}</p>
+            </div>` : ""}
+            ${c.desc ? `<p class="cc-desc">${esc(c.desc)}</p>` : ""}
+            ${c.quote ? `<blockquote class="cc-quote">${esc(c.quote)}</blockquote>` : ""}
           </div>
-          <p class="cc-lore">${esc(c.lore)}</p>
-        </div>` : ""}
-        ${c.desc ? `<p class="cc-desc">${esc(c.desc)}</p>` : ""}
-        ${c.quote ? `<blockquote class="cc-quote">${esc(c.quote)}</blockquote>` : ""}
+        </details>
         ${(c.records && c.records.length) ? `<dl class="cc-records">${c.records.map(r => `
           <div class="rec"><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl>` : ""}
         <div class="cc-tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
@@ -3230,6 +3323,17 @@ document.addEventListener("pointerdown", (e) => {
   setTimeout(() => r.remove(), 1150);
 }, { passive: true });
 
+
+(function initCharMoreSync() {
+  if (!window.matchMedia) return;
+  const mq = window.matchMedia("(min-width:761px)");
+  const apply = () => {
+    const wide = mq.matches;
+    document.querySelectorAll("#charsBox .cc-more").forEach(d => { d.open = wide; });
+  };
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  else if (mq.addListener) mq.addListener(apply);
+})();
 loadData();
 </script>
 </body>
