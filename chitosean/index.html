@@ -334,7 +334,8 @@
   @media (max-width:720px){.char{flex-basis:100%}}
   .cc-media{position:relative;aspect-ratio:300/380;overflow:hidden;cursor:zoom-in;
     background:radial-gradient(circle at 50% 38%,#f4e8d2,#e8d8bb 62%,#dfcba9)}
-  .cc-media.has-photo{aspect-ratio:300/380}
+  .cc-media.has-photo{aspect-ratio:832/1216}
+  .cc-media.has-photo img{object-fit:cover;object-position:50% 50%}
   .cc-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .5s ease,filter .5s ease}
   .cc-media:hover img{transform:scale(1.02)}
   .cc-media img.form-swap{animation:formSwap .62s cubic-bezier(.22,.61,.36,1)}
@@ -542,7 +543,7 @@
     background:#fffdf7;color:var(--sumi-2);border-radius:999px;cursor:pointer}
   .chip.active{background:var(--beni);border-color:var(--beni);color:#fdf2df}
   .adm-prev{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
-  .adm-prev .thumb{width:150px;aspect-ratio:300/380;border:1px solid var(--line);overflow:hidden;
+  .adm-prev .thumb{width:150px;aspect-ratio:832/1216;border:1px solid var(--line);overflow:hidden;
     background:radial-gradient(circle at 50% 38%,#f4e8d2,#e6d4b5);flex-shrink:0;position:relative}
   .adm-prev .thumb img{width:100%;height:100%;object-fit:cover}
   .adm-prev .meta{flex:1;min-width:180px;font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.8}
@@ -1010,8 +1011,8 @@
   /* ── 입주 요괴: 처음에는 안개에 흐린 카드, 이름을 부르면 또렷하게 떠오름 ── */
   .char-slot{position:relative;flex:0 0 calc((100% - var(--cgap) * 2) / 3);min-width:0;display:flex}
   .char-slot .char{flex:1 1 auto;width:100%}
-  @media (max-width:1040px){.char-slot{flex-basis:calc((100% - var(--cgap)) / 2)}}
-  @media (max-width:720px){.char-slot{flex-basis:100%}}
+  @media (max-width:900px){.char-slot{flex-basis:calc((100% - var(--cgap)) / 2)}}
+  @media (max-width:720px){.char-slot{flex-basis:min(100%,420px)}}
   .char-slot:not(.called){cursor:pointer}
   .char{transition:opacity .75s ease,filter .75s ease,transform .32s ease,box-shadow .5s ease,border-color .6s ease}
   .char-slot:not(.called) .char{opacity:.44;filter:blur(2.6px) grayscale(.45)}
@@ -1110,6 +1111,62 @@
     .char-slot.just-called .char,.char-slot.just-called .cc-seal{animation:none}
   }
 
+  /* ══════════ v8 · 인트로 스틸컷 스트립 ══════════ */
+  .stills{position:relative;z-index:2;padding:clamp(24px,3.8vw,46px) 0 clamp(34px,5vw,62px);overflow:hidden}
+  .stills::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:min(1080px,100% - 36px);height:1px;
+    background:linear-gradient(90deg,transparent,rgba(176,138,69,.45) 18%,rgba(176,138,69,.45) 82%,transparent)}
+  .stills-head{width:min(1080px,100% - 36px);margin:0 auto clamp(16px,2.2vw,26px);text-align:center}
+  .stills-jp{font-family:var(--mincho);font-size:11px;letter-spacing:.42em;color:var(--beni);opacity:.86;margin:0 0 6px;padding-left:.42em}
+  .stills-title{font-family:var(--serif);font-weight:700;font-size:clamp(16px,2vw,19px);letter-spacing:-.005em;color:#1f2129;margin:0;line-height:1.6}
+  .stills-note{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--muted);margin:5px 0 0}
+  .stills-viewport{position:relative;width:100%;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+  .stills-track{display:flex;width:max-content;will-change:transform;animation:stillsMarquee 68s linear infinite}
+  .stills-viewport:hover .stills-track,
+  .stills-viewport:focus-within .stills-track,
+  .stills.is-paused .stills-track{animation-play-state:paused}
+  @keyframes stillsMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  .stills-group{display:flex;flex:none;list-style:none;margin:0;padding:0}
+  .still{flex:none;width:clamp(290px,31vw,468px);margin-right:clamp(16px,2vw,28px);list-style:none}
+  .still-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:clamp(4px,.42vw,7px);
+    border:1px solid rgba(176,138,69,.62);border-radius:2px;cursor:zoom-in;background:none;
+    background-image:linear-gradient(160deg,#fbf6ea,#efe3cc 58%,#e7d8bd);
+    box-shadow:0 24px 42px -30px rgba(28,22,16,.8),inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.35);
+    transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,border-color .35s ease}
+  .still-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:1px;
+    border:1px solid rgba(35,37,44,.16);transition:filter .45s ease}
+  .still-frame:hover{transform:translateY(-3px);border-color:rgba(206,168,98,.96);
+    box-shadow:0 30px 48px -28px rgba(28,22,16,.85),0 0 26px -6px rgba(224,180,110,.45),inset 0 1px 0 rgba(255,255,255,.82)}
+  .still-frame:hover img{filter:saturate(1.04) brightness(1.02)}
+  .still-frame:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:4px}
+  .still-cap{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px 0 0;
+    font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .still-seal{display:grid;place-items:center;width:19px;height:19px;border-radius:2px;flex:none;
+    background:linear-gradient(160deg,#b23c33,#8c2620);color:#fdf2df;font-family:var(--mincho);
+    font-size:10.5px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transform:rotate(-3deg)}
+  .still-name{font-family:var(--serif);font-weight:700;font-size:13.5px;color:#2a2c34;letter-spacing:.01em}
+  .still-sub{font-size:10px;letter-spacing:.05em;color:var(--wood-d);opacity:.82}
+  @media (max-width:760px){
+    .stills{padding:20px 0 38px}
+    .stills-head{padding:0 18px}
+    .stills-viewport{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      -webkit-mask-image:none;mask-image:none;padding:4px 18px 8px;scroll-snap-type:x proximity;scroll-padding-left:18px}
+    .stills-viewport::-webkit-scrollbar{display:none}
+    .stills-track{animation:none;width:max-content}
+    .stills-group[aria-hidden="true"]{display:none}
+    .still{width:min(78vw,392px);scroll-snap-align:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stills-track{animation:none}
+    .stills-viewport{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding:4px 18px 8px}
+    .stills-group[aria-hidden="true"]{display:none}
+  }
+  .lb{gap:12px;cursor:zoom-out}
+  .lb.wide img{max-width:min(1180px,94vw);max-height:86vh}
+  .lb-cap{margin:0;font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:.04em;color:#f0dcb9;text-align:center;padding:0 12px}
+
 </style>
 </head>
 <body>
@@ -1163,6 +1220,95 @@
 </header>
 
 <main>
+  <!-- 인트로 스틸컷 스트립 -->
+  <section class="stills" id="stills" aria-label="치토세안 인트로 스틸컷">
+    <div class="stills-head">
+      <p class="stills-jp">一幕 · 千歳庵の風景</p>
+      <p class="stills-title">안개 너머, 다섯의 하루</p>
+      <p class="stills-note">프레임을 누르면 크게 보여요</p>
+    </div>
+    <div class="stills-viewport" id="stillsViewport">
+      <div class="stills-track">
+        <ul class="stills-group">
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="간테츠 · 츠쿠모가미 · 공방" aria-label="간테츠 스틸컷 크게 보기">
+              <img src="images/intro-gantetsu.jpg?v=1" width="1280" height="704" alt="간테츠 — 어깨에 망치를 걸친 모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">鉄</span><span class="still-name">간테츠</span><span class="still-sub">츠쿠모가미</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="하즈키 · 코다마 · 이끼 정원" aria-label="하즈키 스틸컷 크게 보기">
+              <img src="images/intro-hazuki.jpg?v=1" width="1280" height="704" alt="하즈키 — 긴 귀걸이를 단 모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">木</span><span class="still-name">하즈키</span><span class="still-sub">코다마</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="카스미 · 여자 모습 · 조로구모" aria-label="카스미 여자 모습 스틸컷 크게 보기">
+              <img src="images/intro-kasumi-f.jpg?v=1" width="1280" height="704" alt="카스미 — 붉은 머리로 미소 짓는 여자 모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">蜘</span><span class="still-name">카스미</span><span class="still-sub">조로구모</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="카스미 · 본모습 · 붉은 등불 별채 다실" aria-label="카스미 본모습 스틸컷 크게 보기">
+              <img src="images/intro-kasumi-m.jpg?v=1" width="1280" height="704" alt="카스미 — 붉은 머리를 묶은 남성 본모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">蜘</span><span class="still-name">카스미</span><span class="still-sub">본모습 · 조로구모</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="무라쿠모 · 오로치 · 당직실" aria-label="무라쿠모 스틸컷 크게 보기">
+              <img src="images/intro-murakumo.jpg?v=1" width="1280" height="704" alt="무라쿠모 — 턱을 괸 모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">蛇</span><span class="still-name">무라쿠모</span><span class="still-sub">오로치</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="네무 · 바쿠 · 야간 복도" aria-label="네무 스틸컷 크게 보기">
+              <img src="images/intro-nemu.jpg?v=1" width="1280" height="704" alt="네무 — 푸른 머리에 졸린 눈으로 앉아 있는 모습" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal" aria-hidden="true">夢</span><span class="still-name">네무</span><span class="still-sub">바쿠</span></p>
+          </li>
+        </ul>
+        <ul class="stills-group" aria-hidden="true" inert>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="간테츠 · 츠쿠모가미 · 공방">
+              <img src="images/intro-gantetsu.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">鉄</span><span class="still-name">간테츠</span><span class="still-sub">츠쿠모가미</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="하즈키 · 코다마 · 이끼 정원">
+              <img src="images/intro-hazuki.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">木</span><span class="still-name">하즈키</span><span class="still-sub">코다마</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="카스미 · 여자 모습 · 조로구모">
+              <img src="images/intro-kasumi-f.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">蜘</span><span class="still-name">카스미</span><span class="still-sub">조로구모</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="카스미 · 본모습 · 붉은 등불 별채 다실">
+              <img src="images/intro-kasumi-m.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">蜘</span><span class="still-name">카스미</span><span class="still-sub">본모습 · 조로구모</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="무라쿠모 · 오로치 · 당직실">
+              <img src="images/intro-murakumo.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">蛇</span><span class="still-name">무라쿠모</span><span class="still-sub">오로치</span></p>
+          </li>
+          <li class="still">
+            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="네무 · 바쿠 · 야간 복도">
+              <img src="images/intro-nemu.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
+            </button>
+            <p class="still-cap"><span class="still-seal">夢</span><span class="still-name">네무</span><span class="still-sub">바쿠</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 법칙 -->
   <section class="sec" id="law">
     <span class="orn bamboo" aria-hidden="true"></span>
@@ -1302,7 +1448,7 @@
 
 <div class="toast" id="toast"></div>
 
-<div class="lb" id="lightbox"><img id="lbImg" alt="" /></div>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="크게 보기"><img id="lbImg" alt="" /><p class="lb-cap" id="lbCap" hidden></p></div>
 
 <!-- 관리자 -->
 <div class="modal-bg" id="adminModal">
@@ -1389,7 +1535,7 @@
   </div>
 </div>
 
-<script type="application/json" id="bootData">{"site":{"name":"치토세안","nameJp":"千歳庵","subtitle":"요괴 온천 료칸","eyebrow":"京都外縁 · 안개의 결계","sideLeft":"京都外縁 霧の結界","sideRight":"妖怪温泉旅館 入居案内"},"hero":{"lead":"잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간","sub":"산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.\n오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.","image":"images/hero-bg.jpg?v=1","ctaMain":"작품 하러 가기","ctaSub":"2JE 캐릭터 쇼케이스","note":"京都 外れ · 千歳庵"},"charsNote":"이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.","law":{"jp":"存在結縛","title":"이곳의 법칙 — 존재 결속","body":"옛날부터 산속 깊은 안개 너머엔, 인간에게 잊혀 종이처럼 옅어져 가는 요괴들이 마지막으로 몸을 담그는 온천 료칸이 하나 있었다고 전해져요.\n요괴끼리는 서로의 존재를 붙잡아 줄 수가 없습니다. 다섯은 안개 너머로 매일 그 이름을 불러 줄 단 한 명의 인간을 오래 기다려 왔답니다.\n그런데 이 집의 법칙은 요괴에게만 걸려 있지 않아요. 안개 결계는 다섯의 이름을 한 올씩 엮어 짠 천 같은 것이라, 이름 하나가 끊기면 결계에도 금이 가죠.\n금이 간 자리로는 바깥의 것이 먼저 기어듭니다. 그리고 바로 그 순간, 결계를 잇고 있던 인간의 이름도 바깥에서 조용히 지워져요. 이 료칸을 나가도 돌아갈 곳이 남지 않는다는 뜻이랍니다.","stages":[{"label":"기억되는 요괴","text":"이름과 얼굴이 또렷해요. 뜰을 걸을 때 그림자도 진하고, 온천 김이 그를 한 번 더 불러 주죠."},{"label":"잊히는 요괴","text":"손끝부터 종이처럼 비치기 시작해요. 어제 일을 오늘 잊고, 같은 이야기를 세 번씩 한답니다."},{"label":"소멸 직전","text":"이름을 불러도 대답이 반 박자 늦어요. 이 단계까지 오면 대청마루의 등불이 하나 꺼지고, 결계 가장자리에 금이 가기 시작하죠. 점호 때는 조금 더 오래 붙잡고 있어야 합니다."}],"note":"이름 하나가 잊히는 동안, 이 집의 방도 하나씩 조용히 비어 가요. 그리고 금이 간 결계는, 끝내 당신의 이름까지 함께 지워 버린답니다."},"rules":[{"no":"壱","title":"결계 밖 무단 외출 금지","desc":"쇠약해진 몸으로 안개를 지나면 소멸이 빨라지거나 사고가 나요. 특히 밤에는 문을 잠그고 열쇠를 대청마루에 놓아 두세요.","tag":"무라쿠모 늘 지켜볼 것"},{"no":"弐","title":"동족의 꿈과 기운 섭식 금지","desc":"인간의 꿈은 귀한 회복제예요. 하지만 요괴끼리 주고받으면 받은 쪽이 급격히 약해지죠. 배고픈 자가 있으면 반드시 간병인에게 먼저 말할 것.","tag":"네무 야간 순찰"},{"no":"参","title":"매일 한 번 이름 부르며 안부 점호","desc":"인간의 기억과 시선이 존재를 붙잡아 둬요. 다섯 이름을 다 부를 때까지, 누구도 대답을 건너뛰면 안 됩니다.","tag":"간병인의 본업"}],"areas":[{"jp":"大広間","name":"안채 대청마루","desc":"식사와 차, 그리고 점호가 벌어지는 공용 거실이에요. 다섯이 하루에 한 번은 여기서 부딪히죠.","who":"전원","icon":"大","image":"images/area-1.jpg?v=3"},{"jp":"苔庭","name":"이끼 정원 & 작은 온실","desc":"베어지고 다시 자란 고목과 오래된 분재들. 하즈키가 화분을 안고 햇볕을 쬐는 자리랍니다.","who":"하즈키","icon":"苔","image":"images/area-2.jpg?v=3"},{"jp":"工房","name":"공방 & 창고","desc":"부서진 문짝과 고철이 쌓인 수리실이에요. 밤새 망치 소리가 나도 놀라지 마세요.","who":"간테츠","icon":"工","image":"images/area-3.jpg?v=3"},{"jp":"茶室","name":"붉은 등불 별채 다실","desc":"카스미가 차를 끓이며 사람을 불러들이는 공간이죠. 차를 받으면 무슨 말이든 한 번은 의심하세요.","who":"카스미","icon":"茶","image":"images/area-4.jpg?v=3"},{"jp":"薬湯","name":"노천 약초 온천 & 의무실","desc":"요력을 가라앉히고 상처를 씻는 탕입니다. 쇠약한 요괴일수록 오래 담그지는 못해요.","who":"전원 · 순번제","icon":"湯","image":"images/area-5.jpg?v=3"},{"jp":"夜廊","name":"야간 복도 & 당직실","desc":"해가 지면 종이 등불만 남아요. 문틈으로 무언가 기웃거리면 대개 네무입니다.","who":"네무","icon":"夜","image":"images/area-6.jpg?v=3"}],"chars":[{"id":"gantetsu","name":"간테츠","nameJp":"頑鉄","species":"츠쿠모가미","role":"입주자 대표 · 공방 주인","age":"추정 340년 · 외형 30대 중반","height":"193cm","gender":"남성","oneLiner":"투박한 손이 결국 다 고쳐 놓는, 이 료칸의 살림꾼","lore":"옛사람들은 물건에도 백 년이 지나면 혼이 깃든다고 믿었지요. 그렇게 태어난 요괴를 츠쿠모가미라고 부른답니다. 대장간에서 버려진 망치 하나와 녹슨 정 한 묶음이 어느 날 한 몸으로 깨어났고, 그를 쓰던 장인은 이미 이 세상에 없었어요. 쓰이지 않는 도구는 천천히 잊히기 마련이죠. 그런데 간테츠는 잊히는 대신 스스로 문을 두드렸습니다. '고쳐 줄 게 있는 집'이라는 말 하나에 끌려서요.","desc":"말은 퉁명스럽고 잔소리가 많지만, 문짝이 삐걱이면 제일 먼저 망치를 들고 오죠. 무라쿠모와는 만나기만 하면 으르렁대면서도, 그가 밖으로 나가려는 밤이면 제일 먼저 문 앞에 서 있어요. 이 료칸에 제일 먼저 온 주인이라, 다섯의 자리 배치도 그가 정했답니다.","quote":"…또 부서뜨렸어? 비켜 봐. 네가 만지면 더 망가져.","records":[{"k":"본체","v":"무쇠 망치 한 자루와 녹슨 정 한 묶음. 도구를 오래 놓으면 몸이 무거워집니다."},{"k":"특기","v":"무엇이든 고치는 일. 요괴의 몸이 상해도 도구처럼 꿰매 붙입니다."},{"k":"좋아하는 것","v":"기름 먹인 헝겊 냄새, 불 끈 대장간, 말없이 옆에 있어 주는 사람"},{"k":"간병인 주의","v":"칭찬을 받으면 손이 굳습니다. 고맙다고 말하면 다음 날 창고 문이 저절로 고쳐져 있습니다."}],"tags":["무뚝뚝","손재주","잔소리","입주자 대표"],"motif":"hammer","sealKanji":"鉄","image":"images/char-gantetsu.jpg?v=2","imgX":50,"imgY":30,"imgZoom":100},{"id":"hazuki","name":"하즈키","nameJp":"葉月","species":"코다마","role":"이끼 정원 관리 · 고목의 아이","age":"추정 300년 · 외형 25세","height":"168cm","gender":"남성","oneLiner":"다섯 중에 제일 상냥하고, 제일 먼저 사라질 아이","lore":"산과 나무의 혼을 맡은 작은 신, 코다마. 옛이야기에서는 나무가 베이면 그 안의 코다마도 함께 사라진다고 전해져요. 하즈키의 나무는 신사를 넓히는 공사에 베였고, 마지막 그루터기에 깃든 채로 오래도록 떠돌았답니다. 이 료칸의 이끼 정원에 그 그루터기가 옮겨 심긴 날, 아이는 처음으로 자기 이름을 얻었어요. 이름이 생기면 존재가 생긴다는 것을, 이 집에서는 아이가 먼저 알고 있었죠.","desc":"말수가 적고, 대신 화분을 안고 하루 종일 햇볕을 따라 움직여요. 몸이 옅어지는 걸 감추려고 늘 긴 소매를 입습니다. 잊히는 속도가 다섯 중 가장 빨라서, 간병인이 하루에 두 번은 이름을 불러 줘야 하죠. 본인은 그 사실을 알고도 아무에게도 말하지 않은답니다.","quote":"…아, 응. 나 여기 있어. 안 잊었지?","records":[{"k":"본체","v":"이끼 정원 한쪽의 그루터기. 본체의 이끼가 마르면 몸도 함께 마릅니다."},{"k":"특기","v":"식물 살리기. 시든 분재도 하루면 잎을 폅니다."},{"k":"좋아하는 것","v":"오후 두 시의 햇볕, 새로 돋은 싹, 이름을 두 번 불러 주는 목소리"},{"k":"간병인 주의","v":"웃으면서 대답하지 않으면 이미 흐려진 것입니다. 소매를 잡고 이름을 세 번 불러 주세요."}],"tags":["말수 적음","선량","느긋","가장 위태로움"],"motif":"sprout","sealKanji":"木","image":"images/char-hazuki.jpg?v=2","imgX":50,"imgY":30,"imgZoom":100},{"id":"kasumi","name":"카스미","nameJp":"霞","species":"조로구모","role":"별채 다실 주인 · 거미 요괴","age":"추정 480년 · 외형 22세","height":"172cm","heightAlt":"190cm","gender":"여성","genderAlt":"남성 · 본모습","oneLiner":"웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기","lore":"기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.","desc":"본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.","quote":"거기 서 있어요. 그 얼굴, 한 번 더 보여 주세요.","records":[{"k":"본체","v":"별채 다실의 거미줄. 줄이 끊기면 본모습을 오래 유지하지 못합니다."},{"k":"특기","v":"변모, 사람 홀리기, 그리고 생각보다 정말 잘하는 차 우리기"},{"k":"좋아하는 것","v":"겨울 등불, 새로 온 사람의 당황한 얼굴, 자기 이야기를 끝까지 듣는 사람"},{"k":"간병인 주의","v":"차에 손을 대기 전에 목소리를 확인하세요. 목소리가 바뀌어 있으면 이미 걸린 겁니다."}],"tags":["능글","장난","변모","위험"],"motif":"spider","sealKanji":"蜘","image":"images/char-kasumi.jpg?v=2","imageAlt":"images/char-kasumi-m.jpg?v=2","formLabel":"본모습","imgX":50,"imgY":30,"imgZoom":100},{"id":"murakumo","name":"무라쿠모","nameJp":"叢雲","species":"오로치","role":"전설의 대요괴 · 쇠약한 몸","age":"추정 1,200년 이상 · 외형 20대 후반","height":"200cm (본모습은 산을 덮습니다)","gender":"남성","oneLiner":"천 년을 군림했으나 지금은 자기 이름조차 자주 잊는 뱀","lore":"여덟 머리와 여덟 꼬리를 가진 뱀, 오로치. 산을 삼키고 제물을 요구하던 그 이름은 이제 신화책 한 줄로만 남아 있죠. 사람들이 더는 그를 두려워하지 않게 되자 머리는 하나둘 사라지고, 지금은 인간의 모습 하나만 남았습니다. 그런데 잊힌 건 머리뿐만이 아니에요. 요즘 그는 자기 이름조차 자주 잊고, 왜 이 집에 있는지도 가끔 묻습니다. 그래도 이름을 또박또박 불러 주면, 아직 그 소리를 좋아한답니다.","desc":"산을 통째로 삼키던 힘이 이제 없다는 사실이 제일 견디기 어려운 모양이에요. 오만하고 사납고, 가끔 자기가 왜 여기 있는지 잊고 결계 밖으로 나가려 합니다. 그때마다 간병인이 앞을 막아서야 하죠. 문을 잠그는 것보다 이름을 부르는 쪽이 효과가 좋은 이유는, 그가 자기 이름을 아직 좋아하기 때문입니다.","quote":"내가 언제… 네놈 집에 들어왔지.","records":[{"k":"본체","v":"남은 머리 하나와 꼬리 하나. 나머지 일곱은 이미 잊혔습니다."},{"k":"특기","v":"위압, 결계를 밀어내는 힘(지금은 문고리를 부수는 정도)"},{"k":"좋아하는 것","v":"예전 이야기, 폭우, 자기 이름을 정확히 발음해 주는 사람"},{"k":"간병인 주의","v":"문을 열려고 하면 말리지 말고 이름부터 부르세요. 그는 명령보다 이름을 견딥니다."}],"tags":["오만","사나움","폭력적","망각"],"motif":"serpent","sealKanji":"蛇","image":"images/char-murakumo.jpg?v=2","imgX":50,"imgY":26,"imgZoom":100},{"id":"nemu","name":"네무","nameJp":"眠","species":"바쿠","role":"야간 순찰 대상 · 꿈 도둑","age":"추정 700년 · 외형 21세","height":"170cm","gender":"남성","oneLiner":"늘 졸리고, 늘 남의 꿈을 훔치러 다니는 몽롱한 요괴","lore":"꿈을 먹는 짐승, 바쿠. 잠든 사람의 곁에서 악몽을 물어 가 주는 요괴로, 옛 그림에는 조용히 앉아 있는 모습으로 그려져요. 그런데 어느 밤부터 사람들의 꿈이 얕아졌습니다. 꿈을 꾸지 않는 사람이 늘어난 탓이었죠. 배고픈 채로 떠돌던 아이는 온천 김 냄새를 따라 이 문을 열었고, 그날부터 야간 순찰의 표적이 되었다고 해요. 억울하다고 말하면서도, 자다 깨우면 화는 안 낸답니다.","desc":"\"네무네무…\" 하고 하품부터 하는 요괴예요. 밤마다 몰래 다른 요괴들의 방을 돌며 꿈을 훔쳐 먹으려 하죠. 인간의 꿈은 괜찮지만 요괴의 꿈은 회복의 근거라서, 야간 당직 때 제일 자주 마주치는 게 이 아이입니다. 잡히면 도망가지 않고 그 자리에서 다시 잠들어요.","quote":"네무… 네 꿈은 괜찮아. 그러니까 조금만, 옆에서 자도 돼?","records":[{"k":"본체","v":"꿈의 잔해. 사흘을 굶으면 몸이 반쯤 잠에 잠깁니다."},{"k":"특기","v":"잠들게 하기, 남의 꿈 냄새 맡기, 어디서든 3초 만에 자기"},{"k":"좋아하는 것","v":"따뜻한 이불, 사람의 얕은 꿈, 등 두드려 주는 손"},{"k":"간병인 주의","v":"자다 깨워도 화내지 않습니다. 대신 눈을 감은 채 손을 잡아 오니, 잡히기 전에 다른 손을 내미세요."}],"tags":["졸림","몽롱","교활","야간"],"motif":"dream","sealKanji":"夢","image":"images/char-nemu.jpg?v=2","imgX":50,"imgY":28,"imgZoom":100}],"day":[{"time":"05:30","jp":"卯の刻","title":"아침 점호","desc":"대청마루에 다섯 이름을 불러요. 대답이 늦는 자리부터 오늘의 순서가 정해집니다."},{"time":"07:30","jp":"朝餉","title":"아침상과 약","desc":"간테츠는 죽을, 카스미는 차를 맡습니다. 하즈키의 그릇에는 조금 더 담아 두죠."},{"time":"11:00","jp":"巡検","title":"순찰과 수리","desc":"부서진 곳을 살피고, 결계의 안개가 얇아진 곳은 없는지 확인해요."},{"time":"15:00","jp":"薬湯","title":"약초 온천 준비","desc":"탕의 온도와 약초를 새로 넣습니다. 쇠약한 이는 오래 담그지 못하게 지켜야 하죠."},{"time":"19:00","jp":"晩茶","title":"저녁 차","desc":"다섯이 한자리에 모이는 유일한 시간이에요. 싸움이 나면 대개 여기서 시작됩니다."},{"time":"22:00","jp":"夜直","title":"야간 당직","desc":"등불을 낮추고 복도를 돌아요. 외출 시도와 꿈 섭식을 막는 것이 당직의 전부입니다."}],"caregiver":{"jp":"新入介護","title":"당신의 첫 출근","body":"당신이 이 문을 두드린 이유는 대단한 게 아니에요. 나갈 곳이 없었고, 주머니는 가벼웠고, 바깥은 등을 계속 떠밀었죠. 그래서 안개 너머에서 온 제안서에 서명했습니다. 숙식 제공, 말도 안 되는 급여, 업무는 '하루 다섯 번, 이름 부르기' 하나뿐이라고 적힌.\n문을 열자 그 제안이 거짓말은 아니었다는 걸 알게 됩니다. 다만 설명이 아주 많이 생략되어 있었을 뿐이에요. 대청마루의 등불 다섯 중 하나가 꺼져 있었고, 누군가의 손끝이 종이처럼 비쳐 보였으니까요.\n그래도 물러설 곳은 없습니다. 여기서 이름을 부르지 못하면 다섯이 사라지고, 다섯이 사라지면 결계가 갈라지고, 결계가 갈라지면 당신이라는 사람도 바깥에서 지워지죠. 오늘부터 당신의 하루는 그 다섯 이름을 지키는 일이 된답니다.","duties":[{"label":"점호","text":"하루 한 번, 다섯 이름을 부릅니다. 대답이 반 박자 늦는 자리부터 오늘의 순서가 정해지죠."},{"label":"수발","text":"식사, 목욕, 약, 산책. 사소한 일이 곧 존재의 증명이 됩니다."},{"label":"단속","text":"외출과 꿈 섭식. 싸움은 중재가 아니라 분리로 끝내면 돼요."},{"label":"결계","text":"이름이 끊긴 자리의 안개를 살핍니다. 금이 간 곳은 당신의 이름으로 임시로 꿰매야 한답니다."}],"note":"계약서 맨 끝 조항은 이래요. '이름 하나가 끊길 경우, 그 대가는 간병인이 치른다.'"},"links":{"crackUrl":"","hubUrl":"../","soonMsg":"〈치토세안〉은 아직 준비 중입니다. 공개되면 이 버튼으로 바로 이어집니다.","hubLabel":"2JE 캐릭터 쇼케이스"},"bgm":{"title":"千歳庵 湯けむり","volume":0.4}}</script>
+<script type="application/json" id="bootData">{"site":{"name":"치토세안","nameJp":"千歳庵","subtitle":"요괴 온천 료칸","eyebrow":"京都外縁 · 안개의 결계","sideLeft":"京都外縁 霧の結界","sideRight":"妖怪温泉旅館 入居案内"},"hero":{"lead":"잊히면 사라지는 다섯 요괴, 그 이름을 부를 유일한 인간","sub":"산속 깊은 안개 너머, 오래전부터 다섯 요괴가 머무는 온천 료칸이 하나 있답니다.\n오늘, 그 오래된 집의 문이 당신 앞에 조용히 열렸어요.","image":"images/hero-bg.jpg?v=1","ctaMain":"작품 하러 가기","ctaSub":"2JE 캐릭터 쇼케이스","note":"京都 外れ · 千歳庵"},"charsNote":"이름을 잊으면 사라진다고 해요. 그래서 다섯의 이름을 이 명부에 먼저 적어 두었답니다.","law":{"jp":"存在結縛","title":"이곳의 법칙 — 존재 결속","body":"옛날부터 산속 깊은 안개 너머엔, 인간에게 잊혀 종이처럼 옅어져 가는 요괴들이 마지막으로 몸을 담그는 온천 료칸이 하나 있었다고 전해져요.\n요괴끼리는 서로의 존재를 붙잡아 줄 수가 없습니다. 다섯은 안개 너머로 매일 그 이름을 불러 줄 단 한 명의 인간을 오래 기다려 왔답니다.\n그런데 이 집의 법칙은 요괴에게만 걸려 있지 않아요. 안개 결계는 다섯의 이름을 한 올씩 엮어 짠 천 같은 것이라, 이름 하나가 끊기면 결계에도 금이 가죠.\n금이 간 자리로는 바깥의 것이 먼저 기어듭니다. 그리고 바로 그 순간, 결계를 잇고 있던 인간의 이름도 바깥에서 조용히 지워져요. 이 료칸을 나가도 돌아갈 곳이 남지 않는다는 뜻이랍니다.","stages":[{"label":"기억되는 요괴","text":"이름과 얼굴이 또렷해요. 뜰을 걸을 때 그림자도 진하고, 온천 김이 그를 한 번 더 불러 주죠."},{"label":"잊히는 요괴","text":"손끝부터 종이처럼 비치기 시작해요. 어제 일을 오늘 잊고, 같은 이야기를 세 번씩 한답니다."},{"label":"소멸 직전","text":"이름을 불러도 대답이 반 박자 늦어요. 이 단계까지 오면 대청마루의 등불이 하나 꺼지고, 결계 가장자리에 금이 가기 시작하죠. 점호 때는 조금 더 오래 붙잡고 있어야 합니다."}],"note":"이름 하나가 잊히는 동안, 이 집의 방도 하나씩 조용히 비어 가요. 그리고 금이 간 결계는, 끝내 당신의 이름까지 함께 지워 버린답니다."},"rules":[{"no":"壱","title":"결계 밖 무단 외출 금지","desc":"쇠약해진 몸으로 안개를 지나면 소멸이 빨라지거나 사고가 나요. 특히 밤에는 문을 잠그고 열쇠를 대청마루에 놓아 두세요.","tag":"무라쿠모 늘 지켜볼 것"},{"no":"弐","title":"동족의 꿈과 기운 섭식 금지","desc":"인간의 꿈은 귀한 회복제예요. 하지만 요괴끼리 주고받으면 받은 쪽이 급격히 약해지죠. 배고픈 자가 있으면 반드시 간병인에게 먼저 말할 것.","tag":"네무 야간 순찰"},{"no":"参","title":"매일 한 번 이름 부르며 안부 점호","desc":"인간의 기억과 시선이 존재를 붙잡아 둬요. 다섯 이름을 다 부를 때까지, 누구도 대답을 건너뛰면 안 됩니다.","tag":"간병인의 본업"}],"areas":[{"jp":"大広間","name":"안채 대청마루","desc":"식사와 차, 그리고 점호가 벌어지는 공용 거실이에요. 다섯이 하루에 한 번은 여기서 부딪히죠.","who":"전원","icon":"大","image":"images/area-1.jpg?v=3"},{"jp":"苔庭","name":"이끼 정원 & 작은 온실","desc":"베어지고 다시 자란 고목과 오래된 분재들. 하즈키가 화분을 안고 햇볕을 쬐는 자리랍니다.","who":"하즈키","icon":"苔","image":"images/area-2.jpg?v=3"},{"jp":"工房","name":"공방 & 창고","desc":"부서진 문짝과 고철이 쌓인 수리실이에요. 밤새 망치 소리가 나도 놀라지 마세요.","who":"간테츠","icon":"工","image":"images/area-3.jpg?v=3"},{"jp":"茶室","name":"붉은 등불 별채 다실","desc":"카스미가 차를 끓이며 사람을 불러들이는 공간이죠. 차를 받으면 무슨 말이든 한 번은 의심하세요.","who":"카스미","icon":"茶","image":"images/area-4.jpg?v=3"},{"jp":"薬湯","name":"노천 약초 온천 & 의무실","desc":"요력을 가라앉히고 상처를 씻는 탕입니다. 쇠약한 요괴일수록 오래 담그지는 못해요.","who":"전원 · 순번제","icon":"湯","image":"images/area-5.jpg?v=3"},{"jp":"夜廊","name":"야간 복도 & 당직실","desc":"해가 지면 종이 등불만 남아요. 문틈으로 무언가 기웃거리면 대개 네무입니다.","who":"네무","icon":"夜","image":"images/area-6.jpg?v=3"}],"chars":[{"id":"gantetsu","name":"간테츠","nameJp":"頑鉄","species":"츠쿠모가미","role":"입주자 대표 · 공방 주인","age":"추정 340년 · 외형 30대 중반","height":"193cm","gender":"남성","oneLiner":"투박한 손이 결국 다 고쳐 놓는, 이 료칸의 살림꾼","lore":"옛사람들은 물건에도 백 년이 지나면 혼이 깃든다고 믿었지요. 그렇게 태어난 요괴를 츠쿠모가미라고 부른답니다. 대장간에서 버려진 망치 하나와 녹슨 정 한 묶음이 어느 날 한 몸으로 깨어났고, 그를 쓰던 장인은 이미 이 세상에 없었어요. 쓰이지 않는 도구는 천천히 잊히기 마련이죠. 그런데 간테츠는 잊히는 대신 스스로 문을 두드렸습니다. '고쳐 줄 게 있는 집'이라는 말 하나에 끌려서요.","desc":"말은 퉁명스럽고 잔소리가 많지만, 문짝이 삐걱이면 제일 먼저 망치를 들고 오죠. 무라쿠모와는 만나기만 하면 으르렁대면서도, 그가 밖으로 나가려는 밤이면 제일 먼저 문 앞에 서 있어요. 이 료칸에 제일 먼저 온 주인이라, 다섯의 자리 배치도 그가 정했답니다.","quote":"…또 부서뜨렸어? 비켜 봐. 네가 만지면 더 망가져.","records":[{"k":"본체","v":"무쇠 망치 한 자루와 녹슨 정 한 묶음. 도구를 오래 놓으면 몸이 무거워집니다."},{"k":"특기","v":"무엇이든 고치는 일. 요괴의 몸이 상해도 도구처럼 꿰매 붙입니다."},{"k":"좋아하는 것","v":"기름 먹인 헝겊 냄새, 불 끈 대장간, 말없이 옆에 있어 주는 사람"},{"k":"간병인 주의","v":"칭찬을 받으면 손이 굳습니다. 고맙다고 말하면 다음 날 창고 문이 저절로 고쳐져 있습니다."}],"tags":["무뚝뚝","손재주","잔소리","입주자 대표"],"motif":"hammer","sealKanji":"鉄","image":"images/char-gantetsu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"hazuki","name":"하즈키","nameJp":"葉月","species":"코다마","role":"이끼 정원 관리 · 고목의 아이","age":"추정 300년 · 외형 25세","height":"168cm","gender":"남성","oneLiner":"다섯 중에 제일 상냥하고, 제일 먼저 사라질 아이","lore":"산과 나무의 혼을 맡은 작은 신, 코다마. 옛이야기에서는 나무가 베이면 그 안의 코다마도 함께 사라진다고 전해져요. 하즈키의 나무는 신사를 넓히는 공사에 베였고, 마지막 그루터기에 깃든 채로 오래도록 떠돌았답니다. 이 료칸의 이끼 정원에 그 그루터기가 옮겨 심긴 날, 아이는 처음으로 자기 이름을 얻었어요. 이름이 생기면 존재가 생긴다는 것을, 이 집에서는 아이가 먼저 알고 있었죠.","desc":"말수가 적고, 대신 화분을 안고 하루 종일 햇볕을 따라 움직여요. 몸이 옅어지는 걸 감추려고 늘 긴 소매를 입습니다. 잊히는 속도가 다섯 중 가장 빨라서, 간병인이 하루에 두 번은 이름을 불러 줘야 하죠. 본인은 그 사실을 알고도 아무에게도 말하지 않은답니다.","quote":"…아, 응. 나 여기 있어. 안 잊었지?","records":[{"k":"본체","v":"이끼 정원 한쪽의 그루터기. 본체의 이끼가 마르면 몸도 함께 마릅니다."},{"k":"특기","v":"식물 살리기. 시든 분재도 하루면 잎을 폅니다."},{"k":"좋아하는 것","v":"오후 두 시의 햇볕, 새로 돋은 싹, 이름을 두 번 불러 주는 목소리"},{"k":"간병인 주의","v":"웃으면서 대답하지 않으면 이미 흐려진 것입니다. 소매를 잡고 이름을 세 번 불러 주세요."}],"tags":["말수 적음","선량","느긋","가장 위태로움"],"motif":"sprout","sealKanji":"木","image":"images/char-hazuki.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"kasumi","name":"카스미","nameJp":"霞","species":"조로구모","role":"별채 다실 주인 · 거미 요괴","age":"추정 480년 · 외형 22세","height":"172cm","heightAlt":"190cm","gender":"여성","genderAlt":"남성 · 본모습","oneLiner":"웃으면서 사람을 홀리는, 이 료칸에서 제일 위험한 장난꾸러기","lore":"기모노를 입은 거미, 조로구모. 밤길에 나타나 사람을 홀리고 어딘가로 데려간다는 이야기가 지금도 옛 마을에 남아 있어요. 카스미는 온천 마을의 여관에서 이백 년 넘게 주인 노릇을 했습니다. 사람들이 온천을 잊자 여관은 조용히 문을 닫았고, 마지막 손님이 두고 간 기모노 한 벌만 남았지요. 그 옷을 걸친 채 이 료칸에 온 까닭은, 웃으면서도 끝내 말해 주지 않은답니다.","desc":"본래는 능글맞은 남자 요괴예요. 경계할 때나 사람을 홀릴 때는 여자 모습으로 다니고, 흥미가 생기거나 마음이 풀리면 본모습으로 돌아오죠. 사람을 골려 먹는 데 맛을 들여서, 다실로 부르는 초대는 절반이 함정입니다. 그런데 그 함정에 한 번도 안 걸린 사람에게는 이상하리만큼 다정하답니다.","quote":"거기 서 있어요. 그 얼굴, 한 번 더 보여 주세요.","records":[{"k":"본체","v":"별채 다실의 거미줄. 줄이 끊기면 본모습을 오래 유지하지 못합니다."},{"k":"특기","v":"변모, 사람 홀리기, 그리고 생각보다 정말 잘하는 차 우리기"},{"k":"좋아하는 것","v":"겨울 등불, 새로 온 사람의 당황한 얼굴, 자기 이야기를 끝까지 듣는 사람"},{"k":"간병인 주의","v":"차에 손을 대기 전에 목소리를 확인하세요. 목소리가 바뀌어 있으면 이미 걸린 겁니다."}],"tags":["능글","장난","변모","위험"],"motif":"spider","sealKanji":"蜘","image":"images/char-kasumi.jpg?v=3","imageAlt":"images/char-kasumi-m.jpg?v=2","formLabel":"본모습","imgX":50,"imgY":50,"imgZoom":100},{"id":"murakumo","name":"무라쿠모","nameJp":"叢雲","species":"오로치","role":"전설의 대요괴 · 쇠약한 몸","age":"추정 1,200년 이상 · 외형 20대 후반","height":"200cm (본모습은 산을 덮습니다)","gender":"남성","oneLiner":"천 년을 군림했으나 지금은 자기 이름조차 자주 잊는 뱀","lore":"여덟 머리와 여덟 꼬리를 가진 뱀, 오로치. 산을 삼키고 제물을 요구하던 그 이름은 이제 신화책 한 줄로만 남아 있죠. 사람들이 더는 그를 두려워하지 않게 되자 머리는 하나둘 사라지고, 지금은 인간의 모습 하나만 남았습니다. 그런데 잊힌 건 머리뿐만이 아니에요. 요즘 그는 자기 이름조차 자주 잊고, 왜 이 집에 있는지도 가끔 묻습니다. 그래도 이름을 또박또박 불러 주면, 아직 그 소리를 좋아한답니다.","desc":"산을 통째로 삼키던 힘이 이제 없다는 사실이 제일 견디기 어려운 모양이에요. 오만하고 사납고, 가끔 자기가 왜 여기 있는지 잊고 결계 밖으로 나가려 합니다. 그때마다 간병인이 앞을 막아서야 하죠. 문을 잠그는 것보다 이름을 부르는 쪽이 효과가 좋은 이유는, 그가 자기 이름을 아직 좋아하기 때문입니다.","quote":"내가 언제… 네놈 집에 들어왔지.","records":[{"k":"본체","v":"남은 머리 하나와 꼬리 하나. 나머지 일곱은 이미 잊혔습니다."},{"k":"특기","v":"위압, 결계를 밀어내는 힘(지금은 문고리를 부수는 정도)"},{"k":"좋아하는 것","v":"예전 이야기, 폭우, 자기 이름을 정확히 발음해 주는 사람"},{"k":"간병인 주의","v":"문을 열려고 하면 말리지 말고 이름부터 부르세요. 그는 명령보다 이름을 견딥니다."}],"tags":["오만","사나움","폭력적","망각"],"motif":"serpent","sealKanji":"蛇","image":"images/char-murakumo.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100},{"id":"nemu","name":"네무","nameJp":"眠","species":"바쿠","role":"야간 순찰 대상 · 꿈 도둑","age":"추정 700년 · 외형 21세","height":"170cm","gender":"남성","oneLiner":"늘 졸리고, 늘 남의 꿈을 훔치러 다니는 몽롱한 요괴","lore":"꿈을 먹는 짐승, 바쿠. 잠든 사람의 곁에서 악몽을 물어 가 주는 요괴로, 옛 그림에는 조용히 앉아 있는 모습으로 그려져요. 그런데 어느 밤부터 사람들의 꿈이 얕아졌습니다. 꿈을 꾸지 않는 사람이 늘어난 탓이었죠. 배고픈 채로 떠돌던 아이는 온천 김 냄새를 따라 이 문을 열었고, 그날부터 야간 순찰의 표적이 되었다고 해요. 억울하다고 말하면서도, 자다 깨우면 화는 안 낸답니다.","desc":"\"네무네무…\" 하고 하품부터 하는 요괴예요. 밤마다 몰래 다른 요괴들의 방을 돌며 꿈을 훔쳐 먹으려 하죠. 인간의 꿈은 괜찮지만 요괴의 꿈은 회복의 근거라서, 야간 당직 때 제일 자주 마주치는 게 이 아이입니다. 잡히면 도망가지 않고 그 자리에서 다시 잠들어요.","quote":"네무… 네 꿈은 괜찮아. 그러니까 조금만, 옆에서 자도 돼?","records":[{"k":"본체","v":"꿈의 잔해. 사흘을 굶으면 몸이 반쯤 잠에 잠깁니다."},{"k":"특기","v":"잠들게 하기, 남의 꿈 냄새 맡기, 어디서든 3초 만에 자기"},{"k":"좋아하는 것","v":"따뜻한 이불, 사람의 얕은 꿈, 등 두드려 주는 손"},{"k":"간병인 주의","v":"자다 깨워도 화내지 않습니다. 대신 눈을 감은 채 손을 잡아 오니, 잡히기 전에 다른 손을 내미세요."}],"tags":["졸림","몽롱","교활","야간"],"motif":"dream","sealKanji":"夢","image":"images/char-nemu.jpg?v=2","imgX":50,"imgY":50,"imgZoom":100}],"day":[{"time":"05:30","jp":"卯の刻","title":"아침 점호","desc":"대청마루에 다섯 이름을 불러요. 대답이 늦는 자리부터 오늘의 순서가 정해집니다."},{"time":"07:30","jp":"朝餉","title":"아침상과 약","desc":"간테츠는 죽을, 카스미는 차를 맡습니다. 하즈키의 그릇에는 조금 더 담아 두죠."},{"time":"11:00","jp":"巡検","title":"순찰과 수리","desc":"부서진 곳을 살피고, 결계의 안개가 얇아진 곳은 없는지 확인해요."},{"time":"15:00","jp":"薬湯","title":"약초 온천 준비","desc":"탕의 온도와 약초를 새로 넣습니다. 쇠약한 이는 오래 담그지 못하게 지켜야 하죠."},{"time":"19:00","jp":"晩茶","title":"저녁 차","desc":"다섯이 한자리에 모이는 유일한 시간이에요. 싸움이 나면 대개 여기서 시작됩니다."},{"time":"22:00","jp":"夜直","title":"야간 당직","desc":"등불을 낮추고 복도를 돌아요. 외출 시도와 꿈 섭식을 막는 것이 당직의 전부입니다."}],"caregiver":{"jp":"新入介護","title":"당신의 첫 출근","body":"당신이 이 문을 두드린 이유는 대단한 게 아니에요. 나갈 곳이 없었고, 주머니는 가벼웠고, 바깥은 등을 계속 떠밀었죠. 그래서 안개 너머에서 온 제안서에 서명했습니다. 숙식 제공, 말도 안 되는 급여, 업무는 '하루 다섯 번, 이름 부르기' 하나뿐이라고 적힌.\n문을 열자 그 제안이 거짓말은 아니었다는 걸 알게 됩니다. 다만 설명이 아주 많이 생략되어 있었을 뿐이에요. 대청마루의 등불 다섯 중 하나가 꺼져 있었고, 누군가의 손끝이 종이처럼 비쳐 보였으니까요.\n그래도 물러설 곳은 없습니다. 여기서 이름을 부르지 못하면 다섯이 사라지고, 다섯이 사라지면 결계가 갈라지고, 결계가 갈라지면 당신이라는 사람도 바깥에서 지워지죠. 오늘부터 당신의 하루는 그 다섯 이름을 지키는 일이 된답니다.","duties":[{"label":"점호","text":"하루 한 번, 다섯 이름을 부릅니다. 대답이 반 박자 늦는 자리부터 오늘의 순서가 정해지죠."},{"label":"수발","text":"식사, 목욕, 약, 산책. 사소한 일이 곧 존재의 증명이 됩니다."},{"label":"단속","text":"외출과 꿈 섭식. 싸움은 중재가 아니라 분리로 끝내면 돼요."},{"label":"결계","text":"이름이 끊긴 자리의 안개를 살핍니다. 금이 간 곳은 당신의 이름으로 임시로 꿰매야 한답니다."}],"note":"계약서 맨 끝 조항은 이래요. '이름 하나가 끊길 경우, 그 대가는 간병인이 치른다.'"},"links":{"crackUrl":"","hubUrl":"../","soonMsg":"〈치토세안〉은 아직 준비 중입니다. 공개되면 이 버튼으로 바로 이어집니다.","hubLabel":"2JE 캐릭터 쇼케이스"},"bgm":{"title":"千歳庵 湯けむり","volume":0.4}}</script>
 <script>
 /* ───────────────────────── data & render ───────────────────────── */
 const REPO = "under004/2je";
@@ -1605,7 +1751,7 @@ function charImgSrc(c, idx) {
 function portrait(c, idx, inAdmin) {
   const src = inAdmin ? c.image : charImgSrc(c, idx);
   if (src) {
-    const pos = `${c.imgX == null ? 50 : c.imgX}% ${c.imgY == null ? 15 : c.imgY}%`;
+    const pos = `${c.imgX == null ? 50 : c.imgX}% ${c.imgY == null ? 50 : c.imgY}%`;
     const zoom = (c.imgZoom == null ? 100 : c.imgZoom) / 100;
     const style = `object-position:${pos};transform:scale(${zoom});transform-origin:${pos};`;
     const fl = hasFormAlt(c) ? formLabels(c) : null;
@@ -1817,15 +1963,56 @@ function observeReveal() {
 }
 
 /* lightbox */
+function showLightbox(src, alt, cap, wide) {
+  const lb = $("lightbox"), img = $("lbImg"), cp = $("lbCap");
+  img.src = src;
+  img.alt = alt || "";
+  lb.classList.toggle("wide", !!wide);
+  if (cp) { cp.textContent = cap || ""; cp.hidden = !cap; }
+  lb.classList.add("open");
+}
+function closeLightbox() {
+  $("lightbox").classList.remove("open", "wide");
+  const st = $("stills"); if (st) st.classList.remove("is-paused");
+}
 function openLightbox(i) {
   const c = DATA.chars[i];
   const src = c ? charImgSrc(c, i) : "";
   if (!c || !src) { toast("얼굴 일러스트는 아직 준비 중입니다."); return; }
-  $("lbImg").src = src;
-  $("lbImg").alt = (c.name || "") + (formOn(c, i) ? " " + formLabels(c).alt : "");
-  $("lightbox").classList.add("open");
+  showLightbox(src, (c.name || "") + (formOn(c, i) ? " " + formLabels(c).alt : ""), "", false);
 }
-$("lightbox").addEventListener("click", () => $("lightbox").classList.remove("open"));
+function openStillLightbox(btn) {
+  if (!btn) return;
+  const img = btn.querySelector("img");
+  if (!img) return;
+  const cap = btn.getAttribute("data-cap") || img.alt || "";
+  const st = $("stills"); if (st) st.classList.add("is-paused");
+  showLightbox(img.currentSrc || img.src, img.alt || cap, cap, true);
+}
+$("lightbox").addEventListener("click", closeLightbox);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("lightbox").classList.contains("open")) closeLightbox();
+});
+
+/* 인트로 스틸컷 — 누르거나 만지는 동안 마퀴 일시정지 */
+(function () {
+  const sec = $("stills");
+  if (!sec) return;
+  let t = null;
+  const pause = () => { clearTimeout(t); sec.classList.add("is-paused"); };
+  const resume = (ms) => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if ($("lightbox").classList.contains("open")) return;
+      sec.classList.remove("is-paused");
+    }, ms == null ? 900 : ms);
+  };
+  sec.addEventListener("pointerdown", pause, { passive: true });
+  sec.addEventListener("touchstart", pause, { passive: true });
+  sec.addEventListener("mouseenter", pause, { passive: true });
+  ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseleave"].forEach(ev =>
+    sec.addEventListener(ev, () => resume(), { passive: true }));
+})();
 
 /* crack links */
 document.addEventListener("click", (e) => {

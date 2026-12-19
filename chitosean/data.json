@@ -148,7 +148,7 @@
       "sealKanji": "鉄",
       "image": "images/char-gantetsu.jpg?v=2",
       "imgX": 50,
-      "imgY": 30,
+      "imgY": 50,
       "imgZoom": 100
     },
     {
@@ -192,7 +192,7 @@
       "sealKanji": "木",
       "image": "images/char-hazuki.jpg?v=2",
       "imgX": 50,
-      "imgY": 30,
+      "imgY": 50,
       "imgZoom": 100
     },
     {
@@ -236,11 +236,11 @@
       ],
       "motif": "spider",
       "sealKanji": "蜘",
-      "image": "images/char-kasumi.jpg?v=2",
+      "image": "images/char-kasumi.jpg?v=3",
       "imageAlt": "images/char-kasumi-m.jpg?v=2",
       "formLabel": "본모습",
       "imgX": 50,
-      "imgY": 30,
+      "imgY": 50,
       "imgZoom": 100
     },
     {
@@ -284,7 +284,7 @@
       "sealKanji": "蛇",
       "image": "images/char-murakumo.jpg?v=2",
       "imgX": 50,
-      "imgY": 26,
+      "imgY": 50,
       "imgZoom": 100
     },
     {
@@ -328,7 +328,7 @@
       "sealKanji": "夢",
       "image": "images/char-nemu.jpg?v=2",
       "imgX": 50,
-      "imgY": 28,
+      "imgY": 50,
       "imgZoom": 100
     }
   ],
