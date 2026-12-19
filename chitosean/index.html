@@ -1111,58 +1111,6 @@
     .char-slot.just-called .char,.char-slot.just-called .cc-seal{animation:none}
   }
 
-  /* ══════════ v8 · 인트로 스틸컷 스트립 ══════════ */
-  .stills{position:relative;z-index:2;padding:clamp(24px,3.8vw,46px) 0 clamp(34px,5vw,62px);overflow:hidden}
-  .stills::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);
-    width:min(1080px,100% - 36px);height:1px;
-    background:linear-gradient(90deg,transparent,rgba(176,138,69,.45) 18%,rgba(176,138,69,.45) 82%,transparent)}
-  .stills-head{width:min(1080px,100% - 36px);margin:0 auto clamp(16px,2.2vw,26px);text-align:center}
-  .stills-jp{font-family:var(--mincho);font-size:11px;letter-spacing:.42em;color:var(--beni);opacity:.86;margin:0 0 6px;padding-left:.42em}
-  .stills-title{font-family:var(--serif);font-weight:700;font-size:clamp(16px,2vw,19px);letter-spacing:-.005em;color:#1f2129;margin:0;line-height:1.6}
-  .stills-note{font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--muted);margin:5px 0 0}
-  .stills-viewport{position:relative;width:100%;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-  .stills-track{display:flex;width:max-content;will-change:transform;animation:stillsMarquee 68s linear infinite}
-  .stills-viewport:hover .stills-track,
-  .stills-viewport:focus-within .stills-track,
-  .stills.is-paused .stills-track{animation-play-state:paused}
-  @keyframes stillsMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-  .stills-group{display:flex;flex:none;list-style:none;margin:0;padding:0}
-  .still{flex:none;width:clamp(290px,31vw,468px);margin-right:clamp(16px,2vw,28px);list-style:none}
-  .still-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:clamp(4px,.42vw,7px);
-    border:1px solid rgba(176,138,69,.62);border-radius:2px;cursor:zoom-in;background:none;
-    background-image:linear-gradient(160deg,#fbf6ea,#efe3cc 58%,#e7d8bd);
-    box-shadow:0 24px 42px -30px rgba(28,22,16,.8),inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.35);
-    transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,border-color .35s ease}
-  .still-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:1px;
-    border:1px solid rgba(35,37,44,.16);transition:filter .45s ease}
-  .still-frame:hover{transform:translateY(-3px);border-color:rgba(206,168,98,.96);
-    box-shadow:0 30px 48px -28px rgba(28,22,16,.85),0 0 26px -6px rgba(224,180,110,.45),inset 0 1px 0 rgba(255,255,255,.82)}
-  .still-frame:hover img{filter:saturate(1.04) brightness(1.02)}
-  .still-frame:focus-visible{outline:2px solid rgba(176,138,69,.8);outline-offset:4px}
-  .still-cap{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px 0 0;
-    font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
-  .still-seal{display:grid;place-items:center;width:19px;height:19px;border-radius:2px;flex:none;
-    background:linear-gradient(160deg,#b23c33,#8c2620);color:#fdf2df;font-family:var(--mincho);
-    font-size:10.5px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transform:rotate(-3deg)}
-  .still-name{font-family:var(--serif);font-weight:700;font-size:13.5px;color:#2a2c34;letter-spacing:.01em}
-  .still-sub{font-size:10px;letter-spacing:.05em;color:var(--wood-d);opacity:.82}
-  @media (max-width:760px){
-    .stills{padding:20px 0 38px}
-    .stills-head{padding:0 18px}
-    .stills-viewport{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-      -webkit-mask-image:none;mask-image:none;padding:4px 18px 8px;scroll-snap-type:x proximity;scroll-padding-left:18px}
-    .stills-viewport::-webkit-scrollbar{display:none}
-    .stills-track{animation:none;width:max-content}
-    .stills-group[aria-hidden="true"]{display:none}
-    .still{width:min(78vw,392px);scroll-snap-align:start}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .stills-track{animation:none}
-    .stills-viewport{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding:4px 18px 8px}
-    .stills-group[aria-hidden="true"]{display:none}
-  }
   .lb{gap:12px;cursor:zoom-out}
   .lb.wide img{max-width:min(1180px,94vw);max-height:86vh}
   .lb-cap{margin:0;font-family:var(--serif);font-weight:700;font-size:13.5px;letter-spacing:.04em;color:#f0dcb9;text-align:center;padding:0 12px}
@@ -1302,7 +1250,7 @@
   @keyframes humanGlow{0%,100%{box-shadow:0 0 0 4px rgba(253,248,238,.72),0 0 0 5px rgba(220,192,138,.36),0 14px 26px -12px rgba(12,18,30,.95),0 0 22px rgba(240,201,119,.4)}
     50%{box-shadow:0 0 0 4px rgba(253,248,238,.8),0 0 0 5px rgba(220,192,138,.55),0 14px 26px -12px rgba(12,18,30,.95),0 0 38px rgba(244,206,132,.72)}}
   .bond-human .bn-txt b{color:#1d2530;font-size:clamp(11.5px,1.2vw,13.5px)}
-  .hb-warn{display:none;color:var(--beni)!important;font-weight:700}
+  .bond-human .bn-txt .hb-warn{display:none;color:var(--beni)!important;font-weight:700}
   .law-bond.is-broken .bond-human .bn-ring{filter:grayscale(.85);opacity:.66;animation:nameFade 2.4s ease-in-out infinite}
   .law-bond.is-broken .bond-human .hb-sub{display:none}
   .law-bond.is-broken .bond-human .hb-warn{display:block}
@@ -1543,95 +1491,6 @@
 </header>
 
 <main>
-  <!-- 인트로 스틸컷 스트립 -->
-  <section class="stills" id="stills" aria-label="치토세안 인트로 스틸컷">
-    <div class="stills-head">
-      <p class="stills-jp">一幕 · 千歳庵の風景</p>
-      <p class="stills-title">안개 너머, 다섯의 하루</p>
-      <p class="stills-note">프레임을 누르면 크게 보여요</p>
-    </div>
-    <div class="stills-viewport" id="stillsViewport">
-      <div class="stills-track">
-        <ul class="stills-group">
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="간테츠 · 츠쿠모가미 · 공방" aria-label="간테츠 스틸컷 크게 보기">
-              <img src="images/intro-gantetsu.jpg?v=1" width="1280" height="704" alt="간테츠 — 어깨에 망치를 걸친 모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">鉄</span><span class="still-name">간테츠</span><span class="still-sub">츠쿠모가미</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="하즈키 · 코다마 · 이끼 정원" aria-label="하즈키 스틸컷 크게 보기">
-              <img src="images/intro-hazuki.jpg?v=1" width="1280" height="704" alt="하즈키 — 긴 귀걸이를 단 모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">木</span><span class="still-name">하즈키</span><span class="still-sub">코다마</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="카스미 · 여자 모습 · 조로구모" aria-label="카스미 여자 모습 스틸컷 크게 보기">
-              <img src="images/intro-kasumi-f.jpg?v=1" width="1280" height="704" alt="카스미 — 붉은 머리로 미소 짓는 여자 모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">蜘</span><span class="still-name">카스미</span><span class="still-sub">조로구모</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="카스미 · 본모습 · 붉은 등불 별채 다실" aria-label="카스미 본모습 스틸컷 크게 보기">
-              <img src="images/intro-kasumi-m.jpg?v=1" width="1280" height="704" alt="카스미 — 붉은 머리를 묶은 남성 본모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">蜘</span><span class="still-name">카스미</span><span class="still-sub">본모습 · 조로구모</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="무라쿠모 · 오로치 · 당직실" aria-label="무라쿠모 스틸컷 크게 보기">
-              <img src="images/intro-murakumo.jpg?v=1" width="1280" height="704" alt="무라쿠모 — 턱을 괸 모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">蛇</span><span class="still-name">무라쿠모</span><span class="still-sub">오로치</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" onclick="openStillLightbox(this)" data-cap="네무 · 바쿠 · 야간 복도" aria-label="네무 스틸컷 크게 보기">
-              <img src="images/intro-nemu.jpg?v=1" width="1280" height="704" alt="네무 — 푸른 머리에 졸린 눈으로 앉아 있는 모습" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal" aria-hidden="true">夢</span><span class="still-name">네무</span><span class="still-sub">바쿠</span></p>
-          </li>
-        </ul>
-        <ul class="stills-group" aria-hidden="true">
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="간테츠 · 츠쿠모가미 · 공방">
-              <img src="images/intro-gantetsu.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">鉄</span><span class="still-name">간테츠</span><span class="still-sub">츠쿠모가미</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="하즈키 · 코다마 · 이끼 정원">
-              <img src="images/intro-hazuki.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">木</span><span class="still-name">하즈키</span><span class="still-sub">코다마</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="카스미 · 여자 모습 · 조로구모">
-              <img src="images/intro-kasumi-f.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">蜘</span><span class="still-name">카스미</span><span class="still-sub">조로구모</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="카스미 · 본모습 · 붉은 등불 별채 다실">
-              <img src="images/intro-kasumi-m.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">蜘</span><span class="still-name">카스미</span><span class="still-sub">본모습 · 조로구모</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="무라쿠모 · 오로치 · 당직실">
-              <img src="images/intro-murakumo.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">蛇</span><span class="still-name">무라쿠모</span><span class="still-sub">오로치</span></p>
-          </li>
-          <li class="still">
-            <button class="still-frame" type="button" tabindex="-1" onclick="openStillLightbox(this)" data-cap="네무 · 바쿠 · 야간 복도">
-              <img src="images/intro-nemu.jpg?v=1" width="1280" height="704" alt="" loading="lazy" decoding="async" />
-            </button>
-            <p class="still-cap"><span class="still-seal">夢</span><span class="still-name">네무</span><span class="still-sub">바쿠</span></p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- 법칙 -->
   <section class="sec" id="law">
     <span class="orn bamboo" aria-hidden="true"></span>
@@ -2764,7 +2623,6 @@ function showLightbox(src, alt, cap, wide) {
 }
 function closeLightbox() {
   $("lightbox").classList.remove("open", "wide");
-  const st = $("stills"); if (st) st.classList.remove("is-paused");
 }
 function openLightbox(i) {
   const c = DATA.chars[i];
@@ -2772,38 +2630,10 @@ function openLightbox(i) {
   if (!c || !src) { toast("얼굴 일러스트는 아직 준비 중입니다."); return; }
   showLightbox(src, (c.name || "") + (formOn(c, i) ? " " + formLabels(c).alt : ""), "", false);
 }
-function openStillLightbox(btn) {
-  if (!btn) return;
-  const img = btn.querySelector("img");
-  if (!img) return;
-  const cap = btn.getAttribute("data-cap") || img.alt || "";
-  const st = $("stills"); if (st) st.classList.add("is-paused");
-  showLightbox(img.currentSrc || img.src, img.alt || cap, cap, true);
-}
 $("lightbox").addEventListener("click", closeLightbox);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("lightbox").classList.contains("open")) closeLightbox();
 });
-
-/* 인트로 스틸컷 — 누르거나 만지는 동안 마퀴 일시정지 */
-(function () {
-  const sec = $("stills");
-  if (!sec) return;
-  let t = null;
-  const pause = () => { clearTimeout(t); sec.classList.add("is-paused"); };
-  const resume = (ms) => {
-    clearTimeout(t);
-    t = setTimeout(() => {
-      if ($("lightbox").classList.contains("open")) return;
-      sec.classList.remove("is-paused");
-    }, ms == null ? 900 : ms);
-  };
-  sec.addEventListener("pointerdown", pause, { passive: true });
-  sec.addEventListener("touchstart", pause, { passive: true });
-  sec.addEventListener("mouseenter", pause, { passive: true });
-  ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseleave"].forEach(ev =>
-    sec.addEventListener(ev, () => resume(), { passive: true }));
-})();
 
 /* crack links */
 document.addEventListener("click", (e) => {
