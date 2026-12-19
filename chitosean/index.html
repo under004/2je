@@ -2320,6 +2320,8 @@ function toggleAltForm(idx, checked) {
   const ck = charKey(c, idx);
   const on = checked == null ? !altOn.has(ck) : !!checked;
   if (on) altOn.add(ck); else altOn.delete(ck);
+  /* 두 모습 목소리가 갈리는 요괴: 모습을 바꾸면 재생 중이던 목소리를 멈추고 새 모습 기준으로 전환 */
+  if (typeof voicePlaying !== "undefined" && voicePlaying && voicePlaying.id === ck) stopVoice();
   const slot = $("charsBox").querySelector(`.char-slot[data-idx="${idx}"]`);
   const media = slot && slot.querySelector(".cc-media");
   if (!media) return;
@@ -3213,8 +3215,13 @@ window.addEventListener("load", initBgm);
 const voiceAudio = new Audio();
 voiceAudio.preload = "auto";
 let voicePlaying = null; // { id, idx, btn }
-function voiceSrc(c) {
+function voiceSrc(c, idx) {
   if (!c) return "";
+  /* 본모습(alt)이 켜져 있으면 본모습 전용 목소리 (예: 카스미 → audio/voice-kasumi-m.mp3) */
+  if (formOn(c, idx)) {
+    if (c.voiceAlt) return c.voiceAlt;
+    if (hasFormAlt(c)) return `audio/voice-${c.id || ""}-m.mp3`;
+  }
   if (c.voice) return c.voice;
   return `audio/voice-${c.id || ""}.mp3`;
 }
@@ -3239,7 +3246,7 @@ function stopVoice(restore) {
 function playVoice(idx, btn) {
   const c = DATA && DATA.chars && DATA.chars[idx];
   if (!c || !btn) return;
-  const src = voiceSrc(c);
+  const src = voiceSrc(c, idx);
   if (!src) { toast("이 요괴의 목소리는 아직 준비 중입니다."); return; }
   const id = c.id || ("idx" + idx);
   if (voicePlaying && voicePlaying.id === id) { stopVoice(); return; }  // 같은 요괴 → 멈춤
