@@ -2542,6 +2542,7 @@ function renderAreas(d) {
   box.innerHTML = buildAreasHTML(d);
   paintAreaControls(areaIdx);
   paintAreaPreview(areaIdx);
+  areas.forEach(a => { if (a && a.image) { const im = new Image(); im.src = a.image; } });
 }
 
 function openAreaLightbox(i) {
