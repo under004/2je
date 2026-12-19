@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>chitosean 390 mobile check (temp v12)</title>
+<style>
+  html,body{margin:0;padding:0;background:#d8cfbd}
+  #f{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var sec = q.get("sec") || "";
+  var enter = q.get("enter") || "";
+  var click = q.get("click") || "";
+  try { sessionStorage.removeItem("chitosean_entered"); } catch(e){}
+  var f = document.getElementById("f");
+  f.addEventListener("load", function(){
+    var w, d;
+    try { w = f.contentWindow; d = f.contentDocument; } catch(e){ return; }
+    setTimeout(function(){
+      try {
+        if (enter) { var gb = d.getElementById(enter); if (gb) gb.click(); }
+        if (sec) { var el = d.getElementById(sec); if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8); }
+        if (click) { var b = d.querySelector(click); if (b) b.click(); }
+      } catch(e){}
+    }, 1700);
+  });
+  f.src = "./index.html?v=12&m=1";
+})();
+</script>
+</body>
+</html>
