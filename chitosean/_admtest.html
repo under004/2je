@@ -28,21 +28,36 @@
       try {
         var t0 = performance.now();
         w.showAdminEditor();
-        var total = d.querySelectorAll("#adminEditView [data-path]").length;
-        var per = {};
-        ["chars","law","house","texts","links"].forEach(function(k){ w.switchAdminTab(k); per[k] = d.querySelectorAll("#adminEditView [data-path]").length; });
+        var per = {
+          chars: d.querySelectorAll("#admSecChars [data-path]").length,
+          law: d.querySelectorAll("#admSecLaw [data-path]").length,
+          house: d.querySelectorAll("#admSecHouse [data-path]").length,
+          texts: d.querySelectorAll("#admSecTexts [data-path]").length,
+          links: d.querySelectorAll("#admSecLinks [data-path]").length
+        };
         var paths = Array.prototype.map.call(d.querySelectorAll("#adminEditView [data-path]"), function(el){ return el.dataset.path; });
         var need = ["hero.lead","hero.sub","hero.note","hero.ctaMain","site.name","site.nameJp","site.eyebrow","site.sideLeft","site.sideRight",
           "law.jp","law.title","law.body","law.cards.0.tag","law.cards.0.title","law.cards.0.text","law.cards.2.text","law.stages.0.label","law.stages.0.text","law.stages.2.label","law.stages.2.text","law.note","law.hope.jp","law.hope.title","law.hope.body",
           "rules.0.no","rules.0.title","rules.0.desc","rules.0.tag","rules.1.title","rules.1.desc","rules.1.tag","rules.2.title","rules.2.desc","rules.2.tag",
           "areas.0.icon","areas.0.jp","areas.0.name","areas.0.who","areas.0.desc","areas.0.image","areas.6.icon","areas.6.jp","areas.6.name","areas.6.who","areas.6.desc","areas.6.image",
-          "chars.0.lore","chars.0.desc","chars.0.quote","chars.0.records.0.k","chars.0.records.0.v","chars.0.records.3.v","chars.4.desc","chars.2.quote","chars.4.records.3.k","chars.4.records.3.v",
+          "chars.0.lore","chars.0.desc","chars.0.quote","chars.0.records.0.k","chars.0.records.0.v","chars.0.records.3.v",
           "charsNote","caregiver.jp","caregiver.title","caregiver.body","caregiver.note","caregiver.duties.0.label","caregiver.duties.0.text","caregiver.duties.3.text",
           "day.0.time","day.0.jp","day.0.title","day.0.desc","day.5.desc","day.5.jp",
           "ui.lawDesc","ui.rulesJp","ui.rulesTitle","ui.rulesDesc","ui.areasJp","ui.areasTitle","ui.areasDesc","ui.charsJp","ui.charsTitle","ui.careDesc","ui.dayJp","ui.dayTitle","ui.dayDesc","ui.ctaJp","ui.ctaTitle","ui.ctaDesc",
           "links.crackUrl","links.hubUrl","links.soonMsg","bgm.volume"];
         var missing = need.filter(function(p){ return paths.indexOf(p) < 0; });
-        // empty-valued new fields
+        // per-character check: switch the 5 characters and confirm lore/desc/quote/records are all rendered
+        var charChecks = [], charMissing = [];
+        for (var i = 0; i < 5; i++) {
+          w.selectAdminChar(i);
+          var cp = Array.prototype.map.call(d.querySelectorAll("#admSecChars [data-path]"), function(el){ return el.dataset.path; });
+          charChecks.push(cp.length);
+          ["name","species","role","oneLiner","lore","desc","quote","records.0.k","records.0.v","records.1.v","records.2.v","records.3.k","records.3.v","tags"].forEach(function(k){
+            if (cp.indexOf("chars." + i + "." + k) < 0) charMissing.push("chars." + i + "." + k);
+          });
+        }
+        w.selectAdminChar(0);
+        // empty-valued check on newly added fields
         var empties = [];
         d.querySelectorAll("#adminEditView [data-path]").forEach(function(el){
           if (el.value === "" && /^(law\.hope\.|rules\.[0-2]\.(tag|no)|areas\.6\.|caregiver\.duties\.|day\.\d\.jp|ui\.)/.test(el.dataset.path)) empties.push(el.dataset.path);
@@ -55,18 +70,15 @@
         w.switchAdminTab("law");
         w.renderAdmin();
         var after = d.querySelector('#admSecTexts textarea[data-path="caregiver.note"]').value;
-        // and check that opening admin did not wipe links data
         var snapshot = JSON.parse(w.eval("JSON.stringify({hub:DATA.links.hubUrl,soon:DATA.links.soonMsg,vol:DATA.bgm.volume,note:DATA.caregiver.note,areaImg:DATA.areas[6].image,hiddenTitle:DATA.ui.areasTitle})"));
-        var png = 0;
-        // restore untouched value for screenshots? (keep DATA clean in memory only; not saved)
         w.switchAdminTab(tab);
         d.getElementById("adminModal").classList.add("open");
-        d.getElementById("adminModal").scrollTop = 0;
         d.querySelector(".modal").scrollTop = 0;
-        var r = {ms: Math.round(performance.now()-t0), total: total, per: per, missing: missing, empties: empties,
+        var ok = missing.length===0 && charMissing.length===0 && empties.length===0 && after === before + " [TEST]" && snapshot.hub === "../" && snapshot.note.indexOf("[TEST]") > 0 && errs.length===0;
+        var r = {ms: Math.round(performance.now()-t0), per: per, missing: missing, charChecks: charChecks, charMissing: charMissing, empties: empties,
           editSurvived: after === before + " [TEST]", snapshot: snapshot, errors: errs};
         out.textContent = JSON.stringify(r, null, 2);
-        document.title = "ADM_CHECK " + (missing.length===0 && after === before + " [TEST]" && snapshot.hub === "../" && errs.length===0 ? "OK" : "FAIL");
+        document.title = "ADM_CHECK " + (ok ? "OK" : "FAIL");
       } catch(e) {
         out.textContent = "ERR " + e.message + "\n" + e.stack;
         document.title = "ADM_CHECK ERR";
