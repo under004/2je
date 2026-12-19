@@ -146,9 +146,9 @@
       ],
       "motif": "hammer",
       "sealKanji": "鉄",
-      "image": "",
-      "imgX": 50,
-      "imgY": 15,
+      "image": "images/char-gantetsu.jpg?v=1",
+      "imgX": 53,
+      "imgY": 30,
       "imgZoom": 100
     },
     {
@@ -190,9 +190,9 @@
       ],
       "motif": "sprout",
       "sealKanji": "木",
-      "image": "",
-      "imgX": 50,
-      "imgY": 15,
+      "image": "images/char-hazuki.jpg?v=1",
+      "imgX": 62,
+      "imgY": 34,
       "imgZoom": 100
     },
     {
@@ -234,9 +234,10 @@
       ],
       "motif": "spider",
       "sealKanji": "蜘",
-      "image": "",
-      "imgX": 50,
-      "imgY": 15,
+      "image": "images/char-kasumi.jpg?v=1",
+      "imageAlt": "images/char-kasumi-f.jpg?v=1",
+      "imgX": 42,
+      "imgY": 34,
       "imgZoom": 100
     },
     {
@@ -278,9 +279,9 @@
       ],
       "motif": "serpent",
       "sealKanji": "蛇",
-      "image": "",
+      "image": "images/char-murakumo.jpg?v=1",
       "imgX": 50,
-      "imgY": 15,
+      "imgY": 30,
       "imgZoom": 100
     },
     {
@@ -322,9 +323,9 @@
       ],
       "motif": "dream",
       "sealKanji": "夢",
-      "image": "",
+      "image": "images/char-nemu.jpg?v=1",
       "imgX": 50,
-      "imgY": 15,
+      "imgY": 44,
       "imgZoom": 100
     }
   ],
