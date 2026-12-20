@@ -392,6 +392,101 @@
     .campus-info h3 { font-family: "Noto Serif KR", serif; font-size: 16px; margin: 0 0 6px; color: var(--gold); }
     .campus-info p { margin: 0; font-size: 13.5px; color: #D4CEE6; }
 
+    /* Interactive Island Map (Chitosean-style) */
+    .vc-map-wrap {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: start;
+    }
+    @media (max-width: 820px) { .vc-map-wrap { grid-template-columns: 1fr; } }
+    .vc-map-col { min-width: 0; }
+    .vc-map {
+      position: relative; aspect-ratio: 900 / 600;
+      border: 1px solid rgba(224,194,132,0.34); border-radius: 8px;
+      overflow: hidden; isolation: isolate; user-select: none;
+      background: radial-gradient(circle at 50% 45%, #1A142B 0%, #0E0B18 68%, #07050D 100%);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+    }
+    .vc-map::before {
+      content: ""; position: absolute; inset: 8px;
+      border: 1px solid rgba(224,194,132,0.18); border-radius: 5px;
+      pointer-events: none; z-index: 4;
+    }
+    .vc-map svg { width: 100%; height: 100%; display: block; }
+    .vc-compass {
+      position: absolute; top: 16px; right: 18px; z-index: 5;
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em;
+      color: rgba(224,194,132,0.75); pointer-events: none;
+      border: 1px solid rgba(224,194,132,0.28); border-radius: 999px; padding: 3px 9px;
+      background: rgba(12,9,20,0.65);
+    }
+    .vc-map-hint {
+      position: absolute; bottom: 14px; left: 16px; z-index: 5;
+      font-size: 11px; color: rgba(212,206,230,0.72); pointer-events: none;
+      background: rgba(12,9,20,0.68); padding: 3px 9px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .vc-fog { fill: rgba(168,142,228,0.08); animation: vcFog 18s ease-in-out infinite alternate; }
+    .vc-fog.f2 { animation-delay: -9s; }
+    @keyframes vcFog { from { transform: translateX(-16px); } to { transform: translateX(18px); } }
+    .vc-echo { fill: none; stroke: #E0C284; stroke-width: 2.2; opacity: 0; pointer-events: none; }
+    .vc-echo.is-ping { animation: vcPing 0.7s ease-out forwards; }
+    @keyframes vcPing { 0% { r: 8; opacity: 0.9; } 100% { r: 38; opacity: 0; } }
+    .vc-pin {
+      position: absolute; transform: translate(-50%, -50%); z-index: 6;
+      appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: #EFEAF8; font-family: inherit;
+    }
+    .vc-pin-dot {
+      width: 28px; height: 28px; border-radius: 999px;
+      display: grid; place-items: center;
+      font-family: "Cinzel", serif; font-size: 11px; font-weight: 700;
+      color: var(--gold); background: rgba(15,11,26,0.9);
+      border: 1.5px solid rgba(224,194,132,0.55);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vc-pin-lab {
+      font-size: 11px; line-height: 1.2; white-space: nowrap;
+      padding: 2px 7px; border-radius: 4px;
+      background: rgba(10,8,18,0.84); border: 1px solid rgba(255,255,255,0.12);
+      color: #D8D2EA; transition: all 0.2s ease;
+    }
+    .vc-pin:hover .vc-pin-dot { transform: scale(1.1); border-color: var(--gold); }
+    .vc-pin.active .vc-pin-dot {
+      background: var(--gold); color: #120D1E; border-color: #FFF4D6;
+      transform: scale(1.15); box-shadow: 0 0 16px rgba(224,194,132,0.65);
+    }
+    .vc-pin.active .vc-pin-lab {
+      color: var(--gold); border-color: rgba(224,194,132,0.6); background: rgba(22,16,38,0.95);
+    }
+    .vc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .vc-chips .campus-tab { font-size: 11.5px; padding: 6px 10px; }
+    .vc-card-photo { position: relative; }
+    .vc-card-photo img { height: 250px; }
+    .vc-card-ix {
+      position: absolute; top: 10px; left: 10px;
+      font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.14em;
+      padding: 3px 9px; border-radius: 4px;
+      background: rgba(10,8,18,0.82); color: var(--gold);
+      border: 1px solid rgba(224,194,132,0.45); pointer-events: none;
+    }
+    .vc-card-zoom {
+      position: absolute; bottom: 10px; right: 10px;
+      font-size: 11px; padding: 3px 8px; border-radius: 4px;
+      background: rgba(10,8,18,0.78); color: #EFEAF8;
+      border: 1px solid rgba(255,255,255,0.14); pointer-events: none;
+    }
+    .vc-card-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .vc-card-nav button {
+      appearance: none; border: 1px solid var(--hairline); background: rgba(255,255,255,0.03);
+      color: var(--muted); font-family: inherit; font-size: 12px;
+      padding: 5px 11px; border-radius: 4px; cursor: pointer;
+    }
+    .vc-card-nav button:hover { border-color: var(--gold); color: var(--gold); }
+
     /* 02 Curriculum 2x2 Grid & Official Charter Box */
     .curr-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;
@@ -1305,16 +1400,94 @@
     <section class="sec" id="sec-campus">
       <p class="sec-num">03</p>
       <h2 class="sec-h2" data-i18n="campus.h2">교내 지도</h2>
-      <p class="sec-en">Campus Guide (6 Sectors)</p>
-      <div class="campus-tabs">
-        <button class="campus-tab active" data-campus="0" onclick="pickCampus(0, this)" type="button" data-i18n="campus.t0">본관 · 절벽 요새</button>
-        <button class="campus-tab" data-campus="1" onclick="pickCampus(1, this)" type="button" data-i18n="campus.t1">전술 강의실</button>
-        <button class="campus-tab" data-campus="2" onclick="pickCampus(2, this)" type="button" data-i18n="campus.t2">지하 콜로세움</button>
-        <button class="campus-tab" data-campus="3" onclick="pickCampus(3, this)" type="button" data-i18n="campus.t3">구관 유리온실</button>
-        <button class="campus-tab" data-campus="4" onclick="pickCampus(4, this)" type="button" data-i18n="campus.t4">크라운 타워 라운지</button>
-        <button class="campus-tab" data-campus="5" onclick="pickCampus(5, this)" type="button" data-i18n="campus.t5">블랙 윙 기숙사</button>
+      <p class="sec-en">Campus Guide (6 Sectors · Cliff Island)</p>
+      <div class="vc-map-wrap">
+        <div class="vc-map-col">
+          <div class="vc-map" role="group" aria-label="세인트 크로우 아카데미 경내 약도">
+            <svg viewBox="0 0 900 600" aria-hidden="true">
+              <defs>
+                <radialGradient id="vcIsleGlow" cx="50%" cy="46%" r="48%">
+                  <stop offset="0%" stop-color="#332456" stop-opacity="0.72"/>
+                  <stop offset="65%" stop-color="#19132B" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#090712" stop-opacity="1"/>
+                </radialGradient>
+                <linearGradient id="vcBridge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4A3F64"/>
+                  <stop offset="100%" stop-color="#221B33"/>
+                </linearGradient>
+              </defs>
+              <!-- 바다 격자 & 해무 -->
+              <g stroke="rgba(224,194,132,0.06)" stroke-width="1">
+                <line x1="0" y1="150" x2="900" y2="150"/><line x1="0" y1="300" x2="900" y2="300"/><line x1="0" y1="450" x2="900" y2="450"/>
+                <line x1="225" y1="0" x2="225" y2="600"/><line x1="450" y1="0" x2="450" y2="600"/><line x1="675" y1="0" x2="675" y2="600"/>
+              </g>
+              <!-- 전파 차폐막 경계 -->
+              <ellipse cx="450" cy="285" rx="385" ry="235" fill="none" stroke="rgba(168,142,228,0.22)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <!-- 본토로 이어지는 유일한 석교 -->
+              <rect x="424" y="485" width="52" height="115" fill="url(#vcBridge)" stroke="rgba(224,194,132,0.35)" stroke-width="1.5"/>
+              <line x1="424" y1="520" x2="476" y2="520" stroke="rgba(224,194,132,0.25)" stroke-width="1"/>
+              <line x1="424" y1="555" x2="476" y2="555" stroke="rgba(224,194,132,0.25)" stroke-width="1"/>
+              <!-- 절벽 섬 지형 -->
+              <path d="M165,280 C155,170 250,95 445,88 C645,82 745,165 735,295 C725,415 620,492 450,492 C280,492 175,400 165,280 Z"
+                    fill="url(#vcIsleGlow)" stroke="rgba(224,194,132,0.42)" stroke-width="2"/>
+              <path d="M210,280 C205,195 280,128 448,124 C615,120 692,188 685,290 C678,386 588,448 450,448 C310,448 216,374 210,280 Z"
+                    fill="none" stroke="rgba(224,194,132,0.16)" stroke-width="1" stroke-dasharray="3 5"/>
+              <!-- 교내 연결 통로 -->
+              <g stroke="rgba(224,194,132,0.32)" stroke-width="2" fill="none">
+                <path d="M450,490 L450,170"/>
+                <path d="M450,170 L315,120"/>
+                <path d="M450,170 L612,216"/>
+                <path d="M450,250 L234,252"/>
+                <path d="M450,360 L621,408"/>
+                <path d="M450,400 L270,432"/>
+              </g>
+              <!-- 구역 건물 실루엣 -->
+              <g fill="rgba(224,194,132,0.10)" stroke="rgba(224,194,132,0.45)" stroke-width="1.3">
+                <rect x="415" y="138" width="70" height="54" rx="4"/> <!-- 0 본관 -->
+                <rect x="582" y="190" width="60" height="46" rx="4"/> <!-- 1 강의실 -->
+                <circle cx="621" cy="408" r="30"/> <!-- 2 콜로세움 -->
+                <rect x="204" y="228" width="60" height="46" rx="10"/> <!-- 3 유리온실 -->
+                <polygon points="315,92 342,118 332,146 298,146 288,118"/> <!-- 4 크라운 타워 -->
+                <rect x="238" y="408" width="64" height="46" rx="4"/> <!-- 5 블랙 윙 -->
+              </g>
+              <!-- 해무 애니메이션 -->
+              <ellipse class="vc-fog" cx="210" cy="145" rx="140" ry="38"/>
+              <ellipse class="vc-fog f2" cx="695" cy="450" rx="155" ry="42"/>
+              <!-- 선택 파동 -->
+              <circle id="vcMapEcho" class="vc-echo" cx="450" cy="168" r="10"/>
+            </svg>
+            <span class="vc-compass" aria-hidden="true">GRAYHAVEN · N</span>
+            <span class="vc-map-hint" aria-hidden="true">구역 핀을 누르면 상세 사진이 열려요</span>
+            <button class="vc-pin active" data-campus="0" onclick="pickCampus(0, this)" type="button" style="left:50%;top:28%;">
+              <span class="vc-pin-dot">01</span><span class="vc-pin-lab" data-i18n="campus.t0">본관 · 절벽 요새</span>
+            </button>
+            <button class="vc-pin" data-campus="1" onclick="pickCampus(1, this)" type="button" style="left:68%;top:36%;">
+              <span class="vc-pin-dot">02</span><span class="vc-pin-lab" data-i18n="campus.t1">전술 강의실</span>
+            </button>
+            <button class="vc-pin" data-campus="2" onclick="pickCampus(2, this)" type="button" style="left:69%;top:68%;">
+              <span class="vc-pin-dot">03</span><span class="vc-pin-lab" data-i18n="campus.t2">지하 콜로세움</span>
+            </button>
+            <button class="vc-pin" data-campus="3" onclick="pickCampus(3, this)" type="button" style="left:26%;top:42%;">
+              <span class="vc-pin-dot">04</span><span class="vc-pin-lab" data-i18n="campus.t3">구관 유리온실</span>
+            </button>
+            <button class="vc-pin" data-campus="4" onclick="pickCampus(4, this)" type="button" style="left:35%;top:20%;">
+              <span class="vc-pin-dot">05</span><span class="vc-pin-lab" data-i18n="campus.t4">크라운 타워 라운지</span>
+            </button>
+            <button class="vc-pin" data-campus="5" onclick="pickCampus(5, this)" type="button" style="left:30%;top:72%;">
+              <span class="vc-pin-dot">06</span><span class="vc-pin-lab" data-i18n="campus.t5">블랙 윙 기숙사</span>
+            </button>
+          </div>
+          <div class="vc-chips" role="group" aria-label="구역 빠른 선택">
+            <button class="campus-tab active" data-campus="0" onclick="pickCampus(0, this)" type="button" data-i18n="campus.t0">본관 · 절벽 요새</button>
+            <button class="campus-tab" data-campus="1" onclick="pickCampus(1, this)" type="button" data-i18n="campus.t1">전술 강의실</button>
+            <button class="campus-tab" data-campus="2" onclick="pickCampus(2, this)" type="button" data-i18n="campus.t2">지하 콜로세움</button>
+            <button class="campus-tab" data-campus="3" onclick="pickCampus(3, this)" type="button" data-i18n="campus.t3">구관 유리온실</button>
+            <button class="campus-tab" data-campus="4" onclick="pickCampus(4, this)" type="button" data-i18n="campus.t4">크라운 타워 라운지</button>
+            <button class="campus-tab" data-campus="5" onclick="pickCampus(5, this)" type="button" data-i18n="campus.t5">블랙 윙 기숙사</button>
+          </div>
+        </div>
+        <div class="campus-view" id="campusView"></div>
       </div>
-      <div class="campus-view" id="campusView"></div>
     </section>
 
     <!-- 04 Ranks & Dorms + Timeline -->
@@ -2401,16 +2574,38 @@
     }
 
     /* Interactive Campus Map (6 Empty Locations, No People!) */
+    const VC_ECHO_POS = [[450,168],[612,216],[621,408],[234,252],[315,120],[270,432]];
     function pickCampus(idx, btn) {
       const list = langList("campus");
-      const n = Number(idx) || 0;
+      const n = ((Number(idx) || 0) + list.length) % Math.max(1, list.length);
       currentCampus = n;
       document.querySelectorAll("[data-campus]").forEach(b => b.classList.toggle("active", Number(b.dataset.campus) === n));
+      const echo = document.getElementById("vcMapEcho");
+      if (echo && VC_ECHO_POS[n]) {
+        echo.setAttribute("cx", VC_ECHO_POS[n][0]);
+        echo.setAttribute("cy", VC_ECHO_POS[n][1]);
+        echo.classList.remove("is-ping");
+        void echo.getBoundingClientRect();
+        echo.classList.add("is-ping");
+      }
       const c = list[n];
       if (!c) return;
+      const prev = (n - 1 + list.length) % list.length;
+      const next = (n + 1) % list.length;
       document.getElementById("campusView").innerHTML = `
-        <img src="${c.img}" alt="${c.title}" onclick="openLightbox('${c.img}')" />
-        <div class="campus-info"><h3>${c.title}</h3><p>${c.desc}</p></div>`;
+        <div class="vc-card-photo">
+          <img src="${c.img}" alt="${c.title}" onclick="openLightbox('${c.img}')" />
+          <span class="vc-card-ix">SECTOR 0${n + 1} / 0${list.length}</span>
+          <span class="vc-card-zoom">눌러서 크게 보기 ⤢</span>
+        </div>
+        <div class="campus-info">
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="vc-card-nav">
+            <button type="button" onclick="pickCampus(${prev})">← 이전 구역</button>
+            <button type="button" onclick="pickCampus(${next})">다음 구역 →</button>
+          </div>
+        </div>`;
     }
 
     /* Cast Rendering */
