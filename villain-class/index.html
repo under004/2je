@@ -1282,12 +1282,18 @@
       pointer-events: none;
     }
     .hero-bg-cover img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      opacity: 0.58;
+      opacity: 0;
       filter: blur(1px) saturate(1.12) brightness(0.84);
+      transition: opacity 1.1s ease;
+    }
+    .hero-bg-cover img.is-on {
+      opacity: 0.58;
     }
     .hero-bg-cover::after {
       content: "";
@@ -1469,7 +1475,8 @@
   <main class="wrap" id="top">
     <section class="hero">
       <div class="hero-bg-cover" aria-hidden="true">
-        <img src="media/v4stack.webp" alt="" />
+        <img id="heroBgA" class="is-on" src="media/bg-valen.webp" alt="" />
+        <img id="heroBgB" src="media/bg-jagger.webp" alt="" />
       </div>
       <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" data-i18n-alt="gate.crestAlt2" />
       <p class="hero-kicker" id="heroKicker">ST. CROW ACADEMY · GRAYHAVEN</p>
@@ -4305,6 +4312,24 @@
   </script>
   <script>
     (function() {
+      const HERO_BGS = [
+        "media/bg-valen.webp", "media/bg-jagger.webp", "media/bg-flo.webp", "media/bg-mori.webp"
+      ];
+      let hIdx = 0, hUseA = true;
+      const hbA = document.getElementById("heroBgA");
+      const hbB = document.getElementById("heroBgB");
+      if (hbA && hbB) {
+        setInterval(() => {
+          hIdx = (hIdx + 1) % HERO_BGS.length;
+          const nextEl = hUseA ? hbB : hbA;
+          const prevEl = hUseA ? hbA : hbB;
+          nextEl.src = HERO_BGS[hIdx];
+          nextEl.classList.add("is-on");
+          prevEl.classList.remove("is-on");
+          hUseA = !hUseA;
+        }, 3200);
+      }
+
       const AMBIENT_VIDS = [
         "media/valen.webp", "media/ethan.webp", "media/jagger.webp", "media/kai.webp",
         "media/florian.webp", "media/claire.webp", "media/mori.webp", "media/rain.webp"
