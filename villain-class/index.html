@@ -1392,6 +1392,309 @@
       object-fit: cover;
       display: block;
     }
+
+    /* ══════════════════════════════════════════════════════════
+       Admission Gate — HUD scan + hook story cuts
+       ══════════════════════════════════════════════════════════ */
+    .gate-overlay { overflow: hidden; }
+    .gate-overlay::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 4px);
+      opacity: 0.55;
+    }
+    .gate-scanline {
+      position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, transparent 0%, rgba(179,162,245,0.12) 66%, rgba(224,194,132,0.34) 97%, transparent 100%);
+      mix-blend-mode: screen;
+      animation: gateScan 4.6s linear infinite;
+    }
+    @keyframes gateScan { 0% { transform: translateY(-140px); } 100% { transform: translateY(102vh); } }
+    .gate-corner {
+      position: absolute; width: 26px; height: 26px; z-index: 2; pointer-events: none;
+      border: 1px solid rgba(224,194,132,0.5);
+    }
+    .gate-corner.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+    .gate-corner.tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+    .gate-corner.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+    .gate-corner.br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+    .gate-top, .gate-center, .gate-bottom, .hook-stage { position: relative; z-index: 3; }
+    .gate-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      max-width: 560px; margin: 0 auto 16px; padding: 6px 12px;
+      border: 1px solid rgba(224,194,132,0.28); border-radius: 3px;
+      background: rgba(10, 9, 18, 0.55);
+      font-family: "Cinzel", serif; font-size: 9.5px; letter-spacing: 0.16em;
+      color: rgba(224,194,132,0.9); text-align: left;
+    }
+    .gate-hud-live { display: inline-flex; align-items: center; gap: 7px; }
+    .gate-hud-live i {
+      width: 6px; height: 6px; background: var(--gold); display: inline-block;
+      animation: gateBlink 1s steps(2, end) infinite;
+    }
+    @keyframes gateBlink { 50% { opacity: 0.15; } }
+    .gate-hud-meta { color: rgba(179,162,245,0.82); }
+    .gate-hud-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 12px; }
+    .gate-hud-bars b {
+      width: 3px; height: 100%; background: rgba(224,194,132,0.8); display: inline-block;
+      transform-origin: bottom; animation: gateBar 1.05s ease-in-out infinite;
+    }
+    .gate-hud-bars b:nth-child(2) { animation-delay: 0.12s; }
+    .gate-hud-bars b:nth-child(3) { animation-delay: 0.24s; }
+    .gate-hud-bars b:nth-child(4) { animation-delay: 0.36s; }
+    .gate-hud-bars b:nth-child(5) { animation-delay: 0.48s; }
+    @keyframes gateBar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    @media (max-width: 640px) {
+      .gate-hud { font-size: 8.5px; letter-spacing: 0.1em; padding: 5px 9px; margin-bottom: 12px; }
+      .gate-hud-meta { display: none; }
+    }
+
+    /* Hook story cuts (stage 2 of the gate) */
+    .hook-stage { display: none; width: 100%; max-width: 640px; margin: 0 auto; flex-direction: column; gap: 14px; }
+    .gate-overlay.hook-mode { justify-content: center; }
+    .gate-overlay.hook-mode .gate-top {
+      position: absolute; top: 24px; left: 32px; right: 32px; z-index: 3;
+    }
+    .gate-overlay.hook-mode .gate-center,
+    .gate-overlay.hook-mode .gate-bottom { display: none; }
+    .gate-overlay.hook-mode .hook-stage { display: flex; }
+    @media (max-width: 640px) {
+      .gate-overlay.hook-mode .gate-top { top: 18px; left: 20px; right: 20px; }
+    }
+    .hook-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hook-counter { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold); }
+    .hook-skip {
+      appearance: none; border: 1px solid rgba(255,255,255,0.24); background: rgba(14,13,23,0.55);
+      color: var(--muted); font-family: inherit; font-size: 11.5px; padding: 6px 12px; border-radius: 4px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .hook-skip:hover { border-color: var(--gold); color: var(--gold); }
+    .hook-cut {
+      display: none; width: 100%; text-align: left; appearance: none; cursor: pointer;
+      flex-direction: column; justify-content: center; gap: 12px; min-height: 250px;
+      padding: 30px 28px 28px; border-radius: 6px;
+      border: 1px solid rgba(224,194,132,0.34);
+      border-left: 3px solid var(--gold);
+      background:
+        radial-gradient(circle at 88% 10%, rgba(224,194,132,0.12), transparent 46%),
+        linear-gradient(150deg, rgba(24,20,42,0.94), rgba(10,9,18,0.96));
+      color: var(--text); font-family: inherit;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+    }
+    .hook-cut.active { display: flex; animation: hookIn 0.42s ease both; }
+    @keyframes hookIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .hook-cut[data-cut="0"] { border-left-color: var(--gold); }
+    .hook-cut[data-cut="1"] { border-left-color: var(--accent); }
+    .hook-cut[data-cut="2"] { border-left-color: var(--crimson); }
+    .hook-cut-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hook-cut-tag {
+      font-family: "Cinzel", serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em;
+      padding: 4px 10px; border-radius: 3px; border: 1px solid rgba(224,194,132,0.5); color: var(--gold);
+      background: rgba(224,194,132,0.08);
+    }
+    .hook-cut[data-cut="1"] .hook-cut-tag { color: var(--accent); border-color: rgba(179,162,245,0.55); background: rgba(179,162,245,0.1); }
+    .hook-cut[data-cut="2"] .hook-cut-tag { color: var(--crimson); border-color: rgba(230,100,132,0.55); background: rgba(230,100,132,0.1); }
+    .hook-cut-no { font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
+    .hook-cut-line {
+      font-family: "Noto Serif KR", "Noto Serif", serif; font-size: clamp(21px, 3.6vw, 30px); font-weight: 700;
+      line-height: 1.42; color: #FAF8FF; word-break: keep-all; display: block;
+    }
+    .hook-cut-desc { font-size: 13px; line-height: 1.85; color: #C9C2DD; word-break: keep-all; display: block; }
+    .hook-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hook-dots { display: inline-flex; gap: 6px; }
+    .hook-dots i { width: 18px; height: 3px; background: rgba(255,255,255,0.16); display: inline-block; transition: background 0.2s ease; }
+    .hook-dots i.on { background: var(--gold); }
+    .hook-hint { font-size: 11px; color: var(--muted); flex: 1; min-width: 140px; }
+    .hook-next {
+      appearance: none; border: none; background: #F4F2FA; color: #0B0A10;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 10px 20px; border-radius: 4px; cursor: pointer; white-space: nowrap;
+    }
+    .hook-next:hover { background: var(--gold); }
+    @media (prefers-reduced-motion: reduce) {
+      .gate-scanline, .gate-hud-bars b, .gate-hud-live i, .hook-cut.active { animation: none; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       START HERE — 3-step beginner guide
+       ══════════════════════════════════════════════════════════ */
+    .starthere { padding-top: 36px; }
+    .starthere-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline);
+    }
+    .starthere-head .sec-en { border-bottom: none; margin: 0; padding: 0 0 4px; }
+    .starthere-head .sec-h2 { margin-bottom: 0; }
+    .starthere-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 760px) { .starthere-grid { grid-template-columns: 1fr; } }
+    .start-card {
+      position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden;
+      padding: 18px 18px 15px; border-radius: 6px; text-decoration: none; color: var(--text);
+      border: 1px solid rgba(224,194,132,0.24);
+      background: linear-gradient(158deg, rgba(224,194,132,0.08), rgba(21,19,36,0.88) 54%, rgba(14,12,24,0.92));
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .start-card::before, .start-card::after {
+      content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
+      border: 1px solid rgba(224,194,132,0.55);
+    }
+    .start-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .start-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+    .start-card:hover { transform: translateY(-3px); border-color: rgba(224,194,132,0.62); box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+    .start-num { font-family: "Cinzel", serif; font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0.05em; color: var(--gold); }
+    .start-step { font-family: "Cinzel", serif; font-size: 9.5px; letter-spacing: 0.18em; color: var(--muted); }
+    .start-title { font-family: "Noto Serif KR", serif; font-size: 16px; font-weight: 700; color: #F7F5FC; line-height: 1.45; word-break: keep-all; }
+    .start-desc { flex: 1; font-size: 12px; line-height: 1.7; color: #B9B3CE; word-break: keep-all; }
+    .start-go { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.14em; color: var(--gold); margin-top: 2px; }
+
+    /* ══════════════════════════════════════════════════════════
+       Placement test — 3 questions + result
+       ══════════════════════════════════════════════════════════ */
+    .pl-lead { margin: -8px 0 18px; font-size: 13px; line-height: 1.85; color: #C5BED8; max-width: 760px; word-break: keep-all; }
+    .placement-box {
+      background: rgba(14,12,24,0.74); border: 1px solid rgba(224,194,132,0.24); border-radius: 8px;
+      padding: 18px 18px 16px; backdrop-filter: blur(8px);
+    }
+    .placement-progress {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 14px;
+    }
+    .placement-progress-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-left: 8px; }
+    .placement-progress-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.3s ease; }
+    .placement-q + .placement-q { margin-top: 18px; padding-top: 18px; border-top: 1px dashed rgba(255,255,255,0.1); }
+    .placement-q-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 5px; }
+    .placement-q-no {
+      font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.12em; color: var(--gold);
+      border: 1px solid rgba(224,194,132,0.42); padding: 2px 7px; border-radius: 3px; flex-shrink: 0; margin-top: 3px;
+    }
+    .placement-q-title { font-family: "Noto Serif KR", serif; font-size: 14.5px; font-weight: 600; line-height: 1.55; color: #F5F2FD; word-break: keep-all; }
+    .placement-q-hint { margin: 0 0 10px 44px; font-size: 12px; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+    @media (max-width: 560px) { .placement-q-hint { margin-left: 0; } }
+    .placement-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 660px) { .placement-opts { grid-template-columns: 1fr; } }
+    .placement-opt {
+      appearance: none; display: flex; align-items: flex-start; gap: 9px; text-align: left;
+      font-family: inherit; font-size: 12.5px; line-height: 1.6; color: #D7D1EA;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px;
+      padding: 10px 12px 10px 12px; cursor: pointer; transition: all 0.16s ease; word-break: keep-all;
+    }
+    .placement-opt:hover { border-color: rgba(224,194,132,0.5); color: #fff; }
+    .placement-opt .opt-mark { font-family: "Cinzel", serif; color: var(--gold); font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+    .placement-opt.picked { border-color: var(--gold); background: rgba(224,194,132,0.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(224,194,132,0.3); }
+    .placement-result {
+      display: none; margin-top: 20px; padding: 18px; border-radius: 8px;
+      border: 1px solid rgba(224,194,132,0.48);
+      background: radial-gradient(circle at 12% 0%, rgba(123,63,228,0.24), transparent 54%), linear-gradient(160deg, rgba(26,21,46,0.94), rgba(11,10,19,0.96));
+    }
+    .placement-result.show { display: block; animation: plRise 0.45s ease both; }
+    @keyframes plRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .pl-result-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pl-rank-box { display: flex; flex-direction: column; align-items: center; min-width: 86px; }
+    .pl-rank-label { font-family: "Cinzel", serif; font-size: 8.5px; letter-spacing: 0.16em; color: var(--muted); }
+    .pl-rank { font-family: "Cinzel", serif; font-size: 58px; font-weight: 700; line-height: 1.05; color: var(--gold); text-shadow: 0 0 28px rgba(224,194,132,0.4); }
+    .pl-rank-sub { font-family: "Cinzel", serif; font-size: 9.5px; letter-spacing: 0.18em; color: var(--gold); }
+    .pl-head-info { flex: 1; min-width: 180px; }
+    .pl-kicker { display: block; font-family: "Cinzel", serif; font-size: 9.5px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 4px; }
+    .pl-title { display: block; font-family: "Noto Serif KR", serif; font-size: 20px; font-weight: 700; color: #F8F6FE; line-height: 1.4; word-break: keep-all; }
+    .pl-sub { display: block; font-size: 12px; color: #BEB7D4; margin-top: 2px; }
+    .pl-quote {
+      margin: 8px 0 14px; padding: 4px 0 4px 12px; border-left: 2px solid var(--gold);
+      font-family: "Noto Serif KR", serif; font-size: 14px; line-height: 1.75; color: #F3EBD6; word-break: keep-all;
+    }
+    .pl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 15px; }
+    @media (max-width: 680px) { .pl-grid { grid-template-columns: 1fr; } }
+    .pl-cell { border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; padding: 10px 12px; background: rgba(14,12,24,0.52); }
+    .pl-cell span { display: block; font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 3px; }
+    .pl-cell strong { display: block; font-family: "Noto Serif KR", serif; font-size: 15px; color: #FAF8FF; line-height: 1.4; }
+    .pl-cell em { display: block; font-style: normal; font-size: 11.5px; line-height: 1.6; color: #B9B3CE; margin-top: 3px; word-break: keep-all; }
+    .pl-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pl-fill-btn {
+      appearance: none; border: none; background: var(--gold); color: #120F04;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 10px 18px; border-radius: 4px; cursor: pointer;
+    }
+    .pl-fill-btn:hover { background: #F0D79D; }
+    .pl-retry-btn {
+      appearance: none; border: 1px solid rgba(255,255,255,0.24); background: transparent; color: #CFC9E2;
+      font-family: inherit; font-size: 12px; padding: 9px 14px; border-radius: 4px; cursor: pointer;
+    }
+    .pl-retry-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .pl-applied { font-size: 11.5px; color: var(--gold); }
+
+    /* ══════════════════════════════════════════════════════════
+       CROW-BOT — floating academy guide widget
+       (sits above .bgm-float; bottom offset synced by JS)
+       ══════════════════════════════════════════════════════════ */
+    .crowbot-dock {
+      position: fixed; right: 18px; bottom: 84px; z-index: 61;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .crowbot-fab {
+      appearance: none; display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px 7px 9px; border-radius: 999px;
+      border: 1px solid rgba(224,194,132,0.55); background: rgba(16,15,28,0.94); color: var(--text);
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px); transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .crowbot-fab:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .crowbot-fab img { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(224,194,132,0.4)); }
+    .crowbot-fab-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+    .crowbot-fab-txt b { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+    .crowbot-fab-txt em { font-style: normal; font-size: 9px; color: var(--muted); letter-spacing: 0.02em; margin-top: 2px; }
+    .crowbot-ping { width: 7px; height: 7px; border-radius: 50%; background: #B3A2F5; box-shadow: 0 0 8px #B3A2F5; margin-left: 2px; animation: botPing 1.8s ease-in-out infinite; }
+    @keyframes botPing { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+    .crowbot-panel {
+      width: min(340px, calc(100vw - 24px)); max-height: min(62vh, 500px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: rgba(16,14,28,0.97); border: 1px solid rgba(224,194,132,0.45); border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.6); backdrop-filter: blur(14px);
+    }
+    .crowbot-panel[hidden] { display: none; }
+    .crowbot-head {
+      display: flex; align-items: center; gap: 9px; padding: 11px 12px;
+      border-bottom: 1px solid rgba(224,194,132,0.22);
+      background: linear-gradient(90deg, rgba(123,63,228,0.22), rgba(224,194,132,0.05));
+    }
+    .crowbot-head img { width: 26px; height: 26px; object-fit: contain; }
+    .crowbot-head div { flex: 1; min-width: 0; }
+    .crowbot-head strong { display: block; font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 0.14em; color: var(--gold); line-height: 1.2; }
+    .crowbot-head span { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crowbot-close {
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      font-size: 18px; line-height: 1; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; flex-shrink: 0;
+    }
+    .crowbot-close:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .crowbot-log { flex: 1; min-height: 84px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .crowbot-msg {
+      max-width: 90%; font-size: 12px; line-height: 1.65; padding: 8px 11px; border-radius: 10px;
+      white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .crowbot-msg.bot { align-self: flex-start; background: rgba(179,162,245,0.13); border: 1px solid rgba(179,162,245,0.25); border-top-left-radius: 3px; color: #E6E1F6; }
+    .crowbot-msg.user { align-self: flex-end; background: rgba(224,194,132,0.16); border: 1px solid rgba(224,194,132,0.35); border-top-right-radius: 3px; color: #F5EEDC; }
+    .crowbot-link { display: inline-block; margin-top: 6px; color: var(--gold); font-size: 11px; text-decoration: none; border-bottom: 1px solid rgba(224,194,132,0.45); }
+    .crowbot-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 10px; }
+    .crowbot-chip {
+      appearance: none; font-family: inherit; font-size: 10.5px; color: #DDD6F0;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(224,194,132,0.3); border-radius: 999px;
+      padding: 4px 9px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .crowbot-chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(224,194,132,0.08); }
+    .crowbot-form { display: flex; gap: 6px; padding: 9px 10px; border-top: 1px solid rgba(224,194,132,0.18); }
+    .crowbot-input {
+      flex: 1; min-width: 0; background: #0B0A14; border: 1px solid rgba(255,255,255,0.14); border-radius: 6px;
+      color: var(--text); font-family: inherit; font-size: 12px; padding: 8px 10px;
+    }
+    .crowbot-input:focus { outline: none; border-color: rgba(224,194,132,0.6); }
+    .crowbot-send {
+      appearance: none; width: 34px; border-radius: 6px; border: 1px solid rgba(224,194,132,0.5);
+      background: rgba(224,194,132,0.18); color: var(--gold); font-size: 14px; cursor: pointer; flex-shrink: 0;
+    }
+    .crowbot-send:hover { background: rgba(224,194,132,0.3); }
+    @media (max-width: 420px) {
+      .crowbot-dock { right: 10px; }
+      .crowbot-fab { padding: 5px 10px 5px 7px; gap: 6px; }
+      .crowbot-fab img { width: 22px; height: 22px; }
+      .crowbot-fab-txt b { font-size: 10px; }
+      .crowbot-fab-txt em { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1403,6 +1706,11 @@
 
   <!-- Admission Notice Entrance Gate -->
   <div class="gate-overlay" id="gateOverlay">
+    <span class="gate-corner tl" aria-hidden="true"></span>
+    <span class="gate-corner tr" aria-hidden="true"></span>
+    <span class="gate-corner bl" aria-hidden="true"></span>
+    <span class="gate-corner br" aria-hidden="true"></span>
+    <div class="gate-scanline" aria-hidden="true"></div>
     <div class="gate-top">
       <span>✦ ST. CROW ACADEMY</span>
       <span class="gate-top-right">
@@ -1411,6 +1719,11 @@
       </span>
     </div>
     <div class="gate-center">
+      <div class="gate-hud" aria-hidden="true">
+        <span class="gate-hud-live"><i></i>ST. CROW ADMISSION GATE · SCANNING</span>
+        <span class="gate-hud-bars"><b></b><b></b><b></b><b></b><b></b></span>
+        <span class="gate-hud-meta">ID VERIFY · CLASS 2-A</span>
+      </div>
       <img class="gate-crest" src="images/crest.png" alt="세인트 크로우 문장" data-i18n-alt="gate.crestAlt" />
       <p class="gate-eyebrow">CROW ADMISSIONS 2026</p>
       <h1 class="gate-title" data-i18n="gate.title">입학통지서가 도착했습니다</h1>
@@ -1418,6 +1731,34 @@
       <div class="gate-actions">
         <button class="gate-btn-primary" id="enterBtn" type="button" data-i18n="gate.enter">확인하기</button>
         <button class="gate-btn-ghost" id="enterSilentBtn" type="button" data-i18n="gate.silent">BGM 끄고 입장하기</button>
+      </div>
+    </div>
+    <div class="hook-stage" id="hookStage" role="region" aria-live="polite" aria-label="입학 훅 스토리">
+      <div class="hook-top">
+        <span class="hook-counter" id="hookCounter">CUT 01 / 03</span>
+        <button class="hook-skip" id="hookSkipBtn" type="button" data-i18n="hook.skip">건너뛰기 ›</button>
+      </div>
+      <div class="hook-cuts">
+        <button class="hook-cut active" type="button" data-cut="0">
+          <span class="hook-cut-head"><span class="hook-cut-tag">SOLIS WATCH</span><span class="hook-cut-no">CUT 01 / 03</span></span>
+          <span class="hook-cut-line" data-i18n="hook.1t">그레이헤이븐은 히어로가 지배하는 도시</span>
+          <span class="hook-cut-desc" data-i18n="hook.1d">정의도, 질서도, 내일의 뉴스도 전부 〈솔리스〉가 정합니다.</span>
+        </button>
+        <button class="hook-cut" type="button" data-cut="1">
+          <span class="hook-cut-head"><span class="hook-cut-tag">SECRET</span><span class="hook-cut-no">CUT 02 / 03</span></span>
+          <span class="hook-cut-line" data-i18n="hook.2t">하지만 세인트 크로우 2학년, 당신에게는 비밀이 하나 있다</span>
+          <span class="hook-cut-desc" data-i18n="hook.2d">히어로의 빛을 거부한 이들이 모여드는 절벽 섬, 세인트 크로우 아카데미. 이곳에서 당신은 악당이 되는 법을 배웁니다.</span>
+        </button>
+        <button class="hook-cut" type="button" data-cut="2">
+          <span class="hook-cut-head"><span class="hook-cut-tag">WARNING</span><span class="hook-cut-no">CUT 03 / 03</span></span>
+          <span class="hook-cut-line" data-i18n="hook.3t">최애 히어로를 덕질하다 들키면, 즉시 퇴학</span>
+          <span class="hook-cut-desc" data-i18n="hook.3d">선행 벌점제 100점. 적을 봐주든, 히어로 앞에서 무릎 꿇든, 팬심이 들통나든 — 결과는 같습니다.</span>
+        </button>
+      </div>
+      <div class="hook-foot">
+        <span class="hook-dots" id="hookDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        <span class="hook-hint" data-i18n="hook.tap">화면을 누르거나 → 키로 다음 컷</span>
+        <button class="hook-next" id="hookNextBtn" type="button"><span id="hookNextLabel">다음 컷</span> →</button>
       </div>
     </div>
     <div class="gate-bottom">
@@ -1492,6 +1833,40 @@
         ST. CROW ACADEMY · GRAYHAVEN ISLAND · CLASS 2-A · VILLAIN CLASS · SOLIS ASSOCIATION · RECORDING ARCHIVE · ST. CROW ACADEMY · GRAYHAVEN ISLAND · CLASS 2-A · VILLAIN CLASS · SOLIS ASSOCIATION
       </div>
     </div>
+
+    <!-- START HERE · 3-step beginner guide -->
+    <section class="sec starthere" id="start-here">
+      <div class="starthere-head">
+        <div>
+          <p class="sec-num">START HERE</p>
+          <h2 class="sec-h2" data-i18n="start.h2">처음이라면 이 순서로</h2>
+        </div>
+        <p class="sec-en" data-i18n="start.en">Three Steps into St. Crow</p>
+      </div>
+      <div class="starthere-grid">
+        <a class="start-card" href="#sec1">
+          <span class="start-num">01</span>
+          <span class="start-step" data-i18n="start.s1step">STEP 01 · WORLD</span>
+          <strong class="start-title" data-i18n="start.s1t">세계관 한눈에</strong>
+          <span class="start-desc" data-i18n="start.s1d">그레이헤이븐과 솔리스, 그리고 세인트 크로우가 세워진 이유를 먼저 읽어요.</span>
+          <span class="start-go" data-i18n="start.s1go">아카데미로 이동 →</span>
+        </a>
+        <a class="start-card" href="#sec6">
+          <span class="start-num">02</span>
+          <span class="start-step" data-i18n="start.s2step">STEP 02 · CAST</span>
+          <strong class="start-title" data-i18n="start.s2t">8인 인물 &amp; 라이벌</strong>
+          <span class="start-desc" data-i18n="start.s2d">크로우 빌런 4인과 각자의 1:1 라이벌인 솔리스 히어로 4인. 누가 누구의 맞수인지 확인해요.</span>
+          <span class="start-go" data-i18n="start.s2go">인물 명부로 이동 →</span>
+        </a>
+        <a class="start-card" href="#sec-placement">
+          <span class="start-num">03</span>
+          <span class="start-step" data-i18n="start.s3step">STEP 03 · TEST &amp; CARD</span>
+          <strong class="start-title" data-i18n="start.s3t">입학 배치고사 &amp; 빌런 카드</strong>
+          <span class="start-desc" data-i18n="start.s3d">3문항으로 예상 랭크와 기숙사를 받고, 그 결과로 나만의 빌런 카드까지 완성해요.</span>
+          <span class="start-go" data-i18n="start.s3go">배치고사 · 카드로 이동 →</span>
+        </a>
+      </div>
+    </section>
 
     <!-- Classified Live Reels -->
     <section class="sec" id="sec-reels">
@@ -1773,6 +2148,15 @@
       <div class="spotlight" id="spotlight"></div>
     </section>
 
+    <!-- Admissions Placement Test (3 questions → villain card) -->
+    <section class="sec" id="sec-placement">
+      <p class="sec-num" id="plNum">PLACEMENT TEST</p>
+      <h2 class="sec-h2" id="plH2">입학 배치고사</h2>
+      <p class="sec-en" id="plEn">3-Question Aptitude Trial</p>
+      <p class="pl-lead" id="plLead"></p>
+      <div class="placement-box" id="placementBox"></div>
+    </section>
+
     <!-- 06 2-Panel Trading Villain Card Issuance -->
     <section class="sec" id="sec8">
       <p class="sec-num">06</p>
@@ -1944,6 +2328,31 @@
     </div>
   </div>
 
+  <!-- CROW-BOT · St. Crow guide widget (floats above the BGM dock) -->
+  <div class="crowbot-dock" id="crowbotDock">
+    <div class="crowbot-panel" id="crowbotPanel" role="dialog" aria-label="CROW-BOT 세인트 크로우 안내 위젯" hidden>
+      <div class="crowbot-head">
+        <img src="images/crest.png" alt="" />
+        <div>
+          <strong>CROW-BOT</strong>
+          <span data-i18n="bot.sub">세인트 크로우 안내 위젯 · 무엇이든 물어보세요</span>
+        </div>
+        <button class="crowbot-close" id="crowbotClose" type="button" aria-label="닫기" data-i18n-aria="bot.closeAria">×</button>
+      </div>
+      <div class="crowbot-log" id="crowbotLog" aria-live="polite"></div>
+      <div class="crowbot-chips" id="crowbotChips"></div>
+      <form class="crowbot-form" id="crowbotForm" autocomplete="off">
+        <input class="crowbot-input" id="crowbotInput" type="text" placeholder="CROW-BOT에게 말 걸기" data-i18n-ph="bot.ph" aria-label="CROW-BOT에게 말 걸기" data-i18n-aria="bot.ph" />
+        <button class="crowbot-send" id="crowbotSend" type="submit" aria-label="보내기" data-i18n-aria="bot.sendAria">↑</button>
+      </form>
+    </div>
+    <button class="crowbot-fab" id="crowbotFab" type="button" aria-expanded="false" aria-controls="crowbotPanel">
+      <img src="images/crest.png" alt="" />
+      <span class="crowbot-fab-txt"><b>CROW-BOT</b><em data-i18n="bot.fabSub">세인트 크로우 안내</em></span>
+      <span class="crowbot-ping" aria-hidden="true"></span>
+    </button>
+  </div>
+
   <!-- Notice Modal -->
   <div class="modal-bg" id="noticeModal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-card">
@@ -2069,6 +2478,35 @@
         "gate.enter": "확인하기",
         "gate.silent": "BGM 끄고 입장하기",
         "gate.footer": "악은 재능이 아니라, 이곳의 교칙이다.",
+        "hook.skip": "건너뛰기 ›",
+        "hook.next": "다음 컷",
+        "hook.enter": "입장하기",
+        "hook.tap": "화면을 누르거나 → 키로 다음 컷",
+        "hook.1t": "그레이헤이븐은 히어로가 지배하는 도시",
+        "hook.1d": "정의도, 질서도, 내일의 뉴스도 전부 〈솔리스〉가 정합니다.",
+        "hook.2t": "하지만 세인트 크로우 2학년, 당신에게는 비밀이 하나 있다",
+        "hook.2d": "히어로의 빛을 거부한 이들이 모여드는 절벽 섬, 세인트 크로우 아카데미. 이곳에서 당신은 악당이 되는 법을 배웁니다.",
+        "hook.3t": "최애 히어로를 덕질하다 들키면, 즉시 퇴학",
+        "hook.3d": "선행 벌점제 100점. 적을 봐주든, 히어로 앞에서 무릎 꿇든, 팬심이 들통나든 — 결과는 같습니다.",
+        "start.h2": "처음이라면 이 순서로",
+        "start.en": "Three Steps into St. Crow",
+        "start.s1step": "STEP 01 · WORLD",
+        "start.s1t": "세계관 한눈에",
+        "start.s1d": "그레이헤이븐과 솔리스, 그리고 세인트 크로우가 세워진 이유를 먼저 읽어요.",
+        "start.s1go": "아카데미로 이동 →",
+        "start.s2step": "STEP 02 · CAST",
+        "start.s2t": "8인 인물 & 라이벌",
+        "start.s2d": "크로우 빌런 4인과 각자의 1:1 라이벌인 솔리스 히어로 4인. 누가 누구의 맞수인지 확인해요.",
+        "start.s2go": "인물 명부로 이동 →",
+        "start.s3step": "STEP 03 · TEST & CARD",
+        "start.s3t": "입학 배치고사 & 빌런 카드",
+        "start.s3d": "3문항으로 예상 랭크와 기숙사를 받고, 그 결과로 나만의 빌런 카드까지 완성해요.",
+        "start.s3go": "배치고사 · 카드로 이동 →",
+        "bot.sub": "세인트 크로우 안내 위젯 · 무엇이든 물어보세요",
+        "bot.ph": "CROW-BOT에게 말 걸기",
+        "bot.fabSub": "세인트 크로우 안내",
+        "bot.closeAria": "CROW-BOT 닫기",
+        "bot.sendAria": "보내기",
         "nav.aria": "섹션 이동",
         "nav.quickAria": "빠른 구간 이동",
         "nav.academy": "아카데미",
@@ -2224,6 +2662,35 @@
         "gate.enter": "Enter",
         "gate.silent": "Enter without music",
         "gate.footer": "Evil is not a talent here. It is school policy.",
+        "hook.skip": "Skip ›",
+        "hook.next": "Next cut",
+        "hook.enter": "Enter the academy",
+        "hook.tap": "Tap anywhere or press → for the next cut",
+        "hook.1t": "Grayhaven is a city ruled by heroes",
+        "hook.1d": "Justice, order, even tomorrow's news — all of it is decided by 〈SOLIS〉.",
+        "hook.2t": "But you are a second-year at St. Crow, and you have one secret",
+        "hook.2d": "On a cliff island where those who refused the heroes' light gather, St. Crow Academy teaches you how to become a villain.",
+        "hook.3t": "Get caught stanning your favorite hero, and it's instant expulsion",
+        "hook.3d": "The Good-Deed Demerit runs to 100. Spare an enemy, kneel before a hero, or let your fan heart slip — the result is the same.",
+        "start.h2": "If this is your first time, follow this order",
+        "start.en": "Three Steps into St. Crow",
+        "start.s1step": "STEP 01 · WORLD",
+        "start.s1t": "The world at a glance",
+        "start.s1d": "Read first about Grayhaven, SOLIS, and why St. Crow Academy was built.",
+        "start.s1go": "Go to the Academy →",
+        "start.s2step": "STEP 02 · CAST",
+        "start.s2t": "The 8 characters & rivals",
+        "start.s2d": "Four Crow villains and their one-on-one rivals, the four SOLIS heroes. See who faces whom.",
+        "start.s2go": "Go to the cast list →",
+        "start.s3step": "STEP 03 · TEST & CARD",
+        "start.s3t": "Placement test & villain card",
+        "start.s3d": "Answer three questions for your predicted rank and dorm, then turn the result into your own villain card.",
+        "start.s3go": "Go to the test & card →",
+        "bot.sub": "St. Crow guide widget · ask me anything",
+        "bot.ph": "Talk to CROW-BOT",
+        "bot.fabSub": "St. Crow Guide",
+        "bot.closeAria": "Close CROW-BOT",
+        "bot.sendAria": "Send",
         "nav.aria": "Section navigation",
         "nav.quickAria": "Quick section navigation",
         "nav.academy": "Academy",
@@ -2537,6 +3004,10 @@
       renderSliders();
       renderIdCard();
       updatePhotoTransform();
+      if (typeof renderPlacement === "function") renderPlacement();
+      if (typeof renderCrowBot === "function") renderCrowBot();
+      if (typeof paintHookStage === "function") paintHookStage();
+      if (typeof syncCrowDock === "function") syncCrowDock();
     }
 
     document.addEventListener("click", e => {
@@ -2665,10 +3136,10 @@
       bgmAudio.volume = v;
     });
     document.getElementById("enterBtn").addEventListener("click", () => {
-      document.getElementById("gateOverlay").classList.add("entered"); playBgm();
+      startGateHook("bgm");
     });
     document.getElementById("enterSilentBtn").addEventListener("click", () => {
-      document.getElementById("gateOverlay").classList.add("entered"); pauseBgm();
+      startGateHook("silent");
     });
 
     /* ══ Dark-Academy UI Sound Effects (muted lo-fi felt thocks, tuned to the nocturne) ══ */
@@ -4305,6 +4776,453 @@
       rebuildView();
       renderAll();
     }).catch(() => {});
+  </script>
+  <script>
+    /* ══════════════════════════════════════════════════════════
+       1) Scan gate → one-line hook story cuts
+       2) Placement test (3 questions → villain card)
+       3) CROW-BOT guide widget
+       ══════════════════════════════════════════════════════════ */
+    const HOOK_TOTAL = 3;
+    let hookCut = 0;
+    let gateHookMode = null;
+
+    function startGateHook(mode) {
+      gateHookMode = mode;
+      try { if (mode === "bgm") playBgm(); else pauseBgm(); } catch (e) {}
+      const ov = document.getElementById("gateOverlay");
+      if (!ov) return;
+      ov.classList.add("hook-mode");
+      showHookCut(0);
+      const nx = document.getElementById("hookNextBtn");
+      if (nx) setTimeout(() => { try { nx.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    }
+    function showHookCut(i) {
+      hookCut = Math.max(0, Math.min(HOOK_TOTAL - 1, i));
+      document.querySelectorAll("#hookStage .hook-cut").forEach(c => c.classList.toggle("active", +c.dataset.cut === hookCut));
+      document.querySelectorAll("#hookDots i").forEach((d, idx) => d.classList.toggle("on", idx === hookCut));
+      const counter = document.getElementById("hookCounter");
+      if (counter) counter.textContent = `CUT 0${hookCut + 1} / 0${HOOK_TOTAL}`;
+      paintHookStage();
+    }
+    function paintHookStage() {
+      const label = document.getElementById("hookNextLabel");
+      if (!label) return;
+      label.textContent = hookCut >= HOOK_TOTAL - 1 ? t("hook.enter") : t("hook.next");
+    }
+    function advanceHookCut() {
+      if (hookCut >= HOOK_TOTAL - 1) { finishGateHook(); return; }
+      showHookCut(hookCut + 1);
+    }
+    function finishGateHook() {
+      const ov = document.getElementById("gateOverlay");
+      if (!ov) return;
+      ov.classList.add("entered");
+      setTimeout(() => { ov.classList.remove("hook-mode"); }, 700);
+      if (gateHookMode === "silent") { try { pauseBgm(); } catch (e) {} }
+      syncCrowDock();
+    }
+    (function bindHookStage() {
+      const stage = document.getElementById("hookStage");
+      if (!stage) return;
+      stage.addEventListener("click", (e) => {
+        const tgt = e.target instanceof Element ? e.target : null;
+        if (tgt && tgt.closest("#hookSkipBtn")) { finishGateHook(); return; }
+        advanceHookCut();
+      });
+      document.addEventListener("keydown", (e) => {
+        const ov = document.getElementById("gateOverlay");
+        if (!ov || !ov.classList.contains("hook-mode") || ov.classList.contains("entered")) return;
+        if (e.key === "Escape") { finishGateHook(); return; }
+        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+          const ae = document.activeElement;
+          if ((e.key === "Enter" || e.key === " ") && ae && ae.tagName === "BUTTON" && stage.contains(ae)) return;
+          e.preventDefault();
+          advanceHookCut();
+        }
+      });
+    })();
+
+    /* ---------- 2. Placement test ---------- */
+    const PLACEMENT_LANG = {
+      ko: {
+        num: "PLACEMENT TEST",
+        h2: "입학 배치고사",
+        en: "3-Question Aptitude Trial",
+        lead: "세인트 크로우에 발을 들인 신입생에게 첫 관문입니다. 세 가지 질문에 답하면 예상 크로우 랭크와 기숙사, 한 줄 성향 평, 그리고 몰래 덕질하기 딱 좋은 히어로까지 알려 드려요. 결과는 아래 빌런 카드 발급소에 한 번에 채울 수 있습니다.",
+        progress: "문항 {n} / 3 선택 완료",
+        qs: [
+          { no: "Q1", title: "위기 순간의 선택", hint: "솔리스 순찰대가 코앞까지 들어왔습니다. 당신은?", opts: [
+            { text: "한 발 앞으로 나가, 눈을 맞추고 명령한다.", arch: "control", score: 3 },
+            { text: "먼저 뛰어들어, 정면으로 부순다.", arch: "combat", score: 3 },
+            { text: "웃으며 말을 걸어, 상대의 페이스를 흔든다.", arch: "charm", score: 2 },
+            { text: "조명을 꺼 버리고, 유리한 자리로 옮긴다.", arch: "tech", score: 2 }
+          ] },
+          { no: "Q2", title: "세인트 크로우에 들어온 이유", hint: "입학 원서에 적어 낸 당신의 진심은?", opts: [
+            { text: "히어로들이 정한 규칙이 틀렸다는 걸 증명하고 싶어서.", arch: "control", score: 2 },
+            { text: "솔리스 ‘정의’의 위선을 눈앞에서 부수고 싶어서.", arch: "combat", score: 3 },
+            { text: "이왕 싸울 거면, 가장 화려하게 이기고 싶어서.", arch: "charm", score: 2 },
+            { text: "감시망 밖에서, 나만의 정보와 판을 만들고 싶어서.", arch: "tech", score: 3 }
+          ] },
+          { no: "Q3", title: "최애 히어로와 정면으로 마주쳤을 때", hint: "하필 오늘, 복도 끝에 그 사람이 서 있습니다.", opts: [
+            { text: "동요하지 않고, 먼저 한 마디 건넨다.", arch: "control", score: 3 },
+            { text: "가슴이 뛰어서, 결국 정면으로 덤빈다.", arch: "combat", score: 2 },
+            { text: "덕질 포즈를 눈에 담고, 우아하게 흘려보낸다.", arch: "charm", score: 3 },
+            { text: "드론 각도를 재서, 이 순간을 기록으로 남긴다.", arch: "tech", score: 2 }
+          ] }
+        ],
+        resultKicker: "배치고사 결과 · 예상 배치표",
+        labels: { dorm: "기숙사", type: "성향", hero: "추천 몰래 덕질 히어로" },
+        dormNote: { top: "1인실 · 전용 테라스 · 통금 면제", mid: "2인 1실 · 공용 아지트 · 블랙마켓 출입", low: "지하 다인실 · 승격 기회" },
+        arch: {
+          control: { name: "통제형", typeLine: "교칙의 빈틈을 읽고 판을 짜는 쪽", hero: "에단 크로스", bio: "교칙의 빈틈을 읽고, 이기는 쪽의 규칙을 쓰는 빌런", quote: "규칙을 따르는 척, 사실은 규칙을 설계하는 쪽입니다. 세인트 크로우가 가장 아껴 두는 타입이에요.", heroLine: "완벽한 규칙의 화신 — 부수고 싶을수록 눈을 못 떼는 타입" },
+          combat: { name: "정면 돌파형", typeLine: "생각보다 몸이 반 박자 빠른 쪽", hero: "카이 도노반", bio: "생각보다 몸이 먼저 나가는 정면 돌파형 빌런", quote: "주먹이 생각보다 반 박자 빠른 정면 돌파형입니다. 지금 랭크가 어떻든, 콜로세움에서 가장 빠르게 올라갈 상이에요.", heroLine: "윙크 날리는 대형견 — 정면으로 부딪히는 당신에게 딱 맞는 불꽃" },
+          charm: { name: "사교계 원석형", typeLine: "웃으면서 가장 위험한 판을 짜는 쪽", hero: "클레어 윈터스", bio: "웃으며 판을 흔드는 사교계 원석 빌런", quote: "교실보다 무도회장이 어울리는 사교계 원석입니다. 웃는 얼굴로 가장 위험한 판을 짜는 타입이에요.", heroLine: "말장난을 한 방에 얼려 버리는 시크한 팩폭러" },
+          tech: { name: "정보 설계형", typeLine: "감시망보다 먼저 감시망을 끄는 쪽", hero: "레인 하트", bio: "감시망보다 한 발 빠른 정보형 빌런", quote: "감시망에 잡히기 전에 감시망을 먼저 끄는 정보형입니다. 남들이 모르는 정보를 제일 먼저 아는 타입이에요.", heroLine: "메롱하고 약 올리는 정보국 천재 — 당신의 블랙아웃을 되돌려 줄 유일한 상대" }
+        },
+        fillBtn: "이 결과로 빌런 카드 채우기",
+        appliedBtn: "카드에 반영했어요 ✓",
+        retryBtn: "다시 풀기",
+        applied: "빌런 카드에 반영했어요. 아래 발급소에서 확인하세요 ↓"
+      },
+      en: {
+        num: "PLACEMENT TEST",
+        h2: "Admissions Placement Test",
+        en: "3-Question Aptitude Trial",
+        lead: "The first gate for every newcomer to St. Crow. Answer three questions and we will tell you your predicted Crow Rank, dormitory, a one-line reading of your nature, and the hero worth stanning in secret. The result can fill the villain card below in one press.",
+        progress: "Answered {n} / 3",
+        qs: [
+          { no: "Q1", title: "Your choice in a crisis", hint: "A SOLIS patrol has stepped right up to you. What do you do?", opts: [
+            { text: "Step forward, meet their eyes, and give an order.", arch: "control", score: 3 },
+            { text: "Leap in first and smash right through.", arch: "combat", score: 3 },
+            { text: "Smile, start talking, and shake their pace.", arch: "charm", score: 2 },
+            { text: "Kill the lights and move to the better position.", arch: "tech", score: 2 }
+          ] },
+          { no: "Q2", title: "Why you entered St. Crow", hint: "What is the honest reason you wrote on your application?", opts: [
+            { text: "To prove the rules written by heroes are wrong.", arch: "control", score: 2 },
+            { text: "To shatter the hypocrisy of SOLIS 'justice' before their eyes.", arch: "combat", score: 3 },
+            { text: "If I'm going to fight, I want to win spectacularly.", arch: "charm", score: 2 },
+            { text: "To build my own information and my own game beyond surveillance.", arch: "tech", score: 3 }
+          ] },
+          { no: "Q3", title: "Face to face with your favourite hero", hint: "And today, of course, that person is standing at the end of the corridor.", opts: [
+            { text: "Stay calm and get the first word in.", arch: "control", score: 3 },
+            { text: "My heart races, so I end up charging straight in.", arch: "combat", score: 2 },
+            { text: "Savour the pose for a second, then glide past gracefully.", arch: "charm", score: 3 },
+            { text: "Check the drone angle and record the moment.", arch: "tech", score: 2 }
+          ] }
+        ],
+        resultKicker: "Placement Result · Predicted Assignment",
+        labels: { dorm: "DORMITORY", type: "TYPE", hero: "HERO TO STAN IN SECRET" },
+        dormNote: { top: "Single room · private terrace · no curfew", mid: "Two to a room · shared den · black market access", low: "Basement dorm · quick promotion chance" },
+        arch: {
+          control: { name: "Controller", typeLine: "Reads the gap in the code and builds the board", hero: "Ethan Cross", bio: "A villain who reads the code's loopholes and writes the rules on the winning side", quote: "You look like you follow the rules — in truth, you design them. The type St. Crow keeps closest at hand.", heroLine: "A perfect embodiment of order — the more you want to break it, the less you can look away" },
+          combat: { name: "Frontline Charger", typeLine: "Half a beat faster in the fist than in the head", hero: "Kai Donovan", bio: "A front-line villain whose fists move half a beat ahead of their thoughts", quote: "Half a beat quicker with the fist than with the head. However you start, you'll climb the Colosseum fastest.", heroLine: "A winking big puppy — the flame that suits someone who charges straight in" },
+          charm: { name: "Socialite Gem", typeLine: "Builds the most dangerous board with a smile", hero: "Claire Winters", bio: "A socialite gem of a villain who shakes the board with a smile", quote: "You belong in the masquerade hall rather than the classroom. The type who plans the most dangerous game behind a smile.", heroLine: "A cool fact-puncher who freezes your teasing in one shot" },
+          tech: { name: "Information Architect", typeLine: "Turns off the surveillance net before it catches up", hero: "Rain Hart", bio: "An information-type villain a step ahead of the surveillance net", quote: "You shut down the surveillance net before it can catch you. The one who knows what nobody else knows first.", heroLine: "A playful intelligence genius — the only rival who can bounce your blackout right back" }
+        },
+        fillBtn: "Fill my villain card with this result",
+        appliedBtn: "Added to the card ✓",
+        retryBtn: "Try again",
+        applied: "Filled into your villain card. Check the workshop below ↓"
+      }
+    };
+    const PL_ARCH_ORDER = ["control", "combat", "charm", "tech"];
+    let plPicks = [null, null, null];
+    let plApplied = false;
+
+    function plEsc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function computePlacement() {
+      const L = PLACEMENT_LANG[LANG] || PLACEMENT_LANG.ko;
+      if (plPicks.some(v => v === null)) return null;
+      let total = 0;
+      const count = { control: 0, combat: 0, charm: 0, tech: 0 };
+      const sum = { control: 0, combat: 0, charm: 0, tech: 0 };
+      plPicks.forEach((oi, qi) => {
+        const o = L.qs[qi].opts[oi];
+        total += o.score;
+        count[o.arch] += 1;
+        sum[o.arch] += o.score;
+      });
+      let arch = PL_ARCH_ORDER[0];
+      PL_ARCH_ORDER.forEach(a => {
+        if (count[a] > count[arch] || (count[a] === count[arch] && sum[a] > sum[arch])) arch = a;
+      });
+      const rank = total >= 9 ? "S" : total === 8 ? "A" : total === 7 ? "B" : "C";
+      return { rank, arch, total };
+    }
+    function renderPlacement() {
+      const L = PLACEMENT_LANG[LANG] || PLACEMENT_LANG.ko;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt("plNum", L.num);
+      setTxt("plH2", L.h2);
+      setTxt("plEn", L.en);
+      setTxt("plLead", L.lead);
+      const box = document.getElementById("placementBox");
+      if (!box) return;
+      const pickedN = plPicks.filter(v => v !== null).length;
+      let html = `<div class="placement-progress"><span>${plEsc(L.progress.replace("{n}", pickedN))}</span><span class="placement-progress-bar"><i style="width:${Math.round(pickedN / 3 * 100)}%"></i></span></div>`;
+      L.qs.forEach((q, qi) => {
+        html += `<div class="placement-q"><div class="placement-q-head"><span class="placement-q-no">${plEsc(q.no)}</span><strong class="placement-q-title">${plEsc(q.title)}</strong></div>`;
+        html += `<p class="placement-q-hint">${plEsc(q.hint)}</p><div class="placement-opts" role="group" aria-label="${plEsc(q.title)}">`;
+        q.opts.forEach((o, oi) => {
+          const mark = "ABCD"[oi];
+          const picked = plPicks[qi] === oi;
+          html += `<button type="button" class="placement-opt ${picked ? "picked" : ""}" onclick="choosePlacement(${qi},${oi})" aria-pressed="${picked}"><span class="opt-mark">${mark}</span><span>${plEsc(o.text)}</span></button>`;
+        });
+        html += `</div></div>`;
+      });
+      const r = computePlacement();
+      if (r) {
+        const a = L.arch[r.arch];
+        const dorm = getDormByRank(r.rank);
+        const tier = (r.rank === "S" || r.rank === "A") ? "top" : (r.rank === "B" || r.rank === "C") ? "mid" : "low";
+        html += `<div class="placement-result show" id="placementResult">`
+          + `<div class="pl-result-top">`
+          + `<div class="pl-rank-box"><span class="pl-rank-label">${plEsc(L.labels.rank || "")}</span><b class="pl-rank">${r.rank}</b><span class="pl-rank-sub">${r.rank}-RANK</span></div>`
+          + `<div class="pl-head-info"><span class="pl-kicker">${plEsc(L.resultKicker)}</span><strong class="pl-title">${plEsc(a.name)} · ${plEsc(dorm)}</strong><span class="pl-sub">${r.rank}-RANK · ${plEsc(dorm)}</span></div>`
+          + `</div>`
+          + `<p class="pl-quote">${plEsc(a.quote)}</p>`
+          + `<div class="pl-grid">`
+          + `<div class="pl-cell"><span>DORMITORY · ${plEsc(L.labels.dorm)}</span><strong>${plEsc(dorm)}</strong><em>${plEsc(L.dormNote[tier])}</em></div>`
+          + `<div class="pl-cell"><span>TYPE · ${plEsc(L.labels.type)}</span><strong>${plEsc(a.name)}</strong><em>${plEsc(a.typeLine)}</em></div>`
+          + `<div class="pl-cell"><span>SECRET BIAS · ${plEsc(L.labels.hero)}</span><strong>${plEsc(a.hero)}</strong><em>${plEsc(a.heroLine)}</em></div>`
+          + `</div>`
+          + `<div class="pl-actions">`
+          + `<button type="button" class="pl-fill-btn" id="plFillBtn" onclick="applyPlacementToCard()">${plEsc(plApplied ? L.appliedBtn : L.fillBtn)}</button>`
+          + `<button type="button" class="pl-retry-btn" onclick="resetPlacement()">${plEsc(L.retryBtn)}</button>`
+          + `<span class="pl-applied" id="plAppliedMsg" aria-live="polite">${plApplied ? plEsc(L.applied) : ""}</span>`
+          + `</div></div>`;
+      }
+      box.innerHTML = html;
+    }
+    function choosePlacement(qi, oi) {
+      plPicks[qi] = oi;
+      plApplied = false;
+      renderPlacement();
+      if (computePlacement()) {
+        const el = document.getElementById("placementResult");
+        if (el) requestAnimationFrame(() => { try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} });
+      }
+    }
+    function resetPlacement() {
+      plPicks = [null, null, null];
+      plApplied = false;
+      renderPlacement();
+      const sec = document.getElementById("sec-placement");
+      if (sec) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+    }
+    function applyPlacementToCard() {
+      const L = PLACEMENT_LANG[LANG] || PLACEMENT_LANG.ko;
+      const r = computePlacement();
+      if (!r) return;
+      const a = L.arch[r.arch];
+      try {
+        selectedRank = r.rank;
+        document.querySelectorAll(".rank-pick-btn").forEach(b => b.classList.toggle("active", b.textContent.trim() === r.rank));
+        const bioEl = document.getElementById("idBio");
+        if (bioEl) bioEl.value = a.bio;
+        const sel = document.getElementById("idStan");
+        if (sel) {
+          const want = "hero:" + a.hero;
+          if ([...sel.options].some(o => o.value === want)) sel.value = want;
+        }
+        renderIdCard();
+      } catch (e) {}
+      plApplied = true;
+      renderPlacement();
+      const sec = document.getElementById("sec8");
+      if (sec) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+    }
+
+    /* ---------- 3. CROW-BOT guide widget ---------- */
+    const CROW_BOT_LANG = {
+      ko: {
+        greet: "안녕하세요, 세인트 크로우 안내 위젯 CROW-BOT입니다. 세계관·학칙·인물·빌런 카드까지, 무엇이든 물어보세요. 교칙에 대한 답은 정확하게, 벌점에 대한 답은 조금 더 정확하게 드립니다.",
+        fallback: "음, 그건 제 감시망 밖이네요. ‘세계관’, ‘벌점’, ‘랭크’, ‘히어로’, ‘빌런 카드’처럼 말 걸어 주시거나, 위의 추천 질문을 눌러 주세요.",
+        chips: [
+          { label: "세계관 3줄 요약", id: "world" },
+          { label: "선행 벌점제가 뭐야?", id: "points" },
+          { label: "오늘 누구 조심해야 해?", id: "today" },
+          { label: "내 최애 히어로 추천해 줘", id: "hero" },
+          { label: "빌런 카드는 어떻게 써?", id: "card" }
+        ],
+        answers: {
+          valen: { keys: ["발렌", "valen"], text: "발렌 랭 — 21세, S랭크 학생회장. [절대 복종(언령)] 눈을 맞추고 내리는 명령을 거역하지 못하게 합니다. 흑발 숏컷에 체인 자수 안대, 교칙과 벌점으로 협박하는 냉정한 통제광. 대립 상대는 솔리스의 에단 크로스입니다." },
+          jagger: { keys: ["재거", "jagger"], text: "재거 호크 — 22세, S랭크 실기 수석. [인력·중력 제어] 공간을 짓누르거나 상대를 자기 품으로 끌어당깁니다. 와인빛 적발에 눈가 흉터, 콜로세움에 하루라도 빠지면 몸이 근질거리는 전투광. 대립 상대는 카이 도노반입니다." },
+          florian: { keys: ["플로리안", "florian", "플로"], text: "플로리안 로랑 — 20세, A랭크 사교계 스타. [감각 증폭·매혹 페로몬] 향기와 시선으로 감각을 마비시키죠. 금발×보라 투톤에 핑크 자수정안, 능글맞은 미소는 전술의 일부입니다. 대립 상대는 클레어 윈터스입니다." },
+          mori: { keys: ["모리", "mori"], text: "모리 클라인 — 20세, 보안실 MZ 해커. [블랙아웃] 반경 10m의 전자기기와 감시망을 0.1초에 멈춥니다. 아이스 민트 머리에 사탕 막대, 여유만만하지만 협회 서버는 3초면 뚫는다네요. 대립 상대는 레인 하트입니다." },
+          ethan: { keys: ["에단", "ethan"], text: "에단 크로스 — 22세, 솔리스 S급 에이스. [빛·정신방어] 정신 간섭과 언령을 무효화하는 성역의 방패. 국민적 천사 미소 뒤에 서늘한 맑눈광을 숨긴 완벽주의자입니다. 대립 상대는 발렌 랭." },
+          kai: { keys: ["카이", "kai"], text: "카이 도노반 — 20세, 솔리스 돌격대 에이스. [고열 화염·폭발] 방어마저 불태우고 뚫는 폭발적 기동력. 평소엔 윙크 날리는 대형견, 전투에 들어가면 눈이 돌아갑니다. 대립 상대는 재거 호크." },
+          claire: { keys: ["클레어", "claire"], text: "클레어 윈터스 — 24세, 솔리스 특무대장. [절대영도 빙결] 공간의 열과 감각 자체를 얼려 무력화합니다. 은보라 웨이브에 블랙 베레모, 도도한 팩폭러지만 신념 앞에서는 한 치도 물러서지 않아요. 대립 상대는 플로리안 로랑." },
+          rain: { keys: ["레인", "rain"], text: "레인 하트 — 18세, 협회 정보국 MZ 천재 요원. [전파 감응·전력 조작] 꺼진 망의 잔류 전파로 0.1초 만에 전력을 생산합니다. 금발 트윈테일에 고양이귀 헤드셋, 메롱하고 약 올리는 게 취미죠. 대립 상대는 모리 클라인." },
+          test: { keys: ["배치고사", "테스트", "입학", "시험"], text: "입학 배치고사는 바로 위 3문항입니다. 위기 순간의 선택, 입학한 이유, 최애 히어로와 마주쳤을 때를 고르면 예상 크로우 랭크와 기숙사, 한 줄 성향 평, 추천 몰래 덕질 히어로가 나와요. 결과는 아래 빌런 카드에 한 번에 채울 수 있습니다.", link: { href: "#sec-placement", label: "입학 배치고사로 이동 →" } },
+          points: { keys: ["벌점", "선행", "퇴학", "학칙", "교칙"], text: "선행 벌점제는 교내 학칙 제5조, ‘빌런 품격’입니다.\n적을 어설프게 봐주거나 히어로 앞에서 무릎 꿇는 일, 아카데미 명예를 흐리는 행동에 벌점이 붙어요. 벌점은 0점에서 시작해 100점에 닿으면 즉시 퇴학. 그래서 이 학교에서는 동정과 선행이 금지입니다. …교칙이 참 다정하죠?", link: { href: "#sec2", label: "02 교과·학칙으로 이동 →" } },
+          world: { keys: ["세계관", "요약", "그레이헤이븐", "솔리스", "배경"], text: "세 줄로 말씀드리면 이렇습니다.\n① 히어로 협회 〈솔리스〉가 정의도 질서도 독점하는 도시, 그레이헤이븐.\n② 그 빛에 상처 입은 이들이 절벽 섬에 모여든 엘리트 빌런 기숙학교가 세인트 크로우 아카데미입니다.\n③ 이곳에서는 히어로를 향한 동경도 솔리스에 대한 불만도 당당한 입학 사유예요. 단, 교칙을 어기면 벌점 100점에 즉시 퇴학입니다.", link: { href: "#sec1", label: "01 아카데미로 이동 →" } },
+          today: { keys: ["조심", "위험", "오늘"], text: "오늘의 조심 목록입니다.\n· 발렌 랭 — 눈을 마주치면 그 순간이 명령입니다. 시선은 바닥에.\n· 재거 호크 — 복도에서 부딪히면 콜로세움 결투 신청서가 날아옵니다.\n· 플로리안 로랑 — 웃으며 다가오면 향기를 먼저 의심하세요.\n· 모리 클라인 — 사탕을 주겠다는 말에 헤드셋은 절대 벗지 마세요.\n· 그리고 복도 끝의 솔리스 히어로. 마주치면 벌점 5점입니다. 조심하세요.", link: { href: "#sec6", label: "05 인물 명부로 이동 →" } },
+          hero: { keys: ["최애", "추천", "덕질", "히어로"], text: "솔리스 히어로 4인 중에서 골라 드릴게요. 몰래 덕질은 요령껏 하세요. 들키면 퇴학이니까요.\n· 완벽한 규칙과 천사 미소 뒤의 서늘함 — 에단 크로스\n· 윙크 날리는 대형견, 전투에선 눈 돌아가는 열혈 — 카이 도노반\n· 말장난을 한 방에 얼려 버리는 얼음 여왕 — 클레어 윈터스\n· 메롱하고 약 올리는 정보국 천재 — 레인 하트\n취미가 무엇인지 말씀해 주시면 더 좁혀 드릴게요.", link: { href: "#sec6", label: "05 인물 명부로 이동 →" } },
+          card: { keys: ["빌런 카드", "카드", "페소", "발급", "프로필"], text: "빌런 카드 발급소는 이 페이지 06번 구역에 있습니다.\n① 이름·빌런명·이능력·한 줄 소개를 적고\n② 크로우 랭크와 성별·학년, 몰래 덕질 중인 히어로를 고른 뒤\n③ 사진을 올리면 왼쪽 프로필에 들어갑니다.\n[가로형 빌런 카드 저장]으로 PNG를 받거나, [페소 복사하기]로 크랙 프로필을 그대로 가져가세요. 바로 위의 입학 배치고사 결과를 카드에 한 번에 채우는 버튼도 있습니다.", link: { href: "#sec8", label: "06 빌런 카드로 이동 →" } },
+          rank: { keys: ["랭크", "기숙사", "크라운 타워", "블랙 윙", "언더독", "등급"], text: "크로우 랭크는 S~F, 매달 실기·전술·작전 기여도로 다시 매겨집니다.\n· S~A → 크라운 타워 (1인실 · 전용 테라스 · 통금 면제)\n· B~C → 블랙 윙 (2인 1실 · 공용 아지트 · 블랙마켓 출입)\n· D~F → 언더독 (지하 다인실)\n지금의 자리가 마지막 자리는 아니에요. 월말 대련과 모의전에서 성과를 내면 곧바로 올라갈 수 있습니다.", link: { href: "#sec4", label: "04 랭크·일정으로 이동 →" } },
+          classroom: { keys: ["교과", "수업", "과목", "전술", "모략"], text: "4대 교과는 전술·모략학, 이능력 실전 대련, 대중 심리·선전학, 보안·암시장 실무입니다.\n히어로와의 정면 대립에서 이기는 법부터 팬덤과 여론을 만드는 법까지 — 빌런으로 살아남는 데 필요한 것만 골라 담았어요.", link: { href: "#sec2", label: "02 교과·학칙으로 이동 →" } },
+          campus: { keys: ["지도", "구역", "교내", "본관", "콜로세움", "온실"], text: "교내는 6개 구역입니다. 본관·절벽 요새, 전술 강의실, 지하 콜로세움, 구관 유리온실, 크라운 타워 라운지, 블랙 윙 기숙사.\n약도 위의 번호 핀을 누르면 구역 사진과 설명이 열립니다. 지하 콜로세움은 공식 대련장이니 사적인 싸움은 꼭 그곳에서 하세요.", link: { href: "#sec-campus", label: "03 교내 지도로 이동 →" } },
+          uniform: { keys: ["교복", "제복", "옷", "휘장", "로고"], text: "교복은 블랙 제복, 보라색 안감, 은빛 까마귀 휘장만 지키면 어레인지가 자유입니다. 코트·라이더·블루종·하네스, 무엇이든 좋아요. 교실에서는 규율을, 복장에서는 개성을 — 이 학교의 방식입니다.", link: { href: "#sec-uniform", label: "교복·로고로 이동 →" } },
+          crack: { keys: ["크랙", "플레이", "작품", "소설", "스토리"], text: "〈빌런 클래스〉는 크랙에 연재 중입니다. 이 페이지 맨 위의 [작품 하러 가기 ↗] 버튼을 누르면 바로 이동해요. 부탁드립니다, 재밌게 읽어 주세요. 조회수는 제 벌점에 반영되지 않습니다.", link: { play: true, label: "작품 하러 가기 ↗" } },
+          greet: { keys: ["안녕", "반가", "하이", "누구세요", "누구야"], text: "안녕하세요. 세인트 크로우 안내 위젯 CROW-BOT입니다. 까마귀가 교내 안내를 맡고 있으니 편하게 물어보세요." }
+        }
+      },
+      en: {
+        greet: "Hello. I am CROW-BOT, the St. Crow Academy guide widget. Ask me anything about the world, the code, the cast or the villain card. My answers on the code are accurate; my answers on demerits are even more accurate.",
+        fallback: "Hmm, that is beyond my surveillance net. Try words like ‘world’, ‘demerit’, ‘rank’, ‘hero’ or ‘villain card’, or tap one of the suggested questions above.",
+        chips: [
+          { label: "World in 3 lines", id: "world" },
+          { label: "What is the Good-Deed Demerit?", id: "points" },
+          { label: "Who to avoid today?", id: "today" },
+          { label: "Recommend a hero to stan", id: "hero" },
+          { label: "How do I use the villain card?", id: "card" }
+        ],
+        answers: {
+          valen: { keys: ["valen"], text: "Valen Lang — 21, S-rank student council president. [Absolute Obedience (Command)] Meet his eyes and you cannot defy the order he gives. Black bob, ice-blue eyes, chain-stitched eyepatch; a cold controller who rules through the code and demerits. Rival: SOLIS hero Ethan Cross." },
+          jagger: { keys: ["jagger"], text: "Jagger Hawke — 22, S-rank top practical scorer. [Gravity Control] Crushes space or pulls his target into his arms. Wine-red wolf cut, ruby eyes, a scar beside one eye; if he misses a day in the Colosseum his fists itch. Rival: Kai Donovan." },
+          florian: { keys: ["florian"], text: "Florian Laurent — 20, A-rank socialite star. [Sense Amplification · Charm Pheromone] Numbs the senses and charms with scent and gaze. Champagne-gold and violet two-tone hair, pink amethyst eyes; that sly smile is part of his tactics. Rival: Claire Winters." },
+          mori: { keys: ["mori"], text: "Mori Klein — 20, MZ hacker of the security office. [Blackout] Stops every device and surveillance net within 10 metres in 0.1 seconds. Ice-mint hair, a lollipop, easy-going — and he cracks the Association server in three seconds. Rival: Rain Hart." },
+          ethan: { keys: ["ethan"], text: "Ethan Cross — 22, SOLIS S-rank ace. [Light · Mental Defense] A sanctuary shield that nullifies mental interference and commands. A perfectionist hiding a chilling clear-eyed maniac behind the nation's angel smile. Rival: Valen Lang." },
+          kai: { keys: ["kai"], text: "Kai Donovan — 20, SOLIS assault ace. [High-Heat Flame · Explosion] Explosive mobility that burns through even defence. A winking big puppy off duty, eyes wild in combat. Rival: Jagger Hawke." },
+          claire: { keys: ["claire"], text: "Claire Winters — 24, SOLIS special task force captain. [Absolute Zero Freeze] Freezes the heat and sensation of a space itself. Silver-violet waves, black beret; a cool fact-puncher who never yields before her conviction. Rival: Florian Laurent." },
+          rain: { keys: ["rain"], text: "Rain Hart — 18, MZ genius agent of the intelligence bureau. [Signal Response · Electricity Control] Generates power in 0.1 seconds from residual signals of a blacked-out network. Blonde twintails, cat-ear headset; teasing 'merong~' is her hobby. Rival: Mori Klein." },
+          test: { keys: ["placement", "aptitude", "admission", "exam", "test"], text: "The placement test is the three questions right above. Choose your crisis move, your reason for enrolling, and what you do when your bias stands before you — and you'll get a predicted Crow Rank, dormitory, one-line reading and a hero to stan. The result fills your villain card below in one press.", link: { href: "#sec-placement", label: "Go to the Placement Test →" } },
+          points: { keys: ["demerit", "penalty", "expulsion", "expel", "school code", "rule"], text: "The Good-Deed Demerit is Article 5 of the school code, ‘Villain Dignity.’\nSpare an enemy carelessly, kneel before a hero, or tarnish the academy's honour, and demerits pile up. You start at 0, and at 100 you are expelled on the spot. That is why pity and good deeds are forbidden here. …Touching code, isn't it?", link: { href: "#sec2", label: "Go to 02 Curriculum & Code →" } },
+          world: { keys: ["world", "summary", "grayhaven", "solis", "setting"], text: "Here it is in three lines.\n① Grayhaven — a city where the Hero Association 〈SOLIS〉 monopolizes both justice and order.\n② St. Crow Academy is an elite villain boarding school on a cliff island, where those hurt by that light gather.\n③ Here, longing for a hero or resentment toward SOLIS is a perfectly valid reason to enrol. Just remember: 100 demerits means instant expulsion.", link: { href: "#sec1", label: "Go to 01 Academy →" } },
+          today: { keys: ["avoid", "danger", "watch out", "today"], text: "Today's watch list.\n· Valen Lang — meet his eyes and you are already under an order. Keep your gaze down.\n· Jagger Hawke — bump into him in the hall and a Colosseum duel form flies at you.\n· Florian Laurent — if he walks over smiling, suspect the fragrance first.\n· Mori Klein — never take the headset off when he offers you candy.\n· And a SOLIS hero at the end of the corridor. Five demerits on sight. Do be careful.", link: { href: "#sec6", label: "Go to 05 Cast List →" } },
+          hero: { keys: ["hero", "stan", "recommend", "bias", "favourite"], text: "Pick one of the four SOLIS heroes. Just stan secretly and wisely — getting caught means expulsion.\n· Perfect order behind an angelic smile, with something cold underneath — Ethan Cross\n· A winking big-puppy type who loses his mind in a fight — Kai Donovan\n· His words freeze your teasing in one shot, an ice queen — Claire Winters\n· A playful genius from the intelligence bureau who goes ‘merong~’ — Rain Hart\nTell me your taste and I'll narrow it down.", link: { href: "#sec6", label: "Go to 05 Cast List →" } },
+          card: { keys: ["villain card", "card", "persona", "profile"], text: "The villain card workshop is section 06 below.\n① Fill in your name, codename, ability and one-line intro\n② Pick a Crow Rank, gender, year and the hero you are secretly stanning\n③ Upload a photo for the left profile panel.\nHit [Save horizontal villain card] for a PNG, or [Copy persona] to take the Crack profile as is. There is also a button above the card that fills it with your placement test result in one tap.", link: { href: "#sec8", label: "Go to 06 Villain Card →" } },
+          rank: { keys: ["rank", "dorm", "tower", "wing", "underdog"], text: "Crow Rank runs S to F and is re-ranked every month on practicals, tactics and operation contribution.\n· S~A → Crown Tower (single room · private terrace · no curfew)\n· B~C → Black Wing (two to a room · shared den · black market access)\n· D~F → Underdog (basement dorm)\nWhere you stand now is not where you end. Win at the month-end duels and operations and you'll rise right away.", link: { href: "#sec4", label: "Go to 04 Ranks & Calendar →" } },
+          classroom: { keys: ["class", "course", "curriculum", "subject"], text: "The four courses are Tactics & Strategy, Live Ability Combat, Mass Psychology & Propaganda, and Security & Black Market Practice.\nFrom beating heroes head-on to building a fandom and shaping public opinion — only what you need to survive as a villain.", link: { href: "#sec2", label: "Go to 02 Curriculum & Code →" } },
+          campus: { keys: ["map", "campus", "sector", "greenhouse", "colosseum"], text: "The campus has six sectors: Main Building · Cliff Fortress, Tactics Hall, Underground Colosseum, Old Wing Greenhouse, Crown Tower Lounge, Black Wing Dormitory.\nTap a numbered pin on the map to open its photo and description. The Underground Colosseum is the official duelling ground — settle private fights there.", link: { href: "#sec-campus", label: "Go to 03 Campus Guide →" } },
+          uniform: { keys: ["uniform", "crest", "outfit"], text: "As long as you keep the black uniform, the violet lining and the silver crow crest, any arrangement is free. Coats, riders, blousons, harnesses — anything goes. Discipline in class, individuality in dress: that is how this school works.", link: { href: "#sec-uniform", label: "Go to Uniform & Crest →" } },
+          crack: { keys: ["crack", "play", "story", "novel"], text: "〈Villain Class〉 is serialized on Crack. Press [Read the story ↗] at the top of this page to jump right there. Please enjoy it — and reading does not add to anyone's demerits.", link: { play: true, label: "Read on Crack ↗" } },
+          greet: { keys: ["hello", "hey", "who are you"], text: "Hello. I am CROW-BOT, the St. Crow Academy guide widget. A crow handles campus guidance, so ask freely." }
+        }
+      }
+    };
+
+    function crowBotPush(role, text, link) {
+      const log = document.getElementById("crowbotLog");
+      if (!log) return;
+      const div = document.createElement("div");
+      div.className = "crowbot-msg " + role;
+      div.textContent = text;
+      if (link) {
+        const a = document.createElement("a");
+        a.className = "crowbot-link";
+        if (link.play) {
+          const pb = document.getElementById("playBtn");
+          a.href = pb ? pb.href : "#";
+          a.target = "_blank";
+          a.rel = "noopener";
+        } else {
+          a.href = link.href;
+        }
+        a.textContent = link.label;
+        div.appendChild(document.createElement("br"));
+        div.appendChild(a);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    function crowBotFindAnswer(q) {
+      const L = CROW_BOT_LANG[LANG] || CROW_BOT_LANG.ko;
+      const s = String(q || "").toLowerCase();
+      for (const id of Object.keys(L.answers)) {
+        const item = L.answers[id];
+        if ((item.keys || []).some(k => s.includes(String(k).toLowerCase()))) return id;
+      }
+      return null;
+    }
+    function crowBotAsk(q, id) {
+      const L = CROW_BOT_LANG[LANG] || CROW_BOT_LANG.ko;
+      crowBotPush("user", q, null);
+      const found = id && L.answers[id] ? id : crowBotFindAnswer(q);
+      const ans = found ? L.answers[found] : null;
+      if (ans) crowBotPush("bot", ans.text, ans.link || null);
+      else crowBotPush("bot", L.fallback, null);
+      window.__crowBotLast = { q, id: found || null };
+    }
+    function renderCrowBot() {
+      const L = CROW_BOT_LANG[LANG] || CROW_BOT_LANG.ko;
+      const chipsEl = document.getElementById("crowbotChips");
+      if (chipsEl) {
+        chipsEl.innerHTML = "";
+        L.chips.forEach(c => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "crowbot-chip";
+          b.textContent = c.label;
+          b.addEventListener("click", () => crowBotAsk(c.label, c.id));
+          chipsEl.appendChild(b);
+        });
+      }
+      const log = document.getElementById("crowbotLog");
+      if (log) {
+        log.innerHTML = "";
+        crowBotPush("bot", L.greet, null);
+      }
+    }
+    (function bindCrowBot() {
+      const fab = document.getElementById("crowbotFab");
+      const panel = document.getElementById("crowbotPanel");
+      const closeBtn = document.getElementById("crowbotClose");
+      const form = document.getElementById("crowbotForm");
+      const input = document.getElementById("crowbotInput");
+      if (!fab || !panel) return;
+      const setOpen = (v) => {
+        const next = typeof v === "boolean" ? v : panel.hidden;
+        panel.hidden = !next;
+        fab.setAttribute("aria-expanded", String(next));
+        if (next) setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 40);
+      };
+      fab.addEventListener("click", () => setOpen());
+      if (closeBtn) closeBtn.addEventListener("click", () => { setOpen(false); fab.focus(); });
+      if (form) form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = (input.value || "").trim();
+        if (!q) return;
+        input.value = "";
+        crowBotAsk(q, null);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !panel.hidden) { setOpen(false); fab.focus(); }
+      });
+    })();
+
+    /* Keep CROW-BOT docked just above the BGM bar at every screen size */
+    function syncCrowDock() {
+      const bgm = document.querySelector(".bgm-float");
+      const dock = document.getElementById("crowbotDock");
+      if (!bgm || !dock) return;
+      const r = bgm.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (!r.height) return;
+      const bottom = Math.max(12, Math.round(vh - r.top + 12));
+      dock.style.bottom = bottom + "px";
+    }
+    (function bindCrowDockSync() {
+      let raf = 0;
+      const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; syncCrowDock(); }); };
+      window.addEventListener("resize", schedule);
+      window.addEventListener("orientationchange", schedule);
+      window.addEventListener("load", schedule);
+      if (typeof ResizeObserver !== "undefined") {
+        const bgm = document.querySelector(".bgm-float");
+        if (bgm) new ResizeObserver(schedule).observe(bgm);
+      }
+      setTimeout(schedule, 300);
+      setTimeout(schedule, 1400);
+    })();
+
+    renderPlacement();
+    renderCrowBot();
+    syncCrowDock();
   </script>
   <script>
     (function() {
