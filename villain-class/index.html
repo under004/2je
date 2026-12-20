@@ -1248,17 +1248,17 @@
       overflow: hidden;
       background: #0E0D17;
     }
-    .ambient-bg video {
+    .ambient-bg img {
       position: absolute;
       inset: -4%;
       width: 108%;
       height: 108%;
       object-fit: cover;
       opacity: 0;
-      filter: blur(22px) saturate(1.1) brightness(0.45);
+      filter: blur(22px) saturate(1.15) brightness(0.5);
       transition: opacity 1.8s ease;
     }
-    .ambient-bg video.is-on { opacity: 0.34; }
+    .ambient-bg img.is-on { opacity: 0.36; }
     .ambient-bg::after {
       content: "";
       position: absolute;
@@ -1354,7 +1354,7 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
     }
-    .reels-monitor video {
+    .reels-monitor img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1432,8 +1432,8 @@
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
-    <video id="ambientVidA" muted playsinline autoplay loop preload="metadata"></video>
-    <video id="ambientVidB" muted playsinline autoplay loop preload="metadata"></video>
+    <img id="ambientImgA" alt="" />
+    <img id="ambientImgB" alt="" />
   </div>
   <canvas id="starCanvas"></canvas>
 
@@ -1540,7 +1540,7 @@
       <p class="sec-en">Live Scene Archive · 10 Reels</p>
       <div class="reels-stage">
         <div class="reels-monitor">
-          <video id="reelPlayer" src="media/a18.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <img id="reelPlayer" src="media/a18.webp" alt="기밀 영상 기록" />
           <div class="reels-hud-top">
             <span class="reels-rec"><i></i>REC · CLASSIFIED</span>
             <span id="reelCodeLabel">FILE A-18 · VALEN RANG</span>
@@ -2962,7 +2962,7 @@
       const oppositeSide = isHero ? "villains" : "heroes";
       const liveVid = (typeof getLiveCharVideo === "function") ? getLiveCharVideo(c, koChar) : "";
       const spotMedia = liveVid
-        ? `<video src="${liveVid}" poster="${getImgSrc(c.img)}" autoplay loop muted playsinline preload="metadata"></video>`
+        ? `<img src="${liveVid}" alt="${c.name}" />`
         : `<img src="${getImgSrc(c.img)}" alt="${c.name}" />`;
       document.getElementById("spotlight").innerHTML = `
         <div class="spot-img" onclick="openLightbox('${c.img}')">${spotMedia}</div>
@@ -4366,22 +4366,20 @@
   <script>
     (function() {
       const AMBIENT_VIDS = [
-        "media/valen.mp4", "media/ethan.mp4", "media/jagger.mp4", "media/kai.mp4",
-        "media/florian.mp4", "media/claire.mp4", "media/mori.mp4", "media/rain.mp4"
+        "media/valen.webp", "media/ethan.webp", "media/jagger.webp", "media/kai.webp",
+        "media/florian.webp", "media/claire.webp", "media/mori.webp", "media/rain.webp"
       ];
       let ambIdx = 0, useA = true;
-      const vidA = document.getElementById("ambientVidA");
-      const vidB = document.getElementById("ambientVidB");
-      if (vidA && vidB) {
-        vidA.src = AMBIENT_VIDS[0];
-        vidA.classList.add("is-on");
-        vidA.play().catch(() => {});
+      const imgA = document.getElementById("ambientImgA");
+      const imgB = document.getElementById("ambientImgB");
+      if (imgA && imgB) {
+        imgA.src = AMBIENT_VIDS[0];
+        imgA.classList.add("is-on");
         setInterval(() => {
           ambIdx = (ambIdx + 1) % AMBIENT_VIDS.length;
-          const nextEl = useA ? vidB : vidA;
-          const prevEl = useA ? vidA : vidB;
+          const nextEl = useA ? imgB : imgA;
+          const prevEl = useA ? imgA : imgB;
           nextEl.src = AMBIENT_VIDS[ambIdx];
-          nextEl.play().catch(() => {});
           nextEl.classList.add("is-on");
           prevEl.classList.remove("is-on");
           useA = !useA;
@@ -4389,22 +4387,22 @@
       }
 
       const REELS = [
-        { src: "media/a18.mp4",     code: "FILE A-18 · VALEN RANG",     title: "발렌 랭 · 작전 현장 A-18",     sub: "ST. CROW ACADEMY · RANK S" },
-        { src: "media/b01.mp4",     code: "FILE B-01 · JAGER HAWK",     title: "재거 호크 · 작전 현장 B-01",   sub: "ST. CROW ACADEMY · RANK A" },
-        { src: "media/valen.mp4",   code: "REEL 01 · VALEN RANG",       title: "발렌 랭 · 라이브 기록",        sub: "ST. CROW ACADEMY · 절대복종" },
-        { src: "media/ethan.mp4",   code: "REEL 02 · ETHAN CROSS",      title: "에단 크로스 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 빛 · 정신 방어" },
-        { src: "media/jagger.mp4",  code: "REEL 03 · JAGER HAWK",       title: "재거 호크 · 라이브 기록",      sub: "ST. CROW ACADEMY · 중력 제어" },
-        { src: "media/kai.mp4",     code: "REEL 04 · KAI DONOVAN",      title: "카이 도노반 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 화염" },
-        { src: "media/florian.mp4", code: "REEL 05 · FLORIAN LAURENT",  title: "플로리안 로랑 · 라이브 기록",  sub: "ST. CROW ACADEMY · 감각 증폭" },
-        { src: "media/claire.mp4",  code: "REEL 06 · CLAIRE WINTERS",   title: "클레어 윈터스 · 라이브 기록",  sub: "SOLIS ASSOCIATION · 빙결" },
-        { src: "media/mori.mp4",    code: "REEL 07 · MORI KLEIN",       title: "모리 클라인 · 라이브 기록",    sub: "ST. CROW ACADEMY · 블랙아웃" },
-        { src: "media/rain.mp4",    code: "REEL 08 · RAIN HART",        title: "레인 하트 · 라이브 기록",      sub: "SOLIS ASSOCIATION · 전파 추적" }
+        { src: "media/a18.webp",     code: "FILE A-18 · VALEN RANG",     title: "발렌 랭 · 작전 현장 A-18",     sub: "ST. CROW ACADEMY · RANK S" },
+        { src: "media/b01.webp",     code: "FILE B-01 · JAGER HAWK",     title: "재거 호크 · 작전 현장 B-01",   sub: "ST. CROW ACADEMY · RANK A" },
+        { src: "media/valen.webp",   code: "REEL 01 · VALEN RANG",       title: "발렌 랭 · 라이브 기록",        sub: "ST. CROW ACADEMY · 절대복종" },
+        { src: "media/ethan.webp",   code: "REEL 02 · ETHAN CROSS",      title: "에단 크로스 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 빛 · 정신 방어" },
+        { src: "media/jagger.webp",  code: "REEL 03 · JAGER HAWK",       title: "재거 호크 · 라이브 기록",      sub: "ST. CROW ACADEMY · 중력 제어" },
+        { src: "media/kai.webp",     code: "REEL 04 · KAI DONOVAN",      title: "카이 도노반 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 화염" },
+        { src: "media/florian.webp", code: "REEL 05 · FLORIAN LAURENT",  title: "플로리안 로랑 · 라이브 기록",  sub: "ST. CROW ACADEMY · 감각 증폭" },
+        { src: "media/claire.webp",  code: "REEL 06 · CLAIRE WINTERS",   title: "클레어 윈터스 · 라이브 기록",  sub: "SOLIS ASSOCIATION · 빙결" },
+        { src: "media/mori.webp",    code: "REEL 07 · MORI KLEIN",       title: "모리 클라인 · 라이브 기록",    sub: "ST. CROW ACADEMY · 블랙아웃" },
+        { src: "media/rain.webp",    code: "REEL 08 · RAIN HART",        title: "레인 하트 · 라이브 기록",      sub: "SOLIS ASSOCIATION · 전파 추적" }
       ];
       window.pickReel = function(idx, btn) {
         const r = REELS[idx];
         if (!r) return;
         const p = document.getElementById("reelPlayer");
-        if (p) { p.src = r.src; p.play().catch(() => {}); }
+        if (p) p.src = r.src;
         const cl = document.getElementById("reelCodeLabel"); if (cl) cl.textContent = r.code;
         const tl = document.getElementById("reelTitle"); if (tl) tl.textContent = r.title;
         const sl = document.getElementById("reelSub"); if (sl) sl.textContent = r.sub;
@@ -4413,14 +4411,14 @@
       };
 
       const CHAR_VIDS = [
-        ["발렌", "valen", "media/valen.mp4"],
-        ["재거", "jagger", "media/jagger.mp4"],
-        ["플로리안", "florian", "media/florian.mp4"],
-        ["모리", "mori", "media/mori.mp4"],
-        ["에단", "ethan", "media/ethan.mp4"],
-        ["카이", "kai", "media/kai.mp4"],
-        ["클레어", "claire", "media/claire.mp4"],
-        ["레인", "rain", "media/rain.mp4"]
+        ["발렌", "valen", "media/valen.webp"],
+        ["재거", "jagger", "media/jagger.webp"],
+        ["플로리안", "florian", "media/florian.webp"],
+        ["모리", "mori", "media/mori.webp"],
+        ["에단", "ethan", "media/ethan.webp"],
+        ["카이", "kai", "media/kai.webp"],
+        ["클레어", "claire", "media/claire.webp"],
+        ["레인", "rain", "media/rain.webp"]
       ];
       window.getLiveCharVideo = function(c, koChar) {
         const n = ((koChar && koChar.name) || (c && c.name) || "") + " " + ((c && c.en) || "");
