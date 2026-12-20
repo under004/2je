@@ -1239,9 +1239,202 @@
       border-top: 1px solid var(--hairline); padding: 28px 0 40px; text-align: center;
       font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em; color: var(--muted);
     }
+    /* === Cinematic Ambient & Reels (st.urukx.uk mood) === */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0E0D17;
+    }
+    .ambient-bg video {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(22px) saturate(1.1) brightness(0.45);
+      transition: opacity 1.8s ease;
+    }
+    .ambient-bg video.is-on { opacity: 0.34; }
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(18, 14, 30, 0.38) 0%, rgba(10, 9, 18, 0.86) 72%, rgba(8, 7, 14, 0.96) 100%),
+        linear-gradient(180deg, rgba(14,13,23,0.45) 0%, rgba(14,13,23,0.78) 100%);
+    }
+
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: center;
+      text-align: left;
+      max-width: 820px;
+      margin: 18px auto 26px;
+      padding: 20px 24px;
+      background: rgba(18, 16, 32, 0.62);
+      border: 1px solid rgba(226, 196, 138, 0.28);
+      backdrop-filter: blur(12px);
+    }
+    .hero-cover-frame {
+      position: relative;
+      border: 1px solid rgba(226, 196, 138, 0.55);
+      padding: 5px;
+      background: rgba(10, 8, 18, 0.85);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .hero-cover-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+    .hero-cover-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      font-family: "Cinzel", serif;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #F6EFE0;
+      background: rgba(12, 8, 22, 0.82);
+      border: 1px solid rgba(226, 196, 138, 0.55);
+    }
+    .hero-copy .hero-kicker,
+    .hero-copy .hero-title,
+    .hero-copy .hero-slogan { text-align: left; }
+    .hero-copy .hero-title { margin-top: 4px; }
+    @media (max-width: 720px) {
+      .hero-showcase { grid-template-columns: 1fr; text-align: center; padding: 18px 16px; gap: 18px; }
+      .hero-cover-frame { max-width: 210px; margin: 0 auto; }
+      .hero-copy .hero-kicker,
+      .hero-copy .hero-title,
+      .hero-copy .hero-slogan { text-align: center; }
+    }
+
+    .st-ticker {
+      overflow: hidden;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(14, 12, 24, 0.72);
+      padding: 9px 0;
+      margin: 0 0 8px;
+      white-space: nowrap;
+    }
+    .st-ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: stTicker 32s linear infinite;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: rgba(226, 196, 138, 0.82);
+    }
+    @keyframes stTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .reels-stage {
+      background: rgba(14, 12, 24, 0.76);
+      border: 1px solid rgba(226, 196, 138, 0.28);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .reels-monitor {
+      position: relative;
+      border: 1px solid rgba(226, 196, 138, 0.45);
+      background: #08070F;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .reels-monitor video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .reels-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: "Cinzel", serif;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: rgba(248, 242, 228, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+    .reels-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      background: rgba(12, 8, 20, 0.74);
+      border: 1px solid rgba(226, 196, 138, 0.4);
+    }
+    .reels-rec i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4d6d;
+      display: inline-block;
+      animation: recBlink 1.2s ease-in-out infinite;
+    }
+    @keyframes recBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .reels-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 10px;
+      font-size: 13px;
+      color: #DDD6EE;
+    }
+    .reels-cap strong { color: var(--gold); font-family: "Noto Serif KR", serif; font-size: 14.5px; }
+    .reels-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .reel-pill {
+      appearance: none;
+      border: 1px solid rgba(226, 196, 138, 0.28);
+      background: rgba(20, 17, 34, 0.8);
+      color: #CFC8E3;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .reel-pill:hover, .reel-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(226, 196, 138, 0.14);
+    }
+    .spot-img video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <video id="ambientVidA" muted playsinline autoplay loop preload="metadata"></video>
+    <video id="ambientVidB" muted playsinline autoplay loop preload="metadata"></video>
+  </div>
   <canvas id="starCanvas"></canvas>
 
   <!-- Admission Notice Entrance Gate -->
@@ -1314,15 +1507,61 @@
 
   <main class="wrap" id="top">
     <section class="hero">
-      <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" data-i18n-alt="gate.crestAlt2" />
-      <p class="hero-kicker" id="heroKicker">ST. CROW ACADEMY · GRAYHAVEN</p>
-      <h1 class="hero-title" id="heroTitle">VILLAIN CLASS</h1>
-      <p class="hero-slogan" id="heroSlogan">히어로의 빛이 닿지 않는 곳, 가장 우아한 그림자가 자란다.</p>
+      <div class="hero-showcase">
+        <div class="hero-cover-frame">
+          <img src="media/cover-live.webp" alt="VILLAIN CLASS 라이브 표지" />
+          <span class="hero-cover-tag">LIVE ARCHIVE</span>
+        </div>
+        <div class="hero-copy">
+          <img class="hero-crest" src="images/crest.png" alt="세인트 크로우 아카데미 문장" data-i18n-alt="gate.crestAlt2" />
+          <p class="hero-kicker" id="heroKicker">ST. CROW ACADEMY · GRAYHAVEN</p>
+          <h1 class="hero-title" id="heroTitle">VILLAIN CLASS</h1>
+          <p class="hero-slogan" id="heroSlogan">히어로의 빛이 닿지 않는 곳, 가장 우아한 그림자가 자란다.</p>
+        </div>
+      </div>
       <div class="stats-bar">
         <div class="stat-item"><strong data-i18n="stats.v1">240명</strong><span data-i18n="stats.l1">재학생 정원 · 기숙사 3개 동</span></div>
         <div class="stat-item"><strong>S ~ F</strong><span data-i18n="stats.l2">크로우 랭크 (S가 최상위)</span></div>
         <div class="stat-item"><strong data-i18n="stats.v3">3년</strong><span data-i18n="stats.l3">정규 빌런 육성 과정</span></div>
         <div class="stat-item"><strong data-i18n="stats.v4">3월 · 9월</strong><span data-i18n="stats.l4">정규 · 편입 입학</span></div>
+      </div>
+    </section>
+
+    <div class="st-ticker" aria-hidden="true">
+      <div class="st-ticker-track">
+        ST. CROW ACADEMY · GRAYHAVEN ISLAND · CLASS 2-A · VILLAIN CLASS · SOLIS ASSOCIATION · RECORDING ARCHIVE · ST. CROW ACADEMY · GRAYHAVEN ISLAND · CLASS 2-A · VILLAIN CLASS · SOLIS ASSOCIATION
+      </div>
+    </div>
+
+    <!-- Classified Live Reels -->
+    <section class="sec" id="sec-reels">
+      <p class="sec-num">CLASSIFIED REELS</p>
+      <h2 class="sec-h2">기밀 영상 기록</h2>
+      <p class="sec-en">Live Scene Archive · 10 Reels</p>
+      <div class="reels-stage">
+        <div class="reels-monitor">
+          <video id="reelPlayer" src="media/a18.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <div class="reels-hud-top">
+            <span class="reels-rec"><i></i>REC · CLASSIFIED</span>
+            <span id="reelCodeLabel">FILE A-18 · VALEN RANG</span>
+          </div>
+        </div>
+        <div class="reels-cap">
+          <strong id="reelTitle">발렌 랭 · 작전 현장 A-18</strong>
+          <span id="reelSub">ST. CROW ACADEMY · RANK S</span>
+        </div>
+        <div class="reels-pills" id="reelPills">
+          <button type="button" class="reel-pill active" onclick="pickReel(0, this)">A-18 발렌</button>
+          <button type="button" class="reel-pill" onclick="pickReel(1, this)">B-01 재거</button>
+          <button type="button" class="reel-pill" onclick="pickReel(2, this)">01 발렌 랭</button>
+          <button type="button" class="reel-pill" onclick="pickReel(3, this)">02 에단 크로스</button>
+          <button type="button" class="reel-pill" onclick="pickReel(4, this)">03 재거 호크</button>
+          <button type="button" class="reel-pill" onclick="pickReel(5, this)">04 카이 도노반</button>
+          <button type="button" class="reel-pill" onclick="pickReel(6, this)">05 플로리안</button>
+          <button type="button" class="reel-pill" onclick="pickReel(7, this)">06 클레어</button>
+          <button type="button" class="reel-pill" onclick="pickReel(8, this)">07 모리</button>
+          <button type="button" class="reel-pill" onclick="pickReel(9, this)">08 레인</button>
+        </div>
       </div>
     </section>
 
@@ -2721,8 +2960,12 @@
       /* In English the second line shows the Korean original name, in Korean the romanized one */
       const altName = LANG === "en" ? (koChar.name || "") : (c.en || "");
       const oppositeSide = isHero ? "villains" : "heroes";
+      const liveVid = (typeof getLiveCharVideo === "function") ? getLiveCharVideo(c, koChar) : "";
+      const spotMedia = liveVid
+        ? `<video src="${liveVid}" poster="${getImgSrc(c.img)}" autoplay loop muted playsinline preload="metadata"></video>`
+        : `<img src="${getImgSrc(c.img)}" alt="${c.name}" />`;
       document.getElementById("spotlight").innerHTML = `
-        <div class="spot-img" onclick="openLightbox('${c.img}')"><img src="${getImgSrc(c.img)}" alt="${c.name}" /></div>
+        <div class="spot-img" onclick="openLightbox('${c.img}')">${spotMedia}</div>
         <div>
           <span class="spot-kicker">${c.rank || ''} · ${c.code || (isHero ? 'SOLIS HERO' : 'VILLAIN')}</span>
           <h3 class="spot-name">${c.name}</h3>
@@ -4119,6 +4362,75 @@
       rebuildView();
       renderAll();
     }).catch(() => {});
+  </script>
+  <script>
+    (function() {
+      const AMBIENT_VIDS = [
+        "media/valen.mp4", "media/ethan.mp4", "media/jagger.mp4", "media/kai.mp4",
+        "media/florian.mp4", "media/claire.mp4", "media/mori.mp4", "media/rain.mp4"
+      ];
+      let ambIdx = 0, useA = true;
+      const vidA = document.getElementById("ambientVidA");
+      const vidB = document.getElementById("ambientVidB");
+      if (vidA && vidB) {
+        vidA.src = AMBIENT_VIDS[0];
+        vidA.classList.add("is-on");
+        vidA.play().catch(() => {});
+        setInterval(() => {
+          ambIdx = (ambIdx + 1) % AMBIENT_VIDS.length;
+          const nextEl = useA ? vidB : vidA;
+          const prevEl = useA ? vidA : vidB;
+          nextEl.src = AMBIENT_VIDS[ambIdx];
+          nextEl.play().catch(() => {});
+          nextEl.classList.add("is-on");
+          prevEl.classList.remove("is-on");
+          useA = !useA;
+        }, 5500);
+      }
+
+      const REELS = [
+        { src: "media/a18.mp4",     code: "FILE A-18 · VALEN RANG",     title: "발렌 랭 · 작전 현장 A-18",     sub: "ST. CROW ACADEMY · RANK S" },
+        { src: "media/b01.mp4",     code: "FILE B-01 · JAGER HAWK",     title: "재거 호크 · 작전 현장 B-01",   sub: "ST. CROW ACADEMY · RANK A" },
+        { src: "media/valen.mp4",   code: "REEL 01 · VALEN RANG",       title: "발렌 랭 · 라이브 기록",        sub: "ST. CROW ACADEMY · 절대복종" },
+        { src: "media/ethan.mp4",   code: "REEL 02 · ETHAN CROSS",      title: "에단 크로스 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 빛 · 정신 방어" },
+        { src: "media/jagger.mp4",  code: "REEL 03 · JAGER HAWK",       title: "재거 호크 · 라이브 기록",      sub: "ST. CROW ACADEMY · 중력 제어" },
+        { src: "media/kai.mp4",     code: "REEL 04 · KAI DONOVAN",      title: "카이 도노반 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 화염" },
+        { src: "media/florian.mp4", code: "REEL 05 · FLORIAN LAURENT",  title: "플로리안 로랑 · 라이브 기록",  sub: "ST. CROW ACADEMY · 감각 증폭" },
+        { src: "media/claire.mp4",  code: "REEL 06 · CLAIRE WINTERS",   title: "클레어 윈터스 · 라이브 기록",  sub: "SOLIS ASSOCIATION · 빙결" },
+        { src: "media/mori.mp4",    code: "REEL 07 · MORI KLEIN",       title: "모리 클라인 · 라이브 기록",    sub: "ST. CROW ACADEMY · 블랙아웃" },
+        { src: "media/rain.mp4",    code: "REEL 08 · RAIN HART",        title: "레인 하트 · 라이브 기록",      sub: "SOLIS ASSOCIATION · 전파 추적" }
+      ];
+      window.pickReel = function(idx, btn) {
+        const r = REELS[idx];
+        if (!r) return;
+        const p = document.getElementById("reelPlayer");
+        if (p) { p.src = r.src; p.play().catch(() => {}); }
+        const cl = document.getElementById("reelCodeLabel"); if (cl) cl.textContent = r.code;
+        const tl = document.getElementById("reelTitle"); if (tl) tl.textContent = r.title;
+        const sl = document.getElementById("reelSub"); if (sl) sl.textContent = r.sub;
+        document.querySelectorAll("#reelPills .reel-pill").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+      };
+
+      const CHAR_VIDS = [
+        ["발렌", "valen", "media/valen.mp4"],
+        ["재거", "jagger", "media/jagger.mp4"],
+        ["플로리안", "florian", "media/florian.mp4"],
+        ["모리", "mori", "media/mori.mp4"],
+        ["에단", "ethan", "media/ethan.mp4"],
+        ["카이", "kai", "media/kai.mp4"],
+        ["클레어", "claire", "media/claire.mp4"],
+        ["레인", "rain", "media/rain.mp4"]
+      ];
+      window.getLiveCharVideo = function(c, koChar) {
+        const n = ((koChar && koChar.name) || (c && c.name) || "") + " " + ((c && c.en) || "");
+        const low = n.toLowerCase();
+        for (const [k, e, src] of CHAR_VIDS) {
+          if (n.includes(k) || low.includes(e)) return src;
+        }
+        return "";
+      };
+    })();
   </script>
 </body>
 </html>
