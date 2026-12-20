@@ -1328,7 +1328,7 @@
     .reels-stage {
       background: rgba(14, 12, 24, 0.76);
       border: 1px solid rgba(226, 196, 138, 0.28);
-      padding: 16px;
+      padding: 12px;
       backdrop-filter: blur(10px);
     }
     .reels-monitor {
@@ -1338,74 +1338,49 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
     }
-    .reels-monitor img {
+    .reels-monitor img.reel-slide {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+    .reels-monitor img.reel-slide.active {
+      opacity: 1;
     }
     .reels-hud-top {
       position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      top: 12px;
+      left: 14px;
+      z-index: 3;
       pointer-events: none;
       font-family: "Cinzel", serif;
-      font-size: 10.5px;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.16em;
-      color: rgba(248, 242, 228, 0.9);
+      color: #FFDCE2;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
     .reels-rec {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 8px;
-      background: rgba(12, 8, 20, 0.74);
-      border: 1px solid rgba(226, 196, 138, 0.4);
+      padding: 4px 10px;
+      background: rgba(12, 8, 20, 0.72);
+      border: 1px solid rgba(255, 77, 109, 0.45);
     }
     .reels-rec i {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #ff4d6d;
+      box-shadow: 0 0 8px #ff4d6d;
       display: inline-block;
-      animation: recBlink 1.2s ease-in-out infinite;
+      animation: recBlink 1.1s ease-in-out infinite;
     }
     @keyframes recBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    .reels-cap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin: 12px 0 10px;
-      font-size: 13px;
-      color: #DDD6EE;
-    }
-    .reels-cap strong { color: var(--gold); font-family: "Noto Serif KR", serif; font-size: 14.5px; }
-    .reels-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .reel-pill {
-      appearance: none;
-      border: 1px solid rgba(226, 196, 138, 0.28);
-      background: rgba(20, 17, 34, 0.8);
-      color: #CFC8E3;
-      padding: 6px 11px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .reel-pill:hover, .reel-pill.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(226, 196, 138, 0.14);
-    }
     .spot-img video {
       width: 100%;
       height: 100%;
@@ -1516,28 +1491,20 @@
     <section class="sec" id="sec-reels">
       <p class="sec-num">CLASSIFIED REELS</p>
       <h2 class="sec-h2">기밀 영상 기록</h2>
-      <p class="sec-en">Live Scene Archive · 8 Reels</p>
+      <p class="sec-en">Live Scene Archive</p>
       <div class="reels-stage">
-        <div class="reels-monitor">
-          <img id="reelPlayer" src="media/valen.webp" alt="기밀 영상 기록" />
+        <div class="reels-monitor" id="reelsMonitor">
+          <img class="reel-slide active" src="media/valen.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/ethan.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/jagger.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/kai.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/florian.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/claire.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/mori.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" src="media/rain.webp" alt="기밀 영상 기록" />
           <div class="reels-hud-top">
-            <span class="reels-rec"><i></i>REC · CLASSIFIED</span>
-            <span id="reelCodeLabel">REEL 01 · VALEN RANG</span>
+            <span class="reels-rec"><i></i>REC</span>
           </div>
-        </div>
-        <div class="reels-cap">
-          <strong id="reelTitle">발렌 랭 · 라이브 기록</strong>
-          <span id="reelSub">ST. CROW ACADEMY · 절대복종</span>
-        </div>
-        <div class="reels-pills" id="reelPills">
-          <button type="button" class="reel-pill active" onclick="pickReel(0, this)">01 발렌 랭</button>
-          <button type="button" class="reel-pill" onclick="pickReel(1, this)">02 에단 크로스</button>
-          <button type="button" class="reel-pill" onclick="pickReel(2, this)">03 재거 호크</button>
-          <button type="button" class="reel-pill" onclick="pickReel(3, this)">04 카이 도노반</button>
-          <button type="button" class="reel-pill" onclick="pickReel(4, this)">05 플로리안</button>
-          <button type="button" class="reel-pill" onclick="pickReel(5, this)">06 클레어</button>
-          <button type="button" class="reel-pill" onclick="pickReel(6, this)">07 모리</button>
-          <button type="button" class="reel-pill" onclick="pickReel(7, this)">08 레인</button>
         </div>
       </div>
     </section>
@@ -4363,27 +4330,16 @@
         }, 5500);
       }
 
-      const REELS = [
-        { src: "media/valen.webp",   code: "REEL 01 · VALEN RANG",       title: "발렌 랭 · 라이브 기록",        sub: "ST. CROW ACADEMY · 절대복종" },
-        { src: "media/ethan.webp",   code: "REEL 02 · ETHAN CROSS",      title: "에단 크로스 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 빛 · 정신 방어" },
-        { src: "media/jagger.webp",  code: "REEL 03 · JAGER HAWK",       title: "재거 호크 · 라이브 기록",      sub: "ST. CROW ACADEMY · 중력 제어" },
-        { src: "media/kai.webp",     code: "REEL 04 · KAI DONOVAN",      title: "카이 도노반 · 라이브 기록",    sub: "SOLIS ASSOCIATION · 화염" },
-        { src: "media/florian.webp", code: "REEL 05 · FLORIAN LAURENT",  title: "플로리안 로랑 · 라이브 기록",  sub: "ST. CROW ACADEMY · 감각 증폭" },
-        { src: "media/claire.webp",  code: "REEL 06 · CLAIRE WINTERS",   title: "클레어 윈터스 · 라이브 기록",  sub: "SOLIS ASSOCIATION · 빙결" },
-        { src: "media/mori.webp",    code: "REEL 07 · MORI KLEIN",       title: "모리 클라인 · 라이브 기록",    sub: "ST. CROW ACADEMY · 블랙아웃" },
-        { src: "media/rain.webp",    code: "REEL 08 · RAIN HART",        title: "레인 하트 · 라이브 기록",      sub: "SOLIS ASSOCIATION · 전파 추적" }
-      ];
-      window.pickReel = function(idx, btn) {
-        const r = REELS[idx];
-        if (!r) return;
-        const p = document.getElementById("reelPlayer");
-        if (p) p.src = r.src;
-        const cl = document.getElementById("reelCodeLabel"); if (cl) cl.textContent = r.code;
-        const tl = document.getElementById("reelTitle"); if (tl) tl.textContent = r.title;
-        const sl = document.getElementById("reelSub"); if (sl) sl.textContent = r.sub;
-        document.querySelectorAll("#reelPills .reel-pill").forEach(b => b.classList.remove("active"));
-        if (btn) btn.classList.add("active");
-      };
+      // 기밀 영상 기록: 설명·버튼 없이 REC만 띄우고 8인 영상처럼 물 흐르듯 자동 전환
+      const reelSlides = Array.from(document.querySelectorAll("#reelsMonitor .reel-slide"));
+      let reelIdx = 0;
+      if (reelSlides.length > 1) {
+        setInterval(() => {
+          reelSlides[reelIdx].classList.remove("active");
+          reelIdx = (reelIdx + 1) % reelSlides.length;
+          reelSlides[reelIdx].classList.add("active");
+        }, 2800);
+      }
 
       const CHAR_VIDS = [
         ["발렌", "valen", "media/valen.webp"],
