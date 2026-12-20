@@ -1286,16 +1286,16 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      opacity: 0.36;
-      filter: blur(2px) saturate(1.08) brightness(0.68);
+      opacity: 0.58;
+      filter: blur(1px) saturate(1.12) brightness(0.84);
     }
     .hero-bg-cover::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 42%, rgba(14, 13, 23, 0.32) 0%, rgba(14, 13, 23, 0.88) 76%, #0E0D17 100%),
-        linear-gradient(180deg, rgba(14,13,23,0.45) 0%, rgba(14,13,23,0.92) 100%);
+        radial-gradient(circle at 50% 42%, rgba(14, 13, 23, 0.22) 0%, rgba(14, 13, 23, 0.82) 78%, #0E0D17 100%),
+        linear-gradient(180deg, rgba(14,13,23,0.35) 0%, rgba(14,13,23,0.88) 100%);
     }
     .hero > *:not(.hero-bg-cover) { position: relative; z-index: 1; }
     .hero .hero-kicker,
@@ -1345,10 +1345,12 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
+      z-index: 1;
       transition: opacity 0.85s ease;
     }
     .reels-monitor img.reel-slide.active {
       opacity: 1;
+      z-index: 2;
     }
     .reels-hud-top {
       position: absolute;
@@ -1494,14 +1496,8 @@
       <p class="sec-en">Live Scene Archive</p>
       <div class="reels-stage">
         <div class="reels-monitor" id="reelsMonitor">
-          <img class="reel-slide active" src="media/valen.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/ethan.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/jagger.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/kai.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/florian.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/claire.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/mori.webp" alt="기밀 영상 기록" />
-          <img class="reel-slide" src="media/rain.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide active" id="reelSlideA" src="media/valen.webp" alt="기밀 영상 기록" />
+          <img class="reel-slide" id="reelSlideB" src="media/ethan.webp" alt="기밀 영상 기록" />
           <div class="reels-hud-top">
             <span class="reels-rec"><i></i>REC</span>
           </div>
@@ -4330,14 +4326,30 @@
         }, 5500);
       }
 
-      // 기밀 영상 기록: 설명·버튼 없이 REC만 띄우고 8인 영상처럼 물 흐르듯 자동 전환
-      const reelSlides = Array.from(document.querySelectorAll("#reelsMonitor .reel-slide"));
-      let reelIdx = 0;
-      if (reelSlides.length > 1) {
+      // 기밀 영상 기록: 2개 슬라이드 교차 프리로드로 즉시 재생 + 물 흐르듯 자동 전환
+      const REEL_SRCS = [
+        "media/valen.webp",
+        "media/ethan.webp",
+        "media/jagger.webp",
+        "media/kai.webp",
+        "media/florian.webp",
+        "media/claire.webp",
+        "media/mori.webp",
+        "media/rain.webp"
+      ];
+      const slideA = document.getElementById("reelSlideA");
+      const slideB = document.getElementById("reelSlideB");
+      if (slideA && slideB) {
+        let idx = 0;
+        let showA = true;
         setInterval(() => {
-          reelSlides[reelIdx].classList.remove("active");
-          reelIdx = (reelIdx + 1) % reelSlides.length;
-          reelSlides[reelIdx].classList.add("active");
+          idx = (idx + 1) % REEL_SRCS.length;
+          const nextEl = showA ? slideB : slideA;
+          const curEl = showA ? slideA : slideB;
+          nextEl.src = REEL_SRCS[idx];
+          nextEl.classList.add("active");
+          curEl.classList.remove("active");
+          showA = !showA;
         }, 2800);
       }
 
