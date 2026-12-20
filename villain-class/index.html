@@ -1396,7 +1396,6 @@
     /* ══════════════════════════════════════════════════════════
        Admission Gate — HUD scan + hook story cuts
        ══════════════════════════════════════════════════════════ */
-    .gate-overlay { overflow: hidden; }
     .gate-overlay::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background: repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 4px);
@@ -1459,6 +1458,11 @@
     .gate-overlay.hook-mode .hook-stage { display: flex; }
     @media (max-width: 640px) {
       .gate-overlay.hook-mode .gate-top { top: 18px; left: 20px; right: 20px; }
+    }
+    @media (max-height: 500px) {
+      .hook-cut { min-height: 0; padding: 18px 20px; gap: 8px; }
+      .hook-cut-line { font-size: 19px; }
+      .hook-cut-desc { font-size: 12px; line-height: 1.6; }
     }
     .hook-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .hook-counter { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold); }
