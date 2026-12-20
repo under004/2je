@@ -4872,7 +4872,7 @@
           ] }
         ],
         resultKicker: "배치고사 결과 · 예상 배치표",
-        labels: { dorm: "기숙사", type: "성향", hero: "추천 몰래 덕질 히어로" },
+        labels: { dorm: "DORMITORY · 기숙사", type: "TYPE · 성향", hero: "SECRET BIAS · 추천 몰래 덕질 히어로" },
         dormNote: { top: "1인실 · 전용 테라스 · 통금 면제", mid: "2인 1실 · 공용 아지트 · 블랙마켓 출입", low: "지하 다인실 · 승격 기회" },
         arch: {
           control: { name: "통제형", typeLine: "교칙의 빈틈을 읽고 판을 짜는 쪽", hero: "에단 크로스", bio: "교칙의 빈틈을 읽고, 이기는 쪽의 규칙을 쓰는 빌런", quote: "규칙을 따르는 척, 사실은 규칙을 설계하는 쪽입니다. 세인트 크로우가 가장 아껴 두는 타입이에요.", heroLine: "완벽한 규칙의 화신 — 부수고 싶을수록 눈을 못 떼는 타입" },
@@ -4912,7 +4912,7 @@
           ] }
         ],
         resultKicker: "Placement Result · Predicted Assignment",
-        labels: { dorm: "DORMITORY", type: "TYPE", hero: "HERO TO STAN IN SECRET" },
+        labels: { dorm: "DORMITORY", type: "TYPE", hero: "SECRET BIAS · HERO TO STAN" },
         dormNote: { top: "Single room · private terrace · no curfew", mid: "Two to a room · shared den · black market access", low: "Basement dorm · quick promotion chance" },
         arch: {
           control: { name: "Controller", typeLine: "Reads the gap in the code and builds the board", hero: "Ethan Cross", bio: "A villain who reads the code's loopholes and writes the rules on the winning side", quote: "You look like you follow the rules — in truth, you design them. The type St. Crow keeps closest at hand.", heroLine: "A perfect embodiment of order — the more you want to break it, the less you can look away" },
@@ -4985,9 +4985,9 @@
           + `</div>`
           + `<p class="pl-quote">${plEsc(a.quote)}</p>`
           + `<div class="pl-grid">`
-          + `<div class="pl-cell"><span>DORMITORY · ${plEsc(L.labels.dorm)}</span><strong>${plEsc(dorm)}</strong><em>${plEsc(L.dormNote[tier])}</em></div>`
-          + `<div class="pl-cell"><span>TYPE · ${plEsc(L.labels.type)}</span><strong>${plEsc(a.name)}</strong><em>${plEsc(a.typeLine)}</em></div>`
-          + `<div class="pl-cell"><span>SECRET BIAS · ${plEsc(L.labels.hero)}</span><strong>${plEsc(a.hero)}</strong><em>${plEsc(a.heroLine)}</em></div>`
+          + `<div class="pl-cell"><span>${plEsc(L.labels.dorm)}</span><strong>${plEsc(dorm)}</strong><em>${plEsc(L.dormNote[tier])}</em></div>`
+          + `<div class="pl-cell"><span>${plEsc(L.labels.type)}</span><strong>${plEsc(a.name)}</strong><em>${plEsc(a.typeLine)}</em></div>`
+          + `<div class="pl-cell"><span>${plEsc(L.labels.hero)}</span><strong>${plEsc(a.hero)}</strong><em>${plEsc(a.heroLine)}</em></div>`
           + `</div>`
           + `<div class="pl-actions">`
           + `<button type="button" class="pl-fill-btn" id="plFillBtn" onclick="applyPlacementToCard()">${plEsc(plApplied ? L.appliedBtn : L.fillBtn)}</button>`
