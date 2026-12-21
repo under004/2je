@@ -1394,131 +1394,6 @@
     }
 
     /* ══════════════════════════════════════════════════════════
-       Admission Gate — HUD scan + hook story cuts
-       ══════════════════════════════════════════════════════════ */
-    .gate-overlay::before {
-      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 4px);
-      opacity: 0.55;
-    }
-    .gate-scanline {
-      position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, transparent 0%, rgba(179,162,245,0.12) 66%, rgba(224,194,132,0.34) 97%, transparent 100%);
-      mix-blend-mode: screen;
-      animation: gateScan 4.6s linear infinite;
-    }
-    @keyframes gateScan { 0% { transform: translateY(-140px); } 100% { transform: translateY(102vh); } }
-    .gate-corner {
-      position: absolute; width: 26px; height: 26px; z-index: 2; pointer-events: none;
-      border: 1px solid rgba(224,194,132,0.5);
-    }
-    .gate-corner.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
-    .gate-corner.tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
-    .gate-corner.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
-    .gate-corner.br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
-    .gate-top, .gate-center, .gate-bottom, .hook-stage { position: relative; z-index: 3; }
-    .gate-hud {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      max-width: 560px; margin: 0 auto 16px; padding: 6px 12px;
-      border: 1px solid rgba(224,194,132,0.28); border-radius: 3px;
-      background: rgba(10, 9, 18, 0.55);
-      font-family: "Cinzel", serif; font-size: 9.5px; letter-spacing: 0.16em;
-      color: rgba(224,194,132,0.9); text-align: left;
-    }
-    .gate-hud-live { display: inline-flex; align-items: center; gap: 7px; }
-    .gate-hud-live i {
-      width: 6px; height: 6px; background: var(--gold); display: inline-block;
-      animation: gateBlink 1s steps(2, end) infinite;
-    }
-    @keyframes gateBlink { 50% { opacity: 0.15; } }
-    .gate-hud-meta { color: rgba(179,162,245,0.82); }
-    .gate-hud-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 12px; }
-    .gate-hud-bars b {
-      width: 3px; height: 100%; background: rgba(224,194,132,0.8); display: inline-block;
-      transform-origin: bottom; animation: gateBar 1.05s ease-in-out infinite;
-    }
-    .gate-hud-bars b:nth-child(2) { animation-delay: 0.12s; }
-    .gate-hud-bars b:nth-child(3) { animation-delay: 0.24s; }
-    .gate-hud-bars b:nth-child(4) { animation-delay: 0.36s; }
-    .gate-hud-bars b:nth-child(5) { animation-delay: 0.48s; }
-    @keyframes gateBar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
-    @media (max-width: 640px) {
-      .gate-hud { font-size: 8.5px; letter-spacing: 0.1em; padding: 5px 9px; margin-bottom: 12px; }
-      .gate-hud-meta { display: none; }
-    }
-
-    /* Hook story cuts (stage 2 of the gate) */
-    .hook-stage { display: none; width: 100%; max-width: 640px; margin: 0 auto; flex-direction: column; gap: 14px; }
-    .gate-overlay.hook-mode { justify-content: center; }
-    .gate-overlay.hook-mode .gate-top {
-      position: absolute; top: 24px; left: 32px; right: 32px; z-index: 3;
-    }
-    .gate-overlay.hook-mode .gate-center,
-    .gate-overlay.hook-mode .gate-bottom { display: none; }
-    .gate-overlay.hook-mode .hook-stage { display: flex; }
-    @media (max-width: 640px) {
-      .gate-overlay.hook-mode .gate-top { top: 18px; left: 20px; right: 20px; }
-    }
-    @media (max-height: 500px) {
-      .hook-cut { min-height: 0; padding: 18px 20px; gap: 8px; }
-      .hook-cut-line { font-size: 19px; }
-      .hook-cut-desc { font-size: 12px; line-height: 1.6; }
-    }
-    .hook-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hook-counter { font-family: "Cinzel", serif; font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold); }
-    .hook-skip {
-      appearance: none; border: 1px solid rgba(255,255,255,0.24); background: rgba(14,13,23,0.55);
-      color: var(--muted); font-family: inherit; font-size: 11.5px; padding: 6px 12px; border-radius: 4px; cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .hook-skip:hover { border-color: var(--gold); color: var(--gold); }
-    .hook-cut {
-      display: none; width: 100%; text-align: left; appearance: none; cursor: pointer;
-      flex-direction: column; justify-content: center; gap: 12px; min-height: 250px;
-      padding: 30px 28px 28px; border-radius: 6px;
-      border: 1px solid rgba(224,194,132,0.34);
-      border-left: 3px solid var(--gold);
-      background:
-        radial-gradient(circle at 88% 10%, rgba(224,194,132,0.12), transparent 46%),
-        linear-gradient(150deg, rgba(24,20,42,0.94), rgba(10,9,18,0.96));
-      color: var(--text); font-family: inherit;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.55);
-    }
-    .hook-cut.active { display: flex; animation: hookIn 0.42s ease both; }
-    @keyframes hookIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    .hook-cut[data-cut="0"] { border-left-color: var(--gold); }
-    .hook-cut[data-cut="1"] { border-left-color: var(--accent); }
-    .hook-cut[data-cut="2"] { border-left-color: var(--crimson); }
-    .hook-cut-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .hook-cut-tag {
-      font-family: "Cinzel", serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em;
-      padding: 4px 10px; border-radius: 3px; border: 1px solid rgba(224,194,132,0.5); color: var(--gold);
-      background: rgba(224,194,132,0.08);
-    }
-    .hook-cut[data-cut="1"] .hook-cut-tag { color: var(--accent); border-color: rgba(179,162,245,0.55); background: rgba(179,162,245,0.1); }
-    .hook-cut[data-cut="2"] .hook-cut-tag { color: var(--crimson); border-color: rgba(230,100,132,0.55); background: rgba(230,100,132,0.1); }
-    .hook-cut-no { font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
-    .hook-cut-line {
-      font-family: "Noto Serif KR", "Noto Serif", serif; font-size: clamp(21px, 3.6vw, 30px); font-weight: 700;
-      line-height: 1.42; color: #FAF8FF; word-break: keep-all; display: block;
-    }
-    .hook-cut-desc { font-size: 13px; line-height: 1.85; color: #C9C2DD; word-break: keep-all; display: block; }
-    .hook-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .hook-dots { display: inline-flex; gap: 6px; }
-    .hook-dots i { width: 18px; height: 3px; background: rgba(255,255,255,0.16); display: inline-block; transition: background 0.2s ease; }
-    .hook-dots i.on { background: var(--gold); }
-    .hook-hint { font-size: 11px; color: var(--muted); flex: 1; min-width: 140px; }
-    .hook-next {
-      appearance: none; border: none; background: #F4F2FA; color: #0B0A10;
-      font-family: inherit; font-size: 12.5px; font-weight: 700;
-      padding: 10px 20px; border-radius: 4px; cursor: pointer; white-space: nowrap;
-    }
-    .hook-next:hover { background: var(--gold); }
-    @media (prefers-reduced-motion: reduce) {
-      .gate-scanline, .gate-hud-bars b, .gate-hud-live i, .hook-cut.active { animation: none; }
-    }
-
-    /* ══════════════════════════════════════════════════════════
        START HERE — 3-step beginner guide
        ══════════════════════════════════════════════════════════ */
     .starthere { padding-top: 36px; }
@@ -1711,11 +1586,6 @@
 
   <!-- Admission Notice Entrance Gate -->
   <div class="gate-overlay" id="gateOverlay">
-    <span class="gate-corner tl" aria-hidden="true"></span>
-    <span class="gate-corner tr" aria-hidden="true"></span>
-    <span class="gate-corner bl" aria-hidden="true"></span>
-    <span class="gate-corner br" aria-hidden="true"></span>
-    <div class="gate-scanline" aria-hidden="true"></div>
     <div class="gate-top">
       <span>✦ ST. CROW ACADEMY</span>
       <span class="gate-top-right">
@@ -1724,11 +1594,6 @@
       </span>
     </div>
     <div class="gate-center">
-      <div class="gate-hud" aria-hidden="true">
-        <span class="gate-hud-live"><i></i>ST. CROW ADMISSION GATE · SCANNING</span>
-        <span class="gate-hud-bars"><b></b><b></b><b></b><b></b><b></b></span>
-        <span class="gate-hud-meta">ID VERIFY · CLASS 2-A</span>
-      </div>
       <img class="gate-crest" src="images/crest.png" alt="세인트 크로우 문장" data-i18n-alt="gate.crestAlt" />
       <p class="gate-eyebrow">CROW ADMISSIONS 2026</p>
       <h1 class="gate-title" data-i18n="gate.title">입학통지서가 도착했습니다</h1>
@@ -1736,34 +1601,6 @@
       <div class="gate-actions">
         <button class="gate-btn-primary" id="enterBtn" type="button" data-i18n="gate.enter">확인하기</button>
         <button class="gate-btn-ghost" id="enterSilentBtn" type="button" data-i18n="gate.silent">BGM 끄고 입장하기</button>
-      </div>
-    </div>
-    <div class="hook-stage" id="hookStage" role="region" aria-live="polite" aria-label="입학 훅 스토리">
-      <div class="hook-top">
-        <span class="hook-counter" id="hookCounter">CUT 01 / 03</span>
-        <button class="hook-skip" id="hookSkipBtn" type="button" data-i18n="hook.skip">건너뛰기 ›</button>
-      </div>
-      <div class="hook-cuts">
-        <button class="hook-cut active" type="button" data-cut="0">
-          <span class="hook-cut-head"><span class="hook-cut-tag">SOLIS WATCH</span><span class="hook-cut-no">CUT 01 / 03</span></span>
-          <span class="hook-cut-line" data-i18n="hook.1t">그레이헤이븐은 히어로가 지배하는 도시</span>
-          <span class="hook-cut-desc" data-i18n="hook.1d">정의도, 질서도, 내일의 뉴스도 전부 〈솔리스〉가 정합니다.</span>
-        </button>
-        <button class="hook-cut" type="button" data-cut="1">
-          <span class="hook-cut-head"><span class="hook-cut-tag">SECRET</span><span class="hook-cut-no">CUT 02 / 03</span></span>
-          <span class="hook-cut-line" data-i18n="hook.2t">하지만 세인트 크로우 2학년, 당신에게는 비밀이 하나 있다</span>
-          <span class="hook-cut-desc" data-i18n="hook.2d">히어로의 빛을 거부한 이들이 모여드는 절벽 섬, 세인트 크로우 아카데미. 이곳에서 당신은 악당이 되는 법을 배웁니다.</span>
-        </button>
-        <button class="hook-cut" type="button" data-cut="2">
-          <span class="hook-cut-head"><span class="hook-cut-tag">WARNING</span><span class="hook-cut-no">CUT 03 / 03</span></span>
-          <span class="hook-cut-line" data-i18n="hook.3t">최애 히어로를 덕질하다 들키면, 즉시 퇴학</span>
-          <span class="hook-cut-desc" data-i18n="hook.3d">선행 벌점제 100점. 적을 봐주든, 히어로 앞에서 무릎 꿇든, 팬심이 들통나든 — 결과는 같습니다.</span>
-        </button>
-      </div>
-      <div class="hook-foot">
-        <span class="hook-dots" id="hookDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-        <span class="hook-hint" data-i18n="hook.tap">화면을 누르거나 → 키로 다음 컷</span>
-        <button class="hook-next" id="hookNextBtn" type="button"><span id="hookNextLabel">다음 컷</span> →</button>
       </div>
     </div>
     <div class="gate-bottom">
@@ -2483,16 +2320,6 @@
         "gate.enter": "확인하기",
         "gate.silent": "BGM 끄고 입장하기",
         "gate.footer": "악은 재능이 아니라, 이곳의 교칙이다.",
-        "hook.skip": "건너뛰기 ›",
-        "hook.next": "다음 컷",
-        "hook.enter": "입장하기",
-        "hook.tap": "화면을 누르거나 → 키로 다음 컷",
-        "hook.1t": "그레이헤이븐은 히어로가 지배하는 도시",
-        "hook.1d": "정의도, 질서도, 내일의 뉴스도 전부 〈솔리스〉가 정합니다.",
-        "hook.2t": "하지만 세인트 크로우 2학년, 당신에게는 비밀이 하나 있다",
-        "hook.2d": "히어로의 빛을 거부한 이들이 모여드는 절벽 섬, 세인트 크로우 아카데미. 이곳에서 당신은 악당이 되는 법을 배웁니다.",
-        "hook.3t": "최애 히어로를 덕질하다 들키면, 즉시 퇴학",
-        "hook.3d": "선행 벌점제 100점. 적을 봐주든, 히어로 앞에서 무릎 꿇든, 팬심이 들통나든 — 결과는 같습니다.",
         "start.h2": "처음이라면 이 순서로",
         "start.en": "Three Steps into St. Crow",
         "start.s1step": "STEP 01 · WORLD",
@@ -2667,16 +2494,6 @@
         "gate.enter": "Enter",
         "gate.silent": "Enter without music",
         "gate.footer": "Evil is not a talent here. It is school policy.",
-        "hook.skip": "Skip ›",
-        "hook.next": "Next cut",
-        "hook.enter": "Enter the academy",
-        "hook.tap": "Tap anywhere or press → for the next cut",
-        "hook.1t": "Grayhaven is a city ruled by heroes",
-        "hook.1d": "Justice, order, even tomorrow's news — all of it is decided by 〈SOLIS〉.",
-        "hook.2t": "But you are a second-year at St. Crow, and you have one secret",
-        "hook.2d": "On a cliff island where those who refused the heroes' light gather, St. Crow Academy teaches you how to become a villain.",
-        "hook.3t": "Get caught stanning your favorite hero, and it's instant expulsion",
-        "hook.3d": "The Good-Deed Demerit runs to 100. Spare an enemy, kneel before a hero, or let your fan heart slip — the result is the same.",
         "start.h2": "If this is your first time, follow this order",
         "start.en": "Three Steps into St. Crow",
         "start.s1step": "STEP 01 · WORLD",
@@ -3011,7 +2828,6 @@
       updatePhotoTransform();
       if (typeof renderPlacement === "function") renderPlacement();
       if (typeof renderCrowBot === "function") renderCrowBot();
-      if (typeof paintHookStage === "function") paintHookStage();
       if (typeof syncCrowDock === "function") syncCrowDock();
     }
 
@@ -3141,10 +2957,10 @@
       bgmAudio.volume = v;
     });
     document.getElementById("enterBtn").addEventListener("click", () => {
-      startGateHook("bgm");
+      document.getElementById("gateOverlay").classList.add("entered"); playBgm();
     });
     document.getElementById("enterSilentBtn").addEventListener("click", () => {
-      startGateHook("silent");
+      document.getElementById("gateOverlay").classList.add("entered"); pauseBgm();
     });
 
     /* ══ Dark-Academy UI Sound Effects (muted lo-fi felt thocks, tuned to the nocturne) ══ */
@@ -4784,70 +4600,9 @@
   </script>
   <script>
     /* ══════════════════════════════════════════════════════════
-       1) Scan gate → one-line hook story cuts
        2) Placement test (3 questions → villain card)
        3) CROW-BOT guide widget
        ══════════════════════════════════════════════════════════ */
-    const HOOK_TOTAL = 3;
-    let hookCut = 0;
-    let gateHookMode = null;
-
-    function startGateHook(mode) {
-      gateHookMode = mode;
-      try { if (mode === "bgm") playBgm(); else pauseBgm(); } catch (e) {}
-      const ov = document.getElementById("gateOverlay");
-      if (!ov) return;
-      ov.classList.add("hook-mode");
-      showHookCut(0);
-      const nx = document.getElementById("hookNextBtn");
-      if (nx) setTimeout(() => { try { nx.focus({ preventScroll: true }); } catch (e) {} }, 60);
-    }
-    function showHookCut(i) {
-      hookCut = Math.max(0, Math.min(HOOK_TOTAL - 1, i));
-      document.querySelectorAll("#hookStage .hook-cut").forEach(c => c.classList.toggle("active", +c.dataset.cut === hookCut));
-      document.querySelectorAll("#hookDots i").forEach((d, idx) => d.classList.toggle("on", idx === hookCut));
-      const counter = document.getElementById("hookCounter");
-      if (counter) counter.textContent = `CUT 0${hookCut + 1} / 0${HOOK_TOTAL}`;
-      paintHookStage();
-    }
-    function paintHookStage() {
-      const label = document.getElementById("hookNextLabel");
-      if (!label) return;
-      label.textContent = hookCut >= HOOK_TOTAL - 1 ? t("hook.enter") : t("hook.next");
-    }
-    function advanceHookCut() {
-      if (hookCut >= HOOK_TOTAL - 1) { finishGateHook(); return; }
-      showHookCut(hookCut + 1);
-    }
-    function finishGateHook() {
-      const ov = document.getElementById("gateOverlay");
-      if (!ov) return;
-      ov.classList.add("entered");
-      setTimeout(() => { ov.classList.remove("hook-mode"); }, 700);
-      if (gateHookMode === "silent") { try { pauseBgm(); } catch (e) {} }
-      syncCrowDock();
-    }
-    (function bindHookStage() {
-      const stage = document.getElementById("hookStage");
-      if (!stage) return;
-      stage.addEventListener("click", (e) => {
-        const tgt = e.target instanceof Element ? e.target : null;
-        if (tgt && tgt.closest("#hookSkipBtn")) { finishGateHook(); return; }
-        advanceHookCut();
-      });
-      document.addEventListener("keydown", (e) => {
-        const ov = document.getElementById("gateOverlay");
-        if (!ov || !ov.classList.contains("hook-mode") || ov.classList.contains("entered")) return;
-        if (e.key === "Escape") { finishGateHook(); return; }
-        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
-          const ae = document.activeElement;
-          if ((e.key === "Enter" || e.key === " ") && ae && ae.tagName === "BUTTON" && stage.contains(ae)) return;
-          e.preventDefault();
-          advanceHookCut();
-        }
-      });
-    })();
-
     /* ---------- 2. Placement test ---------- */
     const PLACEMENT_LANG = {
       ko: {
