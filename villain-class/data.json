@@ -220,11 +220,11 @@
   ],
   "heroes": [
     {
-      "rank": "S-RANK",
+      "rank": "S급 에이스",
       "code": "SOLIS-01",
       "name": "에단 크로스",
       "en": "Ethan Cross",
-      "spec": "남성 · 22세 · 191cm · 솔리스 협회 S랭크 에이스 · ESFJ",
+      "spec": "남성 · 22세 · 191cm · 솔리스 협회 S급 에이스 · ESFJ",
       "look": "백발 · 연보라 빛안 · 오른쪽 볼 검은 십자가 타투 · 화이트 퍼×골드 제복",
       "power": "[빛·정신방어] 모든 정신 간섭과 언령을 무효화하는 성역의 방패.",
       "keywords": "#국민에이스 #천사미소맑눈광 #십자가타투 #완벽주의",
@@ -237,7 +237,7 @@
       "imgX": 66
     },
     {
-      "rank": "A-RANK",
+      "rank": "A급 돌격",
       "code": "SOLIS-02",
       "name": "카이 도노반",
       "en": "Kai Donovan",
@@ -254,7 +254,7 @@
       "imgX": 58
     },
     {
-      "rank": "S-RANK",
+      "rank": "S급 빙결",
       "code": "SOLIS-03",
       "name": "클레어 윈터스",
       "en": "Claire Winters",
@@ -271,7 +271,7 @@
       "imgY": 6
     },
     {
-      "rank": "A-RANK",
+      "rank": "A급 정보",
       "code": "SOLIS-04",
       "name": "레인 하트",
       "en": "Rain Hart",
