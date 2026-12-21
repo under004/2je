@@ -3351,6 +3351,7 @@
     function bindSpotFrame(c) {
       const frame = document.getElementById("spotFrame");
       if (!frame) return;
+      frame.setAttribute("aria-label", `${c.name || ""} — ${t("cast.zoomHint")}`);
       frame.onclick = () => openLightbox(c.img);
       frame.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(c.img); } };
     }
@@ -3413,6 +3414,7 @@
         next.alt = alt || "";
         next.classList.add("is-on");
         active.classList.remove("is-on");
+        active.alt = "";
         spotActiveLayer = 1 - spotActiveLayer;
       };
       next.onload = done;
@@ -4911,10 +4913,10 @@
           tech: { name: "정보 설계형", typeLine: "감시망보다 먼저 감시망을 끄는 쪽", bioCore: "감시망 밖에서 한 발 앞서 움직이는", quote: "감시망에 잡히기 전에 감시망을 먼저 끄는 정보형입니다. 남들이 모르는 정보를 제일 먼저 아는 타입이에요." }
         },
         power: {
-          psychic: { name: "초능력계", short: "공간과 원소를 내 뜻대로 다루는 결", desc: "빙결, 중력, 염동력처럼 눈에 보이는 법칙을 한 번에 비트는 계열입니다. 멀리서 판을 바꾸는 대신, 집중이 풀리면 빈틈이 크게 드러나요.", examples: ["절대영도 빙결", "중력 왜곡", "염동력"], hero: "클레어 윈터스", heroLine: "절대영도 빙결의 클레어 윈터스처럼 — 한 방에 판을 얼려 버리는 타입", note: "이 계열의 대표 주자는 절대영도 빙결의 클레어 윈터스입니다." },
-          physical: { name: "신체강화계", short: "몸 자체를 무기로 바꾸는 결", desc: "고열 화염, 폭발 기동, 초근접 격투처럼 몸을 앞세워 정면에서 흐름을 끊는 계열입니다. 사거리는 짧지만, 한 번 붙으면 판이 가장 빨리 기울어요.", examples: ["고열 화염·폭발 기동", "초근접 격투", "재생·경화"], hero: "카이 도노반", heroLine: "고열 화염과 폭발 기동의 카이 도노반처럼 — 붙으면 끝까지 밀어붙이는 타입", note: "이 계열의 대표 주자는 고열·폭발 기동의 카이 도노반입니다." },
-          mental: { name: "정신조작계", short: "상대의 생각과 감각을 누르는 결", desc: "정신 간섭, 언령, 최면처럼 보이지 않는 곳에서 판단을 흔드는 계열입니다. 단단한 상대일수록 잘 통하지만, 정신 방어가 강한 적에게는 힘을 못 써요.", examples: ["정신 간섭", "언령", "기억·환각 간섭"], hero: "에단 크로스", heroLine: "정신 간섭과 언령을 마주하는 에단 크로스처럼 — 판단의 위에서 이기는 타입", note: "이 계열의 대표 주자는 정신 간섭·언령의 에단 크로스입니다." },
-          pheromone: { name: "페로몬계", short: "향기와 심리로 상대의 허를 찌르는 결", desc: "매혹 페로몬, 감정 증폭, 정보 심리전처럼 향기와 심리로 상대의 판단을 흔드는 계열입니다. 정면 승부보다 ‘읽고, 흔들고, 빼앗는’ 쪽이 잘 맞아요.", examples: ["매혹 페로몬", "감정 증폭", "정보 심리전"], hero: "레인 하트", heroLine: "정보와 심리를 읽는 레인 하트처럼 — 상대의 신호를 먼저 읽는 타입", note: "이 계열의 대표 주자는 정보·심리의 레인 하트입니다." }
+          psychic: { name: "초능력계", short: "공간과 원소를 내 뜻대로 다루는 결", desc: "빙결, 중력, 염동력처럼 눈에 보이는 법칙을 한 번에 비트는 계열입니다. 멀리서 판을 바꾸는 대신, 집중이 풀리면 빈틈이 크게 드러나요.", examples: ["절대영도 빙결", "중력 왜곡", "염동력"], hero: "클레어 윈터스", heroLine: "한 방에 판을 얼려 버리는 절대영도 — 차가운 쪽이 취향이라면 딱 맞는 상대", note: "이 계열의 대표 주자는 절대영도 빙결의 클레어 윈터스입니다." },
+          physical: { name: "신체강화계", short: "몸 자체를 무기로 바꾸는 결", desc: "고열 화염, 폭발 기동, 초근접 격투처럼 몸을 앞세워 정면에서 흐름을 끊는 계열입니다. 사거리는 짧지만, 한 번 붙으면 판이 가장 빨리 기울어요.", examples: ["고열 화염·폭발 기동", "초근접 격투", "재생·경화"], hero: "카이 도노반", heroLine: "붙으면 끝까지 밀어붙이는 고열·폭발 기동 — 정면 돌파와 궁합이 좋은 불꽃", note: "이 계열의 대표 주자는 고열·폭발 기동의 카이 도노반입니다." },
+          mental: { name: "정신조작계", short: "상대의 생각과 감각을 누르는 결", desc: "정신 간섭, 언령, 최면처럼 보이지 않는 곳에서 판단을 흔드는 계열입니다. 단단한 상대일수록 잘 통하지만, 정신 방어가 강한 적에게는 힘을 못 써요.", examples: ["정신 간섭", "언령", "기억·환각 간섭"], hero: "에단 크로스", heroLine: "정신 간섭과 언령을 정면으로 마주하는 성역의 방패 — 판단전에서 통하는 상대", note: "이 계열의 대표 주자는 정신 간섭·언령의 에단 크로스입니다." },
+          pheromone: { name: "페로몬계", short: "향기와 심리로 상대의 허를 찌르는 결", desc: "매혹 페로몬, 감정 증폭, 정보 심리전처럼 향기와 심리로 상대의 판단을 흔드는 계열입니다. 정면 승부보다 ‘읽고, 흔들고, 빼앗는’ 쪽이 잘 맞아요.", examples: ["매혹 페로몬", "감정 증폭", "정보 심리전"], hero: "레인 하트", heroLine: "상대의 신호를 먼저 읽는 정보국 천재 — 읽고 흔드는 쪽과 궁합이 좋은 상대", note: "이 계열의 대표 주자는 정보·심리의 레인 하트입니다." }
         },
         fillBtn: "이 결과로 빌런 카드 채우기",
         appliedBtn: "카드에 반영했어요 ✓",
@@ -4965,10 +4967,10 @@
           tech: { name: "Information Architect", typeLine: "Turns off the surveillance net before it catches up", bioCore: "A villain who moves a step ahead of the surveillance net", quote: "You shut down the surveillance net before it can catch you. The one who knows what nobody else knows first." }
         },
         power: {
-          psychic: { name: "Psychic-type", short: "Space and elements at your command", desc: "Freezing, gravity and telekinesis bend the visible laws at a stroke. You can turn a whole board from a distance — but if your focus slips, the gap shows at once.", examples: ["Absolute-zero freezing", "Gravity warp", "Telekinesis"], hero: "Claire Winters", heroLine: "Like Claire Winters of Absolute Zero — the type who freezes the whole field in a single beat", note: "The face of this class is Claire Winters and her absolute-zero freezing." },
-          physical: { name: "Physical-type", short: "Your body itself becomes the weapon", desc: "Superheated flame, explosive bursts and close-quarters combat cut straight to the front line. Short reach, yes — but once you close in, the board tilts faster than any other way.", examples: ["Superheated flame · explosive burst", "Close-quarters combat", "Regeneration · hardening"], hero: "Kai Donovan", heroLine: "Like Kai Donovan of superheated flame — the type who never stops pushing once in range", note: "The face of this class is Kai Donovan and his superheated flame." },
-          mental: { name: "Mental-type", short: "Presses down thoughts and senses", desc: "Mental interference, command and hypnotism tilt judgement from places no one can see. The firmer the opponent, the better it lands — though a strong mental guard will shrug it off.", examples: ["Mental interference", "Command", "Memory · hallucination interference"], hero: "Ethan Cross", heroLine: "Like Ethan Cross who faces mental interference head-on — the type who wins from above the judgement", note: "The face of this class is Ethan Cross and his mental interference." },
-          pheromone: { name: "Pheromone-type", short: "Scent and psychology strike where the guard is down", desc: "Allure pheromone, emotional surges and information-psychology play tilt judgement through scent and feeling. Rather than a head-on clash, you are built to read, sway and take.", examples: ["Allure pheromone", "Emotion surge", "Information-psychology play"], hero: "Rain Hart", heroLine: "Like Rain Hart who reads information and feeling — the type who reads the opponent's signal first", note: "The face of this class is Rain Hart of information and psychology." }
+          psychic: { name: "Psychic-type", short: "Space and elements at your command", desc: "Freezing, gravity and telekinesis bend the visible laws at a stroke. You can turn a whole board from a distance — but if your focus slips, the gap shows at once.", examples: ["Absolute-zero freezing", "Gravity warp", "Telekinesis"], hero: "Claire Winters", heroLine: "Absolute Zero — freezes the whole field in a single beat, the perfect match for a cold hand", note: "The face of this class is Claire Winters and her absolute-zero freezing." },
+          physical: { name: "Physical-type", short: "Your body itself becomes the weapon", desc: "Superheated flame, explosive bursts and close-quarters combat cut straight to the front line. Short reach, yes — but once you close in, the board tilts faster than any other way.", examples: ["Superheated flame · explosive burst", "Close-quarters combat", "Regeneration · hardening"], hero: "Kai Donovan", heroLine: "Superheated flame and explosive bursts — the spark that suits a straight-line charger", note: "The face of this class is Kai Donovan and his superheated flame." },
+          mental: { name: "Mental-type", short: "Presses down thoughts and senses", desc: "Mental interference, command and hypnotism tilt judgement from places no one can see. The firmer the opponent, the better it lands — though a strong mental guard will shrug it off.", examples: ["Mental interference", "Command", "Memory · hallucination interference"], hero: "Ethan Cross", heroLine: "A sanctuary shield that meets mental interference head-on — the rival who rules the mind game", note: "The face of this class is Ethan Cross and his mental interference." },
+          pheromone: { name: "Pheromone-type", short: "Scent and psychology strike where the guard is down", desc: "Allure pheromone, emotional surges and information-psychology play tilt judgement through scent and feeling. Rather than a head-on clash, you are built to read, sway and take.", examples: ["Allure pheromone", "Emotion surge", "Information-psychology play"], hero: "Rain Hart", heroLine: "The intelligence prodigy who reads the signal first — a perfect match for someone who sways and takes", note: "The face of this class is Rain Hart of information and psychology." }
         },
         fillBtn: "Fill my villain card with this result",
         appliedBtn: "Added to the card ✓",
