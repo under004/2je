@@ -187,10 +187,10 @@
   ],
   "heroes": [
     {
-      "rank": "S-CLASS ACE",
+      "rank": "S-RANK",
       "code": "SOLIS-01",
       "name": "Ethan Cross",
-      "spec": "Male · 22 · 191cm · SOLIS S-Class Ace · ESFJ",
+      "spec": "Male · 22 · 191cm · SOLIS S-Rank Ace · ESFJ",
       "look": "White hair · pale violet eyes · black cross tattoo on the right cheek · white fur × gold uniform",
       "power": "[Light · Mental Defense] A sanctuary shield that nullifies all mental interference and commands.",
       "keywords": "#NationalAce #AngelSmile #ClearEyedDevotion #CrossTattoo #Perfectionist",
@@ -199,7 +199,7 @@
       "quote": "“We are the ones who decide what order is. Student council president of St. Crow.”"
     },
     {
-      "rank": "A-CLASS ASSAULT",
+      "rank": "A-RANK",
       "code": "SOLIS-02",
       "name": "Kai Donovan",
       "spec": "Male · 20 · SOLIS Assault Division Ace",
@@ -211,7 +211,7 @@
       "quote": "“Hey, chin up! I'm the one finishing this duel first, too.”"
     },
     {
-      "rank": "S-CLASS CRYO",
+      "rank": "S-RANK",
       "code": "SOLIS-03",
       "name": "Claire Winters",
       "spec": "Female · 24 · SOLIS Special Task Force Commander",
@@ -223,7 +223,7 @@
       "quote": "“That is enough dazzling wordplay. Before you freeze over.”"
     },
     {
-      "rank": "A-CLASS INTELLIGENCE",
+      "rank": "A-RANK",
       "code": "SOLIS-04",
       "name": "Rain Hart",
       "spec": "Female · 18 · Gen-Z prodigy agent, Association Intelligence Bureau",

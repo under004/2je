@@ -743,7 +743,8 @@
     .cast-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rank-badge {
       position: absolute; top: 7px; left: 7px; z-index: 2;
-      font-family: "Cinzel", serif; font-size: 10px; font-weight: 700;
+      font-family: "Cinzel", serif; font-size: 10px; font-weight: 700; line-height: 1.2;
+      letter-spacing: 0.03em; white-space: nowrap;
       padding: 2px 6px; border-radius: 3px; background: rgba(10,10,18,0.86);
       border: 1px solid var(--gold); color: var(--gold);
     }
@@ -4340,7 +4341,7 @@
           <h4>${admEsc(c.name || "")} 프로필 문구</h4>
           ${admTextField("이름", `${base}.name`)}
           ${admTextField("영문명", `${base}.en`)}
-          ${admTextField("랭크 표기", `${base}.rank`, 0, isHero ? "예: S급 에이스" : "예: S-RANK")}
+          ${admTextField("랭크 표기", `${base}.rank`, 0, "예: S-RANK")}
           ${admTextField(isHero ? "히어로명" : "빌런명", `${base}.code`)}
           ${admTextField("프로필 한 줄", `${base}.spec`)}
           ${admTextField("이능력", `${base}.power`, 2)}
@@ -4813,7 +4814,7 @@
           jagger: { keys: ["재거", "jagger"], text: "재거 호크 — 22세, S랭크 실기 수석. [인력·중력 제어] 공간을 짓누르거나 상대를 자기 품으로 끌어당깁니다. 와인빛 적발에 눈가 흉터, 콜로세움에 하루라도 빠지면 몸이 근질거리는 전투광. 대립 상대는 카이 도노반입니다." },
           florian: { keys: ["플로리안", "florian", "플로"], text: "플로리안 로랑 — 20세, A랭크 사교계 스타. [감각 증폭·매혹 페로몬] 향기와 시선으로 감각을 마비시키죠. 금발×보라 투톤에 핑크 자수정안, 능글맞은 미소는 전술의 일부입니다. 대립 상대는 클레어 윈터스입니다." },
           mori: { keys: ["모리", "mori"], text: "모리 클라인 — 20세, 보안실 MZ 해커. [블랙아웃] 반경 10m의 전자기기와 감시망을 0.1초에 멈춥니다. 아이스 민트 머리에 사탕 막대, 여유만만하지만 협회 서버는 3초면 뚫는다네요. 대립 상대는 레인 하트입니다." },
-          ethan: { keys: ["에단", "ethan"], text: "에단 크로스 — 22세, 솔리스 S급 에이스. [빛·정신방어] 정신 간섭과 언령을 무효화하는 성역의 방패. 국민적 천사 미소 뒤에 서늘한 맑눈광을 숨긴 완벽주의자입니다. 대립 상대는 발렌 랭." },
+          ethan: { keys: ["에단", "ethan"], text: "에단 크로스 — 22세, 솔리스 S랭크 에이스. [빛·정신방어] 정신 간섭과 언령을 무효화하는 성역의 방패. 국민적 천사 미소 뒤에 서늘한 맑눈광을 숨긴 완벽주의자입니다. 대립 상대는 발렌 랭." },
           kai: { keys: ["카이", "kai"], text: "카이 도노반 — 20세, 솔리스 돌격대 에이스. [고열 화염·폭발] 방어마저 불태우고 뚫는 폭발적 기동력. 평소엔 윙크 날리는 대형견, 전투에 들어가면 눈이 돌아갑니다. 대립 상대는 재거 호크." },
           claire: { keys: ["클레어", "claire"], text: "클레어 윈터스 — 24세, 솔리스 특무대장. [절대영도 빙결] 공간의 열과 감각 자체를 얼려 무력화합니다. 은보라 웨이브에 블랙 베레모, 도도한 팩폭러지만 신념 앞에서는 한 치도 물러서지 않아요. 대립 상대는 플로리안 로랑." },
           rain: { keys: ["레인", "rain"], text: "레인 하트 — 18세, 협회 정보국 MZ 천재 요원. [전파 감응·전력 조작] 꺼진 망의 잔류 전파로 0.1초 만에 전력을 생산합니다. 금발 트윈테일에 고양이귀 헤드셋, 메롱하고 약 올리는 게 취미죠. 대립 상대는 모리 클라인." },
