@@ -94,7 +94,20 @@
     color: var(--ivory); margin-bottom: 20px; padding-bottom: 12px;
     border-bottom: 1px solid var(--hair);
   }
-  .prose { font-size: 15.2px; line-height: 2; color: #e2d6c6; margin-bottom: 18px; word-break: keep-all; }
+  .prose { font-size: 15.2px; line-height: 1.95; color: #e2d6c6; margin-bottom: 18px; word-break: keep-all; }
+  .prose-stack p { font-size: 15px; line-height: 1.95; color: #e2d6c6; margin: 0 0 16px; word-break: keep-all; }
+  .prose-stack p:last-child { margin-bottom: 0; }
+  .fam-facts { margin: 4px 0 26px; border-top: 1px solid rgba(228,202,148,0.22); }
+  .fam-fact {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13.8px;
+  }
+  .fam-fact-k { font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: var(--gold); flex: 0 0 auto; }
+  .fam-fact-v { color: var(--ivory); text-align: right; word-break: keep-all; line-height: 1.5; }
+  .fam-lead {
+    font-family: 'Song Myung', serif; font-size: 17px; line-height: 1.8;
+    color: var(--gold-hi); margin: 0 0 20px; word-break: keep-all;
+  }
   .rule-item { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .rule-item:last-child { border-bottom: none; }
   .secret-line {
@@ -301,8 +314,10 @@
     <div class="col">
       <span class="mono sec-tag">01 · HOUSE OF VALE</span>
       <h2 class="sec-h2">베일 가문</h2>
-      <p class="prose" id="famPublic"></p>
-      <div class="secret-line" id="famHidden"></div>
+      <p class="fam-lead" id="famLead"></p>
+      <div class="fam-facts" id="famFacts"></div>
+      <div class="prose-stack" id="famPublic"></div>
+      <div class="secret-line" id="famHidden" style="margin:28px 0 24px;line-height:1.95;word-break:keep-all;"></div>
       <div class="rule-item">
         <div class="mono" style="color:var(--gold);margin-bottom:4px;" id="butMeta"></div>
         <h3 style="font-family:'Song Myung',serif;font-size:18px;color:var(--gold-hi);margin-bottom:6px;" id="butName"></h3>
@@ -557,7 +572,14 @@ function renderAll() {
   document.getElementById('eCta').textContent = DATA.entry.cta;
   document.getElementById('tickerTrack').textContent = DATA.ticker;
 
-  document.getElementById('famPublic').textContent = DATA.family.publicText;
+  const famEl = document.getElementById('famPublic');
+  const famParts = (DATA.family.publicText || '').split(/\n\s*\n/).filter(Boolean);
+  famEl.innerHTML = famParts.map(t => `<p>${esc(t).replace(/\n/g,'<br>')}</p>`).join('');
+  document.getElementById('famLead').textContent = DATA.family.lead || '';
+  const famFacts = DATA.family.facts || [];
+  document.getElementById('famFacts').innerHTML = famFacts.map(f =>
+    `<div class="fam-fact"><span class="fam-fact-k">${esc(f.k)}</span><span class="fam-fact-v">${esc(f.v)}</span></div>`
+  ).join('');
   document.getElementById('famHidden').textContent = DATA.family.hiddenNote;
   document.getElementById('butName').textContent = DATA.family.butler.name;
   document.getElementById('butMeta').textContent = DATA.family.butler.meta;
