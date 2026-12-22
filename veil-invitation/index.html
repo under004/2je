@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://under004.github.io/2je/veil-invitation/images/manor-victorian.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Brush+Script&family=Song+Myung&display=swap" rel="stylesheet" />
 <style>
   :root {
     --black: #040304; --burg: #5c101f; --burg-hi: #b0203a;
@@ -194,18 +194,24 @@
 
   .hand-note {
     position: relative;
-    font-family: 'Nanum Pen Script', cursive; font-size: 27px; line-height: 1.55;
-    color: #2c1e16;
-    padding: 20px 22px 24px;
-    margin-top: 12px;
+    font-family: 'Nanum Brush Script', cursive; font-size: 28px; line-height: 1.62;
+    letter-spacing: 0.01em;
+    color: #1f1614;
+    padding: 26px 24px 30px;
     background:
-      repeating-linear-gradient(180deg, transparent 0 41px, rgba(92,16,31,0.09) 41px 42px),
-      linear-gradient(160deg, #e9dcc5 0%, #d8c3a3 100%);
-    transform: rotate(-1.1deg);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.65), inset 0 0 24px rgba(80,45,20,0.22);
-    border-left: 3px solid rgba(92,16,31,0.45);
-    text-shadow: 0 0 1px rgba(44,30,22,0.28);
-    word-break: keep-all;
+      repeating-linear-gradient(transparent 0px, transparent 43px, rgba(84, 58, 42, 0.16) 44px),
+      linear-gradient(155deg, #efe4cc 0%, #e0cfa9 60%, #cbb48a 100%);
+    border-left: 3px solid #6e1a26;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.55), inset 0 0 28px rgba(92,58,34,0.18);
+    transform: rotate(-0.8deg);
+    white-space: pre-line;
+    text-shadow: 0 0 0.6px rgba(31,22,20,0.45);
+  }
+  .hand-note::after {
+    content: "— S.V.";
+    display: block; text-align: right; margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 16px; letter-spacing: 0.08em; color: #4a2d24; opacity: 0.85;
   }
 
   /* Phosphor-green terminal */
@@ -410,7 +416,7 @@
       <h2 class="sec-h2">신앙 · 왜 정령을 섬기는가</h2>
       <p class="prose" id="faithIntro"></p>
       <div id="creedList"></div>
-      <img src="images/statue-siren.jpg" alt="우는 천사와 세이렌 조각상" style="width:100%;display:block;margin-top:24px;" />
+      <img src="images/statue-siren-live.webp" alt="우는 천사와 세이렌 조각상" style="width:100%;display:block;margin-top:24px;border:1px solid rgba(228,202,148,0.18);" />
     </div>
   </section>
 
