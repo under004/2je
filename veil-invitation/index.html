@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://under004.github.io/2je/veil-invitation/images/hero-ropan.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet" />
 <style>
   :root {
     --black: #060409;
@@ -49,54 +49,79 @@
   }
 
   /* =========================================================
-     QUIET-LUXURY CINEMA CURTAIN INTRO (ZERO TACKY CIRCLES!)
+     GRAND GOTHIC INVITATION COVER (CLEAR, UNMISTAKABLE, LUXURY)
      ========================================================= */
   .gate-stage {
     position: fixed; inset: 0; z-index: 120;
     display: flex; align-items: center; justify-content: center;
-    background: #040207;
-    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+    padding: 20px;
+    background: #06030b;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
   }
   .gate-stage::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
+    content: ""; position: fixed; inset: 0; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(6,4,9,0.78) 0%, rgba(16,8,28,0.52) 50%, rgba(6,4,9,0.88) 100%),
-      url('images/gate-left.jpg') left center / 50% cover no-repeat;
-    opacity: 0.16; filter: grayscale(0.5) contrast(1.15);
+      radial-gradient(ellipse at 50% 45%, rgba(92,48,142,0.22), rgba(5,3,10,0.88) 78%),
+      url('images/hero-ropan.jpg') center / cover no-repeat;
+    opacity: 0.42; filter: saturate(0.65) contrast(1.1);
+  }
+  .gate-bg-sile {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 24%;
+    opacity: 0.16; filter: saturate(0.6) contrast(1.12);
+    pointer-events: none;
   }
   .gate-stage.opened { opacity: 0; visibility: hidden; pointer-events: none; }
   .door-leaf, .gate-light { display: none; }
 
   .gate-emblem {
-    position: relative; z-index: 4; text-align: center; padding: 40px 28px;
-    transition: opacity 0.65s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative; z-index: 4; width: 100%; max-width: 540px;
+    text-align: center; padding: 56px 40px 50px;
+    background: linear-gradient(180deg, rgba(16,9,26,0.92), rgba(8,4,14,0.95));
+    border: 1px solid rgba(212,175,104,0.52);
+    outline: 1px solid rgba(212,175,104,0.18); outline-offset: -10px;
+    box-shadow: 0 36px 96px rgba(0,0,0,0.88);
+    transition: opacity 0.55s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .gate-stage.opened .gate-emblem { opacity: 0; transform: translateY(-10px); }
+  .gate-stage.opened .gate-emblem { opacity: 0; transform: translateY(-18px) scale(0.98); }
 
   .gate-kicker {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 13px; letter-spacing: 0.44em; color: var(--gold);
-    margin-bottom: 18px; text-transform: uppercase;
+    font-size: 12.5px; letter-spacing: 0.32em; color: var(--gold);
+    margin-bottom: 16px; text-transform: uppercase;
   }
   .gate-rule {
-    width: 56px; height: 1px; margin: 0 auto 24px;
+    width: 68px; height: 1px; margin: 0 auto 22px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
   .gate-title {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2rem, 4.8vw, 3.6rem); letter-spacing: 0.14em;
-    color: var(--ink); margin-bottom: 42px; white-space: nowrap;
+    font-size: clamp(1.9rem, 5.2vw, 2.9rem); letter-spacing: 0.08em;
+    color: #f8f2e9; line-height: 1.28; margin-bottom: 16px;
+  }
+  .gate-desc {
+    font-family: 'Gowun Batang', serif; font-size: 15px; line-height: 1.85;
+    color: #d7ccdc; margin-bottom: 22px; word-break: keep-all;
+  }
+  .gate-addr {
+    font-size: 12.5px; letter-spacing: 0.06em; color: var(--gold);
+    padding: 12px 16px; margin-bottom: 30px;
+    border-top: 1px solid rgba(212,175,104,0.22);
+    border-bottom: 1px solid rgba(212,175,104,0.22);
   }
   .gate-key {
-    background: none; border: none; cursor: pointer;
-    border-bottom: 1px solid rgba(212,175,104,0.68);
-    padding: 8px 26px 10px;
-    color: var(--gold-bright); font-family: 'Cinzel Decorative', serif;
-    font-size: 12px; letter-spacing: 0.38em;
-    transition: letter-spacing 0.4s ease, color 0.3s ease, border-color 0.3s ease;
+    background: rgba(212,175,104,0.12); cursor: pointer;
+    border: 1px solid var(--gold);
+    padding: 13px 38px;
+    color: #f6e7c1; font-family: 'Gowun Batang', serif;
+    font-size: 15px; letter-spacing: 0.22em; font-weight: 700;
+    transition: background 0.3s ease, color 0.3s ease, letter-spacing 0.3s ease;
   }
-  .gate-key:hover { letter-spacing: 0.46em; color: #fff; border-color: var(--gold-bright); }
+  .gate-key:hover { background: var(--gold); color: #12091d; letter-spacing: 0.28em; }
   .gate-hint { display: none; }
+  @media (max-width: 520px) {
+    .gate-emblem { padding: 42px 24px 38px; }
+  }
 
   /* Minimal Gold Navigation */
   nav.top-nav {
@@ -202,66 +227,90 @@
   }
   @media (max-width: 600px) { .lore-line { flex-direction: column; gap: 6px; } .lore-line b { flex: none; } }
 
-  /* LUXURY DARK VELLUM INVITATION STATIONERY (NO FLAT TEXT-ON-BROWN!) */
+  /* GIANT INK-BLEED INVITATION LETTER (HIGH READABILITY + SILE GHOST BACKDROP) */
   .parchment-stage {
-    position: relative; z-index: 10;
-    max-width: 680px; margin: 56px auto 120px; padding: 0 24px;
+    position: relative; z-index: 10; overflow: hidden;
+    max-width: 780px; margin: 64px auto 120px; padding: 0 20px;
   }
   .parchment-scroll {
-    position: relative;
-    padding: 68px 54px 62px;
-    color: var(--ink);
-    background: linear-gradient(180deg, rgba(20,12,30,0.88), rgba(10,6,16,0.94));
-    border-top: 1px solid var(--gold);
-    border-bottom: 1px solid var(--gold);
-    box-shadow: 0 36px 88px rgba(0,0,0,0.78);
+    position: relative; overflow: hidden;
+    padding: 72px 58px 66px;
+    color: #f4ece0;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(128,62,176,0.16), transparent 46%),
+      radial-gradient(circle at 14% 88%, rgba(176,28,52,0.12), transparent 42%),
+      linear-gradient(180deg, rgba(19,11,29,0.94), rgba(10,6,16,0.97));
+    border: 1px solid rgba(212,175,104,0.42);
+    outline: 1px solid rgba(212,175,104,0.15); outline-offset: -12px;
+    box-shadow: 0 38px 92px rgba(0,0,0,0.85);
   }
-  .parchment-scroll::before {
-    content: "V"; display: block; text-align: center;
-    font-family: 'Cinzel Decorative', serif; font-size: 20px; letter-spacing: 0.3em;
-    color: var(--gold); margin-bottom: 26px; opacity: 0.85;
+  .letter-bg-sile {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 22%;
+    opacity: 0.12; filter: saturate(0.45) contrast(1.12);
+    pointer-events: none; z-index: 0;
   }
-  .parchment-meta {
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 13px; letter-spacing: 0.18em; color: var(--muted);
-    margin-bottom: 30px; display: flex; justify-content: space-between;
-    border-bottom: 1px solid rgba(212,175,104,0.18); padding-bottom: 12px;
+  .parchment-inner { position: relative; z-index: 2; }
+  .ink-blot {
+    position: absolute; top: 34px; right: 34px; width: 52px; height: 52px;
+    border-radius: 50%; opacity: 0.22; pointer-events: none;
+    background: radial-gradient(circle, #06030a 18%, #2c0f3f 48%, transparent 74%);
+    filter: blur(2px);
   }
+  .parchment-header {
+    border-bottom: 1px solid rgba(212,175,104,0.28);
+    padding-bottom: 20px; margin-bottom: 34px;
+    display: grid; gap: 8px;
+    font-size: 13.8px; color: #c7b8ce; line-height: 1.65;
+  }
+  .parchment-header b { color: var(--gold-bright); font-weight: 700; margin-right: 10px; }
   .parchment-salute {
-    font-family: 'Song Myung', serif; font-size: 21px; color: var(--gold-bright);
-    margin-bottom: 22px; letter-spacing: 0.04em;
+    font-family: 'Song Myung', serif; font-size: clamp(22px, 3vw, 26px); color: #f8e8c8;
+    margin-bottom: 26px; letter-spacing: 0.03em;
   }
   .parchment-text {
-    font-family: 'Gowun Batang', serif; font-size: 15.2px; line-height: 2.2;
-    color: #dbd0de; margin-bottom: 18px;
+    font-family: 'Gowun Batang', serif; font-size: 16.2px; line-height: 2.15;
+    color: #efe6da; margin-bottom: 20px; word-break: keep-all;
+  }
+  .ink-cross {
+    color: #a895b4; text-decoration: line-through;
+    text-decoration-color: rgba(212,175,104,0.55); font-size: 15px;
+  }
+  .ink-hand {
+    font-family: 'Nanum Pen Script', cursive; font-size: 26px;
+    color: #ecd095; letter-spacing: 0.02em; vertical-align: middle;
   }
   .parchment-rules {
-    margin: 30px 0; padding: 20px 24px;
-    border-left: 1.5px solid var(--blood);
-    background: rgba(201, 31, 55, 0.055);
-    color: #eed0d5; font-size: 14.5px; line-height: 2.15;
+    margin: 34px 0; padding: 24px 26px;
+    border-left: 2.5px solid var(--blood);
+    background: rgba(201, 31, 55, 0.08);
+    color: #f6dde2; font-size: 15.5px; line-height: 2.15; word-break: keep-all;
   }
   .parchment-rules .r-head {
-    display: block; font-family: 'Cinzel Decorative', serif; font-size: 11px;
-    letter-spacing: 0.28em; margin-bottom: 10px; color: var(--gold);
+    display: block; font-family: 'Song Myung', serif; font-size: 16.5px;
+    letter-spacing: 0.08em; margin-bottom: 12px; color: #ff8e9e;
   }
   .parchment-foot {
-    margin-top: 38px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin-top: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   }
   .parchment-wax {
-    font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.3em;
-    color: var(--purple); border-top: 1px solid rgba(158,114,200,0.45);
-    padding-top: 8px;
+    font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.28em;
+    color: var(--gold); border-top: 1px solid rgba(212,175,104,0.4);
+    padding-top: 10px;
   }
-  .parchment-sign { text-align: right; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
-  .parchment-sign strong { display: block; font-size: 19px; color: var(--gold-bright); margin-top: 4px; font-family: 'Song Myung', serif; font-weight: 400; }
+  .parchment-sign { text-align: right; font-size: 14.5px; color: #cfc0d6; line-height: 1.85; }
+  .parchment-sign strong {
+    display: block; font-family: 'Nanum Pen Script', cursive; font-size: 38px;
+    color: #f6e7c1; font-weight: 400; line-height: 1.15; margin-top: 2px;
+  }
   .parchment-ps {
-    margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(212,175,104,0.16);
-    font-size: 13px; color: var(--muted); font-style: italic;
+    margin-top: 30px; padding-top: 18px; border-top: 1px dashed rgba(212,175,104,0.28);
+    font-size: 14.8px; line-height: 2; color: #e2d3e8; word-break: keep-all;
   }
+  .parchment-ps b { color: #ff8e9e; }
   @media (max-width: 600px) {
-    .parchment-scroll { padding: 48px 24px 44px; }
-    .parchment-meta { flex-direction: column; gap: 4px; }
+    .parchment-scroll { padding: 48px 24px 44px; outline-offset: -8px; }
+    .parchment-text { font-size: 15.5px; line-height: 2.05; }
   }
 
   /* =========================================================
@@ -558,13 +607,16 @@
 
 <canvas id="motes"></canvas>
 
-<!-- QUIET-LUXURY CINEMA CURTAIN INTRO -->
+<!-- GRAND GOTHIC INVITATION COVER -->
 <div class="gate-stage" id="gateStage">
+  <img src="images/sile-live.webp" alt="" class="gate-bg-sile" aria-hidden="true" />
   <div class="gate-emblem">
-    <div class="gate-kicker">House of Vale · Private Invitation</div>
+    <div class="gate-kicker">House of Vale · Whitmore Academy</div>
     <div class="gate-rule"></div>
     <div class="gate-title">베일 가문의 수상한 초대</div>
-    <button class="gate-key" id="openDoors">ENTER</button>
+    <p class="gate-desc">정령학과 오스카 교수의 방학 과제 때문에<br />굳게 닫혀 있던 베일 본가의 문이 열립니다.</p>
+    <div class="gate-addr">북부 절벽 끝 · 검은 안개 수로 너머 · 베일 가문 본가 대성당</div>
+    <button class="gate-key" id="openDoors">초대장 열기</button>
   </div>
 </div>
 
@@ -613,42 +665,57 @@
   <div class="lore-line"><b>마링</b><span>학생들끼리 연락하는 마법 링크. 본가 결계 안에서는 닿지 않으니, 떠나기 전에 한마디는 남겨 두어야 한다.</span></div>
 </section>
 
-<!-- AUTHENTIC PAPER INVITATION LETTER -->
+<!-- GIANT INK-BLEED INVITATION LETTER -->
 <div class="parchment-stage fade-up" id="letter">
   <div class="parchment-scroll">
-    <div class="parchment-meta">
-      <span>From. Sile Vale · 방학 중 친서</span>
-      <span>Whitmore Academy · 정령연구관</span>
-    </div>
-    <div class="parchment-salute">야, 내 말 잘 들어.</div>
-    <p class="parchment-text">
-      오스카 교수가 내준 방학 정령학 과제, 진짜 방법이 없어서 부르는 거야.
-      필요한 고서랑 기록이 전부 우리 본가에 있는데 성 밖으로 한 장도 못 빼낸대.
-    </p>
-    <p class="parchment-text">
-      이번 주 금요일 해 질 녘에 대성당 정문 앞으로 와.
-      데이미언이나 빈센트, 특히 마일스한테는 <strong>마링으로도</strong> 한마디도 흘리지 마.
-      익명 소문 한번 퍼지면 나 학교 못 다닌다.
-    </p>
-    <div class="parchment-rules">
-      <span class="r-head">베일 본가 생존 수칙</span>
-      하나. ‘사역’이나 ‘계약’ 같은 말은 입에도 올리지 마.<br />
-      둘. 1층 거울에 물결이 일렁여도 절대 먼저 말을 걸지 마.<br />
-      셋. 해가 진 뒤 지하 계단 아래, 물에 잠긴 성소에는 발을 들이지 마.
-    </div>
-    <p class="parchment-text">
-      …지하에 계시는 분은 배고프시면 사람도 가리질 않아.
-      근데 이상하게, 네 냄새는 좋아할지도 모르겠고.
-    </p>
-    <div class="parchment-foot">
-      <div class="parchment-wax">VALE</div>
-      <div class="parchment-sign">
-        도망가면 절벽 끝까지 찾아간다.
-        <strong>사일 베일</strong>
+    <img src="images/sile-live.webp" alt="" class="letter-bg-sile" aria-hidden="true" />
+    <div class="ink-blot" aria-hidden="true"></div>
+    <div class="parchment-inner">
+      <div class="parchment-header">
+        <div><b>받는 사람</b> 휘트모어 아카데미 정령학 과제 파트너</div>
+        <div><b>보내는 사람</b> 사일 베일 (Sile Vale)</div>
+        <div><b>장소 / 주소</b> 북부 절벽 끝, 검은 안개 수로 너머 — 베일 가문 본가 대성당</div>
       </div>
-    </div>
-    <div class="parchment-ps">
-      추신. 마링은 본가 안으로 들어가면 잘 안 터져. 그러니까 출발하기 전에 ‘과제하러 간다’고만 남겨 둬.
+
+      <div class="parchment-salute">……별일 없이 잘 지내고 있었겠지.</div>
+
+      <p class="parchment-text">
+        <span class="ink-cross">원래 너 같은 걸 우리 집에 부를 생각은 없었—</span>
+        아니, 신경 쓰지 마.
+        정령학과 <strong>오스카 교수님</strong>께서 굳이 나랑 둘이서 끝내라고 과제를 떠넘기셔서,
+        필요한 고서랑 기록을 확인하려면 어쩔 수 없이 본가로 부르는 거야.
+      </p>
+
+      <p class="parchment-text">
+        이번 주 금요일 해 질 녘, 위 주소로 와.
+        마차에서 내리면 정문 앞에 검은 옷 입은 노집사가 서 있을 테니 내 이름을 대면 돼.
+        아카데미 밖에서까지 <span class="ink-hand">데이미언이나 빈센트, 특히 마일스</span>한테는
+        마링으로도 한마디 흘리지 마. 이상한 소문 나면 진짜 가만 안 둔다.
+      </p>
+
+      <div class="parchment-rules">
+        <span class="r-head">본가에 들어오기 전에 반드시 지켜야 할 것</span>
+        하나. 혼자서 아무 데나 돌아다니지 마. 특히 <strong>지하 계단 아래</strong>는 절대 내려가지 마.<br />
+        둘. 집 안에서 이상한 물소리나 숨소리가 들려도, 보기 불편한 걸 마주쳐도 — <strong>그냥 못 본 척해.</strong><br />
+        셋. ‘사역’이나 ‘계약’ 같은 단어는 입에도 올리지 마. 예민하신 분이니까.
+      </div>
+
+      <p class="parchment-text">
+        ……미리 경고해 두는 건, 네가 다치면 나도 귀찮아져서야.
+        그 외엔 내 옆에서 조용히 과제만 끝내고 돌아가.
+      </p>
+
+      <div class="parchment-foot">
+        <div class="parchment-wax">HOUSE OF VALE</div>
+        <div class="parchment-sign">
+          도망치면 절벽 끝까지 찾으러 간다.
+          <strong>사일 베일</strong>
+        </div>
+      </div>
+
+      <div class="parchment-ps">
+        <b>추신 (P.S.)</b> · 올 때 <strong>음식이나 피 냄새가 날 만한 것</strong>은 절대 몸에 지니지 마. 작은 상처라도 있으면 미리 붕대로 감고 오고. 본가 결계 안에선 마링이 안 터져. 그리고 <strong>여기서 보고 들은 건, 학교에 돌아가서도 누구에게나 한마디도 흘리지 마.</strong> 진짜야.
+      </div>
     </div>
   </div>
 </div>
