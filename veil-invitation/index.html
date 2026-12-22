@@ -237,6 +237,100 @@
   }
   .fade-up.in { opacity: 1; transform: translateY(0); }
 
+  /* Genuine Aged Parchment Letter (양피지 실물 질감 — 각진 네모 박스 X) */
+  .parchment-stage {
+    position: relative; z-index: 10;
+    max-width: 720px; margin: 40px auto 120px; padding: 0 22px;
+  }
+  .parchment-scroll {
+    position: relative;
+    padding: 72px 58px 66px;
+    color: #2c1e16;
+    background:
+      radial-gradient(ellipse at 18% 12%, rgba(255,248,228,0.85), transparent 52%),
+      radial-gradient(ellipse at 85% 88%, rgba(168,128,74,0.34), transparent 48%),
+      radial-gradient(circle at 72% 24%, rgba(132,92,48,0.12), transparent 36%),
+      linear-gradient(168deg, #f1e3c4 0%, #e4cfa3 48%, #d4b885 100%);
+    clip-path: polygon(
+      1% 2%, 9% 0.6%, 22% 1.8%, 38% 0.4%, 56% 1.6%, 74% 0.5%, 89% 1.9%, 98.5% 0.8%,
+      99.4% 16%, 98.2% 34%, 99.6% 52%, 98.5% 71%, 99.5% 88%, 98.2% 98.5%,
+      84% 99.2%, 67% 98.1%, 48% 99.5%, 31% 98.3%, 14% 99.3%, 1.4% 98%,
+      0.5% 82%, 1.6% 64%, 0.4% 44%, 1.5% 24%
+    );
+    box-shadow: 0 38px 95px rgba(0,0,0,0.72), inset 0 0 65px rgba(120,82,42,0.38);
+    transform: rotate(-0.8deg);
+  }
+  .parchment-scroll::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 82%, rgba(110,64,30,0.16), transparent 22%),
+      radial-gradient(circle at 90% 14%, rgba(92,50,24,0.14), transparent 20%);
+  }
+  .parchment-meta {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 14px; letter-spacing: 0.14em; color: #755336;
+    margin-bottom: 26px; display: flex; justify-content: space-between;
+    border-bottom: 1px solid rgba(117,83,54,0.28); padding-bottom: 10px;
+  }
+  .parchment-salute {
+    font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 600;
+    color: #362216; margin-bottom: 22px;
+  }
+  .parchment-text {
+    font-family: 'Gowun Batang', serif; font-size: 15.8px; line-height: 2.15;
+    color: #322117; margin-bottom: 16px;
+  }
+  .parchment-rules {
+    margin: 26px 0; padding: 18px 20px;
+    border-left: 2px solid #8a2033;
+    background: rgba(138, 32, 51, 0.06);
+    color: #5d1624; font-size: 15px; line-height: 2.05; font-weight: 700;
+  }
+  .parchment-foot {
+    margin-top: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  }
+  .parchment-wax {
+    width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 35% 30%, #bf314e, #77162a 68%, #470c18);
+    display: flex; align-items: center; justify-content: center;
+    color: #f4dfb4; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.2em;
+    box-shadow: 0 8px 20px rgba(70,12,24,0.45), inset 0 2px 4px rgba(255,255,255,0.28);
+    transform: rotate(-10deg);
+  }
+  .parchment-sign {
+    text-align: right; font-size: 14px; color: #543a29; line-height: 1.7;
+  }
+  .parchment-sign strong {
+    display: block; font-size: 18px; color: #2b1910; margin-top: 4px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .parchment-ps {
+    margin-top: 24px; padding-top: 14px;
+    border-top: 1px dashed rgba(117,83,54,0.34);
+    font-size: 13.5px; color: #6a4731; font-style: italic;
+  }
+  @media (max-width: 600px) {
+    .parchment-scroll { padding: 52px 28px 46px; transform: none; }
+    .parchment-meta { flex-direction: column; gap: 4px; }
+  }
+
+  /* Compact world context strip (trimmed from Whitmore Academy lore!) */
+  .lore-strip {
+    position: relative; z-index: 10;
+    max-width: 780px; margin: 0 auto; padding: 110px 26px 40px;
+  }
+  .lore-line {
+    display: flex; gap: 22px; padding: 18px 0;
+    border-top: 1px solid var(--gold-faint);
+    font-size: 14.5px; line-height: 1.9; color: var(--soft);
+  }
+  .lore-line:last-child { border-bottom: 1px solid var(--gold-faint); }
+  .lore-line b {
+    flex: 0 0 118px; font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 0.24em; color: var(--gold); padding-top: 4px; font-weight: 600;
+  }
+  @media (max-width: 600px) { .lore-line { flex-direction: column; gap: 6px; } .lore-line b { flex: none; } }
+
   /* Full-bleed Whispering Water Mirror Band (NO rectangle borders!) */
   .mirror-band {
     position: relative; z-index: 10; width: 100%; min-height: 58vh;
@@ -465,30 +559,51 @@
   </div>
 </section>
 
-<!-- CHAPTER 01 · BOX-FREE INVITATION PROSE -->
-<article class="editorial fade-up" id="letter">
-  <span class="chapter-tag">01 · THE INVITATION</span>
-  <p class="prose-lead">
-    남들은 정령을 부리고, 다루고, 계약으로 묶는다.<br />
-    오직 이 성만 물에 잠긴 단상 앞에 무릎을 꿇었다.
-  </p>
-  <p class="prose-body">
-    오스카 교수가 내준 방학 정령학 과제 때문에 어쩔 수 없이 열린 본가의 문이었다.
-    사일은 학교 애들에게는 죽어도 비밀로 해 달라며, 붉은 밀랍을 눌러 붙인 초대장 하나만 내밀었다.
-  </p>
-  <div class="prose-rule">
-    하나. ‘사역’이나 ‘계약’ 같은 말은 입에도 올리지 마.<br />
-    둘. 거울 너머로 물결이 일렁여도 절대 먼저 말을 걸지 마.<br />
-    셋. 지하 계단 아래, 물에 잠긴 성소에는 발을 들이지 마.
+<!-- CHAPTER 01 · GENUINE AGED PARCHMENT LETTER (Whitmore Academy spin-off!) -->
+<section class="lore-strip fade-up" id="letter">
+  <span class="chapter-tag">01 · WHITMORE TO HOUSE OF VEIL</span>
+  <div class="lore-line"><b>휘트모어</b><span>가파른 절벽 위 성채, 절대적 실력주의와 혈통이 지배하는 마법 아카데미. 이번 이야기는 방학이 시작되며 학교 밖, 베일 가문 본가에서 벌어진다.</span></div>
+  <div class="lore-line"><b>베일 가문</b><span>밖에는 정령술 명문가로 알려져 있지만, 이 가문이 정령을 다루는 진짜 방식은 아카데미의 누구도 모른다.</span></div>
+  <div class="lore-line"><b>마링</b><span>학생들끼리 연락하는 마법 링크. 데이미언·빈센트·마일스에게서 쉴 새 없이 울리지만, 본가 결계 안에서는 닿지 않는다.</span></div>
+</section>
+
+<div class="parchment-stage fade-up">
+  <div class="parchment-scroll">
+    <div class="parchment-meta">
+      <span>From. House of Veil · 방학 중 친서</span>
+      <span>Whitmore Academy · 정령연구관</span>
+    </div>
+    <div class="parchment-salute">야, 내 말 잘 들어.</div>
+    <p class="parchment-text">
+      오스카 교수가 내준 방학 정령학 과제, 진짜 방법이 없어서 부르는 거야.
+      필요한 고서랑 기록이 전부 우리 본가에 있는데 성 밖으로 한 장도 못 빼낸대.
+    </p>
+    <p class="parchment-text">
+      이번 주 금요일 해 질 녘에 대성당 정문 앞으로 와.
+      캘러웨이 쪽 애나 빈센트 리베라, 특히 마일스한테는 <strong>마링으로도</strong> 한마디도 흘리지 마.
+      익명 소문 한번 퍼지면 나 학교 못 다닌다.
+    </p>
+    <div class="parchment-rules">
+      하나. ‘사역’이나 ‘계약’ 같은 말은 입에도 올리지 마.<br />
+      둘. 1층 거울에 물결이 일렁여도 절대 먼저 말을 걸지 마.<br />
+      셋. 지하 계단 아래, 물에 잠긴 성소에는 발을 들이지 마.
+    </div>
+    <p class="parchment-text">
+      …지하에 계시는 분은 배고프시면 사람도 가리질 않아.
+      근데 이상하게, 네 냄새는 좋아할지도 모르겠고.
+    </p>
+    <div class="parchment-foot">
+      <div class="parchment-wax">VEIL</div>
+      <div class="parchment-sign">
+        도망가면 절벽 끝까지 찾아간다.
+        <strong>사일 · 베일 가문</strong>
+      </div>
+    </div>
+    <div class="parchment-ps">
+      추신. 마링은 본가 안으로 들어가면 잘 안 터져. 그러니까 출발하기 전에 ‘과제하러 간다’고만 남겨 둬.
+    </div>
   </div>
-  <p class="prose-body">
-    …거기 계시는 분은 배고프시면 사람도 가리질 않아. 근데 이상하게, 네 냄새는 좋아할지도 모르겠고.
-  </p>
-  <div class="sign-off">
-    Do not run away.
-    <span>사일 · 베일 가문 계승자</span>
-  </div>
-</article>
+</div>
 
 <!-- FULL-BLEED WHISPERING WATER MIRROR -->
 <section class="mirror-band" id="mirror">
@@ -558,16 +673,16 @@
     <p>대성당 같은 저택의 서늘하고 경건한 공기를 틀어쥔 사제 같은 관리자. 지하 제단에 공물을 올리는 시간을 정확히 지킨다.</p>
   </div>
   <div class="roster-row">
-    <div><strong>데이미언</strong><small>ACADEMY CAMEO</small></div>
-    <p>학교 장면과 연락으로 등장. 사일이 어디 갔는지 자꾸 캐물으며 식은땀을 빼게 한다.</p>
+    <div><strong>데이미언</strong><small>WHITMORE · MARING</small></div>
+    <p>마링으로 사일이 어디 갔는지 자꾸 캐물으며 식은땀을 빼게 한다.</p>
   </div>
   <div class="roster-row">
-    <div><strong>빈센트 리베라</strong><small>ACADEMY CAMEO</small></div>
-    <p>어설픈 과제 핑계를 가장 먼저 수상하게 여기는 동기. 슬쩍 떠보듯 안부를 물어온다.</p>
+    <div><strong>빈센트 리베라</strong><small>LIBERA HOUSE · MARING</small></div>
+    <p>마도공학 명문가 리베라의 동기. 어설픈 과제 핑계를 가장 먼저 수상하게 여긴다.</p>
   </div>
   <div class="roster-row">
-    <div><strong>마일스</strong><small>ACADEMY CAMEO</small></div>
-    <p>“베일 본가에 진짜 괴물 사냐?” 같은 농담으로 사일을 폭발 직전까지 몬다.</p>
+    <div><strong>마일스</strong><small>WHITMORE · MARING</small></div>
+    <p>“베일 본가에 진짜 괴물 사냐?” 같은 마링 농담으로 사일을 폭발 직전까지 몬다.</p>
   </div>
 </section>
 
