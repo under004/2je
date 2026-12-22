@@ -49,88 +49,54 @@
   }
 
   /* =========================================================
-     REALISTIC 3D CATHEDRAL DOUBLE DOORS (PURPLE · GOLD · BLACK)
+     QUIET-LUXURY CINEMA CURTAIN INTRO (ZERO TACKY CIRCLES!)
      ========================================================= */
   .gate-stage {
     position: fixed; inset: 0; z-index: 120;
     display: flex; align-items: center; justify-content: center;
-    perspective: 2400px; background: #030206;
-    transition: opacity 0.9s ease 0.95s, visibility 0.9s ease 0.95s;
+    background: #040207;
+    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+  }
+  .gate-stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(6,4,9,0.78) 0%, rgba(16,8,28,0.52) 50%, rgba(6,4,9,0.88) 100%),
+      url('images/gate-left.jpg') left center / 50% cover no-repeat;
+    opacity: 0.16; filter: grayscale(0.5) contrast(1.15);
   }
   .gate-stage.opened { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  .door-leaf {
-    position: absolute; top: 0; width: 50.15vw; height: 100vh;
-    background-repeat: no-repeat; background-size: cover;
-    backface-visibility: hidden; transform-style: preserve-3d;
-    filter: saturate(0.72) contrast(1.12) brightness(0.72);
-    transition: transform 1.65s cubic-bezier(0.22, 0.85, 0.28, 1);
-  }
-  .door-left {
-    left: 0;
-    background-image: linear-gradient(90deg, rgba(6,4,9,0.6), transparent 22%, rgba(0,0,0,0.4)), url('images/gate-left.jpg');
-    background-position: right center; transform-origin: left center;
-    border-right: 1px solid rgba(212,175,104,0.45);
-  }
-  .door-right {
-    right: 0;
-    background-image: linear-gradient(270deg, rgba(6,4,9,0.6), transparent 22%, rgba(0,0,0,0.4)), url('images/gate-right.jpg');
-    background-position: left center; transform-origin: right center;
-    border-left: 1px solid rgba(212,175,104,0.45);
-  }
-  .gate-stage.opened .door-left { transform: rotateY(-108deg); }
-  .gate-stage.opened .door-right { transform: rotateY(108deg); }
-
-  .gate-light {
-    position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: radial-gradient(ellipse at 50% 50%, rgba(236,208,149,0.85), rgba(158,114,200,0.38) 34%, transparent 72%);
-    transition: opacity 0.85s ease 0.1s;
-  }
-  .gate-stage.opened .gate-light { opacity: 1; }
+  .door-leaf, .gate-light { display: none; }
 
   .gate-emblem {
-    position: relative; z-index: 4; text-align: center; padding: 36px 24px;
-    transition: opacity 0.45s ease, transform 0.65s ease;
+    position: relative; z-index: 4; text-align: center; padding: 40px 28px;
+    transition: opacity 0.65s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .gate-emblem::before {
-    content: ""; position: absolute; inset: -36px -64px; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(6,4,9,0.86) 0%, rgba(16,8,28,0.45) 56%, transparent 82%);
-  }
-  .gate-stage.opened .gate-emblem { opacity: 0; transform: scale(1.06); }
+  .gate-stage.opened .gate-emblem { opacity: 0; transform: translateY(-10px); }
 
   .gate-kicker {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 13px; letter-spacing: 0.42em; color: var(--gold);
-    margin-bottom: 14px; text-transform: uppercase;
+    font-size: 13px; letter-spacing: 0.44em; color: var(--gold);
+    margin-bottom: 18px; text-transform: uppercase;
+  }
+  .gate-rule {
+    width: 56px; height: 1px; margin: 0 auto 24px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
   .gate-title {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2.1rem, 5.2vw, 3.8rem); letter-spacing: 0.12em;
-    color: var(--ink); text-shadow: 0 6px 28px rgba(0,0,0,0.95);
-    margin-bottom: 34px; white-space: nowrap;
+    font-size: clamp(2rem, 4.8vw, 3.6rem); letter-spacing: 0.14em;
+    color: var(--ink); margin-bottom: 42px; white-space: nowrap;
   }
   .gate-key {
-    position: relative; width: 88px; height: 88px; border-radius: 50%;
-    margin: 0 auto; cursor: pointer;
-    border: 1.5px solid var(--gold);
-    background: radial-gradient(circle at 34% 28%, #5e2c82, #250f3a 62%, #0e0518 100%);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 1px solid rgba(212,175,104,0.68);
+    padding: 8px 26px 10px;
     color: var(--gold-bright); font-family: 'Cinzel Decorative', serif;
-    font-size: 11px; letter-spacing: 0.22em;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 34px rgba(158,114,200,0.42), 0 10px 26px rgba(0,0,0,0.85), inset 0 2px 6px rgba(212,175,104,0.3);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    font-size: 12px; letter-spacing: 0.38em;
+    transition: letter-spacing 0.4s ease, color 0.3s ease, border-color 0.3s ease;
   }
-  .gate-key::after {
-    content: ""; position: absolute; inset: -7px; border-radius: 50%;
-    border: 1px solid rgba(212,175,104,0.38);
-    animation: sealPulse 3s ease-in-out infinite;
-  }
-  .gate-key:hover { transform: scale(1.06); box-shadow: 0 0 48px rgba(212,175,104,0.48), 0 12px 30px rgba(0,0,0,0.9); }
-  @keyframes sealPulse {
-    0%, 100% { transform: scale(1); opacity: 0.7; }
-    50% { transform: scale(1.12); opacity: 0.15; }
-  }
-  .gate-hint { margin-top: 22px; font-size: 12.5px; letter-spacing: 0.24em; color: rgba(239,230,218,0.74); }
+  .gate-key:hover { letter-spacing: 0.46em; color: #fff; border-color: var(--gold-bright); }
+  .gate-hint { display: none; }
 
   /* Minimal Gold Navigation */
   nav.top-nav {
@@ -236,65 +202,65 @@
   }
   @media (max-width: 600px) { .lore-line { flex-direction: column; gap: 6px; } .lore-line b { flex: none; } }
 
-  /* AUTHENTIC PHOTOREALISTIC PAPER INVITATION LETTER */
+  /* LUXURY DARK VELLUM INVITATION STATIONERY (NO FLAT TEXT-ON-BROWN!) */
   .parchment-stage {
     position: relative; z-index: 10;
-    max-width: 740px; margin: 48px auto 110px; padding: 0 20px;
+    max-width: 680px; margin: 56px auto 120px; padding: 0 24px;
   }
   .parchment-scroll {
     position: relative;
-    padding: 78px 62px 72px;
-    color: #241913;
-    background-image:
-      linear-gradient(180deg, rgba(242,229,205,0.42), rgba(214,190,152,0.48)),
-      url('images/paper-tex.jpg');
-    background-size: cover; background-position: center;
-    box-shadow: 0 42px 96px rgba(0,0,0,0.88), inset 0 0 70px rgba(68,42,20,0.46), 0 0 0 1px rgba(212,175,104,0.22);
-    transform: rotate(-0.4deg);
+    padding: 68px 54px 62px;
+    color: var(--ink);
+    background: linear-gradient(180deg, rgba(20,12,30,0.88), rgba(10,6,16,0.94));
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 36px 88px rgba(0,0,0,0.78);
+  }
+  .parchment-scroll::before {
+    content: "V"; display: block; text-align: center;
+    font-family: 'Cinzel Decorative', serif; font-size: 20px; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 26px; opacity: 0.85;
   }
   .parchment-meta {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 14px; letter-spacing: 0.14em; color: #5b402a;
-    margin-bottom: 24px; display: flex; justify-content: space-between;
-    border-bottom: 1px solid rgba(91,64,42,0.34); padding-bottom: 10px;
+    font-size: 13px; letter-spacing: 0.18em; color: var(--muted);
+    margin-bottom: 30px; display: flex; justify-content: space-between;
+    border-bottom: 1px solid rgba(212,175,104,0.18); padding-bottom: 12px;
   }
   .parchment-salute {
-    font-family: 'Song Myung', serif; font-size: 22px; color: #24150e; margin-bottom: 20px;
+    font-family: 'Song Myung', serif; font-size: 21px; color: var(--gold-bright);
+    margin-bottom: 22px; letter-spacing: 0.04em;
   }
   .parchment-text {
-    font-family: 'Gowun Batang', serif; font-size: 15.6px; line-height: 2.15;
-    color: #2b1c14; margin-bottom: 16px;
+    font-family: 'Gowun Batang', serif; font-size: 15.2px; line-height: 2.2;
+    color: #dbd0de; margin-bottom: 18px;
   }
   .parchment-rules {
-    margin: 26px 0; padding: 20px 22px;
-    border-left: 2.5px solid #8a1529;
-    background: rgba(90, 20, 32, 0.08);
-    color: #4f101c; font-size: 14.8px; line-height: 2.1; font-weight: 700;
+    margin: 30px 0; padding: 20px 24px;
+    border-left: 1.5px solid var(--blood);
+    background: rgba(201, 31, 55, 0.055);
+    color: #eed0d5; font-size: 14.5px; line-height: 2.15;
   }
   .parchment-rules .r-head {
-    display: block; font-family: 'Song Myung', serif; font-size: 16px;
-    letter-spacing: 0.08em; margin-bottom: 8px; color: #6e1021;
+    display: block; font-family: 'Cinzel Decorative', serif; font-size: 11px;
+    letter-spacing: 0.28em; margin-bottom: 10px; color: var(--gold);
   }
   .parchment-foot {
-    margin-top: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin-top: 38px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   }
   .parchment-wax {
-    width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
-    background: radial-gradient(circle at 34% 28%, #5e2c82, #250f3a 66%, #11051d);
-    border: 1px solid rgba(212,175,104,0.5);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.16em;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.48), inset 0 2px 5px rgba(255,255,255,0.22);
-    transform: rotate(-10deg);
+    font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.3em;
+    color: var(--purple); border-top: 1px solid rgba(158,114,200,0.45);
+    padding-top: 8px;
   }
-  .parchment-sign { text-align: right; font-size: 14px; color: #463022; line-height: 1.75; }
-  .parchment-sign strong { display: block; font-size: 19px; color: #20120b; margin-top: 4px; font-family: 'Song Myung', serif; font-weight: 400; }
+  .parchment-sign { text-align: right; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .parchment-sign strong { display: block; font-size: 19px; color: var(--gold-bright); margin-top: 4px; font-family: 'Song Myung', serif; font-weight: 400; }
   .parchment-ps {
-    margin-top: 22px; padding-top: 14px; border-top: 1px dashed rgba(91,64,42,0.4);
-    font-size: 13.5px; color: #543826; font-style: italic;
+    margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(212,175,104,0.16);
+    font-size: 13px; color: var(--muted); font-style: italic;
   }
   @media (max-width: 600px) {
-    .parchment-scroll { padding: 52px 26px 46px; transform: none; }
+    .parchment-scroll { padding: 48px 24px 44px; }
     .parchment-meta { flex-direction: column; gap: 4px; }
   }
 
@@ -464,6 +430,22 @@
   .ornate-frame .c-tr { top: -6px; right: -6px; }
   .ornate-frame .c-bl { bottom: -6px; left: -6px; }
   .ornate-frame .c-br { bottom: -6px; right: -6px; }
+  /* Cinema Subtitle Overlay for Animated Character Reels */
+  .cine-sub {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+    padding: 34px 24px 16px; text-align: center; pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, rgba(4,2,7,0.72) 52%, rgba(4,2,7,0.9) 100%);
+    font-family: 'Gowun Batang', serif; font-size: clamp(13px, 1.5vw, 15.5px);
+    letter-spacing: 0.04em; color: #f6efe6;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  }
+  .cine-sub small {
+    display: block; margin-top: 4px; font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 11px; letter-spacing: 0.24em; color: var(--gold);
+  }
+  .ornate-frame .cine-sub { left: 14px; right: 14px; bottom: 14px; padding: 40px 28px 18px; }
+  .cast-card .port .cine-sub { left: 4px; right: 4px; bottom: 4px; padding: 26px 14px 11px; font-size: 12.5px; }
+
   .ornate-frame img {
     width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center center; display: block;
   }
@@ -576,16 +558,13 @@
 
 <canvas id="motes"></canvas>
 
-<!-- 3D CATHEDRAL DOUBLE DOORS -->
+<!-- QUIET-LUXURY CINEMA CURTAIN INTRO -->
 <div class="gate-stage" id="gateStage">
-  <div class="door-leaf door-left"></div>
-  <div class="door-leaf door-right"></div>
-  <div class="gate-light"></div>
   <div class="gate-emblem">
     <div class="gate-kicker">House of Vale · Private Invitation</div>
+    <div class="gate-rule"></div>
     <div class="gate-title">베일 가문의 수상한 초대</div>
-    <button class="gate-key" id="openDoors">OPEN</button>
-    <div class="gate-hint">보랏빛 봉인을 눌러 대문을 열기</div>
+    <button class="gate-key" id="openDoors">ENTER</button>
   </div>
 </div>
 
@@ -733,6 +712,7 @@
       <span class="corner c-tl"></span><span class="corner c-tr"></span>
       <span class="corner c-bl"></span><span class="corner c-br"></span>
       <img src="images/sile-live.webp" alt="사일 베일" />
+      <div class="cine-sub">“학교 가서 떠들고 다니면 진짜 가만 안 둔다. …내 옆에서 입 다물고 있어.”<small>Sile Vale</small></div>
     </div>
     <div class="feature-grid">
       <div>
@@ -765,6 +745,7 @@
       <span class="corner c-tl"></span><span class="corner c-tr"></span>
       <span class="corner c-bl"></span><span class="corner c-br"></span>
       <img src="images/merman-live.webp" alt="지하 성소의 인어 정령" />
+      <div class="cine-sub">“어… 어버버… 안, 녕…? 너… 맛있… 아니, 좋은 냄새… 나…”<small>Submerged Spirit</small></div>
     </div>
     <div class="feature-grid">
       <div>
@@ -799,7 +780,7 @@
 
   <div class="cast-grid">
     <article class="cast-card">
-      <div class="port"><img src="images/oscar-live.webp" alt="오스카" loading="lazy" /></div>
+      <div class="port"><img src="images/oscar-live.webp" alt="오스카" loading="lazy" /><div class="cine-sub">“사일 군, 이번 과제는 정말 본가 기록이 아니면 안 되는 건가…?”</div></div>
       <span class="c-role">Oscar · 정령학 담당교수</span>
       <strong>오스카</strong>
       <div class="to-sile"><b>사일과의 관계</b> — 사일의 독학 재능을 가장 높게 평가하면서도 늘 걱정한다. 정작 사일의 기묘한 페이스에 번번이 휘둘리는 담당 교수.</div>
@@ -807,7 +788,7 @@
     </article>
 
     <article class="cast-card">
-      <div class="port"><img src="images/vincent-live.webp" alt="빈센트 리베라" loading="lazy" /></div>
+      <div class="port"><img src="images/vincent-live.webp" alt="빈센트 리베라" loading="lazy" /><div class="cine-sub">“과제하러 간다더니, 마링이 왜 계속 안 터지는 거야?”</div></div>
       <span class="c-role">Vincent Libera · 마도공학 명문가 · 중재자</span>
       <strong>빈센트 리베라</strong>
       <div class="to-sile"><b>사일과의 관계</b> — 사일을 은근히 챙기는 소꿉친구. 데이미언과 사일이 부딪힐 때마다 중간에서 중재하며 한숨을 쉰다.</div>
@@ -815,7 +796,7 @@
     </article>
 
     <article class="cast-card">
-      <div class="port"><img src="images/damian-live.webp" alt="데이미언 캘러웨이" loading="lazy" /></div>
+      <div class="port"><img src="images/damian-live.webp" alt="데이미언 캘러웨이" loading="lazy" /><div class="cine-sub">“또 그 자식 독단으로 움직였지. 지금 당장 어디냐고.”</div></div>
       <span class="c-role">Damian Callaway · 명문 마검사 가문 · 리더</span>
       <strong>데이미언 캘러웨이</strong>
       <div class="to-sile"><b>사일과의 관계</b> — 사일과 서로 진심으로 싫어하는 앙숙. 소꿉친구 무리라 억지로 붙어 있을 뿐, 마주칠 때마다 날이 선다.</div>
@@ -823,7 +804,7 @@
     </article>
 
     <article class="cast-card">
-      <div class="port"><img src="images/miles-live.webp" alt="마일스 휘트모어" loading="lazy" /></div>
+      <div class="port"><img src="images/miles-live.webp" alt="마일스 휘트모어" loading="lazy" /><div class="cine-sub">“어이~ 베일 본가에 진짜 괴물 사냐? 사진 한 장만!”</div></div>
       <span class="c-role">Miles Whitmore · 수호룡 명문가 · 분위기 메이커</span>
       <strong>마일스 휘트모어</strong>
       <div class="to-sile"><b>사일과의 관계</b> — 사일이 유독 흥미롭게 관찰하는 상대. 마일스 역시 사일의 이상한 말을 아무렇지 않게 태평하게 받아들인다.</div>
