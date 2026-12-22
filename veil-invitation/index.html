@@ -250,9 +250,12 @@
 <body>
 <div class="crt-lines" aria-hidden="true"></div>
 
-<!-- ENTRY CURTAIN (SILE VALE B&W) -->
+<!-- ENTRY CURTAIN (B&W DUAL: SILE + MERMAID) -->
 <div class="entry" id="entryOverlay">
-  <img src="https://tinyurl.com/266wkxgb" alt="사일 베일" class="entry-bg" style="object-position:center top;filter:grayscale(1) contrast(1.32) brightness(0.62);opacity:0.42;" />
+  <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;">
+    <img src="https://tinyurl.com/2dfe2uqn" alt="사일 베일" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.28) brightness(0.54);opacity:0.55;" />
+    <img src="https://tinyurl.com/2adxuvof" alt="인어 정령" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.28) brightness(0.5);opacity:0.5;" />
+  </div>
   <div class="entry-shade"></div>
   <div class="entry-box">
     <div class="mono" style="color:var(--gold);" id="eCrest"></div>
@@ -270,15 +273,16 @@
     <button class="gear" onclick="openAdmin()" title="관리자 편집">⚙</button>
   </div>
   <nav class="tabs" id="dirNav">
-    <button class="active" data-s="family" onclick="showSec('family')">01 FAMILY</button>
-    <button data-s="estate" onclick="showSec('estate')">02 ESTATE</button>
-    <button data-s="spirits" onclick="showSec('spirits')">03 SPIRITS</button>
-    <button data-s="contracts" onclick="showSec('contracts')">04 CONTRACTS</button>
-    <button data-s="rituals" onclick="showSec('rituals')">05 RITUALS</button>
-    <button data-s="offerings" onclick="showSec('offerings')">06 OFFERINGS</button>
-    <button data-s="archives" onclick="showSec('archives')">07 ARCHIVES</button>
-    <button data-s="restricted" onclick="showSec('restricted')">08 RESTRICTED</button>
-    <button data-s="invitation" onclick="showSec('invitation')">09 INVITATION</button>
+    <button class="active" data-s="family" onclick="showSec('family')">01 가문</button>
+    <button data-s="estate" onclick="showSec('estate')">02 저택</button>
+    <button data-s="sile" onclick="showSec('sile')">03 사일</button>
+    <button data-s="mermaid" onclick="showSec('mermaid')">04 인어</button>
+    <button data-s="contracts" onclick="showSec('contracts')">05 서약</button>
+    <button data-s="rituals" onclick="showSec('rituals')">06 의식</button>
+    <button data-s="offerings" onclick="showSec('offerings')">07 봉헌</button>
+    <button data-s="archives" onclick="showSec('archives')">08 기록</button>
+    <button data-s="restricted" onclick="showSec('restricted')">09 기밀</button>
+    <button data-s="invitation" onclick="showSec('invitation')">10 초대장</button>
   </nav>
   <div class="ticker mono"><div class="ticker-track" id="tickerTrack"></div></div>
 </header>
@@ -306,24 +310,45 @@
     <div class="map-wrap" id="mapWrap"><img src="images/castle-ropan.jpg" alt="베일 본가 단면도" /></div>
   </section>
 
-  <!-- 03 SPIRITS -->
-  <section class="sec" id="sec-spirits">
+  <!-- 03 SILE DEDICATED PAGE -->
+  <section class="sec" id="sec-sile">
     <div class="col" style="padding-bottom:12px;">
-      <span class="mono sec-tag">03 · ANOMALOUS ENTITY DATABASE</span>
-      <h2 class="sec-h2">SPIRITS</h2>
-      <div class="sp-tabs" id="spTabs"></div>
+      <span class="mono sec-tag">03 · VESSEL &amp; HEIR</span>
+      <h2 class="sec-h2">사일 베일</h2>
     </div>
     <div class="crt-view">
-      <div class="mono crt-osd"><b>●</b><span id="spOsd"></span></div>
-      <div class="crt-noise" id="spNoise"></div>
-      <img src="" alt="" id="spImg" />
+      <div class="mono crt-osd"><b>●</b><span id="sileOsd"></span></div>
+      <div class="crt-noise" id="sileNoise"></div>
+      <img src="" alt="사일 베일" id="sileImg" />
     </div>
     <div class="col">
-      <div class="sp-tabs" id="spReels"></div>
-      <div style="font-family:'Song Myung',serif;font-size:24px;color:var(--gold-hi);margin-bottom:4px;" id="spName"></div>
-      <div class="mono" style="color:var(--gold);margin-bottom:16px;" id="spMeta"></div>
-      <p class="prose" style="color:var(--ivory);font-size:17px;" id="spQuote"></p>
-      <p class="prose" id="spBio"></p>
+      <div class="sp-tabs" id="sileReels"></div>
+      <div class="mono" style="color:var(--gold);margin-bottom:14px;" id="sileMeta"></div>
+      <p class="prose" style="color:var(--ivory);font-size:17px;" id="sileQuote"></p>
+      <p class="prose" id="sileBio"></p>
+      <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--hair);">
+        <span class="mono sec-tag">RELATED CHARACTERS · 관련 인물</span>
+        <div id="sileRelated" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MERMAID DEDICATED PAGE -->
+  <section class="sec" id="sec-mermaid">
+    <div class="col" style="padding-bottom:12px;">
+      <span class="mono sec-tag">04 · ANOMALOUS SPIRIT · B1</span>
+      <h2 class="sec-h2">인어 정령</h2>
+    </div>
+    <div class="crt-view">
+      <div class="mono crt-osd"><b>●</b><span id="merOsd"></span></div>
+      <div class="crt-noise" id="merNoise"></div>
+      <img src="" alt="인어 정령" id="merImg" />
+    </div>
+    <div class="col">
+      <div class="sp-tabs" id="merReels"></div>
+      <div class="mono" style="color:var(--gold);margin-bottom:14px;" id="merMeta"></div>
+      <p class="prose" style="color:var(--ivory);font-size:17px;" id="merQuote"></p>
+      <p class="prose" id="merBio"></p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 10px;align-items:start;">
         <img src="https://tinyurl.com/295v6dn4" alt="인어 정령 실제 개체" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;" />
         <img src="images/specimen-mermaid.jpg" alt="Sirena praedatrix, 1909 biological plate" style="width:100%;aspect-ratio:3/4;object-fit:cover;" />
@@ -523,10 +548,11 @@ function renderAll() {
     mapWrap.appendChild(b);
   });
 
-  document.getElementById('spTabs').innerHTML = DATA.spirits.map(s =>
-    `<button class="sp-tab ${s.id===curSp?'active':''}" onclick="switchSp('${s.id}')">${s.code} · ${s.name}</button>`
+  renderChar('sile', 0, false);
+  renderChar('mer', 0, false);
+  document.getElementById('sileRelated').innerHTML = (DATA.family.related || []).map(r =>
+    `<div><img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;margin-bottom:6px;" /><div style="font-family:'Song Myung',serif;font-size:15px;color:var(--gold-hi);">${r.name}</div><div style="font-size:12px;color:var(--ash);line-height:1.5;">${r.rel}</div></div>`
   ).join('');
-  applySp(curSp, false, 0);
 
   document.getElementById('contractsList').innerHTML = DATA.contracts.map(c =>
     `<div class="rule-item"><div class="mono" style="color:var(--gold);margin-bottom:4px;">${c.id} · ${c.status}</div><h3 style="font-family:'Song Myung',serif;font-size:19px;margin-bottom:6px;">${c.title}</h3><p class="prose" style="margin:0;">${redact(c.text)}</p></div>`
@@ -561,30 +587,26 @@ function renderAll() {
   document.getElementById('invSign').textContent = L.sign;
 }
 
-function applySp(id, flash = true, reelIdx = 0) {
-  const s = DATA.spirits.find(x => x.id === id) || DATA.spirits[0];
-  curSp = s.id;
+function renderChar(prefix, reelIdx = 0, flash = true) {
+  const s = prefix === 'sile' ? DATA.spirits[0] : DATA.spirits[1];
   const reels = s.reels || [{ label: 'REEL A', url: s.wideImg }];
   const chosen = reels[reelIdx] || reels[0];
   const set = () => {
-    document.getElementById('spOsd').textContent = `${s.osd} · ${chosen.label}`;
-    document.getElementById('spImg').src = chosen.url;
-    document.getElementById('spName').textContent = s.name;
-    document.getElementById('spMeta').textContent = `${s.code} · ${s.status}`;
-    document.getElementById('spQuote').textContent = s.quote;
-    document.getElementById('spBio').textContent = s.bio;
+    document.getElementById(prefix + 'Osd').textContent = `${s.osd} · ${chosen.label}`;
+    document.getElementById(prefix + 'Img').src = chosen.url;
+    document.getElementById(prefix + 'Meta').textContent = `${s.code} · ${s.status}`;
+    document.getElementById(prefix + 'Quote').textContent = s.quote;
+    document.getElementById(prefix + 'Bio').textContent = s.bio;
   };
-  document.getElementById('spReels').innerHTML = reels.map((r, i) =>
-    `<button class="sp-tab ${i===reelIdx?'active':''}" onclick="applySp('${s.id}', true, ${i})">▶ ${r.label}</button>`
+  document.getElementById(prefix + 'Reels').innerHTML = reels.map((r, i) =>
+    `<button class="sp-tab ${i===reelIdx?'active':''}" onclick="renderChar('${prefix}', ${i}, true)">▶ ${r.label}</button>`
   ).join('');
   if (flash) {
-    const n = document.getElementById('spNoise');
+    const n = document.getElementById(prefix + 'Noise');
     n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash');
     setTimeout(set, 100);
   } else set();
-  document.querySelectorAll('#spTabs .sp-tab').forEach(el => el.classList.toggle('active', el.textContent.includes(s.name)));
 }
-function switchSp(id) { applySp(id, true, 0); }
 
 function unlockRest() {
   const v = document.getElementById('restPass').value.trim().toUpperCase();

@@ -13,8 +13,14 @@
     "publicText": "베일 가문은 수 세기 동안 정령학 연구와 학술 후원으로 마법사 사회의 존경을 받아 온 오래된 귀족 가문입니다. 절벽 끝에 자리한 본가 대성당에는 수많은 희귀 고서와 고대 정령 기록이 보존되어 있습니다.",
     "hiddenNote": "겉으로 알려진 ‘정령술 명문가’는 외부인을 안심시키기 위한 이름에 불과하다. 이곳에서 정령은 사역의 대상이 아니며, 가문의 모든 번영과 마력은 지하 수조의 ‘그분’께 바친 맹목적인 복종에서 비롯된다.",
     "heirs": [
-      { "name": "사일 베일 (Sile Vale)", "img": "https://tinyurl.com/2amyxral", "meta": "22세 · 190cm · 01월 11일 · INTJ · 라벤더향", "role": "차기 당주 · 기숙사 110호 · 정령학과", "note": "독학으로 정령술의 정점에 오른 천재. 평상시에는 냉정하고 정중한 독설가지만, 정령과 신앙의 영역이 건드려지면 집요하고 불안정해진다." },
+      { "name": "사일 베일 (Sile Vale)", "img": "https://tinyurl.com/2dfe2uqn", "meta": "22세 · 190cm · 01월 11일 · INTJ · 라벤더향", "role": "차기 당주 · 기숙사 110호 · 정령학과", "note": "독학으로 정령술의 정점에 오른 천재. 평상시에는 냉정하고 정중한 독설가지만, 정령과 신앙의 영역이 건드려지면 집요하고 불안정해진다." },
       { "name": "베일 가문 노집사", "meta": "신원 미상 · 정문 수문장", "role": "본가 의전 담당", "note": "얼굴을 드러내지 않은 채 말없이 고개를 숙인다. 사일의 이름을 대면 문을 열어 주지만, 질문에는 웃기만 할 뿐 답하지 않는다." }
+    ],
+    "related": [
+      { "name": "오스카", "img": "https://tinyurl.com/27squm9y", "rel": "정령학 교수 · 사일을 걱정하며 휘둘림" },
+      { "name": "빈센트 리베라", "img": "https://tinyurl.com/22mwbl8r", "rel": "소꿉친구 · 사일을 챙기고 중재함" },
+      { "name": "데이미언 캘러웨이", "img": "https://tinyurl.com/2xj6umgu", "rel": "소꿉친구 · 서로 싫어하는 앙숙" },
+      { "name": "마일스 휘트모어", "img": "https://tinyurl.com/22gj8bob", "rel": "소꿉친구 · 사일이 흥미롭게 관찰" }
     ]
   },
   "spirits": [
@@ -25,11 +31,11 @@
       "name": "사일 베일",
       "class": "계승자 · 인간",
       "status": "감정 절제 / 신앙 발작 위험",
-      "wideImg": "https://tinyurl.com/2dba8edm",
-      "vertImg": "https://tinyurl.com/266wkxgb",
+      "wideImg": "https://tinyurl.com/22ux3w3l",
+      "vertImg": "https://tinyurl.com/2dfe2uqn",
       "reels": [
-        { "label": "REEL A", "url": "https://tinyurl.com/2dba8edm" },
-        { "label": "REEL B", "url": "https://tinyurl.com/22ux3w3l" },
+        { "label": "REEL A", "url": "https://tinyurl.com/22ux3w3l" },
+        { "label": "REEL B", "url": "https://tinyurl.com/25q99zbd" },
         { "label": "REEL C", "url": "https://tinyurl.com/284n6ned" }
       ],
       "quote": "“과제만 끝내고 조용히 돌아가. …내 옆에서 아무것도 건드리지 마.”",
