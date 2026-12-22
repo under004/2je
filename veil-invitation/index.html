@@ -572,7 +572,8 @@ function renderAll() {
   const M = DATA.mermaid;
   document.getElementById('merApoc').textContent = M.apocrypha;
   document.getElementById('merPower').textContent = M.powerLore;
-  renderReel('mer', M.osd, M.reels, 0, false);
+  startAutoReel('mer', M.osd, M.reels);
+  document.getElementById('merReels').innerHTML = '';
   document.getElementById('merMeta').textContent = M.meta;
   document.getElementById('merQuote').textContent = M.quote;
   document.getElementById('merBio').textContent = M.bio;
