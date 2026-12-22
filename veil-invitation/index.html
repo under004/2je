@@ -304,10 +304,15 @@
   <section class="sec" id="sec-estate">
     <div class="col" style="padding-bottom:14px;">
       <span class="mono sec-tag">02 · ANCESTRAL MANSION</span>
-      <h2 class="sec-h2" style="margin-bottom:12px;">ESTATE</h2>
-      <p class="prose" style="margin:0;">단면도 위의 표식을 눌러 각 구역의 기록을 여세요.</p>
+      <h2 class="sec-h2" style="margin-bottom:12px;">저택 배치도</h2>
+      <p class="prose" style="margin:0;">단면도 위의 표식이나 아래 층별 목록을 눌러 각 구역의 기록을 여세요.</p>
     </div>
     <div class="map-wrap" id="mapWrap"><img src="images/castle-ropan.jpg" alt="베일 본가 단면도" /></div>
+    <div class="col" style="padding-top:24px;">
+      <img src="images/estate-blueprint.jpg" alt="베일 대성당 3D 건축 배치도 도면" class="specimen-plate" style="margin-top:0;" />
+      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:24px;">ARCH. DWG 02 · 3D ISOMETRIC CUTAWAY BLUEPRINT</div>
+      <div id="estateDir"></div>
+    </div>
   </section>
 
   <!-- 03 SILE DEDICATED PAGE -->
@@ -547,19 +552,32 @@ function renderAll() {
 
   const mapWrap = document.getElementById('mapWrap');
   mapWrap.querySelectorAll('.pin').forEach(p => p.remove());
+  const openZone = z => {
+    document.getElementById('rmImg').src = z.img;
+    document.getElementById('rmFloor').textContent = z.floor;
+    document.getElementById('rmTitle').textContent = z.title;
+    document.getElementById('rmDesc').textContent = z.desc;
+    document.getElementById('rmWhisper').textContent = z.whisper;
+    document.getElementById('roomModal').classList.add('open');
+  };
   DATA.zones.forEach(z => {
     const b = document.createElement('button');
     b.className = 'pin'; b.style.left = z.x + '%'; b.style.top = z.y + '%'; b.textContent = z.title;
-    b.onclick = () => {
-      document.getElementById('rmImg').src = z.img;
-      document.getElementById('rmFloor').textContent = z.floor;
-      document.getElementById('rmTitle').textContent = z.title;
-      document.getElementById('rmDesc').textContent = z.desc;
-      document.getElementById('rmWhisper').textContent = z.whisper;
-      document.getElementById('roomModal').classList.add('open');
-    };
+    b.onclick = () => openZone(z);
     mapWrap.appendChild(b);
   });
+  const estDir = document.getElementById('estateDir');
+  if (estDir) {
+    estDir.innerHTML = '';
+    DATA.zones.forEach(z => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.style.cssText = 'display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(189,160,101,0.2);padding:14px 4px;color:var(--ivory);cursor:pointer;font-family:inherit;';
+      row.innerHTML = `<span class="mono" style="color:var(--gold);">${z.floor}</span><span style="font-size:15.5px;">${z.title}</span><span class="mono" style="color:var(--dim);">→</span>`;
+      row.onclick = () => openZone(z);
+      estDir.appendChild(row);
+    });
+  }
 
   renderChar('sile', 0, false);
   renderChar('mer', 0, false);
