@@ -520,6 +520,20 @@
   .sile-meta span b { color: var(--gold); font-weight: 600; margin-right: 5px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; }
   @media (max-width: 720px) { .roster-grid { grid-template-columns: 1fr; gap: 40px; } }
 
+  .rel-list {
+    margin-top: 56px; border-top: 1px solid var(--gold-faint);
+  }
+  .rel-row {
+    display: grid; grid-template-columns: 200px 1fr; gap: 18px;
+    padding: 16px 0; border-bottom: 1px solid var(--gold-faint);
+    align-items: baseline; font-size: 14px; line-height: 1.8; color: var(--soft);
+  }
+  .rel-row strong {
+    font-family: 'Noto Serif KR', serif; font-weight: 400; color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 640px) { .rel-row { grid-template-columns: 1fr; gap: 4px; } }
+
   /* Hairline cameo index (NO boxes!) */
   .roster {
     max-width: 780px; margin: 0 auto; padding: 90px 26px 120px;
@@ -720,19 +734,29 @@
     </article>
     <article class="roster-card">
       <div class="port"><img src="images/vincent-live.webp" alt="빈센트 리베라" loading="lazy" /></div>
-      <div><strong>빈센트 리베라</strong><small>LIBERA HOUSE · 마도공학 명문가</small></div>
-      <p>어설픈 과제 핑계를 가장 먼저 수상하게 여기는 리베라 가문 동기. 마링으로 슬쩍 떠보듯 안부를 물어온다.</p>
+      <div><strong>빈센트 리베라</strong><small>LIBERA HOUSE · 중재자 · 마도공학 명문가</small></div>
+      <p>데이미언과 사일의 충돌을 중재하고 마일스와 사고를 키우는 동기. 마링으로 슬쩍 떠보듯 안부를 물어온다.</p>
     </article>
     <article class="roster-card">
       <div class="port"><img src="images/damian-live.webp" alt="데이미언 캘러웨이" loading="lazy" /></div>
-      <div><strong>데이미언 캘러웨이</strong><small>CALLAWAY HOUSE · 명문 마검사 가문</small></div>
-      <p>마링으로 사일이 어디 갔는지 자꾸 캐물으며 식은땀을 빼게 한다. 결계 밖에서 끊임없이 연락이 온다.</p>
+      <div><strong>데이미언 캘러웨이</strong><small>CALLAWAY HOUSE · 리더 · 명문 마검사 가문</small></div>
+      <p>문제아 4인방의 실질적 리더이자 잔소리 담당. 사일과 진심으로 부딪히면서도 마링으로 어디 갔는지 캐묻는다.</p>
     </article>
     <article class="roster-card">
       <div class="port"><img src="images/miles-live.webp" alt="마일스 휘트모어" loading="lazy" /></div>
-      <div><strong>마일스 휘트모어</strong><small>WHITMORE HOUSE · 수호룡 명문가</small></div>
-      <p>“본가에 진짜 괴물 사냐?” 같은 마링 농담으로 사일을 폭발 직전까지 몰아붙이는 장본인.</p>
+      <div><strong>마일스 휘트모어</strong><small>WHITMORE HOUSE · 분위기 메이커 · 수호룡 명문가</small></div>
+      <p>엉뚱하고 태평한 철부지 도련님. “본가에 진짜 괴물 사냐?” 같은 마링 농담으로 사일을 폭발 직전까지 몬다.</p>
     </article>
+  </div>
+
+  <div class="rel-list">
+    <span class="chapter-tag" style="display:block;padding:34px 0 10px;">04 · FOUR TROUBLEMAKERS · 소꿉친구 관계도</span>
+    <div class="rel-row"><strong>데이미언 ↔ 빈센트</strong><span>티격태격하는 절친. 서로 놀리고 싸우지만 깊은 신뢰를 둔다.</span></div>
+    <div class="rel-row"><strong>데이미언 ↔ 사일</strong><span>서로 진심으로 싫어하는 앙숙. 소꿉친구라 억지로 같은 무리에 붙어 있다.</span></div>
+    <div class="rel-row"><strong>데이미언 ↔ 마일스</strong><span>잔소리 담당과 철부지 도련님. 마일스의 상식 없는 행동을 데이미언이 수습한다.</span></div>
+    <div class="rel-row"><strong>빈센트 ↔ 사일</strong><span>사일을 챙기며 데이미언과의 부딪힘을 중간에서 중재한다.</span></div>
+    <div class="rel-row"><strong>빈센트 ↔ 마일스</strong><span>사고뭉치 콤비. 둘이 같이 있으면 사고 규모가 걷잡을 수 없이 커진다.</span></div>
+    <div class="rel-row"><strong>사일 ↔ 마일스</strong><span>사일이 마일스를 흥미롭게 관찰하고, 마일스는 사일의 이상한 말을 태평하게 받아들인다.</span></div>
   </div>
 
   <div class="roster-row" style="margin-top:64px;">
