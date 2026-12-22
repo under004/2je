@@ -200,7 +200,7 @@
   }
   .modal-bg.open { display: flex; }
   .modal-box { max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; background: #090506; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); color: var(--ivory); }
-  .modal-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .modal-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; filter: sepia(0.22) contrast(1.1) brightness(0.86); }
   .modal-body { padding: 20px; }
   .adm-field { margin-bottom: 12px; }
   .adm-field label { display: block; color: var(--gold); font-size: 11px; margin-bottom: 4px; font-family: 'IBM Plex Mono', monospace; }
@@ -231,8 +231,12 @@
 <header class="topbar">
   <div class="bar-row">
     <button class="brand" onclick="reopenEntry()">HOUSE OF VALE</button>
-    <button class="gear" onclick="openAdmin()" title="관리자 편집">⚙</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="gear" id="bgmBtn" onclick="toggleBgm()" title="세이렌 허밍 켜기/끄기" style="font-size:13px;color:var(--gold);">♪ OFF</button>
+      <button class="gear" onclick="openAdmin()" title="관리자 편집">⚙</button>
+    </div>
   </div>
+  <audio id="sirenBgm" src="audio/siren-humming.mp3" loop preload="auto"></audio>
   <nav class="tabs" id="dirNav">
     <button class="active" data-s="family" onclick="showSec('family')">01 가문</button>
     <button data-s="world" onclick="showSec('world')">02 세계관</button>
@@ -276,17 +280,16 @@
     </div>
   </section>
 
-  <!-- 03 ESTATE (intro + 3D blueprint + descriptive floor directory) -->
+  <!-- 03 ESTATE (cohesive dark cult gothic blueprint + descriptive floor directory) -->
   <section class="sec" id="sec-estate">
     <div class="col" style="padding-bottom:14px;">
       <span class="mono sec-tag">03 · ANCESTRAL ESTATE</span>
       <h2 class="sec-h2">베일 본가 대성당</h2>
       <p class="prose" id="estateIntro" style="margin-bottom:0;"></p>
     </div>
-    <img src="images/castle-ropan.jpg" alt="베일 본가 단면도" class="full-bleed" style="max-height:none;" />
-    <div class="col" style="padding-top:24px;">
-      <img src="images/estate-blueprint.jpg" alt="베일 대성당 3D 건축 배치도" style="width:100%;display:block;margin-bottom:8px;" />
-      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:22px;">3D ISOMETRIC CUTAWAY BLUEPRINT</div>
+    <img src="images/estate-blueprint.jpg" alt="베일 대성당 3D 건축 배치도" class="full-bleed" style="max-height:none;filter:sepia(0.22) contrast(1.1) brightness(0.92);" />
+    <div class="col" style="padding-top:16px;">
+      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:22px;">3D ISOMETRIC CUTAWAY BLUEPRINT · NORTHERN CLIFF</div>
       <div id="estateDir"></div>
     </div>
   </section>
@@ -455,7 +458,19 @@
 
 <script>
 let DATA = null;
-function enterArchive() { document.getElementById('entryOverlay').classList.add('hide'); }
+let bgmOn = false;
+function toggleBgm(forceOn) {
+  const a = document.getElementById('sirenBgm');
+  const btn = document.getElementById('bgmBtn');
+  const next = typeof forceOn === 'boolean' ? forceOn : !bgmOn;
+  a.volume = 0.28;
+  if (next) {
+    a.play().then(() => { bgmOn = true; btn.textContent = '♪ ON'; btn.style.color = 'var(--gold-hi)'; }).catch(() => { bgmOn = false; btn.textContent = '♪ OFF'; });
+  } else {
+    a.pause(); bgmOn = false; btn.textContent = '♪ OFF'; btn.style.color = 'var(--dim)';
+  }
+}
+function enterArchive() { document.getElementById('entryOverlay').classList.add('hide'); toggleBgm(true); }
 function reopenEntry() { document.getElementById('entryOverlay').classList.remove('hide'); }
 function showSec(id) {
   document.querySelectorAll('.sec').forEach(s => s.classList.toggle('active', s.id === 'sec-' + id));
