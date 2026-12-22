@@ -168,7 +168,7 @@
   .crt-noise.flash { animation: tvFlash 0.3s steps(3) both; }
   @keyframes tvFlash { 0% { opacity: 0.9; } 50% { opacity: 0.45; } 100% { opacity: 0; } }
   .crt-osd { position: absolute; top: 10px; left: 12px; color: #f1e6d2; text-shadow: 0 2px 6px #000; z-index: 3; }
-  .crt-osd b { color: var(--burg-hi); margin-right: 6px; animation: blink 1.2s steps(2) infinite; }
+  .crt-osd b { color: var(--burg-hi); margin-right: 6px; animation: none; }
   @keyframes blink { 50% { opacity: 0.2; } }
 
   /* Glitch surveillance footage in archives */
@@ -870,25 +870,20 @@ function startAutoReel(prefix, osd, reels) {
   let idx = 0;
   const img = document.getElementById(prefix + 'Img');
   const label = document.getElementById(prefix + 'Osd');
-  img.style.transition = 'opacity 0.9s ease';
-  const show = i => {
-    const chosen = reels[i % reels.length];
-    img.style.opacity = '0.25';
-    setTimeout(() => {
-      img.src = chosen.url;
-      label.textContent = `${osd} · ${i % reels.length + 1}/${reels.length}`;
-      img.style.opacity = '1';
-    }, 320);
-  };
+  img.style.transition = 'opacity 0.6s ease';
   img.src = reels[0].url;
-  label.textContent = `${osd} · 1/${reels.length}`;
+  label.textContent = reels.length <= 1 ? `${osd} · CONTINUOUS` : `${osd} · 1/${reels.length}`;
   img.style.opacity = '1';
   if (reelTimers[prefix]) clearInterval(reelTimers[prefix]);
-  if (reels.length <= 1) { label.textContent = `${osd} · CONTINUOUS`; return; }
+  if (reels.length <= 1) return;
+  // Preload next reel so there is zero black blink / stutter on swap!
+  reels.forEach(r => { const pre = new Image(); pre.src = r.url; });
   reelTimers[prefix] = setInterval(() => {
     idx = (idx + 1) % reels.length;
-    show(idx);
-  }, 4400);
+    const chosen = reels[idx];
+    img.src = chosen.url;
+    label.textContent = `${osd} · ${idx + 1}/${reels.length}`;
+  }, 4800);
 }
 function renderReel(prefix, osd, reels, idx, flash) {
   const chosen = reels[idx] || reels[0];
