@@ -884,6 +884,7 @@ function startAutoReel(prefix, osd, reels) {
   label.textContent = `${osd} · 1/${reels.length}`;
   img.style.opacity = '1';
   if (reelTimers[prefix]) clearInterval(reelTimers[prefix]);
+  if (reels.length <= 1) { label.textContent = `${osd} · CONTINUOUS`; return; }
   reelTimers[prefix] = setInterval(() => {
     idx = (idx + 1) % reels.length;
     show(idx);
