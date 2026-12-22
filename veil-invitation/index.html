@@ -554,7 +554,8 @@ function renderAll() {
 
   // Sile complete dossier
   const S = DATA.sile;
-  renderReel('sile', S.osd, S.reels, 0, false);
+  startAutoReel('sile', S.osd, S.reels);
+  document.getElementById('sileReels').innerHTML = '';
   document.getElementById('sileQuote').textContent = S.quote;
   document.getElementById('sileKV').innerHTML = [
     ['기본 정보', S.meta],
@@ -606,6 +607,31 @@ function renderAll() {
   document.getElementById('invSign').textContent = L.sign;
 }
 
+const reelTimers = {};
+function startAutoReel(prefix, osd, reels) {
+  if (!reels || !reels.length) return;
+  let idx = 0;
+  const img = document.getElementById(prefix + 'Img');
+  const label = document.getElementById(prefix + 'Osd');
+  img.style.transition = 'opacity 0.9s ease';
+  const show = i => {
+    const chosen = reels[i % reels.length];
+    img.style.opacity = '0.25';
+    setTimeout(() => {
+      img.src = chosen.url;
+      label.textContent = `${osd} · ${i % reels.length + 1}/${reels.length}`;
+      img.style.opacity = '1';
+    }, 320);
+  };
+  img.src = reels[0].url;
+  label.textContent = `${osd} · 1/${reels.length}`;
+  img.style.opacity = '1';
+  if (reelTimers[prefix]) clearInterval(reelTimers[prefix]);
+  reelTimers[prefix] = setInterval(() => {
+    idx = (idx + 1) % reels.length;
+    show(idx);
+  }, 4400);
+}
 function renderReel(prefix, osd, reels, idx, flash) {
   const chosen = reels[idx] || reels[0];
   const apply = () => {
