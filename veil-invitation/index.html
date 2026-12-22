@@ -214,6 +214,34 @@
     font-size: 16px; letter-spacing: 0.08em; color: #4a2d24; opacity: 0.85;
   }
 
+  .statue-light {
+    position: relative; margin-top: 24px; overflow: hidden;
+    border: 1px solid rgba(228,202,148,0.2);
+  }
+  .statue-light img { width: 100%; display: block; }
+  .statue-light::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 46% 62% at 50% 34%, rgba(235,210,165,0.26) 0%, rgba(168,128,210,0.12) 45%, transparent 78%);
+    mix-blend-mode: screen;
+    animation: statueGlow 5.6s ease-in-out infinite;
+  }
+  .statue-light::after {
+    content: ""; position: absolute; inset: -10% -40%; pointer-events: none;
+    background: linear-gradient(108deg, transparent 36%, rgba(255,244,218,0.16) 49%, rgba(212,184,242,0.10) 53%, transparent 66%);
+    mix-blend-mode: screen;
+    animation: statueBeam 7.5s ease-in-out infinite;
+  }
+  @keyframes statueGlow {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes statueBeam {
+    0% { transform: translateX(-34%); opacity: 0; }
+    25% { opacity: 0.9; }
+    75% { opacity: 0.7; }
+    100% { transform: translateX(34%); opacity: 0; }
+  }
+
   /* Phosphor-green terminal */
   .term-screen {
     min-height: calc(100vh - 96px); background: #020703; color: var(--phosphor);
@@ -416,7 +444,9 @@
       <h2 class="sec-h2">신앙 · 왜 정령을 섬기는가</h2>
       <p class="prose" id="faithIntro"></p>
       <div id="creedList"></div>
-      <img src="images/statue-siren-live.webp" alt="우는 천사와 세이렌 조각상" style="width:100%;display:block;margin-top:24px;border:1px solid rgba(228,202,148,0.18);" />
+      <div class="statue-light">
+        <img src="images/statue-siren.jpg" alt="우는 천사와 세이렌 조각상" />
+      </div>
     </div>
   </section>
 
