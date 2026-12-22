@@ -483,6 +483,43 @@
     .spread .copy { padding: 36px 24px 72px; }
   }
 
+  .roster-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 52px 44px;
+    margin-top: 28px;
+  }
+  .roster-card {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .roster-card .port {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #100c18;
+  }
+  .roster-card .port img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+    transition: transform .7s ease;
+  }
+  .roster-card:hover .port img { transform: scale(1.04); }
+  .roster-card .port::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 58%, rgba(12,10,20,0.82) 100%);
+  }
+  .roster-card strong {
+    font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 400; color: var(--ink);
+  }
+  .roster-card small {
+    display: block; font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 0.24em; color: var(--gold); margin-top: 3px;
+  }
+  .roster-card p { font-size: 14px; line-height: 1.85; color: var(--soft); }
+  .sile-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    margin: 0 0 22px; padding: 12px 0;
+    border-top: 1px solid var(--gold-faint); border-bottom: 1px solid var(--gold-faint);
+    font-size: 12.5px; letter-spacing: 0.06em; color: #dcd0c0;
+  }
+  .sile-meta span b { color: var(--gold); font-weight: 600; margin-right: 5px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; }
+  @media (max-width: 720px) { .roster-grid { grid-template-columns: 1fr; gap: 40px; } }
+
   /* Hairline cameo index (NO boxes!) */
   .roster {
     max-width: 780px; margin: 0 auto; padding: 90px 26px 120px;
@@ -645,11 +682,18 @@
 <!-- FULL-BLEED CHARACTER SPREADS (NO BOXES!) -->
 <div id="characters" style="padding-top:60px;">
   <section class="spread fade-up">
-    <div class="media"><img src="https://tinyurl.com/22ux3w3l" alt="사일" /></div>
+    <div class="media"><img src="https://tinyurl.com/22ux3w3l" alt="사일 베일" /></div>
     <div class="copy">
-      <span class="role">HEIR OF VEIL</span>
-      <h3>사일</h3>
-      <p>아카데미에선 자기 논리에 집착하는 4차원 또라이처럼 보이지만, 본가에선 식인 인어 요정을 신처럼 떠받드는 엄숙한 계승자. 정령이나 신념을 무시당하면 눈빛이 서늘하게 식는다.</p>
+      <span class="role">HEIR OF VALE · SILE VALE</span>
+      <h3>사일 베일</h3>
+      <div class="sile-meta">
+        <span><b>AGE</b>22세 · 01.11</span>
+        <span><b>HEIGHT</b>190cm</span>
+        <span><b>MBTI</b>INTJ</span>
+        <span><b>DORM</b>기숙사 110호</span>
+        <span><b>SCENT</b>라벤더향</span>
+      </div>
+      <p>휘트모어 정령학과의 독학파 천재. 평소엔 침착하고 과묵한 계산적 관찰자지만, 신념과 정령 숭배가 부정당하면 맹목적인 집착과 냉소적인 불안정함이 드러난다. 집안 이야기는 절대 입에 올리지 않는다.</p>
       <blockquote>“학교 가서 떠들고 다니면 진짜 가만 안 둔다. …내 옆에서 입 다물고 있어.”</blockquote>
     </div>
   </section>
@@ -657,32 +701,43 @@
   <section class="spread flip aqua-tint fade-up">
     <div class="copy">
       <span class="role">SUBMERGED SPIRIT · MAN-EATING</span>
-      <h3>지하 성소의 인어 요정</h3>
+      <h3>지하 성소의 인어 정령</h3>
       <p>아직 어리고 미성숙해 물에 잠긴 지하 성소 밖으로 못 나간다. 서툴게 웅얼거리는 고운 얼굴을 하고 있지만, 본성은 사람을 삼키는 식인 요정. 사일이 떠받드는 와중에 유독 당신을 빤히 바라본다.</p>
       <blockquote>“어… 어버버… 안, 녕…? 너… 맛있… 아니, 좋은 냄새… 나…”</blockquote>
     </div>
-    <div class="media"><img src="https://tinyurl.com/29bgyr8j" alt="식인 인어 요정" /></div>
+    <div class="media"><img src="https://tinyurl.com/29bgyr8j" alt="식인 인어 정령" /></div>
   </section>
 </div>
 
-<!-- HAIRLINE ROSTER (NO BOXES!) -->
-<section class="roster fade-up">
-  <span class="chapter-tag">03 · OTHERS</span>
-  <div class="roster-row">
+<!-- BOX-FREE EDITORIAL PORTRAIT GALLERY (OSCAR & MARING TRIO) -->
+<section class="roster fade-up" style="max-width:1080px;">
+  <span class="chapter-tag">03 · ACADEMY &amp; MARING</span>
+  <div class="roster-grid">
+    <article class="roster-card">
+      <div class="port"><img src="images/oscar-live.webp" alt="오스카 교수" loading="lazy" /></div>
+      <div><strong>오스카</strong><small>OSCAR · 정령학 담당교수</small></div>
+      <p>사일의 천재적인 재능을 높게 평가하면서도 늘 걱정한다. 이번 방학 과제를 내준 장본인이자, 정작 사일에게 번번이 휘둘리는 담당 교수.</p>
+    </article>
+    <article class="roster-card">
+      <div class="port"><img src="images/vincent-live.webp" alt="빈센트 리베라" loading="lazy" /></div>
+      <div><strong>빈센트 리베라</strong><small>LIBERA HOUSE · 마도공학 명문가</small></div>
+      <p>어설픈 과제 핑계를 가장 먼저 수상하게 여기는 리베라 가문 동기. 마링으로 슬쩍 떠보듯 안부를 물어온다.</p>
+    </article>
+    <article class="roster-card">
+      <div class="port"><img src="images/damian-live.webp" alt="데이미언 캘러웨이" loading="lazy" /></div>
+      <div><strong>데이미언 캘러웨이</strong><small>CALLAWAY HOUSE · 명문 마검사 가문</small></div>
+      <p>마링으로 사일이 어디 갔는지 자꾸 캐물으며 식은땀을 빼게 한다. 결계 밖에서 끊임없이 연락이 온다.</p>
+    </article>
+    <article class="roster-card">
+      <div class="port"><img src="images/miles-live.webp" alt="마일스 휘트모어" loading="lazy" /></div>
+      <div><strong>마일스 휘트모어</strong><small>WHITMORE HOUSE · 수호룡 명문가</small></div>
+      <p>“본가에 진짜 괴물 사냐?” 같은 마링 농담으로 사일을 폭발 직전까지 몰아붙이는 장본인.</p>
+    </article>
+  </div>
+
+  <div class="roster-row" style="margin-top:64px;">
     <div><strong>베일 가문 노집사</strong><small>SANCTUARY KEEPER</small></div>
     <p>대성당 같은 저택의 서늘하고 경건한 공기를 틀어쥔 사제 같은 관리자. 지하 제단에 공물을 올리는 시간을 정확히 지킨다.</p>
-  </div>
-  <div class="roster-row">
-    <div><strong>데이미언</strong><small>WHITMORE · MARING</small></div>
-    <p>마링으로 사일이 어디 갔는지 자꾸 캐물으며 식은땀을 빼게 한다.</p>
-  </div>
-  <div class="roster-row">
-    <div><strong>빈센트 리베라</strong><small>LIBERA HOUSE · MARING</small></div>
-    <p>마도공학 명문가 리베라의 동기. 어설픈 과제 핑계를 가장 먼저 수상하게 여긴다.</p>
-  </div>
-  <div class="roster-row">
-    <div><strong>마일스</strong><small>WHITMORE · MARING</small></div>
-    <p>“베일 본가에 진짜 괴물 사냐?” 같은 마링 농담으로 사일을 폭발 직전까지 몬다.</p>
   </div>
 </section>
 
