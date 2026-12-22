@@ -178,7 +178,7 @@
   }
   .hero-frame::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
   .hero-frame::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
-  .hero-inner { position: relative; z-index: 10; max-width: 760px; }
+  .hero-inner { position: relative; z-index: 10; max-width: 1040px; width: 100%; }
   .hero-kicker {
     display: inline-block; padding: 5px 16px; border-radius: 999px;
     border: 1px solid var(--gold-line); background: rgba(20,14,34,0.6);
@@ -188,8 +188,9 @@
   }
   .hero-title {
     font-family: 'Noto Serif KR', serif; font-weight: 600;
-    font-size: clamp(2.15rem, 5.8vw, 4.45rem);
-    line-height: 1.22; letter-spacing: 0.08em;
+    font-size: clamp(2rem, 5.2vw, 4.2rem);
+    line-height: 1.24; letter-spacing: 0.08em;
+    word-break: keep-all; white-space: nowrap;
     background: linear-gradient(180deg, #fffaf0 0%, #f1d9a8 62%, #d5a760 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 12px 32px rgba(0,0,0,0.65));
