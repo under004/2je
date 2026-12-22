@@ -229,24 +229,33 @@
 
   .hand-note {
     position: relative;
-    font-family: 'Nanum Brush Script', cursive; font-size: 28px; line-height: 1.62;
-    letter-spacing: 0.01em;
-    color: #1f1614;
-    padding: 26px 24px 30px;
+    font-family: 'Gowun Batang', serif; font-size: 15px; line-height: 2.02;
+    letter-spacing: 0.015em;
+    color: #eadfce;
+    padding: 22px 24px 20px;
     background:
-      repeating-linear-gradient(transparent 0px, transparent 43px, rgba(84, 58, 42, 0.16) 44px),
-      linear-gradient(155deg, #efe4cc 0%, #e0cfa9 60%, #cbb48a 100%);
-    border-left: 3px solid #6e1a26;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.55), inset 0 0 28px rgba(92,58,34,0.18);
-    transform: rotate(-0.8deg);
+      radial-gradient(ellipse at 0% 0%, rgba(176,32,58,0.12), transparent 62%),
+      linear-gradient(160deg, #171017 0%, #0e090d 100%);
+    border: 1px solid rgba(228,202,148,0.22);
+    border-left: 2px solid #b0203a;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.62);
     white-space: pre-line;
-    text-shadow: 0 0 0.6px rgba(31,22,20,0.45);
+    word-break: keep-all;
+  }
+  .hand-note::before {
+    content: "PRIVATE NOTE · S.V.";
+    display: block; margin-bottom: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.22em;
+    color: #e4ca94; opacity: 0.78;
   }
   .hand-note::after {
-    content: "— S.V.";
-    display: block; text-align: right; margin-top: 10px;
+    content: "— Sile Vale";
+    display: block; text-align: right; margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(228,202,148,0.16);
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 16px; letter-spacing: 0.08em; color: #4a2d24; opacity: 0.85;
+    font-size: 16px; letter-spacing: 0.1em; color: #e4ca94; opacity: 0.86;
   }
 
   .statue-light {
