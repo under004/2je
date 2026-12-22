@@ -184,6 +184,41 @@
   /* Estate map & mobile floor directory */
   .map-wrap { position: relative; width: 100%; overflow: hidden; }
   .map-wrap img { width: 100%; display: block; }
+  /* Chitosean-style Wide Horizontal / Short Vertical Zone Strips */
+  .zone-strip-list { display: flex; flex-direction: column; gap: 12px; }
+  .zone-strip {
+    position: relative; width: 100%; min-height: 124px;
+    padding: 16px 18px; text-align: left; cursor: pointer;
+    background: #0d080b; border: 1px solid rgba(228,202,148,0.22);
+    overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+    color: var(--ivory); font-family: inherit;
+  }
+  .zone-strip:hover { border-color: rgba(235,214,163,0.68); transform: translateX(2px); }
+  .zone-strip-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: brightness(0.42) contrast(1.08) saturate(0.82);
+    transition: transform 0.55s ease, filter 0.35s ease;
+    z-index: 0;
+  }
+  .zone-strip:hover .zone-strip-bg { transform: scale(1.04); filter: brightness(0.55) contrast(1.1) saturate(0.92); }
+  .zone-strip::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(8,4,7,0.92) 0%, rgba(10,5,8,0.78) 54%, rgba(10,5,8,0.34) 100%);
+  }
+  .zone-strip-in { position: relative; z-index: 2; }
+  .zone-strip-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+  .zone-strip-left { display: flex; align-items: baseline; gap: 9px; min-width: 0; }
+  .zone-flr {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em;
+    color: var(--gold-hi); padding: 2px 6px; border: 1px solid rgba(228,202,148,0.45);
+    background: rgba(10,6,9,0.65); flex: 0 0 auto;
+  }
+  .zone-ttl { font-family: 'Song Myung', serif; font-size: 18px; color: #f6eedc; letter-spacing: 0.02em; }
+  .zone-sub { font-size: 11.5px; color: var(--gold); opacity: 0.85; font-family: 'IBM Plex Mono', monospace; }
+  .zone-desc { font-family: 'Gowun Batang', serif; font-size: 13.4px; line-height: 1.68; color: #ddd1c2; margin: 0 0 4px; word-break: keep-all; max-width: 92%; }
+  .zone-whisp { font-family: 'Gowun Batang', serif; font-size: 12.2px; line-height: 1.55; color: #d99ca6; margin: 0; word-break: keep-all; }
   .floor-btn {
     display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center;
     width: 100%; text-align: left; background: none; border: none;
@@ -725,22 +760,40 @@ function renderAll() {
       <path d="M18 46 Q25 42 32 46 T46 46" stroke="#bda065"/>
     </svg>`
   };
+  function getCrest(name) {
+    if (CRESTS[name]) return CRESTS[name];
+    const hit = Object.keys(CRESTS).find(k => name.includes(k.split(' ')[0]));
+    return hit ? CRESTS[hit] : '';
+  }
   document.getElementById('worldIntro').textContent = DATA.world.intro;
   document.getElementById('worldHouses').innerHTML = DATA.world.houses.map(h => {
     const isVale = h.name.includes('베일');
     const linkRow = h.links ? `<div class="mono" style="margin-top:8px;color:var(--dim);">관련작 〈${h.work}〉 · ${h.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" style="color:var(--gold-hi);border-bottom:1px solid var(--hair);text-decoration:none;margin:0 3px;">${l.label}</a>`).join('')}</div>` : '';
-    return `<div class="rule-item" style="display:flex;gap:14px;align-items:flex-start;${isVale?'padding:20px 12px;margin:6px -12px;background:linear-gradient(90deg,rgba(92,16,31,0.22),transparent);border-left:2px solid var(--burg-hi);':''}">${CRESTS[h.name]||''}<div style="min-width:0;"><div class="mono" style="color:${isVale?'#eb9da7':'var(--gold)'};margin-bottom:4px;">${h.trait}</div><h3 style="font-family:'Song Myung',serif;font-size:19.5px;margin-bottom:6px;color:var(--gold-hi);">${h.name}</h3><p class="prose" style="margin:0;font-size:14.6px;">${h.desc}</p>${linkRow}</div></div>`;
+    return `<div class="rule-item" style="display:flex;gap:14px;align-items:flex-start;${isVale?'padding:20px 12px;margin:6px -12px;background:linear-gradient(90deg,rgba(92,16,31,0.22),transparent);border-left:2px solid var(--burg-hi);':''}">${getCrest(h.name)}<div style="min-width:0;"><div class="mono" style="color:${isVale?'#eb9da7':'var(--gold)'};margin-bottom:4px;">${h.trait}</div><h3 style="font-family:'Song Myung',serif;font-size:19.5px;margin-bottom:6px;color:var(--gold-hi);">${h.name}</h3><p class="prose" style="margin:0;font-size:14.6px;">${h.desc}</p>${linkRow}</div></div>`;
   }).join('');
   document.getElementById('worldMaring').textContent = DATA.world.maring;
   document.getElementById('prequelFoot').innerHTML = `<div style="margin-top:12px;padding-top:20px;border-top:1px solid var(--hair);text-align:left;"><div class="mono" style="color:var(--gold);margin-bottom:6px;">CONNECTED ARCHIVE · 연계 세계관 작품</div><div style="font-family:'Song Myung',serif;font-size:18px;color:var(--ivory);margin-bottom:8px;">${DATA.prequel.label}</div><div style="display:flex;gap:16px;" class="mono"><a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener" style="color:var(--gold-hi);border-bottom:1px solid var(--gold);text-decoration:none;padding-bottom:2px;">세이프티 바로가기 →</a><a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener" style="color:#eb9da7;border-bottom:1px solid var(--burg-hi);text-decoration:none;padding-bottom:2px;">언세이프티 바로가기 →</a></div></div>`;
 
   document.getElementById('estateIntro').textContent = DATA.estate.intro;
   const estDir = document.getElementById('estateDir');
+  estDir.className = 'zone-strip-list';
   estDir.innerHTML = '';
   DATA.zones.forEach(z => {
     const b = document.createElement('button');
-    b.className = 'floor-btn';
-    b.innerHTML = `<span class="mono" style="color:var(--gold);">${z.floor}</span><span><strong style="font-family:'Song Myung',serif;font-size:16.5px;font-weight:400;">${z.title}</strong><small>${z.short}</small></span><span class="mono" style="color:var(--dim);">→</span>`;
+    b.className = 'zone-strip';
+    b.innerHTML = `
+      <div class="zone-strip-bg" style="background-image:url('${esc(z.img)}')"></div>
+      <div class="zone-strip-in">
+        <div class="zone-strip-top">
+          <div class="zone-strip-left">
+            <span class="zone-flr">${esc(z.floor)}</span>
+            <strong class="zone-ttl">${esc(z.title)}</strong>
+          </div>
+          <span class="mono" style="color:var(--gold-hi);opacity:0.78;">→</span>
+        </div>
+        <p class="zone-desc">${esc(z.desc)}</p>
+        <p class="zone-whisp">“${esc(z.whisper.replace(/^“|”$/g,''))}”</p>
+      </div>`;
     b.onclick = () => {
       document.getElementById('rmImg').src = z.img;
       document.getElementById('rmFloor').textContent = z.floor;
