@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>베일 가문의 수상한 초대 · 기록 테이프 제04호</title>
+<title>베일 가문의 수상한 초대</title>
 <meta property="og:title" content="베일 가문의 수상한 초대" />
-<meta property="og:description" content="세상에는 정령을 사역하지 않고 신으로 모시는 집단이 있다. 봉인된 베일 본가의 기록 테이프." />
+<meta property="og:description" content="방학 정령학 과제 때문에 열린 소꿉친구 사일 베일의 본가. 그곳은 정령을 사역하지 않고 신으로 모시는 집단이었다." />
 <meta property="og:image" content="https://under004.github.io/2je/veil-invitation/images/hero-ropan.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,12 +14,12 @@
   :root {
     --void: #030106;
     --bone: #f2ece2;
-    --ash: #bcb0c6;
-    --dim: #7c6f89;
-    --purple: #9e6dd2;
+    --ash: #c1b5cb;
+    --dim: #7d708a;
+    --purple: #a374d6;
     --gold: #d5b268;
     --gold-hi: #f2dca6;
-    --blood: #c81b34;
+    --blood: #c91d36;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -29,572 +29,473 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* =========================================================
-     ANALOG VHS / CRT SCANLINES + TRACKING GLITCH OVERLAY
-     ========================================================= */
-  .vhs-scan {
-    position: fixed; inset: 0; pointer-events: none; z-index: 92;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,0.025) 0px,
-      rgba(255,255,255,0.025) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  /* Analog film scanlines */
+  .scanlines {
+    position: fixed; inset: 0; pointer-events: none; z-index: 90;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 3px);
   }
-  .vhs-track {
-    position: fixed; left: 0; right: 0; height: 2px; z-index: 93; pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(158,109,210,0.45), rgba(242,236,226,0.35), transparent);
-    animation: trackDrift 7.5s linear infinite;
-    opacity: 0.45;
-  }
-  @keyframes trackDrift {
-    0% { top: -4px; opacity: 0; }
-    10% { opacity: 0.5; }
-    90% { opacity: 0.35; }
-    100% { top: 102vh; opacity: 0; }
-  }
-  .vhs-hud {
-    position: fixed; top: 10px; right: 14px; z-index: 95; pointer-events: none;
-    font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.18em;
-    color: rgba(242,236,226,0.52); display: flex; align-items: center; gap: 7px;
-  }
-  .rec-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--blood);
-    animation: recBlink 1.4s steps(2, start) infinite;
-  }
-  @keyframes recBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.1; } }
 
-  /* Persistent slim tape index header (no heavy box!) */
-  header.tape-nav {
+  /* Top chapter navigation */
+  header.site-nav {
     position: sticky; top: 0; z-index: 60;
     padding: 12px 18px 0;
-    background: rgba(3, 1, 6, 0.92);
-    border-bottom: 1px solid rgba(213,178,104,0.28);
+    background: rgba(3, 1, 6, 0.94);
+    border-bottom: 1px solid rgba(213,178,104,0.26);
   }
-  header.tape-nav.hidden { display: none; }
+  header.site-nav.hidden { display: none; }
   .nav-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    flex-wrap: wrap; padding-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding-bottom: 10px;
   }
-  .nav-brand {
+  .nav-home {
     background: none; border: none; cursor: pointer;
-    font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.24em;
-    color: var(--gold); display: flex; align-items: center; gap: 8px;
+    font-family: 'Song Myung', serif; font-size: 14px; letter-spacing: 0.14em; color: var(--gold);
   }
-  .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
-  .nav-links button {
+  .nav-tabs { display: flex; gap: 14px; flex-wrap: wrap; }
+  .nav-tabs button {
     background: none; border: none; cursor: pointer; padding: 3px 0;
-    font-family: 'Gowun Batang', serif; font-size: 12.5px; color: var(--dim);
+    font-family: 'Gowun Batang', serif; font-size: 12.8px; color: var(--dim);
     border-bottom: 1px solid transparent; transition: all 0.2s;
   }
-  .nav-links button:hover { color: var(--bone); }
-  .nav-links button.active { color: var(--gold-hi); border-bottom-color: var(--gold); }
-
-  /* Scrolling occult warning marquee */
-  .warning-strip {
+  .nav-tabs button:hover { color: var(--bone); }
+  .nav-tabs button.active { color: var(--gold-hi); border-bottom-color: var(--gold); }
+  .cult-ticker {
     overflow: hidden; white-space: nowrap;
-    border-top: 1px solid rgba(200,27,52,0.26);
-    padding: 5px 0; font-size: 11px; letter-spacing: 0.14em; color: rgba(255,148,162,0.72);
+    border-top: 1px solid rgba(201,29,54,0.24);
+    padding: 5px 0; font-size: 11px; letter-spacing: 0.12em; color: rgba(255,154,168,0.72);
   }
-  .warning-track {
-    display: inline-block; padding-left: 100%;
-    animation: marquee 28s linear infinite;
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
+  .cult-ticker-track { display: inline-block; padding-left: 100%; animation: marq 32s linear infinite; }
+  @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-  /* Page switcher: only active view renders */
-  .page { display: none; animation: tapeFade 0.55s ease both; }
+  /* Active page only */
+  .page { display: none; animation: fadeIn 0.55s ease both; }
   .page.active { display: block; }
-  @keyframes tapeFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Shared bottom step navigation (plain text links, zero boxes) */
-  .step-bar {
+  .step-nav {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    max-width: 880px; margin: 48px auto 0; padding: 24px 20px 64px;
-    border-top: 1px solid rgba(213,178,104,0.24);
+    max-width: 900px; margin: 44px auto 0; padding: 22px 20px 60px;
+    border-top: 1px solid rgba(213,178,104,0.22);
   }
-  .step-link {
-    background: none; border: none; cursor: pointer;
+  .step-btn {
+    background: none; border: none; cursor: pointer; padding: 5px 0;
     font-family: 'Gowun Batang', serif; font-size: 14.5px; letter-spacing: 0.08em;
-    color: var(--gold-hi); padding: 6px 0; border-bottom: 1px solid rgba(213,178,104,0.45);
-    transition: all 0.25s;
+    color: var(--gold-hi); border-bottom: 1px solid rgba(213,178,104,0.45);
   }
-  .step-link:hover { color: #fff; border-bottom-color: #fff; letter-spacing: 0.12em; }
-  .step-link.dim { color: var(--ash); border-bottom-color: rgba(255,255,255,0.2); }
+  .step-btn.dim { color: var(--ash); border-bottom-color: rgba(255,255,255,0.2); }
 
   /* =========================================================
-     VIEW 0: EARLY-WEB OCCULT MYSTERY ENTRY (NO BOXES!)
+     PAGE 0: CATHEDRAL ENTRY — CLEAR SYNOPSIS + SHIMMERING CROSS
      ========================================================= */
-  .entry-view {
+  .entry-screen {
     position: relative; min-height: 100vh; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 56px 24px 80px;
-    background: var(--void);
+    display: flex; align-items: center; padding: 56px 24px 72px;
   }
-  .entry-bg-img {
+  .entry-bg {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 22%;
-    opacity: 0.22; filter: grayscale(0.65) contrast(1.25) brightness(0.75);
+    object-fit: cover; object-position: center 40%;
+    opacity: 0.28; filter: grayscale(0.55) contrast(1.18) brightness(0.72);
     pointer-events: none;
   }
-  .entry-sigil {
-    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
-    width: min(560px, 95vw); opacity: 0.1; pointer-events: none;
-    animation: slowRot 80s linear infinite;
+  .entry-vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 32% 45%, rgba(62,24,102,0.2), rgba(3,1,6,0.92) 72%);
   }
-  @keyframes slowRot { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
-
-  .entry-inner { position: relative; z-index: 3; max-width: 760px; margin: 0 auto; width: 100%; }
-  .entry-cross-row {
-    display: flex; align-items: center; gap: 16px; margin-bottom: 26px;
-    color: var(--gold); font-size: 12px; letter-spacing: 0.28em;
-    font-family: 'Cormorant Garamond', serif; text-transform: uppercase;
+  .entry-wrap { position: relative; z-index: 3; max-width: 720px; margin: 0 auto; width: 100%; }
+  .cross-mark {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    font-family: 'Cormorant Garamond', serif; font-size: 12.5px; letter-spacing: 0.3em;
+    color: var(--gold); text-transform: uppercase;
   }
-  .gleam-cross {
-    width: 18px; height: 32px; flex-shrink: 0;
-    animation: crossPulse 3.2s ease-in-out infinite;
+  .cross-mark svg {
+    width: 16px; height: 30px;
+    animation: crossGlow 3.2s ease-in-out infinite;
   }
-  @keyframes crossPulse {
-    0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 4px rgba(213,178,104,0.4)); }
-    50% { opacity: 1; filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 26px rgba(158,109,210,0.65)); }
+  @keyframes crossGlow {
+    0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 4px rgba(213,178,104,0.4)); }
+    50% { opacity: 1; filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 28px rgba(163,116,214,0.7)); }
   }
-  .entry-title {
+  .entry-h1 {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2.3rem, 6.4vw, 4.4rem); letter-spacing: 0.08em; line-height: 1.18;
-    color: var(--bone); margin-bottom: 18px;
-    text-shadow: 2px 0 0 rgba(158,109,210,0.45), -2px 0 0 rgba(200,27,52,0.3);
+    font-size: clamp(2.4rem, 6.4vw, 4.3rem); letter-spacing: 0.08em; line-height: 1.18;
+    color: var(--bone); margin-bottom: 20px;
   }
-  .entry-lore {
-    font-size: 15.5px; line-height: 2.05; color: #ddd2e4; margin-bottom: 28px;
-    max-width: 600px; word-break: keep-all;
+  .entry-synopsis {
+    font-size: 16.5px; line-height: 2; color: #ece2f0;
+    margin-bottom: 24px; max-width: 620px; word-break: keep-all;
   }
-  .entry-archive-lines {
-    border-left: 2px solid var(--blood); padding-left: 16px; margin-bottom: 36px;
-    font-size: 13.5px; line-height: 2; color: #e9bfc6; word-break: keep-all;
+  .entry-facts {
+    border-left: 2px solid var(--gold); padding-left: 16px; margin-bottom: 34px;
+    font-size: 13.8px; line-height: 1.95; color: var(--ash); word-break: keep-all;
   }
-  .entry-archive-lines span { display: block; }
-  .entry-open {
+  .entry-facts b { color: var(--gold-hi); margin-right: 6px; }
+  .entry-cta {
     background: none; border: none; cursor: pointer;
-    font-family: 'Song Myung', serif; font-size: 18px; letter-spacing: 0.2em;
-    color: var(--gold-hi); padding: 10px 0;
-    border-bottom: 1.5px solid var(--gold);
-    transition: all 0.3s;
+    font-family: 'Song Myung', serif; font-size: 19px; letter-spacing: 0.16em;
+    color: var(--gold-hi); padding: 8px 0; border-bottom: 1.5px solid var(--gold);
+    transition: all 0.25s;
   }
-  .entry-open:hover { color: #fff; letter-spacing: 0.28em; border-bottom-color: #fff; }
-  .entry-taboo {
-    margin-top: 26px; font-size: 12px; color: var(--dim); letter-spacing: 0.08em;
-  }
+  .entry-cta:hover { color: #fff; border-bottom-color: #fff; letter-spacing: 0.22em; }
 
   /* =========================================================
-     VIEW 1: FULL-BLEED EDGE-TO-EDGE PARCHMENT INVITATION
-     (NOT A RECTANGLE CARD — THE ENTIRE SCREEN IS THE PAPER!)
+     PAGE 1: FULL-BLEED PARCHMENT LETTER (SILE VALE'S TRUE VOICE)
      ========================================================= */
-  .paper-full {
-    min-height: 100vh; width: 100%;
-    padding: 64px 24px 72px;
-    color: #1a110c;
+  .paper-screen {
+    min-height: 100vh; padding: 64px 24px 72px; color: #1a110c;
     background-image:
-      radial-gradient(ellipse at 50% 40%, rgba(247,238,218,0.46) 0%, rgba(198,172,136,0.68) 70%, rgba(44,24,14,0.88) 100%),
+      radial-gradient(ellipse at 50% 42%, rgba(247,238,218,0.48) 0%, rgba(198,172,136,0.68) 70%, rgba(38,20,12,0.9) 100%),
       url('images/paper-tex.jpg');
     background-size: cover; background-position: center; background-attachment: fixed;
-    position: relative;
   }
-  .paper-crease {
-    position: fixed; left: 0; right: 0; top: 50%; height: 1px;
-    background: rgba(52,30,16,0.16); pointer-events: none; z-index: 1;
+  .paper-col { max-width: 670px; margin: 0 auto; }
+  .p-label {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 13px; letter-spacing: 0.28em; color: #5b3620; margin-bottom: 8px;
   }
-  .paper-inner {
-    position: relative; z-index: 2; max-width: 680px; margin: 0 auto;
-  }
-  .p-stamp {
-    font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.3em;
-    color: #5d3621; margin-bottom: 8px;
-  }
-  .p-head {
-    font-family: 'Song Myung', serif; font-size: clamp(1.8rem, 4vw, 2.4rem);
-    color: #1e1008; margin-bottom: 22px; padding-bottom: 14px;
+  .p-title {
+    font-family: 'Song Myung', serif; font-size: clamp(1.85rem, 4vw, 2.35rem);
+    color: #1c0f08; padding-bottom: 14px; margin-bottom: 22px;
     border-bottom: 1px solid rgba(58,34,20,0.36);
   }
-  .p-meta { font-size: 14.2px; line-height: 1.9; color: #3d2618; margin-bottom: 28px; }
-  .p-meta b { color: #1b0e07; margin-right: 8px; }
-  .p-text {
-    font-size: 16px; line-height: 2.15; color: #24160e;
+  .p-addr {
+    font-size: 14.2px; line-height: 1.85; color: #3c2416; margin-bottom: 28px;
+  }
+  .p-addr b { color: #1a0d06; margin-right: 8px; }
+  .p-body {
+    font-size: 16px; line-height: 2.15; color: #22150d;
     margin-bottom: 20px; word-break: keep-all;
   }
-  .p-strike { text-decoration: line-through; text-decoration-color: #7d1224; color: #5b4335; }
-  .p-hand { font-family: 'Nanum Pen Script', cursive; font-size: 29px; color: #59111e; vertical-align: middle; line-height: 1; }
-  .p-warn {
-    margin: 28px 0; padding-left: 16px; border-left: 3px solid #7d1224;
-    font-size: 15.2px; line-height: 2.1; color: #400b15; word-break: keep-all;
+  .p-strike { text-decoration: line-through; text-decoration-color: #7c1123; color: #5d4537; }
+  .p-rule {
+    margin: 28px 0; padding-left: 16px; border-left: 3px solid #7c1123;
+    font-size: 15.2px; line-height: 2.1; color: #3d0b14; word-break: keep-all;
   }
-  .p-sign {
-    margin-top: 38px; text-align: right; color: #3c2416; font-size: 14.5px; line-height: 1.7;
-  }
+  .p-sign { margin-top: 36px; text-align: right; color: #3d2517; font-size: 14.5px; line-height: 1.7; }
   .p-sign strong {
-    display: block; font-family: 'Nanum Pen Script', cursive; font-size: 42px;
-    color: #1a0c06; font-weight: 400; line-height: 1.05;
+    display: block; font-family: 'Nanum Pen Script', cursive;
+    font-size: 42px; font-weight: 400; color: #1a0c06; line-height: 1.05;
   }
   .p-ps {
-    margin-top: 28px; padding-top: 16px; border-top: 1px dashed rgba(58,34,20,0.42);
-    font-size: 14.5px; line-height: 2; color: #3c2216; word-break: keep-all;
+    margin-top: 26px; padding-top: 16px; border-top: 1px dashed rgba(58,34,20,0.42);
+    font-size: 14.4px; line-height: 2; color: #3c2216; word-break: keep-all;
   }
-  .p-ps b { color: #6f0f20; }
-  .paper-next {
-    margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(58,34,20,0.3);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  .p-ps b { color: #6e0f20; }
+  .p-actions {
+    margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(58,34,20,0.3);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
-  .paper-next button {
-    background: none; border: none; cursor: pointer;
-    font-family: 'Song Myung', serif; font-size: 16.5px; letter-spacing: 0.1em;
-    color: #4d0d1a; border-bottom: 1.5px solid #4d0d1a; padding: 4px 0;
+  .p-actions button {
+    background: none; border: none; cursor: pointer; padding: 4px 0;
+    font-family: 'Song Myung', serif; font-size: 16.5px; color: #4d0d1a;
+    border-bottom: 1.5px solid #4d0d1a;
   }
-  .paper-next button.back { color: #52392b; border-bottom-color: rgba(82,57,43,0.45); font-size: 14.5px; }
+  .p-actions button.back { color: #52392b; border-bottom-color: rgba(82,57,43,0.45); font-size: 14.5px; }
 
   /* =========================================================
-     VIEW 2: FULL-BLEED CHARACTER REELS — ZERO FACE OBSTRUCTION
-     (SILE & MERMAN MAIN + MIXED VERTICAL & HORIZONTAL!)
+     PAGE 2: CRT TELEVISION BROADCAST (CH 01 - CH 06)
      ========================================================= */
-  .reel-view { padding: 44px 20px 10px; max-width: 1020px; margin: 0 auto; }
-  .ch-title {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12.5px;
-    letter-spacing: 0.34em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+  .tv-page { padding: 42px 20px 10px; max-width: 960px; margin: 0 auto; }
+  .sec-kicker {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 12.5px; letter-spacing: 0.32em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 6px;
   }
-  .ch-h2 { font-family: 'Song Myung', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 10px; }
-  .ch-desc { font-size: 14.5px; color: var(--ash); line-height: 1.85; margin-bottom: 36px; word-break: keep-all; }
+  .sec-h2 { font-family: 'Song Myung', serif; font-size: clamp(1.7rem, 3.8vw, 2.3rem); margin-bottom: 8px; }
+  .sec-lead { font-size: 14.5px; color: var(--ash); line-height: 1.8; margin-bottom: 26px; word-break: keep-all; }
 
-  /* Main duo: edge-clean tall portrait + wide film still, subtitles BELOW! */
-  .main-spread {
-    display: grid; grid-template-columns: 310px 1fr; gap: 32px; align-items: start;
-    padding-bottom: 48px; margin-bottom: 48px;
-    border-bottom: 1px solid rgba(213,178,104,0.22);
+  .ch-row {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 22px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(213,178,104,0.24);
   }
-  .main-spread img { width: 100%; display: block; }
-  .main-spread .vert-img { aspect-ratio: 9 / 16; object-fit: cover; }
-  .main-spread .wide-img { aspect-ratio: 16 / 9; object-fit: cover; margin-top: 22px; }
-  .sub-below {
-    padding: 14px 4px 0; font-size: 15.5px; line-height: 1.8; color: var(--bone);
-    letter-spacing: 0.03em; word-break: keep-all;
+  .ch-btn {
+    background: none; border: none; cursor: pointer; padding: 4px 0;
+    font-family: 'Gowun Batang', serif; font-size: 13.8px; color: var(--dim);
+    border-bottom: 1.5px solid transparent; transition: all 0.2s;
   }
-  .sub-below small {
-    display: block; margin-top: 4px; font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: 11.5px; letter-spacing: 0.24em; color: var(--gold);
-  }
-  .meta-line {
-    font-size: 13.5px; color: var(--ash); line-height: 1.9; margin: 12px 0 18px;
-    border-left: 2px solid var(--purple); padding-left: 14px; word-break: keep-all;
-  }
-  @media (max-width: 780px) {
-    .main-spread { grid-template-columns: 1fr; }
-    .main-spread .vert-img { max-width: 320px; margin: 0 auto; }
-  }
+  .ch-btn small { font-family: 'Cormorant Garamond', serif; color: var(--gold); margin-right: 5px; }
+  .ch-btn.active, .ch-btn:hover { color: var(--bone); border-bottom-color: var(--gold); }
 
-  /* Blood-red whisper interactive line (no box!) */
-  .blood-whisper {
-    padding: 40px 12px; text-align: center; cursor: pointer; user-select: none;
-    border-top: 1px solid rgba(200,27,52,0.3); border-bottom: 1px solid rgba(200,27,52,0.3);
-    margin: 28px 0 40px; position: relative; overflow: hidden;
+  /* Retro CRT TV frame */
+  .crt-stage {
+    position: relative; background: #09060f;
+    border: 14px solid #141019; border-radius: 14px;
+    box-shadow: 0 28px 72px rgba(0,0,0,0.9), inset 0 0 36px rgba(0,0,0,0.85);
+    overflow: hidden;
   }
-  .blood-whisper .bw-text {
-    font-family: 'Song Myung', serif; font-size: clamp(1.3rem, 3.2vw, 1.95rem);
-    color: #ff304b; text-shadow: 0 0 20px rgba(200,27,52,0.45); line-height: 1.55; word-break: keep-all;
+  .crt-viewport {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
   }
-  .blood-whisper .bw-sub { margin-top: 10px; font-size: 11.5px; letter-spacing: 0.24em; color: var(--dim); }
-  .splat {
-    position: absolute; border-radius: 50%; background: var(--blood); pointer-events: none;
-    animation: sp 1s ease-out forwards;
+  .crt-viewport img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
+    transition: opacity 0.2s ease;
   }
-  @keyframes sp { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+  .crt-static {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 4;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.65) 0 2px, rgba(0,0,0,0.8) 2px 4px);
+    mix-blend-mode: screen;
+  }
+  .crt-static.flash { animation: tvGlitch 0.34s steps(3) both; }
+  @keyframes tvGlitch {
+    0% { opacity: 0.92; transform: translateY(-6px); }
+    45% { opacity: 0.55; transform: translateY(5px); }
+    100% { opacity: 0; transform: translateY(0); }
+  }
+  .crt-vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    box-shadow: inset 0 0 70px rgba(0,0,0,0.75);
+  }
+  .crt-osd {
+    position: absolute; top: 12px; left: 16px; z-index: 5; pointer-events: none;
+    font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.2em;
+    color: rgba(242,236,226,0.8); text-shadow: 0 2px 6px #000;
+  }
+  .crt-osd .dot { color: var(--blood); margin-right: 6px; }
 
-  /* Supporting 4 vertical reels row (faces 100% clean, subtitles BELOW!) */
-  .vert-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 24px;
+  .tv-caption {
+    padding: 24px 6px 8px;
   }
-  .v-item img { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
-  .v-item .v-name { font-family: 'Song Myung', serif; font-size: 18px; color: var(--bone); margin-top: 12px; }
-  .v-item .v-role { font-size: 11px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 6px; }
-  .v-item .v-quote { font-size: 13.2px; color: var(--ash); line-height: 1.75; word-break: keep-all; }
-  @media (max-width: 820px) { .vert-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+  .tv-quote {
+    font-family: 'Song Myung', serif; font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    color: var(--bone); line-height: 1.55; margin-bottom: 12px; word-break: keep-all;
+  }
+  .tv-meta { font-size: 13.5px; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.04em; }
+  .tv-bio { font-size: 14.8px; line-height: 1.9; color: var(--ash); word-break: keep-all; max-width: 780px; }
 
-  /* Subtle cult mystery folklore & superstition notes */
-  .myth-notes {
-    margin-top: 52px; padding-top: 26px; border-top: 1px solid rgba(213,178,104,0.2);
-    font-size: 13.8px; line-height: 2; color: #cfc3d8; word-break: keep-all;
+  /* Portrait gallery strip under TV (distinct vertical images, ZERO repeats!) */
+  .cast-strip {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 32px;
+    padding-top: 24px; border-top: 1px solid rgba(213,178,104,0.2);
   }
-  .myth-notes b { color: var(--gold-hi); }
-
-  /* Black-face butler line */
-  .butler-line {
-    display: flex; align-items: center; gap: 18px; margin-top: 38px;
-    padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12);
+  .cast-thumb {
+    cursor: pointer; opacity: 0.62; transition: all 0.25s; text-align: left;
+    background: none; border: none; color: var(--bone);
   }
-  .butler-sil { width: 48px; height: 48px; flex-shrink: 0; }
-
-  /* Small discreet prequel footnote (NOT a giant competing section!) */
-  .prequel-foot {
-    margin-top: 36px; font-size: 12.2px; color: var(--dim); text-align: center; line-height: 1.9;
-  }
-  .prequel-foot a {
-    color: var(--ash); text-decoration: none; border-bottom: 1px solid rgba(188,176,198,0.4);
-    margin: 0 6px;
-  }
-  .prequel-foot a:hover { color: var(--gold-hi); border-bottom-color: var(--gold); }
+  .cast-thumb:hover, .cast-thumb.active { opacity: 1; }
+  .cast-thumb img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; margin-bottom: 6px; }
+  .cast-thumb span { display: block; font-size: 12.2px; font-family: 'Song Myung', serif; }
+  .cast-thumb small { display: block; font-size: 10.5px; color: var(--dim); }
+  @media (max-width: 760px) { .cast-strip { grid-template-columns: repeat(3, 1fr); } }
 
   /* =========================================================
-     VIEW 3: SANCTUARY MAP (NO BOXES / NO CIRCLES — CLEAN TEXT BUTTONS!)
+     PAGE 3: SANCTUARY MAP (8 PHOTOREALISTIC ZONES)
      ========================================================= */
-  .map-view { padding: 44px 20px 10px; max-width: 1020px; margin: 0 auto; }
-  .cutaway { width: 100%; display: block; margin-bottom: 22px; }
+  .map-page { padding: 42px 20px 10px; max-width: 1000px; margin: 0 auto; }
+  .cutaway { width: 100%; display: block; margin-bottom: 20px; }
   .zone-nav {
-    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 14px 0 22px;
-    border-bottom: 1px solid rgba(213,178,104,0.24); margin-bottom: 28px;
+    display: flex; flex-wrap: wrap; gap: 10px 18px;
+    padding: 10px 0 20px; border-bottom: 1px solid rgba(213,178,104,0.22); margin-bottom: 26px;
   }
   .z-btn {
     background: none; border: none; cursor: pointer; padding: 3px 0;
     font-family: 'Gowun Batang', serif; font-size: 13.5px; color: var(--dim);
-    border-bottom: 1px solid transparent; transition: all 0.2s;
+    border-bottom: 1.5px solid transparent;
   }
   .z-btn small { color: var(--gold); margin-right: 5px; font-family: 'Cormorant Garamond', serif; }
   .z-btn.active, .z-btn:hover { color: var(--bone); border-bottom-color: var(--gold); }
-  .zone-display {
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: start;
-  }
-  .zone-display img { width: 100%; display: block; }
+  .zone-view { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: start; }
+  .zone-view img { width: 100%; display: block; }
   .z-floor { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; letter-spacing: 0.24em; color: var(--gold); }
-  .zone-display h3 { font-family: 'Song Myung', serif; font-size: 26px; margin: 6px 0 12px; }
-  .zone-display p { font-size: 14.8px; line-height: 1.95; color: #ddd2e3; margin-bottom: 14px; word-break: keep-all; }
-  .z-note { font-size: 13.8px; line-height: 1.85; color: #e2ccf2; border-left: 2px solid var(--purple); padding-left: 12px; }
-  @media (max-width: 780px) { .zone-display { grid-template-columns: 1fr; } }
+  .zone-view h3 { font-family: 'Song Myung', serif; font-size: 25px; margin: 6px 0 12px; }
+  .zone-view p { font-size: 14.8px; line-height: 1.95; color: #ddd2e3; margin-bottom: 14px; word-break: keep-all; }
+  .z-whisper { border-left: 2px solid var(--purple); padding-left: 12px; font-size: 13.8px; line-height: 1.85; color: #e2ccf2; }
+  @media (max-width: 780px) { .zone-view { grid-template-columns: 1fr; } }
+
+  /* =========================================================
+     PAGE 4: CULT DOCTRINE & ACTUAL 4-FRIEND RELATIONSHIP CHART
+     ========================================================= */
+  .lore-page { padding: 42px 20px 10px; max-width: 880px; margin: 0 auto; }
+  .creed-list {
+    margin: 24px 0 42px; border-top: 1px solid rgba(201,29,54,0.34);
+  }
+  .creed-item {
+    padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-size: 15px; line-height: 1.95; color: #e5d8eb; word-break: keep-all;
+  }
+  .creed-item b { color: #ff8e9e; margin-right: 10px; font-family: 'Song Myung', serif; font-size: 16px; }
+  .rel-list { border-top: 1px solid rgba(213,178,104,0.28); margin: 20px 0 36px; }
+  .rel-row {
+    display: grid; grid-template-columns: 190px 1fr; gap: 12px 20px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14.3px; line-height: 1.85; word-break: keep-all;
+  }
+  .rel-row strong { color: var(--gold-hi); font-weight: 700; }
+  .rel-row span { color: var(--ash); }
+  @media (max-width: 600px) { .rel-row { grid-template-columns: 1fr; gap: 4px; } }
+
+  .butler-row {
+    display: flex; align-items: center; gap: 16px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .butler-row svg { width: 46px; height: 46px; flex-shrink: 0; }
+  .butler-row p { font-size: 13.8px; line-height: 1.85; color: var(--ash); word-break: keep-all; }
+  .prequel-foot {
+    margin-top: 40px; padding-bottom: 44px; text-align: center;
+    font-size: 12px; color: var(--dim);
+  }
+  .prequel-foot a { color: var(--ash); text-decoration: none; border-bottom: 1px solid rgba(193,181,203,0.4); margin: 0 5px; }
 </style>
 </head>
 <body>
-<div class="vhs-scan" aria-hidden="true"></div>
-<div class="vhs-track" aria-hidden="true"></div>
-<div class="vhs-hud" aria-hidden="true"><span class="rec-dot"></span>REC · TAPE 04 · <span id="tapeTime">00:00:00</span></div>
+<div class="scanlines" aria-hidden="true"></div>
 
-<header class="tape-nav hidden" id="tapeNav">
+<header class="site-nav hidden" id="siteNav">
   <div class="nav-row">
-    <button class="nav-brand" onclick="goPage(0)">HOUSE OF VALE · 기록 테이프 04</button>
-    <div class="nav-links">
+    <button class="nav-home" onclick="goPage(0)">베일 가문의 수상한 초대</button>
+    <div class="nav-tabs">
       <button data-p="1" onclick="goPage(1)">I. 초대장</button>
-      <button data-p="2" onclick="goPage(2)">II. 사일 · 인어 · 인물</button>
+      <button data-p="2" onclick="goPage(2)">II. 인물 방송</button>
       <button data-p="3" onclick="goPage(3)">III. 성소 지도</button>
+      <button data-p="4" onclick="goPage(4)">IV. 교리 · 관계</button>
     </div>
   </div>
-  <div class="warning-strip">
-    <div class="warning-track">※ 경고: 세상에는 정령을 사역하지 않고 신으로 모시는 집단이 있다 · 본 기록의 외부 유출 및 마링 전송을 금합니다 · 거울 속 물결에 답하지 말 것 · 피 냄새가 난 채 문지방을 넘은 자는 돌아오지 못했다 ※</div>
+  <div class="cult-ticker">
+    <div class="cult-ticker-track">※ 경고: 정령은 도구가 아니다 · 피 냄새가 난 채 문지방을 넘지 말 것 · 지하 계단 아래 물결이 이름을 불러도 대답하지 말 것 · 마링으로 본가 내부를 전송하지 말 것 ※</div>
   </div>
 </header>
 
-<!-- VIEW 0: OCCULT VHS ENTRY -->
+<!-- PAGE 0: ENTRY & CLEAR STORY SYNOPSIS -->
 <section class="page active" id="page-0">
-  <div class="entry-view">
-    <img src="images/sile-vert.webp" alt="" class="entry-bg-img" aria-hidden="true" />
-    <svg class="entry-sigil" viewBox="0 0 400 400" fill="none" stroke="#d5b268" stroke-width="0.7">
-      <circle cx="200" cy="200" r="184"/>
-      <circle cx="200" cy="200" r="136" stroke-dasharray="3 7"/>
-      <polygon points="200,26 350,286 50,286"/>
-      <polygon points="200,374 50,114 350,114"/>
-    </svg>
-
-    <div class="entry-inner">
-      <div class="entry-cross-row">
-        <svg class="gleam-cross" viewBox="0 0 18 32" fill="none">
+  <div class="entry-screen">
+    <img src="images/hero-ropan.jpg" alt="베일 가문 본가 대성당" class="entry-bg" />
+    <div class="entry-vignette"></div>
+    <div class="entry-wrap">
+      <div class="cross-mark">
+        <svg viewBox="0 0 18 32" fill="none">
           <line x1="9" y1="1" x2="9" y2="31" stroke="#f2ece2" stroke-width="1.6"/>
           <line x1="2" y1="10" x2="16" y2="10" stroke="#f2ece2" stroke-width="1.6"/>
           <circle cx="9" cy="10" r="2.2" fill="#d5b268"/>
         </svg>
-        <span>ARCHIVE TAPE 04 · UNVERIFIED CULT RECORD</span>
+        <span>House of Vale · North Cliff</span>
       </div>
-
-      <h1 class="entry-title">베일 가문의<br />수상한 초대</h1>
-      <p class="entry-lore">
-        세상에는 정령을 마법의 도구로 부리지 않고, <strong>물 아래에 모셔 둔 신</strong>처럼 숭배하는 오래된 집단이 있다.
-        이 기록은 휘트모어 아카데미 정령학 과제 때문에 봉인된 본가에 발을 들인 한 방문객의 출입 문서와 영상 테이프다.
+      <h1 class="entry-h1">베일 가문의<br />수상한 초대</h1>
+      <p class="entry-synopsis">
+        휘트모어 아카데미 정령학과 방학 과제 때문에, 소꿉친구 <strong>사일 베일</strong>의 본가에 초대받았다.<br />
+        밖에서는 정령술 명문가로만 알려진 베일 가문 — 하지만 저택 지하, 물에 잠긴 성소 아래에는
+        그들이 <strong>‘신’으로 모시는 식인 인어 정령</strong>이 숨 쉬고 있었다.
       </p>
-      <div class="entry-archive-lines">
-        <span>— 금기 01. 이 문서를 제3자(데이미언·빈센트·마일스 포함)에게 발설한 자는 무사하지 못했다.</span>
-        <span>— 금기 02. 밤이 내린 뒤 지하 계단으로 내려가면, 물소리 아래에서 누군가 이름을 부른다.</span>
-        <span>— 금기 03. 음식이나 피 냄새를 지닌 채 문지방을 넘지 말 것.</span>
+      <div class="entry-facts">
+        <div><b>배경</b> 아카데미 방학 중 · 북부 절벽 끝 베일 가문 본가 대성당</div>
+        <div><b>4대 가문</b> 휘트모어(수호룡) · 캘러웨이(마검사) · 리베라(마도공학) · 베일(정령 숭배)</div>
+        <div><b>통신</b> 학생용 마법 링크 ‘마링’은 본가 결계 안에서 불통</div>
       </div>
-      <button class="entry-open" onclick="goPage(1)">봉인된 초대장 열람하기 →</button>
-      <div class="entry-taboo">열람 시 본가의 기록에 이름이 남습니다.</div>
+      <button class="entry-cta" onclick="goPage(1)">봉인된 초대장 펼치기 →</button>
     </div>
   </div>
 </section>
 
-<!-- VIEW 1: FULL-BLEED PARCHMENT INVITATION -->
+<!-- PAGE 1: FULL-BLEED PARCHMENT LETTER -->
 <section class="page" id="page-1">
-  <div class="paper-full">
-    <div class="paper-crease" aria-hidden="true"></div>
-    <div class="paper-inner">
-      <div class="p-stamp">SEALED LETTER · HOUSE OF VALE</div>
-      <h2 class="p-head">사일 베일로부터 온 초대장</h2>
-
-      <div class="p-meta">
+  <div class="paper-screen">
+    <div class="paper-col">
+      <div class="p-label">Private Letter · House of Vale</div>
+      <h2 class="p-title">사일 베일로부터 온 초대장</h2>
+      <div class="p-addr">
         <div><b>받는 사람</b> 휘트모어 아카데미 정령학 과제 파트너</div>
-        <div><b>보내는 사람</b> 사일 베일 (Sile Vale)</div>
-        <div><b>오실 주소</b> 북부 절벽 끝, 검은 안개 수로 너머 — 베일 가문 본가 대성당</div>
+        <div><b>보내는 사람</b> 사일 베일 (정령학과 · 기숙사 110호)</div>
+        <div><b>장소</b> 북부 절벽 끝, 검은 안개 수로 너머 — 베일 본가 대성당</div>
       </div>
 
-      <p class="p-text">……별일 없이 잘 지냈겠지.</p>
+      <p class="p-body">방학은 잘 보내고 있었겠지.</p>
 
-      <p class="p-text">
-        <span class="p-strike">원래 너 같은 걸 우리 집에 부를 생각은 추호도 없었—</span>
+      <p class="p-body">
+        <span class="p-strike">솔직히 네 얼굴을 집 안에서까지 보고 싶진 않았는데</span>
         아니다, 신경 쓰지 마.
-        정령학과 <strong>오스카 교수님</strong>께서 이번 방학 과제를 굳이 나랑 둘이서 끝내라고 하시는 바람에,
-        본가 서재에 묶여 있는 고서를 확인하지 않으면 기한을 못 맞춘다. 그래서 어쩔 수 없이 부르는 거야.
+        정령학과 <strong>오스카 교수님</strong>께서 이번 과제를 둘이서 끝내라고 하시는 바람에,
+        본가 서재에 있는 옛날 기록을 확인해야 한다. 성 밖으로 한 장도 못 빼내는 문서라 어쩔 수 없이 부르는 거야.
       </p>
 
-      <p class="p-text">
-        이번 주 금요일 해 질 녘, 위에 적은 주소로 와.
-        마차에서 내리면 정문 앞에 검은 옷 입은 노집사가 서 있을 테니 내 이름을 대면 들여보내 줄 거다.
-        그리고 출발하기 전에 <span class="p-hand">데이미언, 빈센트, 특히 마일스</span>한테는
-        마링으로도 우리 집 얘기를 <strong>절대</strong> 흘리지 마. 이상한 소문이 한 번만 퍼져도 내가 곤란해진다.
+      <p class="p-body">
+        이번 주 금요일 해 질 녘, 위 주소로 와. 정문 앞에 검은 옷 입은 노집사가 서 있을 테니 내 이름을 대면 들여보내 줄 거다.
+        오면서 <strong>데이미언, 빈센트, 특히 마일스</strong>한테는 마링으로도 한마디 흘리지 마.
+        내 집안에 대한 쓸데없는 소문이 아카데미에 퍼지는 건 원치 않아.
       </p>
 
-      <div class="p-warn">
-        <strong>본가에 머무는 동안 반드시 지켜야 할 것</strong><br />
-        하나. 혼자 아무 문이나 열지 마. 특히 <strong>지하 계단 아래</strong>는 절대 내려가지 마.<br />
-        둘. 복도에서 이상한 물소리나 숨소리가 들려도, 보기 불편한 걸 마주쳐도 — <strong>못 본 척해.</strong><br />
-        셋. 이곳에선 ‘사역’이나 ‘계약’ 같은 단어를 입에 올리지 마. 예민하신 분이다.
+      <div class="p-rule">
+        <strong>집 안에 머무는 동안 지킬 것</strong><br />
+        하나. 혼자 아무 문이나 열지 마. 특히 <strong>지하 계단 아래</strong>는 내려가지 마.<br />
+        둘. 물소리나 숨소리가 들려도, 보기 불편한 걸 마주쳐도 — <strong>못 본 척해.</strong><br />
+        셋. 여기선 ‘사역’이나 ‘계약’ 같은 단어는 쓰지 마. 기분 나빠하신다.
       </div>
 
-      <p class="p-text">
-        미리 경고해 두는 건, 네가 다치면 뒤처리가 귀찮아져서야.
-        그 외엔 내 옆에서 조용히 과제만 끝내고 돌아가.
+      <p class="p-body">
+        별거 아니야. 과제만 조용히 끝내고 돌아가면 된다.
+        네가 다치면 나도 곤란해지니까 미리 말해 두는 거야.
       </p>
 
       <div class="p-sign">
-        약속 어기면 절벽 끝까지 찾으러 간다.
+        늦지 마.
         <strong>사일 베일</strong>
       </div>
 
       <div class="p-ps">
-        <b>추신 (P.S.)</b> · 올 때 <strong>음식이나 피 냄새가 날 만한 것</strong>은 절대 몸에 지니지 마. 작은 상처라도 있으면 미리 붕대로 감고 오고. 본가 결계 안에서는 마링이 안 터져. 그리고 <strong>여기서 보고 들은 건, 학교에 돌아가서도 누구에게나 한마디도 하지 마.</strong> 진짜다.
+        <b>추신.</b> 올 때 음식이나 피 냄새가 날 만한 건 몸에 지니지 마. 작은 상처라도 있으면 미리 감고 와. 결계 안에서는 마링이 안 터진다. 그리고 <strong>여기서 보고 들은 건, 학교에 돌아가서도 누구에게나 한마디도 하지 마.</strong>
       </div>
 
-      <div class="paper-next">
+      <div class="p-actions">
         <button class="back" onclick="goPage(0)">← 처음으로</button>
-        <button onclick="goPage(2)">테이프 재생 · 사일과 인어 보기 →</button>
+        <button onclick="goPage(2)">인물 방송(CH 01–06) 보기 →</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- VIEW 2: MAIN DUO + 4 VERTICAL REELS (ZERO FACE OBSTRUCTION!) -->
+<!-- PAGE 2: CRT TV BROADCAST STAGE -->
 <section class="page" id="page-2">
-  <div class="reel-view">
-    <div class="ch-title">Tape 04 · Main Subjects &amp; Witnesses</div>
-    <h2 class="ch-h2">사일 · 지하 성소의 인어 · 얽힌 자들</h2>
-    <p class="ch-desc">세로 영상과 가로 필름 컷을 얼굴이 가려지지 않게 분리해 담았어요. 대사는 모두 화면 아래에 자막처럼 흐릅니다.</p>
+  <div class="tv-page">
+    <div class="sec-kicker">Closed-Circuit Sanctuary Broadcast</div>
+    <h2 class="sec-h2">인물 방송 · CH 01–06</h2>
+    <p class="sec-lead">채널을 바꾸면 본가 내부와 아카데미 바깥에서 포착된 인물들의 목소리가 재생됩니다.</p>
 
-    <!-- MAIN 1: SILE VALE -->
-    <article class="main-spread">
-      <div>
-        <img src="images/sile-vert.webp" alt="사일 베일 세로 영상" class="vert-img" />
-      </div>
-      <div>
-        <div class="ch-title">Subject 01 · Heir of Vale</div>
-        <h3 style="font-family:'Song Myung',serif;font-size:30px;margin-bottom:4px;">사일 베일</h3>
-        <div style="font-size:13.5px;color:var(--gold);margin-bottom:12px;">22세 · 190cm · 01월 11일 · INTJ · 라벤더향 · 휘트모어 110호</div>
-        <div class="meta-line">아카데미에서는 자기 논리에 갇힌 괴짜 천재처럼 굴지만, 본가 안에서는 묵묵히 제단 앞에 무릎 꿇는 사제처럼 변한다. 손님을 경계하면서도 다치는 일만큼은 끝까지 막아 선다.</div>
-        <img src="images/sile-live.webp" alt="사일 베일 가로 필름" class="wide-img" />
-        <div class="sub-below">“학교 가서 떠들고 다니면 진짜 가만 안 둔다. …내 옆에서 입 다물고 있어.”<small>Sile Vale · Tape Reel A</small></div>
-      </div>
-    </article>
-
-    <!-- MAIN 2: SUBMERGED MERMAN SPIRIT -->
-    <article class="main-spread">
-      <div>
-        <img src="images/merman-vert.webp" alt="인어 정령 세로 영상" class="vert-img" />
-      </div>
-      <div>
-        <div class="ch-title">Subject 02 · Submerged Spirit</div>
-        <h3 style="font-family:'Song Myung',serif;font-size:30px;margin-bottom:4px;">지하 성소의 인어 정령</h3>
-        <div style="font-size:13.5px;color:var(--gold);margin-bottom:12px;">B1 수중 성소 거주 · 위험도 극상 (식인 성향) · 금기어 ‘사역’ / ‘계약’</div>
-        <div class="meta-line">베일 가문이 대대로 숨겨 온 지하 수조의 주인. 말투가 서툴고 앳된 얼굴을 하고 있지만 굶주리면 사람도 가리지 않는다. 그런데 이상하게, 당신의 냄새에는 조금 다른 반응을 보인다.</div>
-        <img src="images/merman-live.webp" alt="인어 정령 가로 필름" class="wide-img" />
-        <div class="sub-below">“어… 어버버… 안, 녕…? 너… 맛있… 아니, 좋은 냄새… 나…”<small>B1 Sanctuary Spirit · Tape Reel B</small></div>
-      </div>
-    </article>
-
-    <!-- INTERACTIVE BLOOD WHISPER -->
-    <div class="blood-whisper" id="bloodBox">
-      <div class="bw-text" id="bloodQuote">“…어서 와, 소꿉친구. 오늘은 제물이 아니라 손님이라던데.”</div>
-      <div class="bw-sub" id="bloodCue">문장을 누르면 다음 기록이 나타납니다 · 1 / 5</div>
+    <div class="ch-row" id="chRow">
+      <button class="ch-btn active" data-ch="sile"><small>CH 01</small>사일 베일</button>
+      <button class="ch-btn" data-ch="merman"><small>CH 02</small>인어 정령</button>
+      <button class="ch-btn" data-ch="oscar"><small>CH 03</small>오스카</button>
+      <button class="ch-btn" data-ch="vincent"><small>CH 04</small>빈센트</button>
+      <button class="ch-btn" data-ch="damian"><small>CH 05</small>데이미언</button>
+      <button class="ch-btn" data-ch="miles"><small>CH 06</small>마일스</button>
     </div>
 
-    <!-- 4 SUPPORTING CHARACTERS IN VERTICAL PORTRAITS (NO FACE OBSTRUCTION!) -->
-    <div class="ch-title" style="margin-top:20px;">Outside the Sanctuary · 4 Witnesses</div>
-    <h3 style="font-family:'Song Myung',serif;font-size:24px;margin-bottom:8px;">아카데미 밖에서 사일과 얽힌 인물들</h3>
-    <div class="vert-grid">
-      <div class="v-item">
-        <img src="images/oscar-vert.webp" alt="오스카 세로 영상" loading="lazy" />
-        <div class="v-name">오스카</div>
-        <div class="v-role">정령학 담당 교수</div>
-        <div class="v-quote">“사일 군, 이번 과제는 정말 본가 기록이 아니면 안 되는 건가…?”</div>
-      </div>
-      <div class="v-item">
-        <img src="images/vincent-vert.webp" alt="빈센트 리베라 세로 영상" loading="lazy" />
-        <div class="v-name">빈센트 리베라</div>
-        <div class="v-role">소꿉친구 · 중재자</div>
-        <div class="v-quote">“과제하러 간다더니, 마링이 왜 계속 안 터지는 거야?”</div>
-      </div>
-      <div class="v-item">
-        <img src="images/damian-vert.webp" alt="데이미언 캘러웨이 세로 영상" loading="lazy" />
-        <div class="v-name">데이미언 캘러웨이</div>
-        <div class="v-role">소꿉친구 · 리더</div>
-        <div class="v-quote">“또 그 자식 독단으로 움직였지. 지금 당장 어디냐고.”</div>
-      </div>
-      <div class="v-item">
-        <img src="images/miles-vert.webp" alt="마일스 휘트모어 세로 영상" loading="lazy" />
-        <div class="v-name">마일스 휘트모어</div>
-        <div class="v-role">소꿉친구 · 분위기 메이커</div>
-        <div class="v-quote">“어이~ 베일 본가에 진짜 괴물 사냐? 사진 한 장만!”</div>
+    <div class="crt-stage">
+      <div class="crt-viewport">
+        <div class="crt-osd"><span class="dot">●</span><span id="tvOsd">CH 01 · SILE VALE</span></div>
+        <div class="crt-vignette"></div>
+        <div class="crt-static" id="tvStatic"></div>
+        <img src="images/sile-live.webp" alt="사일 베일" id="tvImg" />
       </div>
     </div>
 
-    <div class="butler-line">
-      <svg class="butler-sil" viewBox="0 0 64 64" fill="none">
-        <circle cx="32" cy="24" r="11" fill="#09070d" stroke="#d5b268" stroke-width="0.9"/>
-        <path d="M12 58c2-13 10-19 20-19s18 6 20 19" fill="#09070d" stroke="#d5b268" stroke-width="0.9"/>
-      </svg>
-      <div style="font-size:13.8px;line-height:1.85;color:var(--ash);">
-        <strong style="color:var(--bone);font-family:'Song Myung',serif;font-size:16px;margin-right:8px;">베일 가문 노집사</strong>
-        정문 앞에서 말없이 고개를 숙이는 얼굴 없는 노집사. 사일의 이름을 대면 문을 열어 주지만, 질문에는 웃기만 할 뿐 답하지 않는다.
-      </div>
+    <div class="tv-caption">
+      <div class="tv-quote" id="tvQuote">“과제만 끝내고 조용히 돌아가. …내 옆에서 아무것도 건드리지 마.”</div>
+      <div class="tv-meta" id="tvMeta">사일 베일 (Sile Vale) · 22세 · 190cm · 01월 11일 · INTJ · 라벤더향</div>
+      <p class="tv-bio" id="tvBio">독학파 천재 정령술사. 정령을 마법의 도구로 다루는 사회 규율을 믿지 않고, 맹목적인 신앙으로 섬긴다. 평상시에는 냉정하고 정중한 독설가지만, 정령과 신앙 얘기가 나오면 집요하고 불안정해진다.</p>
     </div>
 
-    <div class="myth-notes">
-      <b>수집된 민속 · 괴담 메모</b> — 정령 숭배 집단에 관한 낡은 전승에 따르면, “젖은 돌계단 아래에서 이름을 불렸을 때 대답하면 물속에 묶인다”고 적혀 있다. 베일 본가 주변 마을에서는 지금도 금요일 밤마다 창문에 검은 천을 걸어 둔다.
+    <div class="cast-strip" id="castStrip">
+      <button class="cast-thumb active" data-ch="sile"><img src="images/sile-vert.webp" alt="사일" /><span>사일 베일</span><small>CH 01 · 차기 당주</small></button>
+      <button class="cast-thumb" data-ch="merman"><img src="images/merman-vert.webp" alt="인어" /><span>인어 정령</span><small>CH 02 · 지하 성소</small></button>
+      <button class="cast-thumb" data-ch="oscar"><img src="images/oscar-vert.webp" alt="오스카" /><span>오스카</span><small>CH 03 · 정령학 교수</small></button>
+      <button class="cast-thumb" data-ch="vincent"><img src="images/vincent-vert.webp" alt="빈센트" /><span>빈센트</span><small>CH 04 · 리베라</small></button>
+      <button class="cast-thumb" data-ch="damian"><img src="images/damian-vert.webp" alt="데이미언" /><span>데이미언</span><small>CH 05 · 캘러웨이</small></button>
+      <button class="cast-thumb" data-ch="miles"><img src="images/miles-vert.webp" alt="마일스" /><span>마일스</span><small>CH 06 · 휘트모어</small></button>
     </div>
 
-    <div class="step-bar">
-      <button class="step-link dim" onclick="goPage(1)">← I. 초대장</button>
-      <button class="step-link" onclick="goPage(3)">III. 성소 지도 보기 →</button>
-    </div>
-
-    <div class="prequel-foot">
-      이전 세계관 참고 — 〈우리 학교는 정상적인 마법사가 없다〉
-      <a href="https://share.crack.wrtn.ai/akduaje" target="_blank" rel="noopener">세이프티</a>·<a href="https://share.crack.wrtn.ai/hx93cey" target="_blank" rel="noopener">언세이프티</a>
+    <div class="step-nav">
+      <button class="step-btn dim" onclick="goPage(1)">← I. 초대장</button>
+      <button class="step-btn" onclick="goPage(3)">III. 성소 지도 →</button>
     </div>
   </div>
 </section>
 
-<!-- VIEW 3: SANCTUARY MAP (NO BOXES / CLEAN TEXT TABS) -->
+<!-- PAGE 3: SANCTUARY MAP -->
 <section class="page" id="page-3">
-  <div class="map-view">
-    <div class="ch-title">Tape 04 · Floor Record</div>
-    <h2 class="ch-h2">베일 대성당 본가 지도</h2>
-    <p class="ch-desc">아래 구역 이름을 눌러 각 공간의 사진과 기록을 확인할 수 있어요.</p>
+  <div class="map-page">
+    <div class="sec-kicker">Floor Plan · House of Vale</div>
+    <h2 class="sec-h2">베일 대성당 본가 지도</h2>
+    <p class="sec-lead">각 공간의 이름을 선택하면 내부 모습과 금기를 확인할 수 있습니다.</p>
 
     <img src="images/castle-ropan.jpg" alt="베일 대성당 본가 단면도" class="cutaway" />
 
-    <div class="zone-nav" id="zoneNav">
+    <div class="zone-nav">
       <button class="z-btn active" data-zone="sanctuary"><small>B1</small>지하 수중 성소</button>
       <button class="z-btn" data-zone="library"><small>2F</small>나선 서재</button>
       <button class="z-btn" data-zone="bedroom"><small>2F</small>사일의 침실</button>
@@ -605,23 +506,63 @@
       <button class="z-btn" data-zone="greenhouse"><small>Annex</small>유리 장미 온실</button>
     </div>
 
-    <div class="zone-display">
+    <div class="zone-view">
       <img src="images/zone-sanctuary.jpg" alt="지하 수중 성소" id="zoneImg" />
       <div>
         <span class="z-floor" id="zoneFloor">B1 · SUBMERGED ALTAR</span>
         <h3 id="zoneTitle">지하 수중 성소</h3>
-        <p id="zoneDesc">붉은 융단 계단을 끝까지 내려가면 드러나는 베일 가문의 심장. 붉은 빛과 청록빛 물이 일렁이는 지하 대리석 수조 한가운데, 금빛 제단 위로 떠 있는 수련과 촛불이 작은 신을 맞이한다.</p>
-        <div class="z-note" id="zoneWhisper">서툴게 웅얼거리는 고운 얼굴 아래, 사람을 집어삼키는 식인 본성을 숨긴 어린 인어 정령이 이곳을 벗어나지 못한 채 당신을 바라본다.</div>
+        <p id="zoneDesc">붉은 융단 계단을 끝까지 내려가면 드러나는 베일 가문의 심장. 붉은 빛과 청록빛 물이 일렁이는 대리석 수조 한가운데, 수련과 촛불이 어린 인어 정령을 맞이한다.</p>
+        <div class="z-whisper" id="zoneWhisper">서툴게 웅얼거리는 고운 얼굴 아래, 사람을 삼키는 식인 본성을 숨긴 주인이 이곳에 머문다.</div>
       </div>
     </div>
 
-    <div class="step-bar">
-      <button class="step-link dim" onclick="goPage(2)">← II. 사일 · 인어 · 인물</button>
-      <button class="step-link" onclick="goPage(0)">입구로 돌아가기 →</button>
+    <div class="step-nav">
+      <button class="step-btn dim" onclick="goPage(2)">← II. 인물 방송</button>
+      <button class="step-btn" onclick="goPage(4)">IV. 교리 · 관계 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: CULT DOCTRINE & ACTUAL RELATIONSHIPS -->
+<section class="page" id="page-4">
+  <div class="lore-page">
+    <div class="sec-kicker">Doctrine &amp; Blood Ties</div>
+    <h2 class="sec-h2">베일 가문의 교리 · 인물 관계</h2>
+    <p class="sec-lead">정령을 신으로 모시는 오래된 집단의 금기와, 아카데미 문제아 4인방의 실제 관계.</p>
+
+    <div class="creed-list">
+      <div class="creed-item"><b>제1교리</b> 정령은 소환해 부리는 도구가 아니다. 그분의 이름을 ‘사역’이라 부른 자는 물 아래에서 대가를 치른다.</div>
+      <div class="creed-item"><b>제2교리</b> 젖은 돌계단 아래에서 이름을 불려도 대답하지 말 것. 한 번 대답하면 발목이 수면에 묶인다.</div>
+      <div class="creed-item"><b>제3교리</b> 본가에서 보고 들은 것은 어떤 경우에도 마링으로 적지 않는다. 발설한 자의 다음 방학은 오지 않는다.</div>
     </div>
 
-    <div class="prequel-foot" style="padding-bottom:44px;">
-      이전 세계관 참고 — 〈우리 학교는 정상적인 마법사가 없다〉
+    <div class="sec-kicker">4 Childhood Friends</div>
+    <h3 style="font-family:'Song Myung',serif;font-size:22px;margin-bottom:6px;">소꿉친구 4인방 관계</h3>
+    <div class="rel-list">
+      <div class="rel-row"><strong>데이미언 ↔ 사일</strong><span>서로 진심으로 싫어하는 앙숙. 소꿉친구라 억지로 같은 무리에 붙어 있다.</span></div>
+      <div class="rel-row"><strong>빈센트 ↔ 사일</strong><span>빈센트가 사일을 살뜰히 챙기고, 데이미언과 부딪힐 때마다 사이를 중재한다.</span></div>
+      <div class="rel-row"><strong>사일 ↔ 마일스</strong><span>사일이 마일스를 흥미롭게 관찰하고, 마일스는 사일의 섬뜩한 말을 태평하게 받아들인다.</span></div>
+      <div class="rel-row"><strong>데이미언 ↔ 빈센트</strong><span>티격태격하는 절친. 서로 놀리고 싸우지만 누구보다 신뢰한다.</span></div>
+      <div class="rel-row"><strong>데이미언 ↔ 마일스</strong><span>잔소리 담당과 철부지 도련님. 마일스의 상식 없는 행동을 데이미언이 수습한다.</span></div>
+      <div class="rel-row"><strong>빈센트 ↔ 마일스</strong><span>사고뭉치 콤비. 둘이 붙어 있으면 사고 규모가 걷잡을 수 없이 커진다.</span></div>
+      <div class="rel-row"><strong>오스카 → 사일</strong><span>정령학 담당 교수. 사일의 천재적 재능을 높이 평가하면서도 늘 걱정하고 휘둘린다.</span></div>
+    </div>
+
+    <div class="butler-row">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="24" r="11" fill="#09070d" stroke="#d5b268" stroke-width="1"/>
+        <path d="M12 58c2-13 10-19 20-19s18 6 20 19" fill="#09070d" stroke="#d5b268" stroke-width="1"/>
+      </svg>
+      <p><strong style="color:var(--bone);font-family:'Song Myung',serif;font-size:16px;margin-right:8px;">베일 가문 노집사</strong> 정문 앞에서 말없이 고개를 숙이는 얼굴 없는 노집사. 사일의 이름을 대면 문을 열어 주지만, 질문에는 웃기만 할 뿐 답하지 않는다.</p>
+    </div>
+
+    <div class="step-nav">
+      <button class="step-btn dim" onclick="goPage(3)">← III. 성소 지도</button>
+      <button class="step-btn" onclick="goPage(0)">입구로 돌아가기 →</button>
+    </div>
+
+    <div class="prequel-foot">
+      이전 세계관 — 〈우리 학교는 정상적인 마법사가 없다〉
       <a href="https://share.crack.wrtn.ai/akduaje" target="_blank" rel="noopener">세이프티</a>·<a href="https://share.crack.wrtn.ai/hx93cey" target="_blank" rel="noopener">언세이프티</a>
     </div>
   </div>
@@ -629,66 +570,90 @@
 
 <script>
 const pages = document.querySelectorAll('.page');
-const nav = document.getElementById('tapeNav');
-const navBtns = document.querySelectorAll('.nav-links button');
+const nav = document.getElementById('siteNav');
+const tabs = document.querySelectorAll('.nav-tabs button');
 
 function goPage(n) {
   pages.forEach((p, idx) => p.classList.toggle('active', idx === n));
   nav.classList.toggle('hidden', n === 0);
-  navBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.p) === n));
+  tabs.forEach(b => b.classList.toggle('active', Number(b.dataset.p) === n));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Live VHS timecode ticker
-let secs = 0;
-const tt = document.getElementById('tapeTime');
-setInterval(() => {
-  secs++;
-  const h = String(Math.floor(secs / 3600)).padStart(2, '0');
-  const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
-  const s = String(secs % 60).padStart(2, '0');
-  tt.textContent = `${h}:${m}:${s}`;
-}, 1000);
-
-// Blood whisper splatter
-const whispers = [
-  '“…어서 와, 소꿉친구. 오늘은 제물이 아니라 손님이라던데.”',
-  '“피 냄새… 안 난다고 했는데, 거짓말이었네?”',
-  '“지하 계단으로 내려오면, 진짜로 안 놔줄 거야.”',
-  '“사일보다, 네가 더… 예쁜 냄새가 나.”',
-  '“밖에서 우리 얘기 하면 안 돼. …약속.”'
-];
-let wIdx = 0;
-const bloodBox = document.getElementById('bloodBox');
-const bloodQuote = document.getElementById('bloodQuote');
-const bloodCue = document.getElementById('bloodCue');
-bloodBox.addEventListener('click', (e) => {
-  wIdx = (wIdx + 1) % whispers.length;
-  bloodQuote.textContent = whispers[wIdx];
-  bloodCue.textContent = `문장을 누르면 다음 기록이 나타납니다 · ${wIdx + 1} / ${whispers.length}`;
-  const r = bloodBox.getBoundingClientRect();
-  for (let i = 0; i < 6; i++) {
-    const d = document.createElement('span');
-    d.className = 'splat';
-    const sz = 6 + Math.random() * 14;
-    d.style.width = d.style.height = sz + 'px';
-    d.style.left = (e.clientX - r.left + (Math.random() - 0.5) * 90) + 'px';
-    d.style.top = (e.clientY - r.top + (Math.random() - 0.5) * 60) + 'px';
-    bloodBox.appendChild(d);
-    setTimeout(() => d.remove(), 1000);
+// CRT TV Channel switcher
+const channels = {
+  sile: {
+    osd: 'CH 01 · SILE VALE',
+    img: 'images/sile-live.webp',
+    quote: '“과제만 끝내고 조용히 돌아가. …내 옆에서 아무것도 건드리지 마.”',
+    meta: '사일 베일 (Sile Vale) · 22세 · 190cm · 01월 11일 · INTJ · 라벤더향',
+    bio: '독학파 천재 정령술사. 정령을 마법의 도구로 다루는 사회 규율을 믿지 않고, 맹목적인 신앙으로 섬긴다. 평상시에는 냉정하고 정중한 독설가지만, 정령과 신앙 얘기가 나오면 집요하고 불안정해진다.'
+  },
+  merman: {
+    osd: 'CH 02 · SUBMERGED SPIRIT',
+    img: 'images/merman-live.webp',
+    quote: '“어… 어버버… 안, 녕…? 너… 맛있… 아니, 좋은 냄새… 나…”',
+    meta: '지하 성소의 인어 정령 · B1 수중 제단 · 위험도 극상 (식인 성향)',
+    bio: '베일 가문이 대대로 숨겨 온 지하 수조의 주인. 서툴고 앳된 말투 아래 사람을 삼키는 포식자의 본능을 품고 있다. 음식과 피 냄새에 집요하게 반응하지만, 당신에게만은 조금 다른 호기심을 보인다.'
+  },
+  oscar: {
+    osd: 'CH 03 · PROF. OSCAR',
+    img: 'images/oscar-live.webp',
+    quote: '“사일 군, 이번 과제는 정말 본가 기록이 아니면 안 되는 건가…?”',
+    meta: '오스카 (Oscar) · 휘트모어 아카데미 정령학 담당 교수',
+    bio: '사일의 천재적인 재능을 높이 평가하는 스승. 늘 사일을 걱정하면서도 정작 그에게 휘둘리곤 한다. 이번 방학 과제 역시 사일을 믿고 내준 것이었다.'
+  },
+  vincent: {
+    osd: 'CH 04 · VINCENT LIBERA',
+    img: 'images/vincent-live.webp',
+    quote: '“과제하러 간다더니, 마링이 왜 계속 안 터지는 거야?”',
+    meta: '빈센트 리베라 · 마도공학 명문가 · 4인방 중재자',
+    bio: '사일을 늘 챙겨 주는 소꿉친구이자 데이미언과의 충돌을 중재하는 역할. 연락이 끊긴 사일을 가장 먼저 걱정하기 시작했다.'
+  },
+  damian: {
+    osd: 'CH 05 · DAMIAN CALLAWAY',
+    img: 'images/damian-live.webp',
+    quote: '“또 그 자식 독단으로 움직였지. 지금 당장 어디냐고.”',
+    meta: '데이미언 캘러웨이 · 명문 마검사 가문 · 4인방 리더',
+    bio: '사일과 서로 진심으로 싫어하는 앙숙이지만 소꿉친구라 억지로 같은 무리에 묶여 있다. 본가의 비밀을 눈치채면 가장 먼저 칼을 빼 들 인물.'
+  },
+  miles: {
+    osd: 'CH 06 · MILES WHITMORE',
+    img: 'images/miles-live.webp',
+    quote: '“어이~ 베일 본가에 진짜 괴물 사냐? 사진 한 장만!”',
+    meta: '마일스 휘트모어 · 수호룡 계승 명문가 · 분위기 메이커',
+    bio: '사일의 섬뜩한 말을 태평하게 받아들이는 철부지 도련님. 빈센트와 붙어 다니는 사고뭉치로, 사일이 가장 먼저 입단속시킨 대상.'
   }
-});
+};
 
-// Zone data
+function switchCh(key) {
+  const c = channels[key];
+  if (!c) return;
+  const st = document.getElementById('tvStatic');
+  st.classList.remove('flash');
+  void st.offsetWidth;
+  st.classList.add('flash');
+  setTimeout(() => {
+    document.getElementById('tvOsd').textContent = c.osd;
+    document.getElementById('tvImg').src = c.img;
+    document.getElementById('tvQuote').textContent = c.quote;
+    document.getElementById('tvMeta').textContent = c.meta;
+    document.getElementById('tvBio').textContent = c.bio;
+  }, 110);
+  document.querySelectorAll('[data-ch]').forEach(el => el.classList.toggle('active', el.dataset.ch === key));
+}
+document.querySelectorAll('[data-ch]').forEach(el => el.addEventListener('click', () => switchCh(el.dataset.ch)));
+
+// Sanctuary zone switcher
 const zoneData = {
-  sanctuary: { img: 'images/zone-sanctuary.jpg', floor: 'B1 · SUBMERGED ALTAR', title: '지하 수중 성소', desc: '붉은 융단 계단을 끝까지 내려가면 드러나는 베일 가문의 심장. 붉은 빛과 청록빛 물이 일렁이는 지하 대리석 수조 한가운데, 금빛 제단 위로 떠 있는 수련과 촛불이 작은 신을 맞이한다.', whisper: '서툴게 웅얼거리는 고운 얼굴 아래, 사람을 집어삼키는 식인 본성을 숨긴 어린 인어 정령이 이곳을 벗어나지 못한 채 당신을 바라본다.' },
-  library: { img: 'images/zone-library.jpg', floor: '2F · SPIRAL ARCHIVE', title: '나선 서재 & 금서실', desc: '금빛 나선 계단이 3층 높이까지 이어지는 흑단 서재. 아카데미에서도 열람이 금지된 정령 숭배 고서와 베일 가문 대대의 기록이 검은 가죽 장정에 묶여 잠들어 있다.', whisper: '방학 정령학 과제의 명분. 하지만 사일이 진짜로 보여 주지 않으려 했던 책장은 가장 위층에 있다.' },
-  bedroom: { img: 'images/zone-bedroom.jpg', floor: '2F · PRIVATE QUARTER', title: '사일의 침실', desc: '자줏빛 벨벳 휘장이 드리워진 흑요석 침대와 마른 라벤더 다발이 놓인 책상. 사일의 방은 지나칠 정도로 정돈되어 있고, 밤바람에 흔들리는 촛불 사이로 서늘한 향이 짙게 밴다.', whisper: '“침대엔 앉지 마. …아니, 앉아도 되는데. 쓸데없는 서랍은 건드리지 마.”' },
-  chapel: { img: 'images/zone-chapel.jpg', floor: '2F · SANCTUM', title: '스테인드글라스 기도실', desc: '보랏빛과 진홍빛 스테인드글라스를 통과한 달빛이 대리석 신도석 위로 쏟아지는 사설 기도실. 매일 새벽, 사일과 노집사가 이곳에서 말을 아낀 채 무릎을 꿇는다.', whisper: '신도석 어디에도 일반적인 마법사의 문장은 없다. 오직 물결무늬와 감긴 눈의 부조뿐.' },
-  staircase: { img: 'images/zone-staircase.jpg', floor: '1F · GRAND HALL', title: '중앙 대계단 홀', desc: '보랏빛 융단이 깔린 검은 대리석 쌍둥이 계단과 수십 개의 실제 밀랍초가 타오르는 청동 샹들리에. 방문객이 가장 먼저 숨을 삼키게 되는 본가의 중심 홀이다.', whisper: '샹들리에 아래에 서면 위층 발코니에서 누군가가 소리 없이 내려다보는 시선이 느껴진다.' },
-  mirror: { img: 'images/zone-mirror.jpg', floor: '1F · CORRIDOR', title: '거울의 회랑', desc: '진홍빛 벨벳 커튼으로 반쯤 가려진 은거울들이 끝없이 이어지는 복도. 어두운 대리석 바닥 위로 말라붙은 라벤더 꽃잎이 흩어져 있고, 거울 속에서는 이유 없는 물결이 일렁인다.', whisper: '수칙 둘. 거울 너머로 물결이 일렁여도 절대 먼저 말을 걸지 마.' },
-  dining: { img: 'images/zone-dining.jpg', floor: '1F · BANQUET', title: '촛불 만찬실', desc: '깊은 밤, 진홍빛 융단이 깔린 긴 식탁 위로 촛농이 흘러내린다. 은잔과 빈 도자기 접시 사이로 보랏빛 스테인드글라스를 통과한 달빛이 차갑게 내려앉는다.', whisper: '사일은 식사 내내 단 한 번도 웃지 않는다. 다만 당신의 접시가 비기 전에 조용히 잔을 채워 둘 뿐.' },
-  greenhouse: { img: 'images/zone-greenhouse.jpg', floor: 'ANNEX · CONSERVATORY', title: '유리 장미 온실', desc: '고딕 철제 아치 위로 빛바랜 라벤더 장미와 진홍빛 덩굴이 엉켜 자라는 유리 온실. 밤안개가 대리석 분수 주위를 감싸며, 저택 안에서 유일하게 바깥의 달빛이 닿는 공간이다.', whisper: '숨이 막힐 때 잠깐 들르면 좋지만, 오래 머물면 젖은 흙과 짙은 꽃향기가 옷자락에 배어 지워지지 않는다.' },
+  sanctuary: { img: 'images/zone-sanctuary.jpg', floor: 'B1 · SUBMERGED ALTAR', title: '지하 수중 성소', desc: '붉은 융단 계단을 끝까지 내려가면 드러나는 베일 가문의 심장. 붉은 빛과 청록빛 물이 일렁이는 대리석 수조 한가운데, 수련과 촛불이 어린 인어 정령을 맞이한다.', whisper: '서툴게 웅얼거리는 고운 얼굴 아래, 사람을 삼키는 식인 본성을 숨긴 주인이 이곳에 머문다.' },
+  library: { img: 'images/zone-library.jpg', floor: '2F · SPIRAL ARCHIVE', title: '나선 서재 & 금서실', desc: '금빛 나선 계단이 3층 높이까지 이어지는 흑단 서재. 아카데미에서도 열람이 금지된 정령 숭배 고서와 베일 가문의 기록이 검은 가죽 장정에 묶여 잠들어 있다.', whisper: '방학 과제의 명분. 하지만 사일이 진짜로 보여 주지 않으려 했던 책장은 가장 위층에 있다.' },
+  bedroom: { img: 'images/zone-bedroom.jpg', floor: '2F · PRIVATE QUARTER', title: '사일의 침실', desc: '자줏빛 벨벳 휘장이 드리워진 흑요석 침대와 마른 라벤더 다발이 놓인 책상. 지나칠 정도로 정돈되어 있으며 서늘한 라벤더 향이 짙게 밴다.', whisper: '“쓸데없는 서랍은 건드리지 마.”' },
+  chapel: { img: 'images/zone-chapel.jpg', floor: '2F · SANCTUM', title: '스테인드글라스 기도실', desc: '보랏빛과 진홍빛 스테인드글라스를 통과한 달빛이 대리석 신도석 위로 쏟아지는 사설 기도실. 매일 새벽, 사일과 노집사가 이곳에서 무릎을 꿇는다.', whisper: '신도석 어디에도 평범한 마법사의 문장은 없다. 오직 물결무늬와 감긴 눈의 부조뿐.' },
+  staircase: { img: 'images/zone-staircase.jpg', floor: '1F · GRAND HALL', title: '중앙 대계단 홀', desc: '보랏빛 융단이 깔린 검은 대리석 쌍둥이 계단과 밀랍초가 타오르는 청동 샹들리에. 방문객이 처음 숨을 삼키게 되는 본가의 중심 홀.', whisper: '샹들리에 아래에 서면 위층 발코니에서 누군가가 소리 없이 내려다보는 시선이 느껴진다.' },
+  mirror: { img: 'images/zone-mirror.jpg', floor: '1F · CORRIDOR', title: '거울의 회랑', desc: '진홍빛 벨벳 커튼으로 반쯤 가려진 은거울들이 끝없이 이어지는 복도. 어두운 대리석 바닥 위로 말라붙은 라벤더 꽃잎이 흩어져 있다.', whisper: '거울 속 물결에 절대 먼저 말을 걸지 마.' },
+  dining: { img: 'images/zone-dining.jpg', floor: '1F · BANQUET', title: '촛불 만찬실', desc: '깊은 밤, 긴 식탁 위로 촛농이 흘러내린다. 은잔과 빈 도자기 접시 사이로 보랏빛 달빛이 차갑게 내려앉는다.', whisper: '사일은 식사 내내 단 한 번도 웃지 않는다. 다만 잔이 비기 전에 조용히 채워 둘 뿐.' },
+  greenhouse: { img: 'images/zone-greenhouse.jpg', floor: 'ANNEX · CONSERVATORY', title: '유리 장미 온실', desc: '고딕 철제 아치 위로 빛바랜 라벤더 장미와 진홍빛 덩굴이 엉켜 자라는 온실. 저택 안에서 유일하게 바깥의 달빛이 닿는 공간.', whisper: '오래 머물면 젖은 흙과 짙은 꽃향기가 옷자락에 배어 지워지지 않는다.' },
 };
 document.querySelectorAll('[data-zone]').forEach(btn => {
   btn.addEventListener('click', () => {
