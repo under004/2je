@@ -12,58 +12,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --black: #040304;
-    --burg: #5c101f;
-    --burg-hi: #b0203a;
-    --ivory: #ece2d2;
-    --ash: #bcb0a2;
-    --dim: #73655b;
-    --gold: #bda065;
-    --gold-hi: #ebd6a3;
-    --phosphor: #58ff92;
-    --hair: rgba(189,160,101,0.26);
+    --black: #040304; --burg: #5c101f; --burg-hi: #b0203a;
+    --ivory: #ece2d2; --ash: #bcb0a2; --dim: #73655b;
+    --gold: #bda065; --gold-hi: #ebd6a3; --phosphor: #58ff92;
+    --hair: rgba(189,160,101,0.24);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     background: var(--black); color: var(--ivory);
-    font-family: 'Gowun Batang', serif;
-    min-height: 100vh; overflow-x: hidden;
+    font-family: 'Gowun Batang', serif; min-height: 100vh; overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.09em; }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; }
   .crt-lines {
     position: fixed; inset: 0; pointer-events: none; z-index: 90;
     background: repeating-linear-gradient(0deg, rgba(255,244,225,0.018) 0 1px, transparent 1px 3px);
   }
 
-  /* Entry curtain — full bleed, zero boxes */
+  /* Entry Curtain (B&W dual Sile + Mermaid) */
   .entry {
     position: fixed; inset: 0; z-index: 80;
     display: flex; align-items: center; justify-content: center; text-align: center;
     padding: 36px 24px; background: var(--black);
-    transition: opacity 0.75s ease, visibility 0.75s ease;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
   }
   .entry.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-  .entry-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0.34; filter: sepia(0.28) contrast(1.2) brightness(0.66);
-    animation: slowZoom 28s ease-in-out infinite alternate;
-  }
-  @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
   .entry-shade {
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 45%, rgba(92,16,31,0.2), rgba(4,3,4,0.95) 74%);
+    background: radial-gradient(ellipse at 50% 45%, rgba(92,16,31,0.22), rgba(4,3,4,0.92) 72%);
   }
   .entry-box { position: relative; z-index: 2; max-width: 580px; }
   .entry-h1 {
     font-family: 'Cinzel Decorative', serif; font-size: clamp(2rem, 8.2vw, 3.8rem);
     letter-spacing: 0.14em; color: var(--ivory); line-height: 1.18; margin: 12px 0;
-    text-shadow: 0 0 32px rgba(176,32,58,0.42);
+    text-shadow: 0 0 32px rgba(176,32,58,0.45);
   }
-  .entry-sub {
-    font-family: 'Cormorant Garamond', 'Song Myung', serif;
-    font-size: 15px; letter-spacing: 0.22em; color: var(--gold-hi); margin-bottom: 22px;
-  }
+  .entry-sub { font-family: 'Cormorant Garamond', 'Song Myung', serif; font-size: 15px; letter-spacing: 0.22em; color: var(--gold-hi); margin-bottom: 22px; }
   .entry-lead { font-size: 14.8px; line-height: 1.95; color: #ddd1c1; margin-bottom: 34px; word-break: keep-all; }
   .entry-btn {
     background: none; border: none; border-bottom: 1.5px solid var(--gold);
@@ -71,85 +55,72 @@
     font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 12.5px; letter-spacing: 0.2em;
   }
 
-  /* Mobile-first compact sticky top bar (single scrollable strip!) */
+  /* Compact Sticky Topbar */
   header.topbar {
     position: sticky; top: 0; z-index: 60;
     background: rgba(4,3,4,0.94); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--hair);
   }
-  .bar-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 16px 6px; gap: 10px;
-  }
-  .brand {
-    background: none; border: none; cursor: pointer;
-    font-family: 'Cinzel Decorative', serif; font-size: 12.5px; letter-spacing: 0.12em; color: var(--gold-hi);
-    white-space: nowrap;
-  }
+  .bar-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px 6px; }
+  .brand { background: none; border: none; cursor: pointer; font-family: 'Cinzel Decorative', serif; font-size: 12.5px; letter-spacing: 0.12em; color: var(--gold-hi); }
   .gear { background: none; border: none; color: var(--dim); font-size: 15px; cursor: pointer; padding: 2px 4px; }
-  .gear:hover { color: var(--gold-hi); }
-
   nav.tabs {
-    display: flex; overflow-x: auto; gap: 16px; padding: 6px 16px 10px;
+    display: flex; overflow-x: auto; gap: 15px; padding: 6px 16px 10px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   nav.tabs::-webkit-scrollbar { display: none; }
   nav.tabs button {
     background: none; border: none; border-bottom: 1.5px solid transparent;
     color: var(--dim); cursor: pointer; white-space: nowrap; padding: 2px 0;
-    font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 11.2px; letter-spacing: 0.08em;
-    flex-shrink: 0;
+    font-family: 'Gowun Batang', serif; font-size: 12px; flex-shrink: 0;
   }
   nav.tabs button.active { color: var(--gold-hi); border-bottom-color: var(--gold); }
-
   .ticker {
     overflow: hidden; white-space: nowrap; padding: 4px 0;
     border-top: 1px solid rgba(176,32,58,0.28); color: #de8994; font-size: 10px;
   }
-  .ticker-track { display: inline-block; padding-left: 100%; animation: marq 32s linear infinite; }
+  .ticker-track { display: inline-block; padding-left: 100%; animation: marq 34s linear infinite; }
   @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-  /* Full-bleed BOX-FREE editorial sections */
-  main { width: 100%; }
+  /* Box-free mobile-first editorial layout */
   .sec { display: none; animation: fadeIn 0.45s ease both; }
   .sec.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .full-bleed {
-    width: 100%; display: block; object-fit: cover; max-height: 460px;
-  }
-  .col { max-width: 760px; margin: 0 auto; padding: 34px 20px 64px; }
+  .full-bleed { width: 100%; display: block; object-fit: cover; max-height: 440px; }
+  .col { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
   .sec-tag { color: var(--gold); margin-bottom: 6px; display: block; }
   .sec-h2 {
-    font-family: 'Cinzel Decorative', 'Song Myung', serif;
-    font-size: clamp(1.5rem, 5.2vw, 2.2rem); letter-spacing: 0.1em;
-    color: var(--ivory); margin-bottom: 22px; padding-bottom: 12px;
+    font-family: 'Song Myung', serif; font-size: clamp(1.6rem, 5.2vw, 2.25rem);
+    color: var(--ivory); margin-bottom: 20px; padding-bottom: 12px;
     border-bottom: 1px solid var(--hair);
   }
-  .prose { font-size: 15.2px; line-height: 2; color: #e2d6c6; margin-bottom: 20px; word-break: keep-all; }
-  .rule-item { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .prose { font-size: 15.2px; line-height: 2; color: #e2d6c6; margin-bottom: 18px; word-break: keep-all; }
+  .rule-item { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .rule-item:last-child { border-bottom: none; }
   .secret-line {
     border-left: 2px solid var(--burg-hi); padding-left: 14px; margin: 22px 0;
     color: #efd3d8; font-size: 15px; line-height: 2; word-break: keep-all;
   }
+  .kv-list { border-top: 1px solid var(--hair); margin: 18px 0 26px; }
+  .kv-row {
+    display: grid; grid-template-columns: 96px 1fr; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.09);
+    font-size: 14.3px; line-height: 1.75; word-break: keep-all;
+  }
+  .kv-row b { color: var(--gold); font-weight: 400; font-size: 12.5px; }
+
   .redacted {
     background: #1b0b0e; color: #1b0b0e; padding: 0 5px;
     border-bottom: 1px solid rgba(176,32,58,0.5); cursor: help; transition: color 0.2s;
   }
   .redacted:hover, .redacted:active { color: #eb9da7; }
 
-  /* Portraits & Creature Specimen (zero boxy frames!) */
-  .heir-row { display: flex; gap: 16px; align-items: start; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .heir-row img { width: 88px; aspect-ratio: 3/4; object-fit: cover; object-position: center top; flex-shrink: 0; }
-  .heir-row h3 { font-family: 'Song Myung', serif; font-size: 18px; color: var(--gold-hi); margin-bottom: 4px; }
-
-  /* CRT Specimen Viewer */
+  /* CRT video player */
   .sp-tabs { display: flex; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }
   .sp-tab {
     background: none; border: none; border-bottom: 1.5px solid transparent;
     color: var(--dim); cursor: pointer; padding: 3px 0;
-    font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;
   }
   .sp-tab.active { color: var(--gold-hi); border-bottom-color: var(--gold); }
   .crt-view { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
@@ -161,76 +132,67 @@
   .crt-osd b { color: var(--burg-hi); margin-right: 6px; animation: blink 1.2s steps(2) infinite; }
   @keyframes blink { 50% { opacity: 0.2; } }
 
-  .specimen-plate { width: 100%; display: block; margin: 28px 0 10px; }
+  /* Glitch surveillance footage in archives */
+  .glitch-frame { position: relative; overflow: hidden; margin: 10px 0 14px; }
+  .glitch-frame img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; filter: grayscale(0.45) contrast(1.22); }
+  .glitch-frame::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 4px);
+    animation: glitchFlicker 3.2s infinite;
+  }
+  @keyframes glitchFlicker { 0%,92%,100% { opacity: 0.35; } 94% { opacity: 0.9; } 96% { opacity: 0.2; } }
 
-  /* Floorplan hotspots */
+  /* Estate map & mobile floor directory */
   .map-wrap { position: relative; width: 100%; overflow: hidden; }
   .map-wrap img { width: 100%; display: block; }
-  .pin {
-    position: absolute; transform: translate(-50%, -50%);
-    background: rgba(8,4,6,0.82); border: 1px solid var(--gold); color: var(--ivory);
-    padding: 3px 7px; font-size: 10px; cursor: pointer; white-space: nowrap;
+  .floor-btn {
+    display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center;
+    width: 100%; text-align: left; background: none; border: none;
+    border-bottom: 1px solid rgba(189,160,101,0.2); padding: 14px 2px;
+    color: var(--ivory); cursor: pointer; font-family: inherit;
   }
-  .pin:hover { background: var(--burg); }
+  .floor-btn small { display: block; font-size: 12.6px; color: var(--ash); margin-top: 2px; }
 
-  /* Offerings log */
-  .log-row { padding: 16px 0; border-bottom: 1px solid rgba(189,160,101,0.18); }
-  .log-date { color: var(--gold); margin-bottom: 4px; }
-  .log-item { font-family: 'Song Myung', serif; font-size: 16.5px; color: var(--ivory); margin-bottom: 4px; }
-  .log-note { font-size: 13.8px; color: var(--ash); line-height: 1.75; }
+  .hand-note { font-family: 'Nanum Pen Script', cursive; font-size: 27px; line-height: 1.5; color: #e8d6b8; margin-top: 6px; }
 
-  /* Handwritten margin */
-  .hand-note { font-family: 'Nanum Pen Script', cursive; font-size: 27px; line-height: 1.5; color: #e8d6b8; margin-top: 8px; }
-
-  /* Phosphor-Green Restricted Terminal (FULL SCREEN, NO CARD BOX!) */
+  /* Phosphor-green terminal */
   .term-screen {
     min-height: calc(100vh - 96px); background: #020703; color: var(--phosphor);
-    padding: 38px 20px 64px; font-family: 'IBM Plex Mono', monospace;
+    padding: 40px 20px 64px; font-family: 'IBM Plex Mono', monospace;
     text-shadow: 0 0 8px rgba(88,255,146,0.35);
   }
   .term-in {
     background: transparent; border: none; border-bottom: 1.5px solid var(--phosphor);
     color: var(--phosphor); font-family: 'IBM Plex Mono', monospace;
-    font-size: 15px; padding: 8px 2px; width: 100%; max-width: 300px; outline: none;
+    font-size: 16px; padding: 8px 2px; width: 100%; max-width: 280px; outline: none;
   }
   .term-btn {
     background: none; border: 1px solid var(--phosphor); color: var(--phosphor);
-    padding: 8px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer;
-    margin-top: 14px; letter-spacing: 0.14em;
+    padding: 8px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer; margin-top: 14px;
   }
-  .term-btn:hover { background: var(--phosphor); color: #020703; text-shadow: none; }
-  .term-out { display: none; margin-top: 30px; border-top: 1px dashed rgba(88,255,146,0.4); padding-top: 20px; white-space: pre-line; line-height: 1.95; color: #d6ffe3; font-family: 'Gowun Batang', serif; font-size: 15px; text-shadow: none; }
+  .term-out { display: none; margin-top: 28px; border-top: 1px dashed rgba(88,255,146,0.4); padding-top: 20px; white-space: pre-line; line-height: 1.95; color: #d6ffe3; font-family: 'Gowun Batang', serif; font-size: 15px; text-shadow: none; }
   .term-out.open { display: block; }
 
-  /* Confidential Correspondence INVITATION */
+  /* Invitation — sleek gold hairline (NO ugly red wax circle!) */
   .inv-screen {
-    position: relative; min-height: calc(100vh - 96px); padding: 48px 22px 72px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(92,16,31,0.28), var(--black) 72%);
+    min-height: calc(100vh - 96px); padding: 48px 22px 72px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(92,16,31,0.26), var(--black) 72%);
   }
   .inv-col { max-width: 640px; margin: 0 auto; text-align: center; }
-  .inv-head {
-    padding-bottom: 24px; margin-bottom: 30px; border-bottom: 1px solid var(--hair);
-  }
-  .inv-title {
-    font-family: 'Cinzel Decorative', serif; font-size: clamp(1.5rem, 6vw, 2.3rem);
-    letter-spacing: 0.14em; color: var(--gold-hi); margin: 12px 0 8px;
-  }
-  .inv-by { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: var(--ivory); margin: 18px 0 10px; }
-  .inv-body-left { text-align: left; margin-top: 26px; }
+  .inv-head { padding-bottom: 24px; margin-bottom: 30px; border-bottom: 1px solid var(--hair); }
+  .inv-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.5rem, 6vw, 2.3rem); letter-spacing: 0.14em; color: var(--gold-hi); margin: 12px 0 8px; }
+  .inv-by { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: var(--ivory); margin: 14px 0 10px; }
+  .inv-left { text-align: left; }
   .strike { text-decoration: line-through; text-decoration-color: var(--burg-hi); color: #8c7b72; }
-  .wax {
-    width: 50px; height: 50px; border-radius: 50%; margin: 22px auto 8px;
-    background: radial-gradient(circle at 35% 32%, #a81c33, #4a0714 78%);
-    border: 1px solid rgba(235,214,163,0.45);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Cinzel Decorative', serif; color: var(--gold-hi); font-size: 19px;
+  .inv-sign-line {
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--gold);
+    text-align: right;
   }
   .sign-script { font-family: 'Nanum Pen Script', cursive; font-size: 44px; color: var(--gold-hi); }
-
   .prequel-foot { margin-top: 32px; font-size: 12px; color: var(--dim); text-align: center; }
   .prequel-foot a { color: var(--ash); border-bottom: 1px solid var(--hair); text-decoration: none; margin: 0 4px; }
 
-  /* Room & Admin modals */
+  /* Modals */
   .modal-bg {
     position: fixed; inset: 0; z-index: 120; display: none;
     align-items: center; justify-content: center; padding: 14px;
@@ -243,7 +205,6 @@
   .adm-field { margin-bottom: 12px; }
   .adm-field label { display: block; color: var(--gold); font-size: 11px; margin-bottom: 4px; font-family: 'IBM Plex Mono', monospace; }
   .adm-field input, .adm-field textarea { width: 100%; background: #040203; border: 1px solid var(--hair); color: var(--ivory); padding: 8px; font-family: inherit; font-size: 13px; }
-  .adm-field textarea { min-height: 62px; }
   .adm-save { background: var(--burg); border: 1px solid var(--gold); color: var(--ivory); padding: 9px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer; }
 </style>
 </head>
@@ -266,7 +227,7 @@
   </div>
 </div>
 
-<!-- MOBILE-FIRST TOP BAR -->
+<!-- COMPACT KOREAN TOP BAR -->
 <header class="topbar">
   <div class="bar-row">
     <button class="brand" onclick="reopenEntry()">HOUSE OF VALE</button>
@@ -274,51 +235,66 @@
   </div>
   <nav class="tabs" id="dirNav">
     <button class="active" data-s="family" onclick="showSec('family')">01 가문</button>
-    <button data-s="estate" onclick="showSec('estate')">02 저택</button>
-    <button data-s="sile" onclick="showSec('sile')">03 사일</button>
-    <button data-s="mermaid" onclick="showSec('mermaid')">04 인어</button>
-    <button data-s="contracts" onclick="showSec('contracts')">05 서약</button>
-    <button data-s="rituals" onclick="showSec('rituals')">06 의식</button>
-    <button data-s="offerings" onclick="showSec('offerings')">07 봉헌</button>
-    <button data-s="archives" onclick="showSec('archives')">08 기록</button>
-    <button data-s="restricted" onclick="showSec('restricted')">09 기밀</button>
-    <button data-s="invitation" onclick="showSec('invitation')">10 초대장</button>
+    <button data-s="world" onclick="showSec('world')">02 세계관</button>
+    <button data-s="estate" onclick="showSec('estate')">03 저택</button>
+    <button data-s="sile" onclick="showSec('sile')">04 사일</button>
+    <button data-s="mermaid" onclick="showSec('mermaid')">05 정령</button>
+    <button data-s="faith" onclick="showSec('faith')">06 신앙 · 힘</button>
+    <button data-s="archives" onclick="showSec('archives')">07 기록</button>
+    <button data-s="restricted" onclick="showSec('restricted')">08 기밀</button>
+    <button data-s="invitation" onclick="showSec('invitation')">09 초대장</button>
   </nav>
   <div class="ticker mono"><div class="ticker-track" id="tickerTrack"></div></div>
 </header>
 
 <main>
-  <!-- 01 FAMILY -->
+  <!-- 01 FAMILY (clean, NO mismatched Sile image!) -->
   <section class="sec active" id="sec-family">
     <img src="images/manor-victorian.jpg" alt="베일 가문 저택" class="full-bleed" />
     <div class="col">
-      <span class="mono sec-tag">01 · OFFICIAL GENEALOGY</span>
-      <h2 class="sec-h2">FAMILY</h2>
+      <span class="mono sec-tag">01 · HOUSE OF VALE</span>
+      <h2 class="sec-h2">베일 가문</h2>
       <p class="prose" id="famPublic"></p>
       <div class="secret-line" id="famHidden"></div>
-      <div id="famHeirs"></div>
+      <div class="rule-item">
+        <div class="mono" style="color:var(--gold);margin-bottom:4px;" id="butMeta"></div>
+        <h3 style="font-family:'Song Myung',serif;font-size:18px;color:var(--gold-hi);margin-bottom:6px;" id="butName"></h3>
+        <p class="prose" style="margin:0;" id="butNote"></p>
+      </div>
     </div>
   </section>
 
-  <!-- 02 ESTATE -->
+  <!-- 02 WORLD -->
+  <section class="sec" id="sec-world">
+    <div class="col">
+      <span class="mono sec-tag">02 · FOUR GREAT HOUSES</span>
+      <h2 class="sec-h2">세계관과 4대 명문가</h2>
+      <p class="prose" id="worldIntro"></p>
+      <div id="worldHouses"></div>
+      <div class="secret-line" id="worldMaring"></div>
+      <div class="prequel-foot" id="prequelFoot"></div>
+    </div>
+  </section>
+
+  <!-- 03 ESTATE (intro + 3D blueprint + descriptive floor directory) -->
   <section class="sec" id="sec-estate">
     <div class="col" style="padding-bottom:14px;">
-      <span class="mono sec-tag">02 · ANCESTRAL MANSION</span>
-      <h2 class="sec-h2" style="margin-bottom:12px;">저택 배치도</h2>
-      <p class="prose" style="margin:0;">단면도 위의 표식이나 아래 층별 목록을 눌러 각 구역의 기록을 여세요.</p>
+      <span class="mono sec-tag">03 · ANCESTRAL ESTATE</span>
+      <h2 class="sec-h2">베일 본가 대성당</h2>
+      <p class="prose" id="estateIntro" style="margin-bottom:0;"></p>
     </div>
-    <div class="map-wrap" id="mapWrap"><img src="images/castle-ropan.jpg" alt="베일 본가 단면도" /></div>
+    <img src="images/castle-ropan.jpg" alt="베일 본가 단면도" class="full-bleed" style="max-height:none;" />
     <div class="col" style="padding-top:24px;">
-      <img src="images/estate-blueprint.jpg" alt="베일 대성당 3D 건축 배치도 도면" class="specimen-plate" style="margin-top:0;" />
-      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:24px;">ARCH. DWG 02 · 3D ISOMETRIC CUTAWAY BLUEPRINT</div>
+      <img src="images/estate-blueprint.jpg" alt="베일 대성당 3D 건축 배치도" style="width:100%;display:block;margin-bottom:8px;" />
+      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:22px;">3D ISOMETRIC CUTAWAY BLUEPRINT</div>
       <div id="estateDir"></div>
     </div>
   </section>
 
-  <!-- 03 SILE DEDICATED PAGE -->
+  <!-- 04 SILE (complete profile + related characters with houses) -->
   <section class="sec" id="sec-sile">
     <div class="col" style="padding-bottom:12px;">
-      <span class="mono sec-tag">03 · VESSEL &amp; HEIR</span>
+      <span class="mono sec-tag">04 · HEIR &amp; SPIRIT MAGE</span>
       <h2 class="sec-h2">사일 베일</h2>
     </div>
     <div class="crt-view">
@@ -328,21 +304,22 @@
     </div>
     <div class="col">
       <div class="sp-tabs" id="sileReels"></div>
-      <div class="mono" style="color:var(--gold);margin-bottom:14px;" id="sileMeta"></div>
-      <p class="prose" style="color:var(--ivory);font-size:17px;" id="sileQuote"></p>
-      <p class="prose" id="sileBio"></p>
-      <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--hair);">
-        <span class="mono sec-tag">RELATED CHARACTERS · 관련 인물</span>
-        <div id="sileRelated" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;"></div>
-      </div>
+      <p class="prose" style="color:var(--gold-hi);font-size:17px;" id="sileQuote"></p>
+      <div class="kv-list" id="sileKV"></div>
+      <span class="mono sec-tag" style="margin-top:30px;">RELATED · 관련 인물과 가문</span>
+      <div id="sileRelated" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;"></div>
     </div>
   </section>
 
-  <!-- 04 MERMAID DEDICATED PAGE -->
+  <!-- 05 MERMAID SPIRIT (plate + apocrypha FIRST -> live alluring reels -> offerings log) -->
   <section class="sec" id="sec-mermaid">
-    <div class="col" style="padding-bottom:12px;">
-      <span class="mono sec-tag">04 · ANOMALOUS SPIRIT · B1</span>
-      <h2 class="sec-h2">인어 정령</h2>
+    <div class="col" style="padding-bottom:18px;">
+      <span class="mono sec-tag">05 · SUBMERGED SPIRIT · B1-00</span>
+      <h2 class="sec-h2">정령 — 인어</h2>
+      <img src="images/specimen-mermaid.jpg" alt="1909 생물학 인어 도감" style="width:100%;display:block;margin-bottom:10px;" />
+      <div class="mono" style="color:var(--dim);text-align:center;margin-bottom:22px;">PLATE VIII · 『깊은 물의 정령 기록』</div>
+      <p class="prose" style="font-style:italic;color:#ebdcca;" id="merApoc"></p>
+      <p class="prose" id="merPower"></p>
     </div>
     <div class="crt-view">
       <div class="mono crt-osd"><b>●</b><span id="merOsd"></span></div>
@@ -351,85 +328,49 @@
     </div>
     <div class="col">
       <div class="sp-tabs" id="merReels"></div>
-      <div class="mono" style="color:var(--gold);margin-bottom:14px;" id="merMeta"></div>
-      <p class="prose" style="color:var(--ivory);font-size:17px;" id="merQuote"></p>
+      <div class="mono" style="color:var(--gold);margin-bottom:10px;" id="merMeta"></div>
+      <p class="prose" style="color:var(--gold-hi);font-size:17px;" id="merQuote"></p>
       <p class="prose" id="merBio"></p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 10px;align-items:start;">
-        <img src="https://tinyurl.com/295v6dn4" alt="인어 정령 실제 개체" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;" />
-        <img src="images/specimen-mermaid.jpg" alt="Sirena praedatrix, 1909 biological plate" style="width:100%;aspect-ratio:3/4;object-fit:cover;" />
-      </div>
-      <div class="mono" style="color:var(--dim);text-align:center;">VALE-B1-00 · LIVE SPECIMEN &amp; PLATE VIII (1909 ARCHIVE)</div>
-
-      <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--hair);">
-        <span class="mono sec-tag">APOCRYPHA · 『깊은 물의 정령 기록』 발췌</span>
-        <p class="prose" style="font-style:italic;color:#e5d8c8;">
-          “세상은 그것을 비늘 달린 괴이라 부르나, 베일 가문은 결코 그렇게 부르지 않는다. 저것은 오래된 물밑에서 태어난 <strong>정령</strong>이며, 이름을 부른 자가 무릎을 꿇을 때 비로소 곁을 내어 주는 낮고 차가운 신이다.”
-        </p>
-        <p class="prose">
-          대대로 베일 가문은 흩어질 마력과 신앙, 그리고 입 밖에 내지 못할 모든 봉헌을 지하 수조의 단 한 존재에게 <strong>몰아주고</strong> 있다. 그 대가로 가문은 아카데미 어느 혈통도 닿지 못하는 정령 감응력을 얻었고, 외부의 눈과 마링조차 뚫지 못하는 절벽 결계를 유지한다.
-        </p>
-        <div class="secret-line">
-          “정령은 굶지 않는다. 다만 잊히는 것을 싫어할 뿐. 그분의 그릇이 비어 가는 해에는 반드시 붉은 촛농이 계단 맨 아래까지 흘러내린다.”
-        </div>
+      <div style="margin-top:32px;padding-top:22px;border-top:1px solid var(--hair);">
+        <span class="mono sec-tag">OFFERINGS · 봉헌 기록</span>
+        <div id="offeringsBody"></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 CONTRACTS -->
-  <section class="sec" id="sec-contracts">
-    <img src="images/angel-glitch.jpg" alt="" class="full-bleed" style="max-height:360px;object-position:center 28%;opacity:0.78;" />
+  <!-- 06 FAITH & POWER -->
+  <section class="sec" id="sec-faith">
+    <img src="images/grimoire-ritual.jpg" alt="마도서와 검은 촛불" class="full-bleed" />
     <div class="col">
-      <span class="mono sec-tag">04 · SPIRITUAL PACTS</span>
-      <h2 class="sec-h2">CONTRACTS</h2>
-      <p class="mono" style="color:var(--dim);margin-bottom:14px;">※ 검열된 구절(<span class="redacted">예시</span>)을 누르면 잠시 보입니다.</p>
-      <div id="contractsList"></div>
+      <span class="mono sec-tag">06 · DEVOTION &amp; POWER</span>
+      <h2 class="sec-h2">신앙 · 왜 정령을 섬기는가</h2>
+      <p class="prose" id="faithIntro"></p>
+      <div id="creedList"></div>
+      <img src="images/statue-siren.jpg" alt="우는 천사와 세이렌 조각상" style="width:100%;display:block;margin-top:24px;" />
     </div>
   </section>
 
-  <!-- 05 RITUALS -->
-  <section class="sec" id="sec-rituals">
-    <img src="images/grimoire-ritual.jpg" alt="금지된 의식 마도서" class="full-bleed" />
-    <div class="col">
-      <span class="mono sec-tag">05 · FORBIDDEN CEREMONIES &amp; DOCTRINE</span>
-      <h2 class="sec-h2">RITUALS</h2>
-      <div id="ritualsList"></div>
-      <img src="images/statue-siren.jpg" alt="우는 천사와 세이렌 조각상" class="specimen-plate" />
-      <div class="mono" style="color:var(--dim);text-align:center;">SANCTUARY IDOL · B1</div>
-    </div>
-  </section>
-
-  <!-- 06 OFFERINGS -->
-  <section class="sec" id="sec-offerings">
-    <div class="col">
-      <span class="mono sec-tag">06 · CLASSIFIED SACRIFICE LOG</span>
-      <h2 class="sec-h2">OFFERINGS</h2>
-      <div id="offeringsBody"></div>
-    </div>
-  </section>
-
-  <!-- 07 ARCHIVES -->
+  <!-- 07 ARCHIVES (glitching surveillance footage + Sile margin note) -->
   <section class="sec" id="sec-archives">
     <div class="col">
-      <span class="mono sec-tag">07 · HISTORICAL DOCUMENTS</span>
-      <h2 class="sec-h2">ARCHIVES</h2>
+      <span class="mono sec-tag">07 · SURVEILLANCE &amp; NOTES</span>
+      <h2 class="sec-h2">기록 · 감시 영상</h2>
       <div id="archivesList"></div>
-      <div class="prequel-foot" id="prequelFoot"></div>
     </div>
   </section>
 
-  <!-- 08 RESTRICTED (PHOSPHOR-GREEN RETRO TERMINAL) -->
+  <!-- 08 RESTRICTED (password: 0111) -->
   <section class="sec" id="sec-restricted">
     <div class="term-screen">
-      <div style="max-width:640px;margin:0 auto;">
+      <div style="max-width:600px;margin:0 auto;">
         <div style="margin-bottom:18px;line-height:1.85;font-size:12.5px;">
           &gt; VALE_SANCTUARY ACCESS TERMINAL<br />
           &gt; LOGIN: anonymous_guest<br />
-          &gt; ACCESS LEVEL: RESTRICTED<br />
-          &gt; AVAILABLE FILES: <span style="opacity:0.6;">VALE-B1-00 [LOCKED]</span>
+          &gt; ACCESS LEVEL: RESTRICTED
         </div>
-        <div style="font-size:12px;opacity:0.78;margin-bottom:14px;" id="restHint"></div>
+        <div style="font-size:12px;opacity:0.8;margin-bottom:14px;" id="restHint"></div>
         <div style="margin-bottom:6px;font-size:12px;">&gt; Enter Codename:</div>
-        <input class="term-in" id="restPass" placeholder="_" onkeydown="if(event.key==='Enter')unlockRest()" />
+        <input class="term-in" id="restPass" placeholder="____" onkeydown="if(event.key==='Enter')unlockRest()" />
         <div><button class="term-btn" onclick="unlockRest()">ENTER</button></div>
         <div id="restErr" style="margin-top:12px;color:#ff7b8a;font-size:12px;text-shadow:none;"></div>
         <div class="term-out" id="restOut">
@@ -440,7 +381,7 @@
     </div>
   </section>
 
-  <!-- 09 INVITATION -->
+  <!-- 09 INVITATION (NO ugly red wax circle!) -->
   <section class="sec" id="sec-invitation">
     <div class="inv-screen">
       <div class="inv-col">
@@ -448,14 +389,11 @@
           <div class="mono" style="color:var(--gold);">[ CONFIDENTIAL CORRESPONDENCE ]</div>
           <h2 class="inv-title">THE HOUSE OF VALE</h2>
           <div class="inv-by">By Invitation Only</div>
-          <p class="prose" style="color:var(--ash);font-size:14px;margin:0;">You have been granted the privilege of entering our ancestral estate.<br />YOUR PRESENCE HAS BEEN REQUESTED.</p>
-          <div class="mono" style="color:var(--gold);margin-top:18px;line-height:1.9;">
-            ACCESS CLASS : RESTRICTED<br />
-            ADMISSION STATUS : APPROVED
+          <div class="mono" style="color:var(--gold);margin-top:12px;line-height:1.9;">
+            ACCESS CLASS : RESTRICTED<br />ADMISSION STATUS : APPROVED
           </div>
         </div>
-
-        <div class="inv-body-left">
+        <div class="inv-left">
           <div class="mono" style="color:var(--gold);margin-bottom:16px;line-height:1.9;">
             TO: <span id="invTo"></span><br />
             FROM: <span id="invFrom"></span><br />
@@ -466,9 +404,10 @@
           <div class="secret-line" id="invRules"></div>
           <p class="prose" style="color:var(--ash);font-size:14.2px;"><b>P.S.</b> <span id="invPs"></span></p>
         </div>
-
-        <div class="wax">V</div>
-        <div class="sign-script" id="invSign"></div>
+        <div class="inv-sign-line">
+          <span class="mono" style="color:var(--dim);display:block;margin-bottom:4px;">늦지 마.</span>
+          <span class="sign-script" id="invSign"></span>
+        </div>
       </div>
     </div>
   </section>
@@ -481,7 +420,7 @@
     <div class="modal-body">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
         <h3 style="font-family:'Song Myung',serif;font-size:21px;color:var(--gold-hi);" id="rmTitle"></h3>
-        <button class="mono" style="background:none;border:none;color:var(--ash);cursor:pointer;" onclick="document.getElementById('roomModal').classList.remove('open')">[CLOSE]</button>
+        <button class="mono" style="background:none;border:none;color:var(--ash);cursor:pointer;" onclick="document.getElementById('roomModal').classList.remove('open')">[닫기]</button>
       </div>
       <div class="mono" style="color:var(--gold);margin-bottom:10px;" id="rmFloor"></div>
       <p class="prose" id="rmDesc"></p>
@@ -495,7 +434,7 @@
   <div class="modal-box" style="padding:22px;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:14px;">
       <h3 style="font-family:'Song Myung',serif;color:var(--gold-hi);">⚙ 관리자 문구 편집</h3>
-      <button class="mono" style="background:none;border:none;color:var(--ash);cursor:pointer;" onclick="document.getElementById('admModal').classList.remove('open')">[CLOSE]</button>
+      <button class="mono" style="background:none;border:none;color:var(--ash);cursor:pointer;" onclick="document.getElementById('admModal').classList.remove('open')">[닫기]</button>
     </div>
     <div id="admAuth">
       <p class="prose" style="font-size:13.5px;">GitHub 토큰(`2je_gh_token`)으로 사이트의 문구를 수정·저장합니다.</p>
@@ -504,18 +443,11 @@
     </div>
     <div id="admForm" style="display:none;">
       <div class="adm-field"><label>TICKER WARNING</label><input id="e_ticker" /></div>
-      <div class="adm-field"><label>ENTRY LEAD</label><textarea id="e_lead"></textarea></div>
-      <div class="adm-field"><label>FAMILY PUBLIC</label><textarea id="e_famPub"></textarea></div>
-      <div class="adm-field"><label>FAMILY HIDDEN</label><textarea id="e_famHid"></textarea></div>
       <div class="adm-field"><label>SILE QUOTE</label><input id="e_sileQ" /></div>
-      <div class="adm-field"><label>MERMAN QUOTE</label><input id="e_merQ" /></div>
+      <div class="adm-field"><label>MERMAID QUOTE</label><input id="e_merQ" /></div>
       <div class="adm-field"><label>INVITATION TO</label><input id="e_invTo" /></div>
-      <div class="adm-field"><label>INVITATION BODY 1</label><textarea id="e_invB1"></textarea></div>
       <div class="adm-field"><label>INVITATION P.S.</label><textarea id="e_invPs"></textarea></div>
-      <div style="display:flex;gap:10px;margin-top:12px;">
-        <button class="adm-save" onclick="saveAdmin()">SAVE &amp; PUSH</button>
-        <button class="mono" style="background:none;border:1px solid var(--hair);color:var(--ash);padding:8px 12px;cursor:pointer;" onclick="logoutAdmin()">CLEAR</button>
-      </div>
+      <button class="adm-save" onclick="saveAdmin()">SAVE &amp; PUSH</button>
     </div>
     <div class="mono" id="admMsg" style="margin-top:10px;color:#b7ffcf;"></div>
   </div>
@@ -523,8 +455,6 @@
 
 <script>
 let DATA = null;
-let curSp = 'sile';
-
 function enterArchive() { document.getElementById('entryOverlay').classList.add('hide'); }
 function reopenEntry() { document.getElementById('entryOverlay').classList.remove('hide'); }
 function showSec(id) {
@@ -546,61 +476,72 @@ function renderAll() {
 
   document.getElementById('famPublic').textContent = DATA.family.publicText;
   document.getElementById('famHidden').textContent = DATA.family.hiddenNote;
-  document.getElementById('famHeirs').innerHTML = DATA.family.heirs.map(h =>
-    `<div class="heir-row">${h.img?`<img src="${h.img}" alt="${h.name}" />`:''}<div><h3>${h.name}</h3><div class="mono" style="color:var(--gold);margin-bottom:6px;">${h.meta}</div><p class="prose" style="margin:0;font-size:14.4px;">${h.note}</p></div></div>`
-  ).join('');
+  document.getElementById('butName').textContent = DATA.family.butler.name;
+  document.getElementById('butMeta').textContent = DATA.family.butler.meta;
+  document.getElementById('butNote').textContent = DATA.family.butler.note;
 
-  const mapWrap = document.getElementById('mapWrap');
-  mapWrap.querySelectorAll('.pin').forEach(p => p.remove());
-  const openZone = z => {
-    document.getElementById('rmImg').src = z.img;
-    document.getElementById('rmFloor').textContent = z.floor;
-    document.getElementById('rmTitle').textContent = z.title;
-    document.getElementById('rmDesc').textContent = z.desc;
-    document.getElementById('rmWhisper').textContent = z.whisper;
-    document.getElementById('roomModal').classList.add('open');
-  };
+  document.getElementById('worldIntro').textContent = DATA.world.intro;
+  document.getElementById('worldHouses').innerHTML = DATA.world.houses.map(h =>
+    `<div class="rule-item"><div class="mono" style="color:var(--gold);margin-bottom:4px;">${h.trait}</div><h3 style="font-family:'Song Myung',serif;font-size:19px;margin-bottom:6px;">${h.name}</h3><p class="prose" style="margin:0;">${h.desc}</p></div>`
+  ).join('');
+  document.getElementById('worldMaring').textContent = DATA.world.maring;
+  document.getElementById('prequelFoot').innerHTML = `이전 세계관 — ${DATA.prequel.label} <a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener">세이프티</a>·<a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener">언세이프티</a>`;
+
+  document.getElementById('estateIntro').textContent = DATA.estate.intro;
+  const estDir = document.getElementById('estateDir');
+  estDir.innerHTML = '';
   DATA.zones.forEach(z => {
     const b = document.createElement('button');
-    b.className = 'pin'; b.style.left = z.x + '%'; b.style.top = z.y + '%'; b.textContent = z.title;
-    b.onclick = () => openZone(z);
-    mapWrap.appendChild(b);
+    b.className = 'floor-btn';
+    b.innerHTML = `<span class="mono" style="color:var(--gold);">${z.floor}</span><span><strong style="font-family:'Song Myung',serif;font-size:16.5px;font-weight:400;">${z.title}</strong><small>${z.short}</small></span><span class="mono" style="color:var(--dim);">→</span>`;
+    b.onclick = () => {
+      document.getElementById('rmImg').src = z.img;
+      document.getElementById('rmFloor').textContent = z.floor;
+      document.getElementById('rmTitle').textContent = z.title;
+      document.getElementById('rmDesc').textContent = z.desc;
+      document.getElementById('rmWhisper').textContent = z.whisper;
+      document.getElementById('roomModal').classList.add('open');
+    };
+    estDir.appendChild(b);
   });
-  const estDir = document.getElementById('estateDir');
-  if (estDir) {
-    estDir.innerHTML = '';
-    DATA.zones.forEach(z => {
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.style.cssText = 'display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(189,160,101,0.2);padding:14px 4px;color:var(--ivory);cursor:pointer;font-family:inherit;';
-      row.innerHTML = `<span class="mono" style="color:var(--gold);">${z.floor}</span><span style="font-size:15.5px;">${z.title}</span><span class="mono" style="color:var(--dim);">→</span>`;
-      row.onclick = () => openZone(z);
-      estDir.appendChild(row);
-    });
-  }
 
-  renderChar('sile', 0, false);
-  renderChar('mer', 0, false);
-  document.getElementById('sileRelated').innerHTML = (DATA.family.related || []).map(r =>
-    `<div><img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;margin-bottom:6px;" /><div style="font-family:'Song Myung',serif;font-size:15px;color:var(--gold-hi);">${r.name}</div><div style="font-size:12px;color:var(--ash);line-height:1.5;">${r.rel}</div></div>`
+  // Sile complete dossier
+  const S = DATA.sile;
+  renderReel('sile', S.osd, S.reels, 0, false);
+  document.getElementById('sileQuote').textContent = S.quote;
+  document.getElementById('sileKV').innerHTML = [
+    ['기본 정보', S.meta],
+    ['외형', S.look],
+    ['능력 · 전공', S.ability],
+    ['정령학을 배우는 이유', S.why],
+    ['성격 · 태도', S.personality]
+  ].map(([k,v]) => `<div class="kv-row"><b>${k}</b><span>${v}</span></div>`).join('');
+  document.getElementById('sileRelated').innerHTML = S.related.map(r =>
+    `<div><img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;margin-bottom:8px;" /><div style="font-family:'Song Myung',serif;font-size:16px;color:var(--gold-hi);">${r.name}</div><div class="mono" style="color:var(--gold);font-size:10px;margin:2px 0 4px;">${r.house}</div><div style="font-size:12.8px;color:var(--ash);line-height:1.6;">${r.rel}</div></div>`
   ).join('');
 
-  document.getElementById('contractsList').innerHTML = DATA.contracts.map(c =>
-    `<div class="rule-item"><div class="mono" style="color:var(--gold);margin-bottom:4px;">${c.id} · ${c.status}</div><h3 style="font-family:'Song Myung',serif;font-size:19px;margin-bottom:6px;">${c.title}</h3><p class="prose" style="margin:0;">${redact(c.text)}</p></div>`
+  // Mermaid spirit page
+  const M = DATA.mermaid;
+  document.getElementById('merApoc').textContent = M.apocrypha;
+  document.getElementById('merPower').textContent = M.powerLore;
+  renderReel('mer', M.osd, M.reels, 0, false);
+  document.getElementById('merMeta').textContent = M.meta;
+  document.getElementById('merQuote').textContent = M.quote;
+  document.getElementById('merBio').textContent = M.bio;
+  document.getElementById('offeringsBody').innerHTML = M.offerings.map(o =>
+    `<div class="rule-item"><div class="mono" style="color:var(--gold);margin-bottom:4px;">${o.date}</div><div style="font-family:'Song Myung',serif;font-size:16px;margin-bottom:4px;">${redact(o.item)}</div><div style="font-size:13.8px;color:var(--ash);line-height:1.7;">${o.note}</div></div>`
   ).join('');
 
-  document.getElementById('ritualsList').innerHTML = DATA.rituals.map(r =>
-    `<div class="rule-item"><div class="mono" style="color:var(--gold-hi);margin-bottom:6px;">${r.num}</div><p class="prose" style="margin:0;">${r.text}</p></div>`
+  // Faith & Power
+  document.getElementById('faithIntro').textContent = DATA.faith.intro;
+  document.getElementById('creedList').innerHTML = DATA.faith.creeds.map(c =>
+    `<div class="rule-item"><div class="mono" style="color:var(--gold-hi);margin-bottom:6px;">${c.num}</div><p class="prose" style="margin:0;">${c.text}</p></div>`
   ).join('');
 
-  document.getElementById('offeringsBody').innerHTML = DATA.offerings.map(o =>
-    `<div class="log-row"><div class="mono log-date">${o.date}</div><div class="log-item">${redact(o.item)}</div><div class="log-note">${o.note}</div></div>`
-  ).join('');
-
+  // Archives (glitching surveillance footage)
   document.getElementById('archivesList').innerHTML = DATA.archives.map(a =>
-    `<div class="rule-item"><span class="mono" style="color:var(--gold);">${a.tag}</span><h3 style="font-family:'Song Myung',serif;font-size:19px;margin:6px 0 8px;">${a.title}</h3>${a.img?`<img src="${a.img}" alt="${a.title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 22%;margin:8px 0 12px;" />`:''}<p class="${a.hand?'hand-note':'prose'}" style="margin:0;">${a.body}</p></div>`
+    `<div class="rule-item"><span class="mono" style="color:var(--gold);">${a.tag}</span><h3 style="font-family:'Song Myung',serif;font-size:19px;margin:6px 0 8px;">${a.title}</h3>${a.glitch?`<div class="glitch-frame"><img src="${a.img}" alt="${a.title}" /></div>`:`<img src="${a.img}" alt="${a.title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin:8px 0 12px;" />`}<p class="${a.hand?'hand-note':'prose'}" style="margin:0;">${a.body}</p></div>`
   ).join('');
-  document.getElementById('prequelFoot').innerHTML = `이전 세계관 — ${DATA.prequel.label} <a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener">세이프티</a>·<a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener">언세이프티</a>`;
 
   document.getElementById('restHint').textContent = DATA.restricted.hint;
   document.getElementById('restTitle').textContent = DATA.restricted.revealTitle;
@@ -618,30 +559,25 @@ function renderAll() {
   document.getElementById('invSign').textContent = L.sign;
 }
 
-function renderChar(prefix, reelIdx = 0, flash = true) {
-  const s = prefix === 'sile' ? DATA.spirits[0] : DATA.spirits[1];
-  const reels = s.reels || [{ label: 'REEL A', url: s.wideImg }];
-  const chosen = reels[reelIdx] || reels[0];
-  const set = () => {
-    document.getElementById(prefix + 'Osd').textContent = `${s.osd} · ${chosen.label}`;
+function renderReel(prefix, osd, reels, idx, flash) {
+  const chosen = reels[idx] || reels[0];
+  const apply = () => {
+    document.getElementById(prefix + 'Osd').textContent = `${osd} · ${chosen.label}`;
     document.getElementById(prefix + 'Img').src = chosen.url;
-    document.getElementById(prefix + 'Meta').textContent = `${s.code} · ${s.status}`;
-    document.getElementById(prefix + 'Quote').textContent = s.quote;
-    document.getElementById(prefix + 'Bio').textContent = s.bio;
   };
   document.getElementById(prefix + 'Reels').innerHTML = reels.map((r, i) =>
-    `<button class="sp-tab ${i===reelIdx?'active':''}" onclick="renderChar('${prefix}', ${i}, true)">▶ ${r.label}</button>`
+    `<button class="sp-tab ${i===idx?'active':''}" onclick="renderReel('${prefix}','${osd}',DATA.${prefix==='sile'?'sile':'mermaid'}.reels,${i},true)">▶ ${r.label}</button>`
   ).join('');
   if (flash) {
     const n = document.getElementById(prefix + 'Noise');
     n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash');
-    setTimeout(set, 100);
-  } else set();
+    setTimeout(apply, 100);
+  } else apply();
 }
 
 function unlockRest() {
-  const v = document.getElementById('restPass').value.trim().toUpperCase();
-  const ok = DATA.restricted.codes.map(c => c.toUpperCase()).includes(v);
+  const v = document.getElementById('restPass').value.trim();
+  const ok = DATA.restricted.codes.includes(v);
   document.getElementById('restErr').textContent = ok ? '' : '> ACCESS DENIED. TRY AGAIN.';
   document.getElementById('restOut').classList.toggle('open', ok);
 }
@@ -651,7 +587,13 @@ function openAdmin() {
   const has = Boolean(getTok());
   document.getElementById('admAuth').style.display = has ? 'none' : 'block';
   document.getElementById('admForm').style.display = has ? 'block' : 'none';
-  if (has) fillForm();
+  if (has) {
+    document.getElementById('e_ticker').value = DATA.ticker;
+    document.getElementById('e_sileQ').value = DATA.sile.quote;
+    document.getElementById('e_merQ').value = DATA.mermaid.quote;
+    document.getElementById('e_invTo').value = DATA.letter.to;
+    document.getElementById('e_invPs').value = DATA.letter.ps;
+  }
   document.getElementById('admMsg').textContent = '';
   document.getElementById('admModal').classList.add('open');
 }
@@ -662,27 +604,11 @@ async function unlockAdmin() {
   localStorage.setItem('2je_gh_token', t); localStorage.setItem('gh_pat_2je', t);
   openAdmin();
 }
-function logoutAdmin() { localStorage.removeItem('2je_gh_token'); localStorage.removeItem('gh_pat_2je'); openAdmin(); }
-function fillForm() {
-  document.getElementById('e_ticker').value = DATA.ticker;
-  document.getElementById('e_lead').value = DATA.entry.lead;
-  document.getElementById('e_famPub').value = DATA.family.publicText;
-  document.getElementById('e_famHid').value = DATA.family.hiddenNote;
-  document.getElementById('e_sileQ').value = DATA.spirits[0].quote;
-  document.getElementById('e_merQ').value = DATA.spirits[1].quote;
-  document.getElementById('e_invTo').value = DATA.letter.to;
-  document.getElementById('e_invB1').value = DATA.letter.body1;
-  document.getElementById('e_invPs').value = DATA.letter.ps;
-}
 async function saveAdmin() {
   DATA.ticker = document.getElementById('e_ticker').value;
-  DATA.entry.lead = document.getElementById('e_lead').value;
-  DATA.family.publicText = document.getElementById('e_famPub').value;
-  DATA.family.hiddenNote = document.getElementById('e_famHid').value;
-  DATA.spirits[0].quote = document.getElementById('e_sileQ').value;
-  DATA.spirits[1].quote = document.getElementById('e_merQ').value;
+  DATA.sile.quote = document.getElementById('e_sileQ').value;
+  DATA.mermaid.quote = document.getElementById('e_merQ').value;
   DATA.letter.to = document.getElementById('e_invTo').value;
-  DATA.letter.body1 = document.getElementById('e_invB1').value;
   DATA.letter.ps = document.getElementById('e_invPs').value;
   const api = 'https://api.github.com/repos/under004/2je/contents/veil-invitation/data.json';
   const headers = { Authorization: `Bearer ${getTok()}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
