@@ -12,22 +12,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Gowun+Batang:wght@400;700&family=Song+Myung&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #08050c;
-    --bg-deep: #050308;
-    --ink: #efe4d6;
-    --soft: #c7b9b0;
-    --muted: #93848b;
-    --gold: #d2ab72;
-    --gold-faint: rgba(210, 171, 114, 0.24);
-    --lavender: #bba0cc;
-    --crimson: #8f1e36;
-    --aqua: #89d5e0;
+    --black: #060409;
+    --obsidian: #0b0712;
+    --purple-deep: #1e0e30;
+    --purple: #9e72c8;
+    --purple-line: rgba(158, 114, 200, 0.34);
+    --gold: #d4af68;
+    --gold-bright: #ecd095;
+    --gold-line: rgba(212, 175, 104, 0.32);
+    --blood: #c91f37;
+    --ink: #efe6da;
+    --soft: #c7bcc9;
+    --muted: #8c7f94;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--bg); }
+  html { scroll-behavior: smooth; background: var(--black); }
   body {
-    background: var(--bg);
+    background: radial-gradient(ellipse at 50% 0%, #190c29 0%, var(--black) 56%);
     color: var(--ink);
     font-family: 'Gowun Batang', serif;
     overflow-x: hidden;
@@ -35,56 +37,53 @@
   }
   body.locked { overflow: hidden; height: 100vh; }
 
-  /* Subtle floating candlelight embers & pale lavender dust */
+  /* Subtle photographic film grain overlay for realism */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   #motes {
     position: fixed; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 6; opacity: 0.78;
+    pointer-events: none; z-index: 5; opacity: 0.6;
   }
 
   /* =========================================================
-     ORNATE 3D CATHEDRAL DOUBLE-DOOR OPENING (REAL ARTWORK!)
+     REALISTIC 3D CATHEDRAL DOUBLE DOORS (PURPLE · GOLD · BLACK)
      ========================================================= */
   .gate-stage {
-    position: fixed; inset: 0; z-index: 100;
+    position: fixed; inset: 0; z-index: 120;
     display: flex; align-items: center; justify-content: center;
-    perspective: 2200px;
-    background: #040207;
+    perspective: 2400px; background: #030206;
     transition: opacity 0.9s ease 0.95s, visibility 0.9s ease 0.95s;
   }
   .gate-stage.opened { opacity: 0; visibility: hidden; pointer-events: none; }
 
   .door-leaf {
     position: absolute; top: 0; width: 50.15vw; height: 100vh;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
+    background-repeat: no-repeat; background-size: cover;
+    backface-visibility: hidden; transform-style: preserve-3d;
+    filter: saturate(0.72) contrast(1.12) brightness(0.72);
     transition: transform 1.65s cubic-bezier(0.22, 0.85, 0.28, 1);
-    box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.65);
   }
   .door-left {
     left: 0;
-    background-image: linear-gradient(90deg, rgba(6,3,10,0.45), transparent 18%, rgba(0,0,0,0.32)), url('images/gate-left.jpg');
-    background-position: right center;
-    background-size: cover;
-    transform-origin: left center;
-    border-right: 1px solid rgba(210,171,114,0.38);
+    background-image: linear-gradient(90deg, rgba(6,4,9,0.6), transparent 22%, rgba(0,0,0,0.4)), url('images/gate-left.jpg');
+    background-position: right center; transform-origin: left center;
+    border-right: 1px solid rgba(212,175,104,0.45);
   }
   .door-right {
     right: 0;
-    background-image: linear-gradient(270deg, rgba(6,3,10,0.45), transparent 18%, rgba(0,0,0,0.32)), url('images/gate-right.jpg');
-    background-position: left center;
-    background-size: cover;
-    transform-origin: right center;
-    border-left: 1px solid rgba(210,171,114,0.38);
+    background-image: linear-gradient(270deg, rgba(6,4,9,0.6), transparent 22%, rgba(0,0,0,0.4)), url('images/gate-right.jpg');
+    background-position: left center; transform-origin: right center;
+    border-left: 1px solid rgba(212,175,104,0.45);
   }
   .gate-stage.opened .door-left { transform: rotateY(-108deg); }
   .gate-stage.opened .door-right { transform: rotateY(108deg); }
 
-  /* Burst of eerie lavender-gold light through the doorway */
   .gate-light {
     position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: radial-gradient(ellipse at 50% 48%, rgba(255,232,196,0.92), rgba(187,160,204,0.42) 32%, rgba(143,30,54,0.18) 58%, transparent 78%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(236,208,149,0.85), rgba(158,114,200,0.38) 34%, transparent 72%);
     transition: opacity 0.85s ease 0.1s;
   }
   .gate-stage.opened .gate-light { opacity: 1; }
@@ -94,10 +93,10 @@
     transition: opacity 0.45s ease, transform 0.65s ease;
   }
   .gate-emblem::before {
-    content: ""; position: absolute; inset: -30px -56px; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(6,3,10,0.78) 0%, rgba(6,3,10,0.35) 55%, transparent 80%);
+    content: ""; position: absolute; inset: -36px -64px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(6,4,9,0.86) 0%, rgba(16,8,28,0.45) 56%, transparent 82%);
   }
-  .gate-stage.opened .gate-emblem { opacity: 0; transform: scale(1.08); }
+  .gate-stage.opened .gate-emblem { opacity: 0; transform: scale(1.06); }
 
   .gate-kicker {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
@@ -106,45 +105,38 @@
   }
   .gate-title {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2.1rem, 5.2vw, 3.8rem);
-    letter-spacing: 0.12em; color: var(--ink);
-    text-shadow: 0 4px 28px rgba(0,0,0,0.95), 0 0 24px rgba(187,160,204,0.35);
+    font-size: clamp(2.1rem, 5.2vw, 3.8rem); letter-spacing: 0.12em;
+    color: var(--ink); text-shadow: 0 6px 28px rgba(0,0,0,0.95);
     margin-bottom: 34px; white-space: nowrap;
   }
   .gate-key {
     position: relative; width: 88px; height: 88px; border-radius: 50%;
     margin: 0 auto; cursor: pointer;
-    border: 1px solid rgba(210,171,114,0.72);
-    background: radial-gradient(circle at 32% 28%, #b82c48, #6d1226 62%, #3a0712 100%);
-    color: #f6e4c1; font-family: 'Cinzel Decorative', serif;
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 34% 28%, #5e2c82, #250f3a 62%, #0e0518 100%);
+    color: var(--gold-bright); font-family: 'Cinzel Decorative', serif;
     font-size: 11px; letter-spacing: 0.22em;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 38px rgba(143,30,54,0.58), 0 10px 26px rgba(0,0,0,0.75), inset 0 2px 8px rgba(255,255,255,0.28);
+    box-shadow: 0 0 34px rgba(158,114,200,0.42), 0 10px 26px rgba(0,0,0,0.85), inset 0 2px 6px rgba(212,175,104,0.3);
     transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
   .gate-key::after {
     content: ""; position: absolute; inset: -7px; border-radius: 50%;
-    border: 1px solid rgba(210,171,114,0.32);
-    animation: sealPulse 2.8s ease-in-out infinite;
+    border: 1px solid rgba(212,175,104,0.38);
+    animation: sealPulse 3s ease-in-out infinite;
   }
-  .gate-key:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 54px rgba(187,160,204,0.65), 0 12px 30px rgba(0,0,0,0.85);
-  }
+  .gate-key:hover { transform: scale(1.06); box-shadow: 0 0 48px rgba(212,175,104,0.48), 0 12px 30px rgba(0,0,0,0.9); }
   @keyframes sealPulse {
-    0%, 100% { transform: scale(1); opacity: 0.65; }
+    0%, 100% { transform: scale(1); opacity: 0.7; }
     50% { transform: scale(1.12); opacity: 0.15; }
   }
-  .gate-hint {
-    margin-top: 22px; font-size: 12.5px; letter-spacing: 0.24em;
-    color: rgba(239,228,214,0.76);
-  }
+  .gate-hint { margin-top: 22px; font-size: 12.5px; letter-spacing: 0.24em; color: rgba(239,230,218,0.74); }
 
-  /* Subtle floating minimal navigation */
+  /* Minimal Gold Navigation */
   nav.top-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 40;
     padding: 20px 30px; display: flex; justify-content: space-between; align-items: center;
-    background: linear-gradient(180deg, rgba(8,5,12,0.72), transparent);
+    background: linear-gradient(180deg, rgba(6,4,9,0.82), transparent);
   }
   nav.top-nav .brand {
     font-family: 'Cinzel Decorative', serif; font-size: 12px; letter-spacing: 0.28em;
@@ -152,17 +144,17 @@
   }
   nav.top-nav .links { display: flex; gap: 22px; }
   nav.top-nav .links a {
-    font-size: 12.5px; letter-spacing: 0.14em; color: rgba(239,228,214,0.82);
+    font-size: 12.5px; letter-spacing: 0.14em; color: rgba(239,230,218,0.8);
     text-decoration: none; transition: color .25s;
   }
   nav.top-nav .links a:hover { color: var(--gold); }
   @media (max-width: 600px) {
     nav.top-nav { padding: 16px 18px; }
-    nav.top-nav .links { gap: 14px; }
-    nav.top-nav .links a { font-size: 11.5px; }
+    nav.top-nav .links { gap: 13px; }
+    nav.top-nav .links a { font-size: 11px; }
   }
 
-  /* Full-bleed Hero */
+  /* Cinematic Graded Hero (realistic violet-black-gold tone) */
   .hero {
     position: relative; width: 100%; height: 100vh; min-height: 620px;
     overflow: hidden; display: flex; flex-direction: column;
@@ -172,411 +164,410 @@
   .hero-bg {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; object-position: center 35%;
-    transform: scale(1.04); filter: saturate(0.9) contrast(1.06) brightness(0.76);
+    transform: scale(1.04);
+    filter: saturate(0.55) contrast(1.18) brightness(0.58) hue-rotate(-8deg);
     will-change: transform;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(ellipse at 50% 40%, transparent 25%, rgba(8,5,12,0.52) 100%),
-      linear-gradient(180deg, rgba(8,5,12,0.42) 0%, transparent 28%, transparent 56%, #08050c 100%);
+      radial-gradient(ellipse at 50% 42%, rgba(88,42,130,0.16), rgba(6,4,9,0.72) 86%),
+      linear-gradient(180deg, rgba(6,4,9,0.58) 0%, transparent 28%, transparent 56%, #060409 100%);
   }
-  .hero-content { position: relative; z-index: 3; max-width: 900px; }
+  .hero-content { position: relative; z-index: 3; max-width: 920px; }
   .hero-eyebrow {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 14px; letter-spacing: 0.4em; color: var(--gold);
+    font-size: 14px; letter-spacing: 0.42em; color: var(--gold);
     margin-bottom: 14px; text-transform: uppercase;
   }
   .hero h1 {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2.4rem, 6.2vw, 4.8rem);
+    font-size: clamp(2.4rem, 6.2vw, 4.9rem);
     letter-spacing: 0.14em; color: var(--ink); line-height: 1.18;
-    text-shadow: 0 6px 36px rgba(0,0,0,0.92), 0 0 28px rgba(187,160,204,0.28);
+    text-shadow: 0 8px 34px rgba(0,0,0,0.95);
     margin-bottom: 14px;
   }
   .hero-sub {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: clamp(1.02rem, 2.2vw, 1.38rem); letter-spacing: 0.14em;
-    color: var(--lavender); margin-bottom: 34px;
+    font-size: clamp(1rem, 2.2vw, 1.35rem); letter-spacing: 0.16em;
+    color: var(--purple); margin-bottom: 34px;
   }
   .scroll-cue {
     display: inline-block; font-family: 'Cormorant Garamond', serif;
-    font-size: 11px; letter-spacing: 0.34em; color: rgba(239,228,214,0.68);
+    font-size: 11px; letter-spacing: 0.34em; color: var(--gold-bright);
     text-decoration: none; padding-top: 12px;
-    border-top: 1px solid rgba(210,171,114,0.42);
+    border-top: 1px solid var(--gold-line);
   }
 
-  /* Eerie Poetic Prologue (inspired by 마탑주 dark-fairy-tale elegance) */
+  /* Eerie Prologue */
   .prologue {
     position: relative; z-index: 10;
-    max-width: 720px; margin: 0 auto; padding: 120px 28px 60px;
+    max-width: 720px; margin: 0 auto; padding: 110px 28px 50px;
     text-align: center;
   }
   .chapter-tag {
     display: block; font-family: 'Cinzel Decorative', serif;
     font-size: 11px; letter-spacing: 0.34em; color: var(--gold);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .prologue .poem {
     font-family: 'Song Myung', serif; font-size: clamp(1.22rem, 2.6vw, 1.65rem);
-    line-height: 2.05; color: var(--ink); margin-bottom: 32px;
+    line-height: 2.05; color: var(--ink); margin-bottom: 30px;
   }
   .prologue .scene {
-    font-size: 15.5px; line-height: 2.2; color: var(--soft);
-    text-align: left; max-width: 600px; margin: 0 auto 20px;
-  }
-  .prologue .candle-line {
-    display: block; text-align: center; margin: 38px auto 0;
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 15px; letter-spacing: 0.18em; color: var(--lavender);
+    font-size: 15.5px; line-height: 2.18; color: var(--soft);
+    text-align: left; max-width: 600px; margin: 0 auto 18px;
   }
 
-  /* Trimmed Whitmore context — delicate hairline rows */
+  /* Trimmed Whitmore Context */
   .lore-strip {
     position: relative; z-index: 10;
-    max-width: 760px; margin: 30px auto 0; padding: 20px 26px 40px;
+    max-width: 760px; margin: 20px auto 0; padding: 10px 26px 36px;
   }
   .lore-line {
-    display: flex; gap: 22px; padding: 18px 0;
-    border-top: 1px solid var(--gold-faint);
+    display: flex; gap: 22px; padding: 16px 0;
+    border-top: 1px solid var(--gold-line);
     font-size: 14.5px; line-height: 1.95; color: var(--soft);
   }
-  .lore-line:last-child { border-bottom: 1px solid var(--gold-faint); }
+  .lore-line:last-child { border-bottom: 1px solid var(--gold-line); }
   .lore-line b {
     flex: 0 0 112px; font-family: 'Cinzel Decorative', serif; font-size: 10.5px;
     letter-spacing: 0.2em; color: var(--gold); padding-top: 4px; font-weight: 400;
   }
   @media (max-width: 600px) { .lore-line { flex-direction: column; gap: 6px; } .lore-line b { flex: none; } }
 
-  /* Genuine Aged Parchment Scroll Letter */
+  /* AUTHENTIC PHOTOREALISTIC PAPER INVITATION LETTER */
   .parchment-stage {
     position: relative; z-index: 10;
-    max-width: 720px; margin: 54px auto 120px; padding: 0 22px;
+    max-width: 740px; margin: 48px auto 110px; padding: 0 20px;
   }
   .parchment-scroll {
     position: relative;
-    padding: 72px 58px 66px;
-    color: #2b1d14;
-    background:
-      radial-gradient(ellipse at 18% 12%, rgba(255,248,228,0.88), transparent 52%),
-      radial-gradient(ellipse at 85% 88%, rgba(154,114,66,0.38), transparent 48%),
-      radial-gradient(circle at 72% 24%, rgba(126,86,44,0.14), transparent 36%),
-      linear-gradient(168deg, #f2e4c6 0%, #e4cfa2 48%, #d2b580 100%);
-    clip-path: polygon(
-      1% 2%, 9% 0.5%, 22% 1.8%, 38% 0.4%, 56% 1.6%, 74% 0.5%, 89% 1.9%, 98.5% 0.8%,
-      99.4% 16%, 98.2% 34%, 99.6% 52%, 98.5% 71%, 99.5% 88%, 98.2% 98.5%,
-      84% 99.2%, 67% 98.1%, 48% 99.5%, 31% 98.3%, 14% 99.3%, 1.4% 98%,
-      0.5% 82%, 1.6% 64%, 0.4% 44%, 1.5% 24%
-    );
-    box-shadow: 0 42px 100px rgba(0,0,0,0.82), inset 0 0 70px rgba(108,72,36,0.4);
-    transform: rotate(-0.7deg);
+    padding: 78px 62px 72px;
+    color: #241913;
+    background-image:
+      linear-gradient(180deg, rgba(242,229,205,0.42), rgba(214,190,152,0.48)),
+      url('images/paper-tex.jpg');
+    background-size: cover; background-position: center;
+    box-shadow: 0 42px 96px rgba(0,0,0,0.88), inset 0 0 70px rgba(68,42,20,0.46), 0 0 0 1px rgba(212,175,104,0.22);
+    transform: rotate(-0.4deg);
   }
   .parchment-meta {
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 14px; letter-spacing: 0.14em; color: #755336;
+    font-size: 14px; letter-spacing: 0.14em; color: #5b402a;
     margin-bottom: 24px; display: flex; justify-content: space-between;
-    border-bottom: 1px solid rgba(117,83,54,0.28); padding-bottom: 10px;
+    border-bottom: 1px solid rgba(91,64,42,0.34); padding-bottom: 10px;
   }
   .parchment-salute {
-    font-family: 'Song Myung', serif; font-size: 22px;
-    color: #311f14; margin-bottom: 20px;
+    font-family: 'Song Myung', serif; font-size: 22px; color: #24150e; margin-bottom: 20px;
   }
   .parchment-text {
     font-family: 'Gowun Batang', serif; font-size: 15.6px; line-height: 2.15;
-    color: #322117; margin-bottom: 16px;
+    color: #2b1c14; margin-bottom: 16px;
   }
   .parchment-rules {
-    margin: 28px 0; padding: 20px 22px;
-    border-left: 2px solid #8a1d32;
-    background: rgba(138, 29, 50, 0.06);
-    color: #5b1322; font-size: 14.8px; line-height: 2.1; font-weight: 700;
+    margin: 26px 0; padding: 20px 22px;
+    border-left: 2.5px solid #8a1529;
+    background: rgba(90, 20, 32, 0.08);
+    color: #4f101c; font-size: 14.8px; line-height: 2.1; font-weight: 700;
   }
   .parchment-rules .r-head {
     display: block; font-family: 'Song Myung', serif; font-size: 16px;
-    letter-spacing: 0.08em; margin-bottom: 8px; color: #731628;
+    letter-spacing: 0.08em; margin-bottom: 8px; color: #6e1021;
   }
   .parchment-foot {
     margin-top: 34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
   }
   .parchment-wax {
     width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
-    background: radial-gradient(circle at 34% 28%, #be2d49, #721326 68%, #420915);
+    background: radial-gradient(circle at 34% 28%, #5e2c82, #250f3a 66%, #11051d);
+    border: 1px solid rgba(212,175,104,0.5);
     display: flex; align-items: center; justify-content: center;
-    color: #f5dfb8; font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.18em;
-    box-shadow: 0 8px 22px rgba(64,10,22,0.48), inset 0 2px 5px rgba(255,255,255,0.28);
-    transform: rotate(-11deg);
+    color: var(--gold-bright); font-family: 'Cinzel Decorative', serif; font-size: 10px; letter-spacing: 0.16em;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.48), inset 0 2px 5px rgba(255,255,255,0.22);
+    transform: rotate(-10deg);
   }
-  .parchment-sign {
-    text-align: right; font-size: 14px; color: #543a29; line-height: 1.75;
-  }
-  .parchment-sign strong {
-    display: block; font-size: 19px; color: #2b1910; margin-top: 4px;
-    font-family: 'Song Myung', serif; font-weight: 400;
-  }
+  .parchment-sign { text-align: right; font-size: 14px; color: #463022; line-height: 1.75; }
+  .parchment-sign strong { display: block; font-size: 19px; color: #20120b; margin-top: 4px; font-family: 'Song Myung', serif; font-weight: 400; }
   .parchment-ps {
-    margin-top: 22px; padding-top: 14px;
-    border-top: 1px dashed rgba(117,83,54,0.34);
-    font-size: 13.5px; color: #6a4731; font-style: italic;
+    margin-top: 22px; padding-top: 14px; border-top: 1px dashed rgba(91,64,42,0.4);
+    font-size: 13.5px; color: #543826; font-style: italic;
   }
   @media (max-width: 600px) {
-    .parchment-scroll { padding: 50px 26px 44px; transform: none; }
+    .parchment-scroll { padding: 52px 26px 46px; transform: none; }
     .parchment-meta { flex-direction: column; gap: 4px; }
   }
 
-  /* Eerie Interactive Water Mirror Strip */
-  .mirror-band {
-    position: relative; z-index: 10; width: 100%;
-    padding: 96px 24px; text-align: center; cursor: pointer; overflow: hidden;
-    background:
-      radial-gradient(ellipse at 50% 50%, rgba(137,213,224,0.12), transparent 62%),
-      linear-gradient(180deg, transparent, rgba(16,38,48,0.28) 50%, transparent);
-    border-top: 1px solid rgba(137,213,224,0.14);
-    border-bottom: 1px solid rgba(137,213,224,0.14);
+  /* =========================================================
+     BLOOD-RED QUOTE OVER SUBTLE LOW-OPACITY ANIMATED MERMAID!
+     ========================================================= */
+  .blood-band {
+    position: relative; z-index: 10; width: 100%; min-height: 360px;
+    padding: 112px 24px; text-align: center; cursor: pointer; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-top: 1px solid var(--purple-line);
+    border-bottom: 1px solid var(--purple-line);
+    background: #08040e;
   }
-  .mirror-quote {
-    position: relative; z-index: 2; max-width: 680px; margin: 0 auto 14px;
-    font-family: 'Song Myung', serif; font-size: clamp(1.2rem, 2.7vw, 1.7rem);
-    color: #e2f5f8; letter-spacing: 0.04em; line-height: 1.7;
+  .blood-bg-merman {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 28%;
+    opacity: 0.22; filter: saturate(0.55) contrast(1.18);
+    pointer-events: none; z-index: 0;
+  }
+  .blood-band::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(120,12,28,0.22), rgba(6,4,9,0.78) 76%),
+      linear-gradient(180deg, #060409 0%, transparent 20%, transparent 80%, #060409 100%);
+  }
+  .blood-quote {
+    position: relative; z-index: 3; max-width: 720px; margin: 0 auto 18px;
+    font-family: 'Song Myung', serif;
+    font-size: clamp(1.3rem, 3vw, 1.95rem);
+    color: #d9263e;
+    text-shadow: 0 2px 18px rgba(180,15,35,0.68), 0 0 4px rgba(0,0,0,0.95);
+    letter-spacing: 0.05em; line-height: 1.75;
+    animation: bloodFloat 4.2s ease-in-out infinite;
     transition: opacity .35s ease;
   }
-  .mirror-cue {
+  @keyframes bloodFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .blood-cue {
+    position: relative; z-index: 3;
     font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 12px; letter-spacing: 0.3em; color: rgba(137,213,224,0.72);
+    font-size: 12px; letter-spacing: 0.32em; color: rgba(212,175,104,0.78);
   }
-  .ripple {
-    position: absolute; border-radius: 50%; pointer-events: none;
-    border: 1px solid rgba(137,213,224,0.55);
-    transform: translate(-50%, -50%) scale(0);
-    animation: rippleAnim 1.5s ease-out forwards;
+  .blood-drop {
+    position: absolute; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 35% 30%, #e62e49, #7a0919 80%);
+    pointer-events: none; z-index: 4;
+    animation: dropBurst 1.15s ease-out forwards;
   }
-  @keyframes rippleAnim {
-    to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+  @keyframes dropBurst {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.95; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
   }
 
   /* =========================================================
-     BOX-FREE & CIRCLE-FREE MANSION SANCTUARY ZONES!
+     CASTLE CUTAWAY WITH DIRECT ELEGANT TEXT LABELS + 8 ZONES!
      ========================================================= */
   .palace-section {
     position: relative; z-index: 10; padding: 120px 0 80px;
   }
   .section-head {
-    max-width: 780px; margin: 0 auto 48px; padding: 0 24px; text-align: center;
+    max-width: 780px; margin: 0 auto 44px; padding: 0 24px; text-align: center;
   }
   .section-head h2 {
     font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(1.9rem, 4.2vw, 3rem); letter-spacing: 0.08em;
-    margin-bottom: 14px;
+    font-size: clamp(1.9rem, 4.2vw, 3rem); letter-spacing: 0.08em; margin-bottom: 14px;
   }
   .section-head p { font-size: 15px; line-height: 1.95; color: var(--soft); }
 
-  /* Full-bleed clean cutaway — NO ugly numbered circles! */
-  .cutaway-clean {
-    position: relative; width: 100%; max-width: 1240px; margin: 0 auto 72px;
-    overflow: hidden;
+  .cutaway-wrap {
+    position: relative; width: 100%; max-width: 1260px; margin: 0 auto 66px;
+    overflow: hidden; border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line);
   }
-  .cutaway-clean img {
-    width: 100%; display: block; object-fit: cover;
-    filter: contrast(1.06) brightness(0.92);
+  .cutaway-wrap img {
+    width: 100%; display: block;
+    filter: saturate(0.84) contrast(1.08) brightness(0.82);
   }
-  .cutaway-clean::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, #08050c 0%, transparent 14%, transparent 82%, #08050c 100%);
+  .room-label {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(12, 6, 20, 0.78);
+    border: 1px solid rgba(212, 175, 104, 0.62);
+    color: var(--gold-bright);
+    padding: 5px 11px;
+    font-family: 'Gowun Batang', serif; font-size: 11.5px; letter-spacing: 0.06em;
+    white-space: nowrap; cursor: pointer;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.72);
+    transition: all .25s ease;
+  }
+  .room-label:hover, .room-label.active {
+    background: rgba(74, 30, 112, 0.92);
+    border-color: var(--gold-bright); color: #fff;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  @media (max-width: 720px) {
+    .room-label { font-size: 9px; padding: 3px 6px; }
   }
 
-  /* Bespoke Zone Showcase — 4 real generated artworks, hairline tabs, ZERO boxes! */
-  .zone-showcase {
-    max-width: 1180px; margin: 0 auto; padding: 0 24px;
-  }
+  /* 8-Zone Gallery */
+  .zone-showcase { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .zone-tabs {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px;
-    margin-bottom: 40px; border-bottom: 1px solid var(--gold-faint); padding-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px;
+    margin-bottom: 40px; border-bottom: 1px solid var(--gold-line); padding-bottom: 16px;
   }
   .zone-tab {
     background: none; border: none; color: var(--muted);
-    font-family: 'Song Myung', serif; font-size: 16px; letter-spacing: 0.06em;
+    font-family: 'Song Myung', serif; font-size: 15px; letter-spacing: 0.05em;
     cursor: pointer; position: relative; padding: 4px 2px; transition: color .25s;
   }
   .zone-tab small {
     display: block; font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 11px; letter-spacing: 0.22em; color: var(--lavender); margin-bottom: 2px;
+    font-size: 10.5px; letter-spacing: 0.2em; color: var(--purple); margin-bottom: 2px;
   }
   .zone-tab:hover { color: var(--ink); }
-  .zone-tab.active { color: var(--gold); }
+  .zone-tab.active { color: var(--gold-bright); }
   .zone-tab.active::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 1.5px;
-    background: var(--gold);
+    content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 1.5px; background: var(--gold);
   }
 
-  .zone-stage {
-    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 48px; align-items: center;
-  }
+  .zone-stage { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 46px; align-items: center; }
   .zone-art {
-    position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0c0812;
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border: 1px solid var(--gold-line);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
   }
   .zone-art img {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: opacity .5s ease, transform .9s ease;
-  }
-  .zone-art::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, transparent 60%, rgba(8,5,12,0.55) 100%);
+    transition: opacity .45s ease;
   }
   .zone-copy .z-floor {
     font-family: 'Cinzel Decorative', serif; font-size: 11px;
-    letter-spacing: 0.3em; color: var(--aqua); margin-bottom: 12px; display: block;
+    letter-spacing: 0.3em; color: var(--purple); margin-bottom: 12px; display: block;
   }
-  .zone-copy h3 {
-    font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 18px; color: var(--ink);
-  }
-  .zone-copy p {
-    font-size: 15.5px; line-height: 2.08; color: var(--soft); margin-bottom: 20px;
-  }
+  .zone-copy h3 { font-family: 'Song Myung', serif; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 18px; color: var(--ink); }
+  .zone-copy p { font-size: 15.5px; line-height: 2.08; color: var(--soft); margin-bottom: 20px; }
   .zone-copy .z-whisper {
-    padding-left: 16px; border-left: 2px solid var(--crimson);
-    font-size: 14.5px; line-height: 1.95; color: #f2cfd8;
+    padding-left: 16px; border-left: 2px solid var(--blood);
+    font-size: 14.5px; line-height: 1.95; color: #f0ccd4;
   }
-  @media (max-width: 860px) {
-    .zone-stage { grid-template-columns: 1fr; gap: 28px; }
-  }
+  @media (max-width: 860px) { .zone-stage { grid-template-columns: 1fr; gap: 28px; } }
 
   /* =========================================================
-     WIDE UNCROPPED FEATURE SPREADS: SILE VALE & MERMAID SPIRIT
+     ORNATE PURPLE-GOLD FRAMED FEATURE SPREADS: SILE & MERMAID
      ========================================================= */
   .feature-wrap {
-    max-width: 1180px; margin: 0 auto; padding: 110px 24px 40px;
-    position: relative; z-index: 10;
+    max-width: 1160px; margin: 0 auto; padding: 110px 24px 40px; position: relative; z-index: 10;
   }
-  .feature-block {
-    margin-bottom: 120px;
+  .feature-block { margin-bottom: 120px; }
+  .ornate-frame {
+    position: relative; padding: 14px; margin-bottom: 38px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, rgba(158,114,200,0.14), rgba(6,4,9,0.92), rgba(212,175,104,0.14));
+    box-shadow: 0 0 60px rgba(124,62,178,0.22), 0 30px 70px rgba(0,0,0,0.86);
   }
-  .feature-media {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    overflow: hidden; background: #0c0812; margin-bottom: 34px;
+  .ornate-frame::before {
+    content: ""; position: absolute; inset: 6px; pointer-events: none;
+    border: 1px solid rgba(158,114,200,0.48);
   }
-  .feature-media img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center center;
-    display: block;
+  .ornate-frame .corner {
+    position: absolute; width: 12px; height: 12px;
+    background: var(--gold); transform: rotate(45deg); z-index: 3;
+    box-shadow: 0 0 12px rgba(212,175,104,0.65);
   }
-  /* Very gentle edge vignette only — NEVER hides faces! */
-  .feature-media::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(8,5,12,0.18) 0%, transparent 18%, transparent 82%, rgba(8,5,12,0.68) 100%);
+  .ornate-frame .c-tl { top: -6px; left: -6px; }
+  .ornate-frame .c-tr { top: -6px; right: -6px; }
+  .ornate-frame .c-bl { bottom: -6px; left: -6px; }
+  .ornate-frame .c-br { bottom: -6px; right: -6px; }
+  .ornate-frame img {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center center; display: block;
   }
-  .feature-grid {
-    display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 44px; align-items: start;
-  }
-  .feature-role {
-    font-family: 'Cinzel Decorative', serif; font-size: 11px;
-    letter-spacing: 0.3em; color: var(--gold); margin-bottom: 10px; display: block;
-  }
-  .feature-block.aqua .feature-role { color: var(--aqua); }
-  .feature-name {
-    font-family: 'Song Myung', serif; font-weight: 400;
-    font-size: clamp(2rem, 4vw, 3.1rem); color: var(--ink); margin-bottom: 8px;
-  }
-  .feature-en {
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 15px; letter-spacing: 0.2em; color: var(--lavender); margin-bottom: 22px; display: block;
-  }
-  .feature-stats {
-    border-top: 1px solid var(--gold-faint);
-  }
+
+  .feature-grid { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 44px; align-items: start; }
+  .feature-role { font-family: 'Cinzel Decorative', serif; font-size: 11px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 10px; display: block; }
+  .feature-name { font-family: 'Song Myung', serif; font-weight: 400; font-size: clamp(2rem, 4vw, 3.1rem); color: var(--ink); margin-bottom: 8px; }
+  .feature-en { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; letter-spacing: 0.2em; color: var(--purple); margin-bottom: 22px; display: block; }
+  .feature-stats { border-top: 1px solid var(--gold-line); }
   .feature-stats div {
     display: flex; justify-content: space-between; gap: 14px;
-    padding: 10px 0; border-bottom: 1px solid rgba(210,171,114,0.14);
+    padding: 10px 0; border-bottom: 1px solid rgba(158,114,200,0.18);
     font-size: 13.5px; color: var(--soft);
   }
   .feature-stats div b { color: var(--gold); font-weight: 400; font-family: 'Song Myung', serif; }
-  .feature-block.aqua .feature-stats div b { color: var(--aqua); }
-
-  .feature-bio p {
-    font-size: 15.5px; line-height: 2.12; color: var(--soft); margin-bottom: 18px;
-  }
+  .feature-bio p { font-size: 15.5px; line-height: 2.12; color: var(--soft); margin-bottom: 18px; }
   .feature-rules {
     margin: 22px 0; padding: 14px 18px;
-    border-left: 2px solid var(--crimson);
-    background: rgba(143,30,54,0.08);
-    font-size: 14px; line-height: 1.95; color: #f0d2da;
+    border-left: 2px solid var(--purple);
+    background: rgba(158,114,200,0.08);
+    font-size: 14px; line-height: 1.95; color: #e6d7f2;
   }
-  .feature-block.aqua .feature-rules {
-    border-color: var(--aqua); background: rgba(137,213,224,0.07); color: #d5f2f6;
-  }
-  .feature-quote {
-    margin-top: 20px; font-family: 'Song Myung', serif;
-    font-size: 17px; line-height: 1.85; color: var(--gold);
-  }
-  .feature-block.aqua .feature-quote { color: #c7eef4; }
-  @media (max-width: 820px) {
-    .feature-grid { grid-template-columns: 1fr; gap: 26px; }
-  }
+  .feature-quote { margin-top: 20px; font-family: 'Song Myung', serif; font-size: 17px; line-height: 1.85; color: var(--gold-bright); }
+  @media (max-width: 820px) { .feature-grid { grid-template-columns: 1fr; gap: 26px; } }
 
   /* =========================================================
-     SILE-CENTERED ACADEMY & MARING PORTRAITS (NO AWKWARD TABLE!)
+     인물 관계도 + 전작 링크 + 검은 얼굴 노집사
      ========================================================= */
-  .cast-section {
-    max-width: 1120px; margin: 0 auto; padding: 40px 24px 110px;
-    position: relative; z-index: 10;
-  }
-  .cast-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 58px 46px;
-    margin-top: 34px;
-  }
+  .cast-section { max-width: 1120px; margin: 0 auto; padding: 40px 24px 110px; position: relative; z-index: 10; }
+  .cast-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 46px; margin-top: 38px; }
   .cast-card .port {
     position: relative; aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 18px;
-    background: #0c0812;
+    border: 1px solid var(--gold-line); padding: 4px; background: var(--obsidian);
   }
-  .cast-card .port img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
-    transition: transform .8s ease;
-  }
+  .cast-card .port img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform .7s ease; }
   .cast-card:hover .port img { transform: scale(1.03); }
-  .cast-card .c-role {
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 12px; letter-spacing: 0.24em; color: var(--gold); margin-bottom: 4px; display: block;
-  }
-  .cast-card strong {
-    display: block; font-family: 'Song Myung', serif; font-size: 22px; font-weight: 400;
-    color: var(--ink); margin-bottom: 12px;
-  }
+  .cast-card .c-role { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; letter-spacing: 0.24em; color: var(--gold); margin-bottom: 4px; display: block; }
+  .cast-card strong { display: block; font-family: 'Song Myung', serif; font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
   .cast-card .to-sile {
-    padding-left: 14px; border-left: 1.5px solid rgba(187,160,204,0.55);
-    font-size: 14.5px; line-height: 1.9; color: #dfd4e6; margin-bottom: 8px;
+    padding-left: 14px; border-left: 1.5px solid var(--purple);
+    font-size: 14.5px; line-height: 1.9; color: #e2d5ec; margin-bottom: 8px;
   }
-  .cast-card .to-sile b { color: var(--lavender); font-weight: 400; }
+  .cast-card .to-sile b { color: var(--gold); font-weight: 400; }
   .cast-card p { font-size: 13.8px; line-height: 1.85; color: var(--muted); }
-  @media (max-width: 720px) { .cast-grid { grid-template-columns: 1fr; gap: 46px; } }
+  @media (max-width: 720px) { .cast-grid { grid-template-columns: 1fr; gap: 44px; } }
 
-  /* Butler hairline row */
+  /* Shadowy Black-Face Butler Portrait */
   .butler-row {
-    margin-top: 76px; padding: 26px 0;
-    border-top: 1px solid var(--gold-faint); border-bottom: 1px solid var(--gold-faint);
-    display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: baseline;
+    margin-top: 76px; padding: 30px 0;
+    border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line);
+    display: grid; grid-template-columns: 92px 190px 1fr; gap: 24px; align-items: center;
+  }
+  .butler-avatar {
+    width: 84px; height: 84px; border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 50% 35%, #231135, #050308 75%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 24px rgba(158,114,200,0.28);
+    overflow: hidden;
   }
   .butler-row strong { font-family: 'Song Myung', serif; font-size: 19px; font-weight: 400; color: var(--ink); }
   .butler-row small { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; letter-spacing: 0.2em; color: var(--gold); margin-top: 4px; }
   .butler-row p { font-size: 14.5px; line-height: 1.95; color: var(--soft); }
-  @media (max-width: 600px) { .butler-row { grid-template-columns: 1fr; gap: 8px; } }
+  @media (max-width: 680px) { .butler-row { grid-template-columns: 76px 1fr; } .butler-row p { grid-column: 1 / -1; } }
 
-  /* Footer */
+  /* Prequel Work Links CTA */
+  .prequel-cta {
+    margin-top: 66px; text-align: center; padding: 48px 24px;
+    border: 1px solid var(--gold-line);
+    background: linear-gradient(135deg, rgba(34,16,54,0.65), rgba(6,4,9,0.88));
+  }
+  .prequel-cta small {
+    display: block; font-family: 'Cinzel Decorative', serif; font-size: 10.5px;
+    letter-spacing: 0.34em; color: var(--purple); margin-bottom: 12px;
+  }
+  .prequel-cta h3 {
+    font-family: 'Song Myung', serif; font-weight: 400; font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    color: var(--ink); margin-bottom: 24px;
+  }
+  .prequel-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .prequel-btn {
+    display: inline-block; padding: 13px 28px;
+    border: 1px solid var(--gold); color: var(--gold-bright);
+    text-decoration: none; font-size: 14px; letter-spacing: 0.1em;
+    background: rgba(158,114,200,0.12);
+    transition: all .25s ease;
+  }
+  .prequel-btn:hover { background: var(--gold); color: #12091c; }
+
   footer {
     position: relative; z-index: 10; text-align: center;
-    padding: 80px 24px 104px; border-top: 1px solid var(--gold-faint);
+    padding: 76px 24px 100px; border-top: 1px solid var(--gold-line);
   }
   .reopen-btn {
     background: none; border: none; border-bottom: 1px solid var(--gold);
     padding: 6px 4px; color: var(--gold); font-family: 'Cinzel Decorative', serif;
-    font-size: 11px; letter-spacing: 0.28em; cursor: pointer;
-    margin-bottom: 24px; transition: opacity .25s;
+    font-size: 11px; letter-spacing: 0.28em; cursor: pointer; margin-bottom: 24px;
   }
-  .reopen-btn:hover { opacity: 0.72; }
   footer p { font-size: 12px; color: var(--muted); letter-spacing: 0.16em; }
   footer a { color: var(--gold); text-decoration: none; }
 
-  /* Scroll reveal */
   .fade-up {
     opacity: 0; transform: translateY(28px);
-    transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
 </style>
@@ -585,7 +576,7 @@
 
 <canvas id="motes"></canvas>
 
-<!-- REAL ORNATE 3D CATHEDRAL DOUBLE-DOOR OPENING -->
+<!-- 3D CATHEDRAL DOUBLE DOORS -->
 <div class="gate-stage" id="gateStage">
   <div class="door-leaf door-left"></div>
   <div class="door-leaf door-right"></div>
@@ -594,33 +585,30 @@
     <div class="gate-kicker">House of Vale · Private Invitation</div>
     <div class="gate-title">베일 가문의 수상한 초대</div>
     <button class="gate-key" id="openDoors">OPEN</button>
-    <div class="gate-hint">붉은 밀랍을 눌러 대문을 열기</div>
+    <div class="gate-hint">보랏빛 봉인을 눌러 대문을 열기</div>
   </div>
 </div>
 
-<!-- Minimal Navigation -->
 <nav class="top-nav">
   <a href="#top" class="brand">HOUSE OF VALE</a>
   <div class="links">
     <a href="#letter">초대장</a>
     <a href="#palace">저택 구역</a>
     <a href="#characters">인물</a>
-    <a href="#friends">사일 주변</a>
+    <a href="#friends">인물 관계도</a>
   </div>
 </nav>
 
-<!-- FULL-BLEED HERO -->
 <header class="hero" id="top">
   <img src="images/hero-ropan.jpg" alt="베일 대성당 본가" class="hero-bg" id="heroBg" />
   <div class="hero-content">
-    <div class="hero-eyebrow">Twilight Sanctuary · Whitmore Spin-off</div>
+    <div class="hero-eyebrow">Purple · Gold · Obsidian Sanctuary</div>
     <h1>베일 가문의 수상한 초대</h1>
     <div class="hero-sub">Where Nobles Kneel Beneath the Water</div>
     <a href="#prologue" class="scroll-cue">SCROLL TO ENTER</a>
   </div>
 </header>
 
-<!-- EERIE POETIC PROLOGUE (inspired by 마탑주 dark-fairy-tale candlelight atmosphere) -->
 <section class="prologue fade-up" id="prologue">
   <span class="chapter-tag">01 · PROLOGUE</span>
   <p class="poem">
@@ -638,17 +626,15 @@
     그러나 이 성 안에서 그의 눈빛은,
     마치 살아 숨 쉬는 무언가 앞에 무릎을 꿇은 사제처럼 차갑고 경건했다.
   </p>
-  <span class="candle-line">“어… 어버버… 안, 녕…? 좋은 냄새가… 나.”</span>
 </section>
 
-<!-- Trimmed Whitmore Academy Context -->
 <section class="lore-strip fade-up">
   <div class="lore-line"><b>휘트모어</b><span>가파른 절벽 위 성채의 마법 아카데미. 실력과 혈통이 지배하는 학교 밖, 방학 중 베일 본가에서 벌어지는 이야기.</span></div>
   <div class="lore-line"><b>베일 가문</b><span>밖에는 정령술 명문가로 알려져 있으나, 이 가문이 정령을 다루는 진짜 방식은 아카데미의 누구도 모른다.</span></div>
   <div class="lore-line"><b>마링</b><span>학생들끼리 연락하는 마법 링크. 본가 결계 안에서는 닿지 않으니, 떠나기 전에 한마디는 남겨 두어야 한다.</span></div>
 </section>
 
-<!-- GENUINE AGED PARCHMENT SCROLL LETTER -->
+<!-- AUTHENTIC PAPER INVITATION LETTER -->
 <div class="parchment-stage fade-up" id="letter">
   <div class="parchment-scroll">
     <div class="parchment-meta">
@@ -688,36 +674,48 @@
   </div>
 </div>
 
-<!-- Eerie Water Mirror Band -->
-<div class="mirror-band fade-up" id="mirrorBand">
-  <div class="mirror-quote" id="mirrorQuote">“…어서 와, 소꿉친구. 오늘은 제물이 아니라 손님이라던데.”</div>
-  <div class="mirror-cue" id="mirrorCue">Tap the water mirror · 1 / 5</div>
+<!-- BLOOD-RED FLOATING QUOTE + LOW-OPACITY ANIMATED MERMAID BACKDROP -->
+<div class="blood-band fade-up" id="bloodBand">
+  <img src="images/merman-live.webp" alt="" class="blood-bg-merman" aria-hidden="true" />
+  <div class="blood-quote" id="bloodQuote">“…어서 와, 소꿉친구. 오늘은 제물이 아니라 손님이라던데.”</div>
+  <div class="blood-cue" id="bloodCue">Tap to splatter · 1 / 5</div>
 </div>
 
-<!-- PALACE CUTAWAY + BESPOKE ZONE ARTWORK (ZERO CIRCLES, ZERO BOXES!) -->
+<!-- CUTAWAY WITH DIRECT ELEGANT LABELS + 8 PHOTOREALISTIC ZONES -->
 <section class="palace-section fade-up" id="palace">
   <div class="section-head">
     <span class="chapter-tag">02 · THE SANCTUARY</span>
     <h2>베일 대성당 본가</h2>
-    <p>가파른 절벽 너머 고요히 잠긴 성. 아래의 구역을 선택해 회랑부터 물에 잠긴 지하 성소까지 둘러보세요.</p>
+    <p>그림 위의 구역 이름을 누르면 해당 공간의 모습과 설명을 바로 볼 수 있어요.</p>
   </div>
 
-  <div class="cutaway-clean">
+  <div class="cutaway-wrap">
     <img src="images/castle-ropan.jpg" alt="베일 대성당 성 단면도" />
+    <button class="room-label" data-zone="library" style="left:16%;top:27%;">2F 나선 서재</button>
+    <button class="room-label" data-zone="staircase" style="left:35%;top:21%;">2F 중앙 발코니</button>
+    <button class="room-label" data-zone="bedroom" style="left:55%;top:30%;">2F 사일의 침실</button>
+    <button class="room-label" data-zone="chapel" style="left:74%;top:27%;">2F 기도실</button>
+    <button class="room-label" data-zone="staircase" style="left:35%;top:49%;">1F 중앙 대계단</button>
+    <button class="room-label" data-zone="mirror" style="left:52%;top:56%;">1F 거울의 회랑</button>
+    <button class="room-label" data-zone="dining" style="left:71%;top:55%;">1F 촛불 만찬실</button>
+    <button class="room-label" data-zone="greenhouse" style="left:91%;top:48%;">별관 유리 온실</button>
+    <button class="room-label active" data-zone="sanctuary" style="left:60%;top:82%;">B1 지하 수중 성소</button>
   </div>
 
   <div class="zone-showcase">
     <div class="zone-tabs" id="zoneTabs">
-      <button class="zone-tab active" data-zone="sanctuary"><small>B1 · Forbidden</small>지하 수중 성소</button>
-      <button class="zone-tab" data-zone="mirror"><small>1F · Gallery</small>거울의 회랑</button>
-      <button class="zone-tab" data-zone="dining"><small>1F · Banquet</small>촛불 만찬실</button>
-      <button class="zone-tab" data-zone="greenhouse"><small>Annex · Glass</small>유리 장미 온실</button>
+      <button class="zone-tab active" data-zone="sanctuary"><small>B1</small>지하 수중 성소</button>
+      <button class="zone-tab" data-zone="library"><small>2F</small>나선 서재</button>
+      <button class="zone-tab" data-zone="bedroom"><small>2F</small>사일의 침실</button>
+      <button class="zone-tab" data-zone="chapel"><small>2F</small>기도실</button>
+      <button class="zone-tab" data-zone="staircase"><small>1F</small>중앙 대계단</button>
+      <button class="zone-tab" data-zone="mirror"><small>1F</small>거울의 회랑</button>
+      <button class="zone-tab" data-zone="dining"><small>1F</small>촛불 만찬실</button>
+      <button class="zone-tab" data-zone="greenhouse"><small>Annex</small>유리 장미 온실</button>
     </div>
 
     <div class="zone-stage">
-      <div class="zone-art">
-        <img src="images/zone-sanctuary.jpg" alt="지하 수중 성소" id="zoneImg" />
-      </div>
+      <div class="zone-art"><img src="images/zone-sanctuary.jpg" alt="지하 수중 성소" id="zoneImg" /></div>
       <div class="zone-copy">
         <span class="z-floor" id="zoneFloor">B1 · SUBMERGED ALTAR</span>
         <h3 id="zoneTitle">지하 수중 성소</h3>
@@ -728,10 +726,12 @@
   </div>
 </section>
 
-<!-- WIDE UNCROPPED FEATURE SPREADS: SILE VALE & MERMAID SPIRIT -->
+<!-- ORNATE PURPLE-GOLD FRAMED FEATURE SPREADS: SILE & MERMAID -->
 <section class="feature-wrap" id="characters">
   <article class="feature-block fade-up">
-    <div class="feature-media">
+    <div class="ornate-frame">
+      <span class="corner c-tl"></span><span class="corner c-tr"></span>
+      <span class="corner c-bl"></span><span class="corner c-br"></span>
       <img src="images/sile-live.webp" alt="사일 베일" />
     </div>
     <div class="feature-grid">
@@ -760,8 +760,10 @@
     </div>
   </article>
 
-  <article class="feature-block aqua fade-up">
-    <div class="feature-media">
+  <article class="feature-block fade-up">
+    <div class="ornate-frame">
+      <span class="corner c-tl"></span><span class="corner c-tr"></span>
+      <span class="corner c-bl"></span><span class="corner c-br"></span>
       <img src="images/merman-live.webp" alt="지하 성소의 인어 정령" />
     </div>
     <div class="feature-grid">
@@ -789,11 +791,11 @@
   </article>
 </section>
 
-<!-- SILE-CENTERED ACADEMY & MARING PORTRAITS -->
+<!-- 인물 관계도 + 검은 얼굴 노집사 + 전작 하러 가기 링크 -->
 <section class="cast-section fade-up" id="friends">
-  <span class="chapter-tag" style="text-align:center;">03 · AROUND SILE VALE</span>
-  <h2 style="font-family:'Song Myung',serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.5rem);text-align:center;margin-bottom:14px;">사일과 얽힌 사람들</h2>
-  <p style="text-align:center;font-size:14.5px;color:var(--soft);max-width:600px;margin:0 auto;">휘트모어 아카데미의 담당 교수와, 문제아로 찍혀 억지로라도 붙어 다니는 소꿉친구들.</p>
+  <span class="chapter-tag" style="text-align:center;">03 · RELATIONSHIPS</span>
+  <h2 style="font-family:'Song Myung',serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);text-align:center;margin-bottom:14px;">인물 관계도</h2>
+  <p style="text-align:center;font-size:14.5px;color:var(--soft);max-width:620px;margin:0 auto;">휘트모어 아카데미의 담당 교수와, 문제아로 찍혀 사일과도 당신과도 질기게 얽혀 있는 소꿉친구들.</p>
 
   <div class="cast-grid">
     <article class="cast-card">
@@ -829,12 +831,36 @@
     </article>
   </div>
 
+  <!-- BLACK FEATURELESS FACE OLD BUTLER -->
   <div class="butler-row">
+    <div class="butler-avatar" aria-label="노집사 실루엣">
+      <svg viewBox="0 0 100 100" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" fill="none"/>
+        <!-- Shoulders & tailcoat -->
+        <path d="M12 100 C16 74, 34 68, 50 68 C66 68, 84 74, 88 100 Z" fill="#07040a"/>
+        <!-- White collar V -->
+        <path d="M40 70 L50 86 L60 70 L50 74 Z" fill="#d4af68" opacity="0.55"/>
+        <!-- Black featureless head -->
+        <ellipse cx="50" cy="44" rx="18" ry="22" fill="#030205"/>
+        <!-- Subtle gold rim outline on shoulders/head -->
+        <ellipse cx="50" cy="44" rx="18" ry="22" fill="none" stroke="rgba(212,175,104,0.35)" stroke-width="0.9"/>
+      </svg>
+    </div>
     <div>
       <strong>베일 가문 노집사</strong>
       <small>Sanctuary Keeper · 본가</small>
     </div>
     <p>대성당 같은 저택의 서늘하고 경건한 공기를 틀어쥔 사제 같은 관리자. 촛불의 간격과 지하 수중 제단에 공물을 올리는 시각을 한 치의 오차도 없이 지킨다.</p>
+  </div>
+
+  <!-- PREQUEL WORK LINK: 우리 학교는 정상적인 마법사가 없다 -->
+  <div class="prequel-cta">
+    <small>Prequel · Original Work</small>
+    <h3>〈우리 학교는 정상적인 마법사가 없다〉</h3>
+    <div class="prequel-btns">
+      <a class="prequel-btn" href="https://share.crack.wrtn.ai/akduaje" target="_blank" rel="noopener">세이프티 하러 가기 ↗</a>
+      <a class="prequel-btn" href="https://share.crack.wrtn.ai/hx93cey" target="_blank" rel="noopener">언세이프티 하러 가기 ↗</a>
+    </div>
   </div>
 </section>
 
@@ -844,7 +870,7 @@
 </footer>
 
 <script>
-// 1. REAL ORNATE 3D DOUBLE-DOOR OPENING
+// 1. 3D Cathedral Double Doors
 const gate = document.getElementById('gateStage');
 document.getElementById('openDoors').addEventListener('click', () => {
   gate.classList.add('opened');
@@ -861,25 +887,22 @@ const heroBg = document.getElementById('heroBg');
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   if (y < window.innerHeight * 1.4) {
-    heroBg.style.transform = `scale(${1.04 + y * 0.00012}) translateY(${y * 0.2}px)`;
+    heroBg.style.transform = `scale(${1.04 + y * 0.0001}) translateY(${y * 0.2}px)`;
   }
 }, { passive: true });
 
-// 3. Ambient golden/lavender embers
+// 3. Purple & gold dust particles
 const canvas = document.getElementById('motes');
 const ctx = canvas.getContext('2d');
-let W, H;
-const motes = [];
+let W, H; const motes = [];
 function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
 window.addEventListener('resize', resize); resize();
-for (let i = 0; i < 42; i++) {
+for (let i = 0; i < 36; i++) {
   motes.push({
-    x: Math.random() * W, y: Math.random() * H,
-    r: 0.7 + Math.random() * 1.8,
-    vx: (Math.random() - 0.5) * 0.22,
-    vy: -0.14 - Math.random() * 0.28,
-    a: 0.16 + Math.random() * 0.45,
-    hue: i % 4 === 0 ? '137,213,224' : (i % 3 === 0 ? '187,160,204' : '210,171,114')
+    x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6,
+    vx: (Math.random() - 0.5) * 0.18, vy: -0.12 - Math.random() * 0.24,
+    a: 0.16 + Math.random() * 0.42,
+    hue: i % 2 === 0 ? '212,175,104' : '158,114,200'
   });
 }
 (function tick() {
@@ -895,7 +918,7 @@ for (let i = 0; i < 42; i++) {
   requestAnimationFrame(tick);
 })();
 
-// 4. Water mirror whispers + ripple effect
+// 4. Blood-red quote splatter
 const whispers = [
   "“…어서 와, 소꿉친구. 오늘은 제물이 아니라 손님이라던데.”",
   "“너한테서… 자꾸 이상하고 좋은 냄새가 나.”",
@@ -904,28 +927,37 @@ const whispers = [
   "“본 걸 말하면 안 돼. 알지? 절대.”"
 ];
 let wIdx = 0;
-const mirrorBand = document.getElementById('mirrorBand');
-const mirrorQuote = document.getElementById('mirrorQuote');
-const mirrorCue = document.getElementById('mirrorCue');
-mirrorBand.addEventListener('click', (e) => {
-  const rect = mirrorBand.getBoundingClientRect();
-  const rp = document.createElement('div');
-  rp.className = 'ripple';
-  rp.style.left = (e.clientX - rect.left) + 'px';
-  rp.style.top = (e.clientY - rect.top) + 'px';
-  rp.style.width = rp.style.height = '120px';
-  mirrorBand.appendChild(rp);
-  setTimeout(() => rp.remove(), 1600);
+const bloodBand = document.getElementById('bloodBand');
+const bloodQuote = document.getElementById('bloodQuote');
+const bloodCue = document.getElementById('bloodCue');
+function spawnDrops(cx, cy) {
+  for (let i = 0; i < 8; i++) {
+    const d = document.createElement('div');
+    d.className = 'blood-drop';
+    const sz = 5 + Math.random() * 10;
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 36 + Math.random() * 90;
+    d.style.width = sz + 'px'; d.style.height = (sz * 1.25) + 'px';
+    d.style.left = cx + 'px'; d.style.top = cy + 'px';
+    d.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+    d.style.setProperty('--dy', `${Math.sin(ang) * dist + 28}px`);
+    bloodBand.appendChild(d);
+    setTimeout(() => d.remove(), 1200);
+  }
+}
+bloodBand.addEventListener('click', (e) => {
+  const r = bloodBand.getBoundingClientRect();
+  spawnDrops(e.clientX - r.left, e.clientY - r.top);
   wIdx = (wIdx + 1) % whispers.length;
-  mirrorQuote.style.opacity = '0';
+  bloodQuote.style.opacity = '0';
   setTimeout(() => {
-    mirrorQuote.textContent = whispers[wIdx];
-    mirrorCue.textContent = `Tap the water mirror · ${wIdx + 1} / ${whispers.length}`;
-    mirrorQuote.style.opacity = '1';
+    bloodQuote.textContent = whispers[wIdx];
+    bloodCue.textContent = `Tap to splatter · ${wIdx + 1} / ${whispers.length}`;
+    bloodQuote.style.opacity = '1';
   }, 240);
 });
 
-// 5. Bespoke Zone Artwork Switcher (ZERO circles!)
+// 5. All 8 Zones Switcher + Cutaway Direct Label Sync
 const ZONES = {
   sanctuary: {
     img: 'images/zone-sanctuary.jpg',
@@ -934,18 +966,46 @@ const ZONES = {
     desc: '붉은 융단 계단을 끝까지 내려가면 드러나는 베일 가문의 심장. 붉은 빛과 청록빛 물이 일렁이는 지하 대리석 수조 한가운데, 금빛 제단 위로 떠 있는 수련과 촛불이 작은 신을 맞이한다.',
     whisper: '서툴게 웅얼거리는 고운 얼굴 아래, 사람을 집어삼키는 식인 본성을 숨긴 어린 인어 정령이 이곳을 벗어나지 못한 채 당신을 바라본다.'
   },
+  library: {
+    img: 'images/zone-library.jpg',
+    floor: '2F · SPIRAL LIBRARY',
+    title: '나선 서재 & 금서실',
+    desc: '금빛 나선 계단이 3층 높이까지 이어지는 흑단 서재. 아카데미에서도 열람이 금지된 정령 숭배 고서와 베일 가문 대대의 기록이 검은 가죽 장정에 묶여 잠들어 있다.',
+    whisper: '방학 정령학 과제의 명분. 하지만 사일이 진짜로 보여 주지 않으려 했던 책장은 가장 위층에 있다.'
+  },
+  bedroom: {
+    img: 'images/zone-bedroom.jpg',
+    floor: '2F · SILE’S CHAMBER',
+    title: '사일의 침실',
+    desc: '자줏빛 벨벳 휘장이 드리워진 흑요석 침대와 마른 라벤더 다발이 놓인 책상. 사일의 방은 지나칠 정도로 정돈되어 있고, 밤바람에 흔들리는 촛불 사이로 서늘한 향이 짙게 밴다.',
+    whisper: '“침대엔 앉지 마. …아니, 앉아도 되는데. 쓸데없는 서랍은 건드리지 마.”'
+  },
+  chapel: {
+    img: 'images/zone-chapel.jpg',
+    floor: '2F · STAINED GLASS CHAPEL',
+    title: '스테인드글라스 기도실',
+    desc: '보랏빛과 진홍빛 스테인드글라스를 통과한 달빛이 대리석 신도석 위로 쏟아지는 사설 기도실. 매일 새벽, 사일과 노집사가 이곳에서 말을 아낀 채 무릎을 꿇는다.',
+    whisper: '신도석 어디에도 일반적인 마법사의 문장은 없다. 오직 물결무늬와 감긴 눈의 부조뿐.'
+  },
+  staircase: {
+    img: 'images/zone-staircase.jpg',
+    floor: '1F · GRAND STAIRCASE',
+    title: '중앙 대계단 홀',
+    desc: '보랏빛 융단이 깔린 검은 대리석 쌍둥이 계단과 수십 개의 실제 밀랍초가 타오르는 청동 샹들리에. 방문객이 가장 먼저 숨을 삼키게 되는 본가의 중심 홀이다.',
+    whisper: '샹들리에 아래에 서면 위층 발코니에서 누군가가 소리 없이 내려다보는 시선이 느껴진다.'
+  },
   mirror: {
     img: 'images/zone-mirror.jpg',
     floor: '1F · SILVER MIRROR HALL',
     title: '거울의 회랑',
-    desc: '진홍빛 벨벳 커튼으로 반쯤 가려진 은거울들이 끝없이 이어지는 복도. 어두운 대리석 바닥 위로 말라붙은 라벤더 꽃잎이 흩어져 있고, 거울 속에서는 이유 없는 물결이 잔잔하게 일렁인다.',
+    desc: '진홍빛 벨벳 커튼으로 반쯤 가려진 은거울들이 끝없이 이어지는 복도. 어두운 대리석 바닥 위로 말라붙은 라벤더 꽃잎이 흩어져 있고, 거울 속에서는 이유 없는 물결이 일렁인다.',
     whisper: '수칙 둘. 거울 너머로 물결이 일렁여도 절대 먼저 말을 걸지 마.'
   },
   dining: {
     img: 'images/zone-dining.jpg',
     floor: '1F · CANDLELIT BANQUET',
     title: '촛불 만찬실',
-    desc: '깊은 밤, 진홍빛 융단이 깔린 긴 식탁 위로 수십 개의 촛농이 흘러내린다. 은잔과 빈 도자기 접시 사이로 보랏빛 스테인드글라스를 통과한 달빛이 차갑게 내려앉는다.',
+    desc: '깊은 밤, 진홍빛 융단이 깔린 긴 식탁 위로 촛농이 흘러내린다. 은잔과 빈 도자기 접시 사이로 보랏빛 스테인드글라스를 통과한 달빛이 차갑게 내려앉는다.',
     whisper: '사일은 식사 내내 단 한 번도 웃지 않는다. 다만 당신의 접시가 비기 전에 조용히 잔을 채워 둘 뿐.'
   },
   greenhouse: {
@@ -957,32 +1017,32 @@ const ZONES = {
   }
 };
 const tabs = document.querySelectorAll('.zone-tab');
+const labels = document.querySelectorAll('.room-label');
 const zImg = document.getElementById('zoneImg');
 const zFloor = document.getElementById('zoneFloor');
 const zTitle = document.getElementById('zoneTitle');
 const zDesc = document.getElementById('zoneDesc');
 const zWhisper = document.getElementById('zoneWhisper');
-tabs.forEach(t => t.addEventListener('click', () => {
-  const data = ZONES[t.dataset.zone];
-  if (!data) return;
-  tabs.forEach(x => x.classList.remove('active'));
-  t.classList.add('active');
+function selectZone(key, scrollIt) {
+  const data = ZONES[key]; if (!data) return;
+  tabs.forEach(x => x.classList.toggle('active', x.dataset.zone === key));
+  labels.forEach(x => x.classList.toggle('active', x.dataset.zone === key));
   zImg.style.opacity = '0.2';
   setTimeout(() => {
-    zImg.src = data.img;
-    zImg.alt = data.title;
-    zFloor.textContent = data.floor;
-    zTitle.textContent = data.title;
-    zDesc.textContent = data.desc;
-    zWhisper.textContent = data.whisper;
+    zImg.src = data.img; zImg.alt = data.title;
+    zFloor.textContent = data.floor; zTitle.textContent = data.title;
+    zDesc.textContent = data.desc; zWhisper.textContent = data.whisper;
     zImg.style.opacity = '1';
-  }, 220);
-}));
+  }, 200);
+  if (scrollIt) document.querySelector('.zone-showcase').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+tabs.forEach(t => t.addEventListener('click', () => selectZone(t.dataset.zone, false)));
+labels.forEach(l => l.addEventListener('click', () => selectZone(l.dataset.zone, true)));
 
 // 6. Scroll reveal
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 </script>
 </body>
