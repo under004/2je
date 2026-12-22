@@ -179,7 +179,21 @@
   }
   .floor-btn small { display: block; font-size: 12.6px; color: var(--ash); margin-top: 2px; }
 
-  .hand-note { font-family: 'Nanum Pen Script', cursive; font-size: 27px; line-height: 1.5; color: #e8d6b8; margin-top: 6px; }
+  .hand-note {
+    position: relative;
+    font-family: 'Nanum Pen Script', cursive; font-size: 27px; line-height: 1.55;
+    color: #2c1e16;
+    padding: 20px 22px 24px;
+    margin-top: 12px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 41px, rgba(92,16,31,0.09) 41px 42px),
+      linear-gradient(160deg, #e9dcc5 0%, #d8c3a3 100%);
+    transform: rotate(-1.1deg);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65), inset 0 0 24px rgba(80,45,20,0.22);
+    border-left: 3px solid rgba(92,16,31,0.45);
+    text-shadow: 0 0 1px rgba(44,30,22,0.28);
+    word-break: keep-all;
+  }
 
   /* Phosphor-green terminal */
   .term-screen {
