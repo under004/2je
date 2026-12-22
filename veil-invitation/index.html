@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>베일 가문의 수상한 초대 — HOUSE OF VEIL</title>
+<meta property="og:title" content="베일 가문의 수상한 초대" />
+<meta property="og:description" content="정령을 부리지 않고, 숭배하는 집. 방학 정령학 과제를 핑계로 열린 베일 저택의 붉은 밀랍 초대장." />
+<meta property="og:image" content="images/hero-manor.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0a0e;
+    --bg-deep: #070609;
+    --panel: rgba(16, 13, 20, 0.86);
+    --paper: #efe6d4;
+    --paper-ink: #221b18;
+    --gold: #d4b072;
+    --gold-soft: rgba(212, 176, 114, 0.32);
+    --gold-line: rgba(212, 176, 114, 0.22);
+    --crimson: #8f2334;
+    --crimson-glow: rgba(143, 35, 52, 0.55);
+    --text: #ece5d8;
+    --muted: #a69a88;
+    --spirit: #9bd6e2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle film grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 90;
+    opacity: 0.04;
+    background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+  }
+
+  /* Top sticky minimalist bar (Sankin Tokyo inspired) */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: linear-gradient(180deg, rgba(7,6,9,0.88), rgba(7,6,9,0));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(212,176,114,0.1);
+  }
+  .topbar-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 0.28em; color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .topbar-brand .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--crimson); box-shadow: 0 0 10px var(--crimson);
+  }
+  .topbar-nav { display: flex; align-items: center; gap: 18px; }
+  .topbar-nav a {
+    font-size: 12px; letter-spacing: 0.14em; color: var(--muted);
+    text-decoration: none; transition: color .25s;
+  }
+  .topbar-nav a:hover { color: var(--gold); }
+  .candle-counter {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--gold-line);
+    background: rgba(16,13,20,0.72);
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.16em; color: var(--gold);
+    cursor: pointer; transition: all .25s;
+  }
+  .candle-counter:hover { border-color: var(--gold); box-shadow: 0 0 14px rgba(212,176,114,0.22); }
+  .candle-counter .flame {
+    display: inline-block; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 70%, #fff3c4, #e59b3e 65%, #8f2334);
+    box-shadow: 0 0 8px rgba(229,155,62,0.8);
+  }
+
+  /* Full-bleed Hero (Gothic Invitation Gate) */
+  .hero {
+    position: relative; min-height: 100vh; width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 110px 24px 80px;
+    text-align: center;
+    background:
+      linear-gradient(180deg, rgba(7,6,9,0.52) 0%, rgba(11,10,14,0.38) 45%, rgba(11,10,14,0.96) 100%),
+      url('images/hero-manor.jpg') center/cover no-repeat;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 18px; pointer-events: none;
+    border: 1px solid rgba(212,176,114,0.22);
+  }
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.36em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
+    opacity: 0.92;
+  }
+  .hero-title {
+    font-family: 'Noto Serif KR', serif; font-weight: 600;
+    font-size: clamp(2rem, 5.2vw, 4.1rem);
+    letter-spacing: 0.08em; line-height: 1.25;
+    color: #f6efe2;
+    text-shadow: 0 8px 40px rgba(0,0,0,0.85), 0 0 24px rgba(212,176,114,0.18);
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    letter-spacing: 0.16em; color: var(--gold);
+    margin-bottom: 30px;
+  }
+  .hero-hook {
+    max-width: 560px; font-size: 15px; color: #ddd3c2;
+    line-height: 1.9; margin-bottom: 38px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  .wax-btn {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 18px 42px;
+    background: radial-gradient(circle at 35% 30%, #ab2e42, #6f1927 72%, #470e18);
+    border: 1px solid rgba(235,198,136,0.48);
+    border-radius: 999px;
+    color: #fbf3e4; text-decoration: none;
+    font-size: 14px; letter-spacing: 0.2em;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.65), 0 0 28px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.22);
+    cursor: pointer; transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .wax-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 16px 42px rgba(0,0,0,0.75), 0 0 40px rgba(171,46,66,0.8);
+  }
+  .wax-btn small { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; color: #f0d7a8; }
+
+  .tags-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 28px;
+  }
+  .tag-chip {
+    font-size: 11px; letter-spacing: 0.08em; color: var(--muted);
+    padding: 4px 10px; border: 1px solid rgba(212,176,114,0.18);
+    background: rgba(10,8,14,0.6); border-radius: 2px;
+  }
+
+  /* Section wrapper */
+  section {
+    position: relative; padding: 92px 22px; max-width: 1120px; margin: 0 auto;
+  }
+  .sec-head { text-align: center; margin-bottom: 48px; }
+  .sec-num {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.34em;
+    color: var(--gold); display: block; margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Noto Serif KR', serif; font-weight: 600;
+    font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+    letter-spacing: 0.06em; color: #f4ecde; margin-bottom: 10px;
+  }
+  .sec-desc { font-size: 14px; color: var(--muted); max-width: 580px; margin: 0 auto; }
+  .gold-rule {
+    width: 68px; height: 1px; margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Marquee strip (Sankin Tokyo editorial vibe) */
+  .marquee-wrap {
+    width: 100%; overflow: hidden; white-space: nowrap;
+    border-top: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line);
+    background: rgba(16,12,18,0.85); padding: 11px 0;
+  }
+  .marquee-track {
+    display: inline-block; animation: marquee 28s linear infinite;
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.32em; color: var(--gold);
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Letter / Formal Invitation card (Mansfield Park inspired) */
+  .invitation-letter {
+    position: relative; max-width: 720px; margin: 0 auto;
+    background: linear-gradient(165deg, #f3ebdb 0%, #e7dcc5 100%);
+    color: var(--paper-ink);
+    padding: 54px 44px 48px;
+    border: 1px solid #c5b18c;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.72), inset 0 0 0 8px rgba(255,255,255,0.22), inset 0 0 0 9px rgba(130,104,64,0.28);
+  }
+  .invitation-letter::before {
+    content: "VEIL";
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #ab2e42, #6f1927 75%);
+    color: #f3dcaf; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.14em;
+    border: 1px solid #e6c992; box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+  .letter-meta {
+    text-align: center; font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.28em; color: #7e6744; margin-bottom: 22px;
+  }
+  .letter-body p {
+    font-size: 15.5px; line-height: 2; margin-bottom: 14px; color: #2b221d;
+  }
+  .letter-body p.warn {
+    color: #7c1f2e; font-weight: 700;
+    border-left: 2px solid #8f2334; padding-left: 14px; margin: 18px 0;
+  }
+  .letter-sign {
+    margin-top: 28px; text-align: right; font-size: 14px; color: #4f3f33;
+  }
+  .letter-sign strong { display: block; font-size: 16px; color: #1d1512; margin-top: 4px; }
+
+  /* Interactive Hidden Collectible Candle Button */
+  .hidden-candle {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; margin: 2px 4px;
+    border-radius: 999px; border: 1px dashed rgba(212,176,114,0.45);
+    background: rgba(16,13,20,0.65); color: #cdb484;
+    font-size: 11px; cursor: pointer; transition: all .28s;
+    vertical-align: middle;
+  }
+  .hidden-candle:hover { border-color: var(--gold); background: rgba(143,35,52,0.35); color: #fff3d6; }
+  .hidden-candle.lit {
+    border-style: solid; border-color: #f0cf8e;
+    background: rgba(212,176,114,0.22); color: #ffe8b8;
+    box-shadow: 0 0 12px rgba(235,175,78,0.45);
+  }
+
+  /* Three Papers (Sankin Tokyo inspired) */
+  .papers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  @media (max-width: 860px) { .papers-grid { grid-template-columns: 1fr; } }
+  .paper-card {
+    background: linear-gradient(180deg, rgba(25,20,28,0.94), rgba(14,11,17,0.96));
+    border: 1px solid var(--gold-line);
+    padding: 28px 24px; position: relative;
+    transition: transform .25s, border-color .25s;
+  }
+  .paper-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .paper-stamp {
+    position: absolute; top: 18px; right: 18px;
+    width: 34px; height: 34px; border: 1px solid var(--crimson);
+    color: var(--crimson); display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 14px;
+    transform: rotate(-8deg);
+  }
+  .paper-idx {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.24em; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .paper-card h3 { font-size: 18px; color: #f6efe2; margin-bottom: 12px; }
+  .paper-card p { font-size: 14px; color: #ccc1b0; line-height: 1.8; }
+
+  /* INTERACTIVE CASTLE CUTAWAY MAP */
+  .map-section { max-width: 1180px; }
+  .map-frame {
+    position: relative; width: 100%;
+    border: 1px solid var(--gold-soft);
+    background: #09080c;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+  .map-frame img {
+    display: block; width: 100%; height: auto;
+    filter: contrast(1.03) saturate(0.95);
+  }
+  .map-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 35% 30%, rgba(171,46,66,0.95), rgba(32,16,24,0.95));
+    color: #fff3da;
+    font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 10;
+    box-shadow: 0 0 0 4px rgba(212,176,114,0.18), 0 6px 18px rgba(0,0,0,0.75);
+    transition: transform .22s, box-shadow .22s, background .22s;
+  }
+  .map-pin.spirit {
+    background: radial-gradient(circle at 35% 30%, rgba(85,175,196,0.95), rgba(14,34,44,0.95));
+    border-color: var(--spirit);
+    box-shadow: 0 0 0 4px rgba(155,214,226,0.22), 0 0 20px rgba(155,214,226,0.55);
+  }
+  .map-pin:hover, .map-pin.active {
+    transform: translate(-50%, -50%) scale(1.22);
+    box-shadow: 0 0 0 7px rgba(212,176,114,0.3), 0 0 24px rgba(212,176,114,0.6);
+  }
+  .map-pin .pin-label {
+    position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%);
+    white-space: nowrap; padding: 3px 8px;
+    background: rgba(10,8,14,0.92); border: 1px solid var(--gold-line);
+    font-family: 'Gowun Batang', serif; font-size: 11px; color: #f4ead7;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .map-pin:hover .pin-label, .map-pin.active .pin-label { opacity: 1; }
+
+  .map-panel {
+    margin-top: 22px;
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 22px;
+  }
+  @media (max-width: 820px) { .map-panel { grid-template-columns: 1fr; } }
+  .floor-list {
+    background: var(--panel); border: 1px solid var(--gold-line);
+    padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    max-height: 410px; overflow-y: auto;
+  }
+  .floor-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; text-align: left; padding: 10px 12px;
+    background: rgba(255,255,255,0.02); border: 1px solid transparent;
+    color: var(--text); font-family: inherit; font-size: 13.5px;
+    cursor: pointer; transition: all .2s;
+  }
+  .floor-btn:hover { background: rgba(212,176,114,0.08); }
+  .floor-btn.active {
+    border-color: var(--gold); background: rgba(143,35,52,0.22);
+  }
+  .floor-btn .fl-tag {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.16em;
+    color: var(--gold); margin-right: 8px;
+  }
+  .floor-btn .fl-who { font-size: 11px; color: var(--muted); }
+
+  .room-detail {
+    background: var(--panel); border: 1px solid var(--gold-soft);
+    padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+  }
+  .room-detail .rm-floor {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.28em; color: var(--gold);
+  }
+  .room-detail h3 { font-size: 24px; color: #f6efe2; margin: 8px 0 6px; }
+  .room-detail .rm-sub { font-size: 13px; color: var(--spirit); margin-bottom: 16px; }
+  .room-detail p { font-size: 14.5px; color: #d8cebe; line-height: 1.9; margin-bottom: 16px; }
+  .room-detail .rm-secret {
+    border-left: 2px solid var(--crimson); padding: 10px 14px;
+    background: rgba(143,35,52,0.14); font-size: 13.5px; color: #f0d9cf;
+  }
+  .room-detail .rm-meta {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+    padding-top: 14px; border-top: 1px solid var(--gold-line);
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* Characters section */
+  .cast-main {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 26px;
+  }
+  @media (max-width: 780px) { .cast-main { grid-template-columns: 1fr; } }
+  .char-card {
+    background: linear-gradient(160deg, rgba(24,19,28,0.92), rgba(12,10,16,0.96));
+    border: 1px solid var(--gold-line); padding: 30px 28px;
+    position: relative;
+  }
+  .char-card.spirit-card { border-color: rgba(155,214,226,0.35); }
+  .char-badge {
+    display: inline-block; font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 0.24em; color: var(--gold);
+    border: 1px solid var(--gold-line); padding: 3px 9px; margin-bottom: 12px;
+  }
+  .char-card.spirit-card .char-badge { color: var(--spirit); border-color: rgba(155,214,226,0.38); }
+  .char-card h3 { font-size: 24px; color: #f6efe2; margin-bottom: 6px; }
+  .char-role { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .char-card p { font-size: 14.5px; color: #d6cbb9; line-height: 1.85; margin-bottom: 14px; }
+  .char-quote {
+    font-style: italic; font-size: 14px; color: #f1dfbd;
+    border-left: 2px solid var(--gold); padding: 8px 14px;
+    background: rgba(212,176,114,0.06);
+  }
+  .char-card.spirit-card .char-quote { border-color: var(--spirit); color: #d5f2f8; }
+
+  .cast-extra {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  @media (max-width: 860px) { .cast-extra { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .cast-extra { grid-template-columns: 1fr; } }
+  .extra-card {
+    background: rgba(16,13,20,0.82); border: 1px solid var(--gold-line);
+    padding: 20px 18px;
+  }
+  .extra-card .ex-tag {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; color: var(--gold);
+  }
+  .extra-card h4 { font-size: 16px; color: #f3ebdc; margin: 6px 0 8px; }
+  .extra-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* Sealed Secret Journal (Mansfield Park inspired!) */
+  .sealed-box {
+    max-width: 780px; margin: 0 auto;
+    border: 1px solid var(--gold-soft);
+    background: linear-gradient(180deg, rgba(22,16,24,0.96), rgba(10,8,13,0.98));
+    padding: 40px 36px; text-align: center;
+  }
+  .sealed-progress {
+    font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.28em;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .sealed-dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; }
+  .sealed-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 1px solid var(--gold-soft); background: transparent;
+    transition: all .3s;
+  }
+  .sealed-dot.lit {
+    background: #e59b3e; border-color: #ffe4a3;
+    box-shadow: 0 0 14px rgba(229,155,62,0.85);
+  }
+  .sealed-content {
+    text-align: left; margin-top: 22px; padding: 24px;
+    background: rgba(239,230,212,0.06); border: 1px solid var(--gold-line);
+    display: none;
+  }
+  .sealed-content.open { display: block; animation: fadeIn .6s ease; }
+  .sealed-content h4 { color: var(--gold); font-size: 16px; margin-bottom: 12px; }
+  .sealed-content p { font-size: 14.5px; color: #e2d8c8; line-height: 1.9; margin-bottom: 10px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 64px 20px 80px;
+    border-top: 1px solid var(--gold-line);
+    color: var(--muted); font-size: 12.5px; letter-spacing: 0.1em;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand"><span class="dot"></span>HOUSE OF VEIL</div>
+  <nav class="topbar-nav">
+    <a href="#invitation">초대장</a>
+    <a href="#map">성 배치도</a>
+    <a href="#cast">인물</a>
+    <a href="#sealed">봉인 기록</a>
+    <button class="candle-counter" id="candleHud" title="성 곳곳의 숨겨진 촛불을 눌러 켜 보세요">
+      <span class="flame"></span><span id="candleCount">0</span> / 5
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="max-width:none; padding-left:24px; padding-right:24px;">
+  <span class="hero-eyebrow">INVITATION · PRIVATE SESSION</span>
+  <h1 class="hero-title">베일 가문의 수상한 초대</h1>
+  <div class="hero-sub">The Suspicious Invitation of House Veil</div>
+  <p class="hero-hook">
+    남들은 정령을 부리고, 다루고, 계약으로 묶는다.<br />
+    오직 이 집만 정령 앞에 무릎을 꿇었다.<br />
+    방학 정령학 과제를 핑계로 열린 붉은 밀랍 초대장 —<br />
+    <strong>사일이 없는 문은, 절대 열지 말 것.</strong>
+  </p>
+  <a href="#invitation" class="wax-btn">
+    <span>밀랍 봉인 열기</span>
+    <small>OPEN INVITATION</small>
+  </a>
+  <div class="tags-row">
+    <span class="tag-chip">#소꿉친구_개인세션</span>
+    <span class="tag-chip">#정령숭배_사이비명문가</span>
+    <span class="tag-chip">#우당탕탕_비밀수습</span>
+    <span class="tag-chip">#입막음_꾹꾹엔딩</span>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    HOUSE OF VEIL · DO NOT UTTER "SUMMON" OR "CONTRACT" · KNOCK TWICE AT THE MIRROR HALL · SPIRIT WORSHIP SANCTUARY · HOUSE OF VEIL · DO NOT UTTER "SUMMON" OR "CONTRACT" · KNOCK TWICE AT THE MIRROR HALL · SPIRIT WORSHIP SANCTUARY ·
+  </div>
+</div>
+
+<!-- 01. FORMAL INVITATION LETTER -->
+<section id="invitation">
+  <div class="sec-head">
+    <span class="sec-num">01 · INVITATION</span>
+    <h2 class="sec-title">붉은 밀랍으로 봉인된 초대장</h2>
+    <p class="sec-desc">오스카 교수가 내준 방학 정령학 과제 때문이었다. 정말, 그냥 그뿐이었다.</p>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="invitation-letter">
+    <div class="letter-meta">TO. MY DEAREST CHILDHOOD FRIEND &nbsp;·&nbsp; PRIVATE RESIDENCE</div>
+    <div class="letter-body">
+      <p>야, 진짜 어쩔 수 없어서 부르는 거야. 오스카 교수가 낸 방학 정령학 과제, 자료를 외부로 반출할 수가 없대.</p>
+      <p>그래서 이번 주 금요일 해 질 녘, 우리 본가 정문 앞으로 와. 데이미언이랑 빈센트, 마일스한테는 절대 말하지 말고. <button class="hidden-candle" data-candle="1">🕯 첫 번째 촛불</button></p>
+      <p class="warn">
+        저택 안에 들어가면 딱 세 가지만 지켜.<br />
+        하나, '사역'이나 '계약' 같은 단어는 입에도 올리지 마.<br />
+        둘, 거울이 천으로 덮여 있어도 절대 걷어 보지 마.<br />
+        셋, 내가 없는 방은 문고리도 잡지 마.
+      </p>
+      <p>…아, 그리고 혹시 이상한 목소리나 웅얼거림이 들리면, 못 들은 척해. 제발.</p>
+    </div>
+    <div class="letter-sign">
+      기다리고 있을게. 도망가면 찾아간다.
+      <strong>사일 · 베일 가문 계승자</strong>
+    </div>
+  </div>
+</section>
+
+<!-- 02. THREE PAPERS (Sankin Tokyo inspired) -->
+<section id="papers">
+  <div class="sec-head">
+    <span class="sec-num">02 · THREE PAPERS</span>
+    <h2 class="sec-title">저택에 들어오기 전, 놓인 세 장의 문서</h2>
+    <p class="sec-desc">현관 탁자 위에 누군가 일부러 꺼내 둔 것처럼 나란히 놓여 있었다.</p>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="papers-grid">
+    <article class="paper-card">
+      <div class="paper-stamp">課</div>
+      <div class="paper-idx">DOCUMENT 01 / 03</div>
+      <h3>방학 정령학 과제 통지서</h3>
+      <p>담당: 오스카 교수. 제출 마감 전까지 2인 1조로 '고대 정령의 교감 사례'를 조사해 올 것. 사일과 한 조가 된 건 순전히 제비뽑기 결과였다 — 적어도 학교 사람들은 그렇게 안다.</p>
+    </article>
+
+    <article class="paper-card">
+      <div class="paper-stamp">禁</div>
+      <div class="paper-idx">DOCUMENT 02 / 03</div>
+      <h3>베일 저택 출입 수칙</h3>
+      <p>해가 진 뒤 1층 사용인들은 말을 아끼며 향을 피운다. 거울을 닦을 땐 촛불을 끄고, 정령을 부르는 대신 고개를 숙여 이름을 올릴 것. 방문객의 실수는 계승자가 직접 수습한다. <button class="hidden-candle" data-candle="2">🕯 두 번째 촛불</button></p>
+    </article>
+
+    <article class="paper-card">
+      <div class="paper-stamp">密</div>
+      <div class="paper-idx">DOCUMENT 03 / 03</div>
+      <h3>접혀 있던 붉은 쪽지</h3>
+      <p>"집사님께는 과제 도우미라고 말해 뒀어. 혹시 지하에서 파란빛이 새어 나오거나 '어, 어버버…' 하는 소리가 나면 그냥 고양이 소리라고 생각해. …고양이 안 키우지만."</p>
+    </article>
+  </div>
+</section>
+
+<!-- 03. INTERACTIVE CASTLE CUTAWAY MAP -->
+<section id="map" class="map-section">
+  <div class="sec-head">
+    <span class="sec-num">03 · MANOR CUTAWAY</span>
+    <h2 class="sec-title">베일 성(城) 세부 배치도</h2>
+    <p class="sec-desc">그림 위 숫자 핀이나 아래 층별 목록을 누르면, 각 방에 숨겨진 기묘한 규칙과 비밀이 열립니다.</p>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="map-frame">
+    <img src="images/castle-cutaway.jpg" alt="베일 가문 저택 3층 건축 단면도" />
+    <!-- 2F -->
+    <button class="map-pin active" style="left:21%; top:31%;" data-room="library">1<span class="pin-label">2F 서재 · 금서실</span></button>
+    <button class="map-pin" style="left:37%; top:34%;" data-room="gallery">2<span class="pin-label">2F 중앙 계단 갤러리</span></button>
+    <button class="map-pin" style="left:53%; top:34%;" data-room="sail">3<span class="pin-label">2F 사일의 침실</span></button>
+    <button class="map-pin spirit" style="left:69%; top:30%;" data-room="shrine">4<span class="pin-label">2F 비밀 정령 기도실</span></button>
+    <!-- 1F -->
+    <button class="map-pin" style="left:19%; top:56%;" data-room="butler">5<span class="pin-label">1F 노집사의 방</span></button>
+    <button class="map-pin" style="left:37%; top:57%;" data-room="hall">6<span class="pin-label">1F 중앙 현관 홀</span></button>
+    <button class="map-pin" style="left:52%; top:57%;" data-room="mirror">7<span class="pin-label">1F 거울의 회랑</span></button>
+    <button class="map-pin" style="left:68%; top:57%;" data-room="dining">8<span class="pin-label">1F 촛불 만찬실</span></button>
+    <button class="map-pin spirit" style="left:87%; top:54%;" data-room="conservatory">9<span class="pin-label">별관 안개 유리 온실</span></button>
+    <!-- B1 -->
+    <button class="map-pin spirit" style="left:38%; top:81%;" data-room="sanctum">10<span class="pin-label">B1 지하 성소 (금지 구역)</span></button>
+  </div>
+
+  <div class="map-panel">
+    <div class="floor-list" id="floorList"></div>
+    <div class="room-detail" id="roomDetail"></div>
+  </div>
+</section>
+
+<!-- 04. CHARACTERS -->
+<section id="cast">
+  <div class="sec-head">
+    <span class="sec-num">04 · RESIDENTS &amp; CAMEOS</span>
+    <h2 class="sec-title">이 집의 주인과, 소꿉친구의 사람들</h2>
+    <p class="sec-desc">메인 2인(사일·미성숙 정령)과 저택·학교를 오가는 엑스트라 4인.</p>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="cast-main">
+    <article class="char-card">
+      <span class="char-badge">MAIN · HEIR OF VEIL</span>
+      <h3>사일 (Sail Veil)</h3>
+      <div class="char-role">아카데미 소꿉친구 · 베일 가문 진짜 광신도 계승자</div>
+      <p>학교에선 자기 논리와 금기된 마법에 집착하는 4차원 또라이처럼 보이지만, 집에선 정령을 신처럼 모시는 엄숙한 가문의 계승자. 정령이나 신념을 무시당하면 눈빛이 서늘하게 식는다.</p>
+      <p>정작 미성숙한 어린 정령이 너무 서툴러서 옆에서 육아하듯 쩔쩔맨다. 학교 친구들에겐 집안 비밀을 죽어도 들키고 싶지 않아 한다. <button class="hidden-candle" data-candle="4">🕯 네 번째 촛불</button></p>
+      <div class="char-quote">"학교 가서 떠들고 다니면 진짜 가만 안 둔다. …내 옆에서 입 다물고 있어."</div>
+    </article>
+
+    <article class="char-card spirit-card">
+      <span class="char-badge">MAIN · IMMATURE SPIRIT</span>
+      <h3>사일의 정령 (미성숙)</h3>
+      <div class="char-role">저택 안에서만 머무는 작은 신 · 서툰 옹알이</div>
+      <p>아직 어리고 힘이 불안정해 저택 결계 밖으로 한 발짝도 못 나간다. 베일 가문은 이 아이를 평생 모실 위대한 정령님으로 극진히 떠받들지만, 정작 본인은 말도 잘 못한다.</p>
+      <p>낯가림이 심한데 유독 소꿉친구인 당신을 보면 반갑다며 종종 따라다닌다. 사일의 눈치를 보다가도 몰래 소매를 잡아당기는 게 특기.</p>
+      <div class="char-quote">"어… 어버버… 안, 녕…? 너… 좋은 냄새… 나…"</div>
+    </article>
+  </div>
+
+  <div class="cast-extra">
+    <article class="extra-card">
+      <div class="ex-tag">EXTRA · HOUSE</div>
+      <h4>베일 가문 노집사</h4>
+      <p>저택의 무겁고 경건한 종교적 공기를 틀어쥔 사제 같은 관리자. 묵념과 예법으로 손님을 압도하며 사일의 비밀 수습을 은근히 지켜본다.</p>
+    </article>
+    <article class="extra-card">
+      <div class="ex-tag">CAMEO · ACADEMY</div>
+      <h4>데이미언 (데미)</h4>
+      <p>학교 장면과 연락 카메오로 등장. 사일이 어디 갔는지 자꾸 캐묻고 문자 폭탄을 보내 사일의 식은땀을 뺀다.</p>
+    </article>
+    <article class="extra-card">
+      <div class="ex-tag">CAMEO · ACADEMY</div>
+      <h4>빈센트 (리베라)</h4>
+      <p>사일의 이상한 낌새를 가장 먼저 눈치챌지도 모르는 동기. 과제 핑계가 어설프다고 슬쩍 떠본다.</p>
+    </article>
+    <article class="extra-card">
+      <div class="ex-tag">CAMEO · ACADEMY</div>
+      <h4>마일스</h4>
+      <p>학교 단톡방과 카메오로 등장. "베일 본가 진짜 귀신 나오냐?" 같은 농담을 던져 사일을 폭발 직전까지 몬다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 05. SEALED SECRET LOGBOOK -->
+<section id="sealed">
+  <div class="sec-head">
+    <span class="sec-num">05 · SEALED RECORDS</span>
+    <h2 class="sec-title">봉인된 숭배 일지</h2>
+    <p class="sec-desc">초대장·문서·지도·인물 카드 곳곳에 숨은 촛불 다섯 개를 모두 켜면, 사일이 숨겨 둔 진짜 기록이 열립니다.</p>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="sealed-box">
+    <div class="sealed-progress">CANDLES LIT : <span id="sealedNum">0</span> / 5</div>
+    <div class="sealed-dots" id="sealedDots">
+      <span class="sealed-dot"></span><span class="sealed-dot"></span><span class="sealed-dot"></span><span class="sealed-dot"></span><span class="sealed-dot"></span>
+    </div>
+    <p id="sealedHint" style="font-size:13.5px; color:var(--muted);">
+      성 곳곳에 숨은 🕯 버튼을 찾아 눌러 보세요. (초대장 · 문서 · 성 배치도 · 사일 카드에 숨어 있어요!)
+    </p>
+    <div class="sealed-content" id="sealedContent">
+      <h4>🕯 베일 가문 비록 — 사일의 비밀 메모</h4>
+      <p>1. 세상 마법사들은 정령을 '도구'라고 부른다. 오만하다. 베일 가문만이 수백 년 동안 정령의 이름 앞에 먼저 무릎 꿇었고, 그래서 그 대가로 다른 가문이 흉내도 못 낼 힘을 얻었다.</p>
+      <p>2. 지금 모시는 정령님은 아직 어리다. 밥도 가리고 말도 서툴다. 그래도 오늘 소꿉친구가 오니까 눈이 반짝거리며 '안, 녕…?' 하고 먼저 인사했다. 큰일이다. 나보다 저 녀석을 더 반기는 것 같다.</p>
+      <p>3. 학교 애들한테는 절대 말 못 하게 해야지. …그래, 아예 내 옆에 묶어 두고 입막음 꾹꾹 시키는 수밖에 없겠다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>HOUSE OF VEIL · PRIVATE SESSION ARCHIVE</p>
+  <p style="margin-top:8px;"><a href="../">← 2JE 캐릭터 쇼케이스로 돌아가기</a></p>
+</footer>
+
+<script>
+const ROOMS = [
+  {
+    id: 'library', no: '01', floor: '2F · WEST', name: '서재 & 금서 보관실', who: '과제 조사 구역',
+    sub: '높은 사다리와 낡은 양피지 냄새가 가득한 방',
+    desc: '방학 정령학 과제의 공식 명분이 되는 곳. 천장까지 닿는 책장에는 세상에 공개되지 않은 정령 숭배사와 촛불 의식 기록이 빼곡하다. 사일이 책 한 권을 꺼낼 때마다 사다리가 삐걱거린다.',
+    secret: '높은 선반 맨 안쪽에는 베일 가문 대대의 "입막음 서약서"가 꽂혀 있다. 소꿉친구 이름 칸만 아직 비어 있다.',
+    candle: 3,
+    tags: ['오스카 교수 과제', '금서 보관', '사일 동선']
+  },
+  {
+    id: 'gallery', no: '02', floor: '2F · CENTER', name: '중앙 계단 갤러리', who: '공용',
+    sub: '샹들리에 아래 오래된 초상화들이 내려다보는 층계참',
+    desc: '역대 베일 가주들의 초상화가 걸려 있다. 신기하게도 모두가 정면을 보지 않고 고개를 숙이거나 어딘가 아래층(지하 성소)을 향하고 있다.',
+    secret: '밤 11시가 지나면 초상화 뒤에서 낮은 찬송가 같은 바람 소리가 새어 나온다.',
+    tags: ['초상화', '2층 갈림길']
+  },
+  {
+    id: 'sail', no: '03', floor: '2F · MID-RIGHT', name: '사일의 침실', who: '사일',
+    sub: '금기 서적과 정령용 간식이 어설프게 섞인 방',
+    desc: '외부인은 단 한 번도 들어온 적 없는 사일의 개인 방. 묵직한 벨벳 커튼과 무서운 제단 소품 옆에, 왠지 달달한 과자 봉지와 작은 담요가 숨겨져 있다.',
+    secret: '사실 밤마다 정령님이 무섭다고 기어 들어와서 같이 자는 탓에 베개가 두 개다.',
+    tags: ['사일 개인 공간', '육아 흔적']
+  },
+  {
+    id: 'shrine', no: '04', floor: '2F · EAST', name: '비밀 정령 기도실', who: '사일 · 정령',
+    sub: '장미 창 너머 푸른 안개가 피어오르는 은밀한 제단',
+    desc: '사일이 매일 아침저녁으로 정령에게 기도를 올리는 방. 촛불이 흔들릴 때마다 푸른 영혼 같은 안개가 제단 주변을 맴돈다. 정식 출입은 오직 직계 계승자만 허용된다.',
+    secret: '기도문은 엄숙한데, 끝나자마자 "정령님 오늘 약 잘 드셨어요?" 하며 목소리가 1옥타브 부드러워진다.',
+    spirit: true,
+    tags: ['정령 출몰', '핵심 비설']
+  },
+  {
+    id: 'butler', no: '05', floor: '1F · WEST', name: '노집사의 방', who: '베일 가문 노집사',
+    sub: '열쇠 꾸러미와 향로가 질서 정연하게 놓인 집사실',
+    desc: '저택 안 모든 문과 금기 시간을 관리하는 노집사의 거처. 벽면에 걸린 수많은 열쇠마다 어떤 문이 열리면 안 되는지 작은 꼬리표가 달려 있다.',
+    secret: '방문객인 당신이 묵념을 건너뛰거나 "사역"이라는 단어를 쓰면, 집사님의 찻잔 내려놓는 소리가 유독 차가워진다.',
+    tags: ['열쇠 관리', '노집사']
+  },
+  {
+    id: 'hall', no: '06', floor: '1F · CENTER', name: '중앙 현관 홀', who: '입구 · 공용',
+    sub: '거대한 샹들리에와 갑옷이 손님을 맞는 첫 관문',
+    desc: '정문을 열면 바로 마주치는 어두운 홀. 향 냄새와 오래된 나무 냄새가 섞여 있고, 양옆의 갑옷은 눈을 마주치지 않는 편이 좋다고 사일이 귀띔했다.',
+    secret: '현관 탁자 위 세 장의 문서(과제 통지서·출입 수칙·붉은 쪽지)가 놓이는 자리다.',
+    tags: ['입장 지점', '금기 안내']
+  },
+  {
+    id: 'mirror', no: '07', floor: '1F · MID-RIGHT', name: '거울의 회랑', who: '주의 구역',
+    sub: '금빛 액자의 거울들이 끝없이 이어지는 복도',
+    desc: '베일 저택에서 가장 기묘한 복도. 평소엔 얇은 천으로 반쯤 가려져 있으며, 정령이 기분이 좋을 때만 거울 표면이 물결처럼 잔잔하게 일렁인다.',
+    secret: '절대 거울에 비친 모습을 보고 먼저 말을 걸지 말 것 — 가끔 반 박자 늦게 웃는 낯선 그림자가 섞인다.',
+    tags: ['금기 구역', '기묘 현상']
+  },
+  {
+    id: 'dining', no: '08', floor: '1F · EAST', name: '촛불 만찬실', who: '식사 공간',
+    sub: '벽난로 불빛과 촛대가 길게 늘어선 긴 식탁',
+    desc: '과제 조사를 마친 뒤 저녁을 먹는 곳. 길쭉한 식탁 끝에 사일과 당신이 나란히 앉는다. 가문 전통이라 식사 전 10초 동안 꼭 두 손을 모으고 묵념해야 한다.',
+    secret: '사일이 묵념 중에 슬쩍 눈을 떠서 당신이 제대로 따라 하는지 감시한다.',
+    tags: ['묵념 필수', '저녁 장면']
+  },
+  {
+    id: 'conservatory', no: '09', floor: 'ANNEX · GARDEN', name: '안개 유리 온실', who: '정령의 산책터',
+    sub: '밤 안개가 유리벽에 맺히는 이끼와 덩굴의 온실',
+    desc: '저택 결계가 닿는 마지막 바깥 공간. 미성숙한 정령이 바깥 세상이 궁금할 때마다 유리벽에 이마를 대고 멍하니 밤하늘을 올려다본다.',
+    secret: '당신이 함께 오면 정령이 신이 나서 작은 꽃잎을 띄워 준다. <button class="hidden-candle" data-candle="5">🕯 다섯 번째 촛불</button>',
+    spirit: true,
+    tags: ['온실', '힐링 스팟']
+  },
+  {
+    id: 'sanctum', no: '10', floor: 'B1 · FORBIDDEN', name: '지하 성소 (돌계단 아래)', who: '최고 금지 구역',
+    sub: '차가운 돌기둥 사이로 창백한 빛의 제단이 숨 쉬는 곳',
+    desc: '양쪽 나선형 돌계단을 따라 내려가면 드러나는 베일 가문의 심장. 일반 마법사는 한 번도 본 적 없는 숭배의 제단이 자리 잡고 있으며, 공기가 유난히 서늘하고 고요하다.',
+    secret: '결국 이 방의 진실 — 베일 가문이 정령을 부리는 게 아니라 섬긴다는 것 — 을 당신이 알아 버리는 순간, 사일의 입막음 엔딩이 시작된다.',
+    spirit: true,
+    tags: ['진실 공개', '엔딩 분기']
+  }
+];
+
+const listEl = document.getElementById('floorList');
+const detailEl = document.getElementById('roomDetail');
+const lit = new Set();
+
+function updateCandles() {
+  const n = lit.size;
+  document.getElementById('candleCount').textContent = n;
+  document.getElementById('sealedNum').textContent = n;
+  const dots = document.querySelectorAll('.sealed-dot');
+  dots.forEach((d, idx) => d.classList.toggle('lit', idx < n));
+  document.querySelectorAll('.hidden-candle').forEach(btn => {
+    const id = Number(btn.dataset.candle);
+    if (lit.has(id)) {
+      btn.classList.add('lit');
+      btn.textContent = '✨ 켜짐';
+    }
+  });
+  if (n >= 5) {
+    document.getElementById('sealedHint').textContent = '다섯 개의 촛불이 모두 켜졌습니다. 사일이 숨겨 둔 기록이 열렸어요!';
+    document.getElementById('sealedContent').classList.add('open');
+  }
+}
+
+function bindCandleButtons(root) {
+  root.querySelectorAll('.hidden-candle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.candle);
+      lit.add(id);
+      updateCandles();
+    });
+  });
+}
+
+function selectRoom(id) {
+  const r = ROOMS.find(x => x.id === id) || ROOMS[0];
+  document.querySelectorAll('.map-pin').forEach(p => p.classList.toggle('active', p.dataset.room === r.id));
+  document.querySelectorAll('.floor-btn').forEach(b => b.classList.toggle('active', b.dataset.room === r.id));
+  let extraCandle = '';
+  if (r.candle && !lit.has(r.candle)) {
+    extraCandle = ` <button class="hidden-candle" data-candle="${r.candle}">🕯 세 번째 촛불</button>`;
+  } else if (r.candle && lit.has(r.candle)) {
+    extraCandle = ` <button class="hidden-candle lit" data-candle="${r.candle}">✨ 켜짐</button>`;
+  }
+  detailEl.innerHTML = `
+    <div>
+      <div class="rm-floor">${r.no} · ${r.floor}</div>
+      <h3>${r.name}</h3>
+      <div class="rm-sub">${r.sub}</div>
+      <p>${r.desc}${extraCandle}</p>
+      <div class="rm-secret"><strong>숨은 비밀</strong><br />${r.secret}</div>
+    </div>
+    <div class="rm-meta">
+      ${r.tags.map(t => `<span class="tag-chip">#${t}</span>`).join('')}
+    </div>
+  `;
+  bindCandleButtons(detailEl);
+}
+
+ROOMS.forEach(r => {
+  const b = document.createElement('button');
+  b.className = 'floor-btn';
+  b.dataset.room = r.id;
+  b.innerHTML = `<span><span class="fl-tag">${r.no}</span>${r.name}</span><span class="fl-who">${r.who}</span>`;
+  b.addEventListener('click', () => selectRoom(r.id));
+  listEl.appendChild(b);
+});
+
+document.querySelectorAll('.map-pin').forEach(p => {
+  p.addEventListener('click', () => selectRoom(p.dataset.room));
+});
+
+document.getElementById('candleHud').addEventListener('click', () => {
+  document.getElementById('sealed').scrollIntoView({ behavior: 'smooth' });
+});
+
+bindCandleButtons(document);
+selectRoom('library');
+</script>
+</body>
+</html>
