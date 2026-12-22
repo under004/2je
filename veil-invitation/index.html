@@ -562,6 +562,9 @@ function showSec(id) {
 }
 function redact(str) { return String(str).replace(/\[REDACTED\]/g, '<span class="redacted">████████</span>'); }
 
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 function renderAll() {
   if (!DATA) return;
   document.title = DATA.siteTitle;
@@ -601,7 +604,7 @@ function renderAll() {
       <line x1="46" y1="36" x2="36" y2="46" stroke="#bda065"/>
       <polygon points="32,12 35,17 32,22 29,17" fill="#ebd6a3" stroke="none"/>
     </svg>`,
-    '리베라 (Libera)': `<svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#ebd6a3" stroke-width="1.5" style="flex-shrink:0;">
+    '리베라 (Rivera)': `<svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#ebd6a3" stroke-width="1.5" style="flex-shrink:0;">
       <path d="M32 6 L54 15 V33 C54 45 43 54 32 58 C21 54 10 45 10 33 V15 Z" fill="rgba(92,16,31,0.22)" stroke="#bda065"/>
       <circle cx="32" cy="32" r="13" stroke-dasharray="3 2"/>
       <circle cx="32" cy="32" r="7"/>
