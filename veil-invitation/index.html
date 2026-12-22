@@ -354,6 +354,7 @@
           <img src="" alt="" id="spImg" />
         </div>
       </div>
+      <div class="sp-tabs" id="spReels" style="border-bottom:none;margin-top:-8px;margin-bottom:14px;"></div>
       <div class="dossier">
         <div class="dossier-head"><h3 id="spName"></h3><span class="mono" style="color:var(--gold);" id="spMeta"></span></div>
         <p class="prose" style="color:var(--gold-hi);font-size:17px;" id="spQuote"></p>
@@ -521,7 +522,7 @@ function renderAll() {
   document.getElementById('famPublic').textContent = DATA.family.publicText;
   document.getElementById('famHidden').textContent = DATA.family.hiddenNote;
   document.getElementById('famHeirs').innerHTML = DATA.family.heirs.map(h =>
-    `<div class="dossier"><div class="dossier-head"><h3>${h.name}</h3><span class="mono" style="color:var(--gold);">${h.role}</span></div><div class="mono" style="color:var(--dim);margin-bottom:8px;">${h.meta}</div><p class="prose" style="margin:0;">${h.note}</p></div>`
+    `<div class="dossier" style="${h.img?'display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;':''}">${h.img?`<img src="${h.img}" alt="${h.name}" style="width:120px;aspect-ratio:3/4;object-fit:cover;object-position:center top;border:1px solid var(--line);" />`:''}<div><div class="dossier-head"><h3>${h.name}</h3><span class="mono" style="color:var(--gold);">${h.role}</span></div><div class="mono" style="color:var(--dim);margin-bottom:8px;">${h.meta}</div><p class="prose" style="margin:0;">${h.note}</p></div></div>`
   ).join('');
 
   const mapWrap = document.getElementById('mapWrap');
@@ -561,7 +562,7 @@ function renderAll() {
   ).join('');
 
   document.getElementById('archivesList').innerHTML = DATA.archives.map(a =>
-    `<div class="dossier ${a.hand?'burg':''}"><span class="mono" style="color:var(--gold);">${a.tag}</span><h3 style="margin:6px 0 8px;">${a.title}</h3><p class="${a.hand?'hand-note':'prose'}" style="margin:0;">${a.body}</p></div>`
+    `<div class="dossier ${a.hand?'burg':''}"><span class="mono" style="color:var(--gold);">${a.tag}</span><h3 style="margin:6px 0 8px;">${a.title}</h3>${a.img?`<img src="${a.img}" alt="${a.title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 22%;margin:10px 0 12px;border:1px solid var(--line);filter:saturate(0.82) contrast(1.06);" />`:''}<p class="${a.hand?'hand-note':'prose'}" style="margin:0;">${a.body}</p></div>`
   ).join('');
   document.getElementById('prequelFoot').innerHTML = `이전 세계관 — ${DATA.prequel.label} <a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener">세이프티</a>·<a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener">언세이프티</a>`;
 
@@ -581,25 +582,30 @@ function renderAll() {
   document.getElementById('invSign').textContent = L.sign;
 }
 
-function applySp(id, flash = true) {
+function applySp(id, flash = true, reelIdx = 0) {
   const s = DATA.spirits.find(x => x.id === id) || DATA.spirits[0];
   curSp = s.id;
+  const reels = s.reels || [{ label: 'REEL A', url: s.wideImg }];
+  const chosen = reels[reelIdx] || reels[0];
   const set = () => {
-    document.getElementById('spOsd').textContent = s.osd;
-    document.getElementById('spImg').src = s.wideImg;
+    document.getElementById('spOsd').textContent = `${s.osd} · ${chosen.label}`;
+    document.getElementById('spImg').src = chosen.url;
     document.getElementById('spName').textContent = s.name;
     document.getElementById('spMeta').textContent = `${s.code} · ${s.status}`;
     document.getElementById('spQuote').textContent = s.quote;
     document.getElementById('spBio').textContent = s.bio;
   };
+  document.getElementById('spReels').innerHTML = reels.map((r, i) =>
+    `<button class="sp-tab ${i===reelIdx?'active':''}" onclick="applySp('${s.id}', true, ${i})">▶ ${r.label}</button>`
+  ).join('');
   if (flash) {
     const n = document.getElementById('spNoise');
     n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash');
     setTimeout(set, 100);
   } else set();
-  document.querySelectorAll('.sp-tab,.sp-card').forEach(el => el.classList.toggle('active', el.textContent.includes(s.name)));
+  document.querySelectorAll('#spTabs .sp-tab,.sp-card').forEach(el => el.classList.toggle('active', el.textContent.includes(s.name)));
 }
-function switchSp(id) { applySp(id, true); }
+function switchSp(id) { applySp(id, true, 0); }
 
 function unlockRest() {
   const v = document.getElementById('restPass').value.trim().toUpperCase();
