@@ -115,6 +115,32 @@
   }
   .redacted:hover, .redacted:active { color: #eb9da7; }
 
+  /* Falling water droplets strictly on 05 Mermaid page */
+  #sec-mermaid { position: relative; }
+  .drops-layer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; display: none; }
+  #sec-mermaid.active .drops-layer { display: block; }
+  .drop {
+    position: absolute; top: -18px; width: 2px; height: 14px;
+    background: linear-gradient(180deg, rgba(210,235,245,0), rgba(185,220,235,0.68));
+    border-radius: 0 0 2px 2px;
+    animation: dropFall linear infinite;
+  }
+  @keyframes dropFall {
+    0% { transform: translateY(-20px); opacity: 0; }
+    12% { opacity: 0.78; }
+    88% { opacity: 0.55; }
+    100% { transform: translateY(105vh); opacity: 0; }
+  }
+  .ripple {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    border: 1px solid rgba(185,220,235,0.42);
+    animation: ripplePop ease-out infinite;
+  }
+  @keyframes ripplePop {
+    0% { transform: translate(-50%,-50%) scale(0.4); opacity: 0.7; }
+    100% { transform: translate(-50%,-50%) scale(4.8); opacity: 0; }
+  }
+
   /* CRT video player */
   .sp-tabs { display: flex; gap: 18px; margin-bottom: 14px; flex-wrap: wrap; }
   .sp-tab {
@@ -236,7 +262,7 @@
       <button class="gear" onclick="openAdmin()" title="관리자 편집">⚙</button>
     </div>
   </div>
-  <audio id="sirenBgm" src="audio/siren-humming.mp3" loop preload="auto"></audio>
+  <audio id="sirenBgm" src="audio/siren-humming.mp3?v=male25" loop preload="auto"></audio>
   <nav class="tabs" id="dirNav">
     <button class="active" data-s="family" onclick="showSec('family')">01 가문</button>
     <button data-s="world" onclick="showSec('world')">02 세계관</button>
@@ -316,6 +342,7 @@
 
   <!-- 05 MERMAID SPIRIT (plate + apocrypha FIRST -> live alluring reels -> offerings log) -->
   <section class="sec" id="sec-mermaid">
+    <div class="drops-layer" id="mermaidDrops" aria-hidden="true"></div>
     <div class="col" style="padding-bottom:18px;">
       <span class="mono sec-tag">05 · SUBMERGED SPIRIT · B1-00</span>
       <h2 class="sec-h2">정령 — 인어</h2>
@@ -698,6 +725,26 @@ async function saveAdmin() {
   else document.getElementById('admMsg').textContent = 'SAVE ERROR (' + put.status + ')';
 }
 
+const dl = document.getElementById('mermaidDrops');
+if (dl && !dl.children.length) {
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement('span');
+    d.className = 'drop';
+    d.style.left = (6 + (i * 7.1) % 88) + '%';
+    d.style.animationDuration = (2.8 + (i % 4) * 0.9) + 's';
+    d.style.animationDelay = (i * 0.37) + 's';
+    dl.appendChild(d);
+  }
+  for (let i = 0; i < 5; i++) {
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    r.style.left = (16 + i * 17) + '%';
+    r.style.bottom = (8 + (i % 3) * 14) + '%';
+    r.style.animationDuration = (3.4 + (i % 3) * 0.8) + 's';
+    r.style.animationDelay = (i * 0.9) + 's';
+    dl.appendChild(r);
+  }
+}
 fetch('data.json?v=' + Date.now()).then(r => r.json()).then(d => { DATA = d; renderAll(); });
 </script>
 </body>
