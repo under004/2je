@@ -4244,5 +4244,109 @@ if (!window.location.hash) {
   }
 })();
 </script>
+<script>
+(function(){
+  let lastLoadedVid = null;
+  let lastDocs = [];
+  let cachedNow = null;
+  let advLock = false;
+
+  async function forceAdvanceNow(curVid){
+    if (advLock) return;
+    advLock = true;
+    try {
+      const db = window.__s9db;
+      if (!db) return;
+      const snap = await db.collection("jukebox").orderBy("ts", "asc").limit(2).get();
+      if (snap.empty) return;
+      const firstDoc = snap.docs[0];
+      if (!curVid || firstDoc.data().vid === curVid) {
+        await db.collection("jukebox").doc(firstDoc.id).delete().catch(() => {});
+        const nextDoc = snap.docs[1];
+        if (nextDoc) {
+          await db.collection("unicorn_public").doc("jukebox_now").set({
+            vid: nextDoc.data().vid,
+            startedAt: Date.now()
+          }).catch(() => {});
+        } else {
+          await db.collection("unicorn_public").doc("jukebox_now").delete().catch(() => {});
+        }
+      }
+    } finally {
+      setTimeout(() => { advLock = false; }, 2200);
+    }
+  }
+
+  function syncPlayerToDoc(doc){
+    if (!doc || !doc.vid) return;
+    if (lastLoadedVid === doc.vid && window.__s9ytPlayer) return;
+    lastLoadedVid = doc.vid;
+    let startSec = 0;
+    if (cachedNow && cachedNow.vid === doc.vid && Number(cachedNow.startedAt || 0) > 0) {
+      startSec = Math.max(0, Math.floor((Date.now() - Number(cachedNow.startedAt)) / 1000));
+      if (startSec > 360) startSec = 0;
+    }
+    const target = document.getElementById("jbPlayer");
+    if (window.__s9ytPlayer && typeof window.__s9ytPlayer.loadVideoById === "function") {
+      try {
+        window.__s9ytPlayer.loadVideoById({ videoId: doc.vid, startSeconds: startSec });
+        return;
+      } catch(e){}
+    }
+    if (window.YT && window.YT.Player && target) {
+      window.__s9ytPlayer = new YT.Player("jbPlayer", {
+        videoId: doc.vid,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: startSec, enablejsapi: 1 },
+        events: {
+          onReady: (ev) => {
+            try { if (startSec > 2) ev.target.seekTo(startSec, true); ev.target.playVideo(); } catch(e){}
+          },
+          onStateChange: (ev) => {
+            if (ev.data === 0) forceAdvanceNow(doc.vid);
+          },
+          onError: () => {
+            setTimeout(() => forceAdvanceNow(doc.vid), 1000);
+          }
+        }
+      });
+    }
+  }
+
+  function bootSSOT(){
+    const db = window.__s9db;
+    if (!db) { setTimeout(bootSSOT, 400); return; }
+    db.collection("unicorn_public").doc("jukebox_now").onSnapshot(snap => {
+      cachedNow = snap.exists ? snap.data() : null;
+      if (lastDocs.length > 0 && cachedNow && cachedNow.vid && cachedNow.vid === lastDocs[0].vid) {
+        if (lastLoadedVid !== lastDocs[0].vid) syncPlayerToDoc(lastDocs[0]);
+      }
+    });
+    db.collection("jukebox").orderBy("ts", "asc").onSnapshot(snap => {
+      lastDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (!lastDocs.length) return;
+      const top = lastDocs[0];
+      // Immediately force player to match Firestore #1 whenever queue #1 changes!
+      if (lastLoadedVid !== top.vid) {
+        syncPlayerToDoc(top);
+      }
+    });
+    setInterval(() => {
+      const pl = window.__s9ytPlayer;
+      if (!pl || !lastDocs.length) return;
+      try {
+        const curVid = lastDocs[0].vid;
+        const st = typeof pl.getPlayerState === "function" ? pl.getPlayerState() : -1;
+        if (st === 0) { forceAdvanceNow(curVid); return; }
+        if (st === 1 && typeof pl.getDuration === "function" && typeof pl.getCurrentTime === "function") {
+          const dur = Number(pl.getDuration() || 0);
+          const cur = Number(pl.getCurrentTime() || 0);
+          if (dur > 10 && cur >= dur - 1.2) forceAdvanceNow(curVid);
+        }
+      } catch(e){}
+    }, 1000);
+  }
+  bootSSOT();
+})();
+</script>
 </body>
 </html>
