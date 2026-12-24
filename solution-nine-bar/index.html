@@ -3086,7 +3086,18 @@ boot().catch(err => {
         } catch(e){}
         if (!vid) return;
         try {
-          await db.collection("jukebox").add({ vid, title: title || ("신청곡 (" + vid + ")"), nick, ts: Date.now() });
+          await (async () => {
+          const snap = await db.collection("jukebox").orderBy("ts", "asc").get();
+          let insertTs = Date.now();
+          if (snap.docs.length >= 2) {
+            const firstTs = Number(snap.docs[0].data().ts || 0);
+            const secondTs = Number(snap.docs[1].data().ts || (firstTs + 1000));
+            insertTs = firstTs + (secondTs - firstTs) * 0.5;
+          } else if (snap.docs.length === 1) {
+            insertTs = Number(snap.docs[0].data().ts || Date.now()) + 1000;
+          }
+          return db.collection("jukebox").add({ vid, title: title || ("신청곡 (" + vid + ")"), nick, ts: insertTs });
+        })();
         } catch(e) { console.warn("jb write fail:", e); }
       }, true);
     }
