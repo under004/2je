@@ -161,7 +161,7 @@ img{max-width:100%; display:block}
 .hero-bg{
   position:absolute; inset:0; z-index:-3;
   background:url("assets/hero-lounge.jpg") center 46%/cover no-repeat;
-  filter:saturate(1.06) contrast(1.03) brightness(1.04);
+  filter:saturate(1.06) contrast(1.03) brightness(1.1);
   transform:scale(1.02);
 }
 .hero-glow{
@@ -1441,6 +1441,7 @@ function renderConfigUI(){
   renderLocks();
   renderVoteButtons();
   renderTruthBody();
+  _tapeInit = false;
   renderTicker(true);
   updateClockUI();
   if(adminOpen) updateAdminStatus();
@@ -1585,6 +1586,7 @@ function tryUnlock(id, raw){
   if(answers.indexOf(norm(raw)) !== -1){
     unlocked[id] = true; saveUnlocked();
     card.classList.add('unlocked');
+    var stEl = $('.lock-state', card); if(stEl) stEl.textContent = '🔓 UNLOCKED';
     msg.textContent = '🔓 해금 완료!';
     msg.className = 'lock-msg ok';
     toast('🔓 자물쇠 해금! — ' + l.title, 'ok');
