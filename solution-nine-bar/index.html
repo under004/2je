@@ -1567,6 +1567,11 @@ img[src*="shirogane-46-map"] {
                 <textarea class="uf-input" data-key="q4" rows="2" maxlength="320" placeholder="히든 질문을 적어 주세요"></textarea>
               </label>
             </div>
+            <label class="uni-q" data-key="contact" style="display:block;margin-bottom:14px;">
+              <span class="q-label">6. 연락처 (디스코드 / X·트위터 계정)</span>
+              <span class="q-desc" style="display:block;font-size:12px;color:rgba(215,206,242,0.75);margin:2px 0 6px;">추첨·진행 안내용 · 외부에 공개되지 않으며 관리자만 확인해요</span>
+              <input class="uf-input" data-key="contact" type="text" maxlength="100" placeholder="예: 디코 ID / @트위터아이디" autocomplete="off" />
+            </label>
             <div class="uni-q">
               <span class="q-label" id="uniDiceLabel">금주? 흙주? <em>*</em></span>
               <div class="chip-row" id="diceRow" role="radiogroup" aria-label="금주? 흙주?" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
@@ -3348,7 +3353,7 @@ boot().catch(err => {
           ${d.q1 ? `<div>1) ${esc(d.q1)}</div>` : ""}
           ${d.q2 ? `<div>2) ${esc(d.q2)}</div>` : ""}
           ${d.q3 ? `<div>3) ${esc(d.q3)}</div>` : ""}
-          ${d.q4 ? `<div>4) ${esc(d.q4)}</div>` : ""}
+          ${d.q4 ? `<div>4) ${esc(d.q4)}</div>` : ""} ${(d.contact ? `<div style="font-size:12px;color:#5ef2e6;margin-top:4px;"><b>연락처:</b> ${esc(d.contact)}</div>` : "")}${false ? "" : ""}
           <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
             <button type="button" data-act="active" style="padding:4px 9px;border-radius:999px;border:1px solid #f4d590;background:rgba(244,213,144,0.14);color:#f4d590;cursor:pointer;font-size:11px;">▶ 진행중</button>
             <button type="button" data-act="done" style="padding:4px 9px;border-radius:999px;border:1px solid #5ef2e6;background:rgba(94,242,230,0.14);color:#5ef2e6;cursor:pointer;font-size:11px;">✓ 완료</button>
@@ -4218,6 +4223,7 @@ if (!window.location.hash) {
         q2: getInput("q2"),
         q3: getInput("q3"),
         q4: getInput("q4"),
+        contact: getInput("contact"),
         dice: checkedDice.value,
         status: "wait",
         ts: Date.now()
