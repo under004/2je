@@ -3925,6 +3925,11 @@ if (!window.location.hash) {
   zIn.addEventListener("click", () => applyZoom(zoom + 25));
   zOut.addEventListener("click", () => applyZoom(zoom - 25));
   zRes.addEventListener("click", () => applyZoom(100));
+  const scroller = document.getElementById("s9CanvasScroll") || cv;
+  scroller.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    applyZoom(zoom + (e.deltaY < 0 ? 15 : -15));
+  }, { passive: false });
 })();
 </script>
 </body>
