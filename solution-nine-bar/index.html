@@ -3698,6 +3698,23 @@ if (!window.location.hash) {
   }
 
   function playSynced(vid, startSec){
+    window.__s9targetVid = vid;
+    window.__s9targetStartedAt = Date.now() - (startSec * 1000);
+    window.__s9needsPostAdSeek = startSec > 3;
+
+    function enforcePostAdSeek(pl){
+      if (!window.__s9needsPostAdSeek) return;
+      try {
+        const expected = Math.max(0, Math.floor((Date.now() - window.__s9targetStartedAt) / 1000));
+        const cur = Number(pl.getCurrentTime() || 0);
+        const dur = Number(pl.getDuration() || 0);
+        if (dur > 10 && expected < dur - 2 && Math.abs(cur - expected) > 4) {
+          pl.seekTo(expected, true);
+        }
+        window.__s9needsPostAdSeek = false;
+      } catch(e){}
+    }
+
     const target = document.getElementById("jbPlayer");
     if (window.__s9ytPlayer && typeof window.__s9ytPlayer.loadVideoById === "function") {
       try {
@@ -3712,13 +3729,15 @@ if (!window.location.hash) {
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: startSec, enablejsapi: 1 },
         events: {
           onReady: (ev) => { try { ev.target.seekTo(startSec, true); ev.target.playVideo(); } catch(e){} },
-          onStateChange: (ev) => { if (ev.data === 0) advanceToNext(); },
+          onStateChange: (ev) => {
+            if (ev.data === 1) enforcePostAdSeek(ev.target);
+            if (ev.data === 0) advanceToNext();
+          },
           onError: () => { setTimeout(advanceToNext, 1200); }
         }
       });
       return;
     }
-    // Load YT IFrame API if missing and retry cleanly
     if (!document.querySelector("script[src*=iframe_api]")) {
       const s = document.createElement("script");
       s.src = "https://www.youtube.com/iframe_api";
