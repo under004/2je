@@ -569,7 +569,7 @@ input[type=text],textarea{font-family:var(--sans)}
   z-index: 0;
   pointer-events: none;
 }
-.hero > *:not(.hero-s9-bg):not(#snowCanvas) { position: relative; z-index: 2; }
+/* removed killer relative override */
 .s9-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -868,6 +868,22 @@ html, body {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+
+/* === DEFINITIVE HERO LAYER FIX === */
+.hero-s9-bg, .hero-club-beams, .sparkle-layer, .hero-glow, .hero-grid, .hero-horizon {
+  position: absolute !important;
+  pointer-events: none !important;
+}
+.hero-s9-bg { inset: 0 !important; z-index: 0 !important; }
+.hero-club-beams { top: 50% !important; left: 50% !important; width: 140vmax !important; height: 140vmax !important; z-index: 1 !important; }
+.sparkle-layer { inset: 0 !important; z-index: 1 !important; }
+.hero-glow { inset: 0 !important; z-index: 1 !important; }
+.hero-grid { z-index: 1 !important; }
+.hero-horizon { z-index: 1 !important; }
+.hero-inner { position: relative !important; z-index: 3 !important; }
+.scroll-cue { position: absolute !important; bottom: 26px !important; z-index: 3 !important; }
+.ticker { position: absolute !important; top: 68px !important; left: 0 !important; right: 0 !important; z-index: 4 !important; }
 
 </style>
 </head>
