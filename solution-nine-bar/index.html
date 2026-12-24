@@ -4166,5 +4166,74 @@ if (!window.location.hash) {
   });
 })();
 </script>
+<script>
+(function(){
+  const form = document.getElementById("uniForm");
+  if (!form) return;
+  const submitBtn = form.querySelector("button[type=submit]");
+  let busy = false;
+
+  async function sendUnicorn(ev){
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); }
+    if (busy) return;
+    const db = window.__s9db;
+    if (!db) { alert("서버 연결 중이에요! 1초 뒤 다시 눌러 주세요."); return; }
+
+    const getInput = (k) => {
+      const el = form.querySelector("input[data-key=\"" + k + "\"], textarea[data-key=\"" + k + "\"]");
+      return el ? String(el.value || "").trim() : "";
+    };
+    const nick = getInput("requester");
+    if (!nick) {
+      alert("1. 신청자 닉네임@서버 를 입력해 주세요!");
+      const first = form.querySelector("input[data-key=requester]");
+      if (first) first.focus();
+      return;
+    }
+    const checkedDice = form.querySelector("input[name=s9Dice]:checked");
+    if (!checkedDice) {
+      alert("금주사위 / 흙주사위 / 싹 다 주세요 중 하나를 체크해 주세요!");
+      const row = document.getElementById("diceRow");
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    busy = true;
+    const origLabel = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "⏳ 신청 전송 중..."; }
+
+    try {
+      const payload = {
+        nick,
+        q1: getInput("q1"),
+        q2: getInput("q2"),
+        q3: getInput("q3"),
+        q4: getInput("q4"),
+        dice: checkedDice.value,
+        status: "wait",
+        ts: Date.now()
+      };
+      await db.collection("unicorn_submissions").add(payload);
+      form.reset();
+      form.querySelectorAll(".dice-chk").forEach(lbl => {
+        lbl.style.borderColor = "rgba(255,255,255,0.22)";
+        lbl.style.background = "rgba(255,255,255,0.05)";
+      });
+      window.dicePick = null;
+      alert("🦄 유니콘 신청이 접수되었어요!\n선택: " + payload.dice + "\n진행은 쌓인 순서대로 진행됩니다!");
+    } catch (err) {
+      alert("신청 저장 실패: " + (err && err.message ? err.message : err));
+    } finally {
+      busy = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel || "🦄 유니콘 신청 보내기"; }
+    }
+  }
+
+  form.addEventListener("submit", sendUnicorn, true);
+  if (submitBtn) {
+    submitBtn.addEventListener("click", sendUnicorn, true);
+  }
+})();
+</script>
 </body>
 </html>
