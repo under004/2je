@@ -3477,18 +3477,7 @@ boot().catch(err => {
         } catch(e){}
         if (!vid) return;
         try {
-          await (async () => {
-          const snap = await db.collection("jukebox").orderBy("ts", "asc").get();
-          let insertTs = Date.now();
-          if (snap.docs.length >= 2) {
-            const firstTs = Number(snap.docs[0].data().ts || 0);
-            const secondTs = Number(snap.docs[1].data().ts || (firstTs + 1000));
-            insertTs = firstTs + (secondTs - firstTs) * 0.5;
-          } else if (snap.docs.length === 1) {
-            insertTs = Number(snap.docs[0].data().ts || Date.now()) + 1000;
-          }
-          return db.collection("jukebox").add({ vid, title: title || ("신청곡 (" + vid + ")"), nick, ts: insertTs });
-        })();
+          await db.collection("jukebox").add({ vid, title: title || ("신청곡 (" + vid + ")"), nick, ts: Date.now() });
         } catch(e) { console.warn("jb write fail:", e); }
       }, true);
     }
@@ -3693,7 +3682,12 @@ if (!window.location.hash) {
       } else {
         await db.collection("unicorn_public").doc("jukebox_now").set({ vid: firstVid, startedAt });
       }
-      const elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+      let elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+      // If current song already ran longer than 6 min (stale track), advance straight to fresh start!
+      if (elapsed > 360) {
+        elapsed = 0;
+        await db.collection("unicorn_public").doc("jukebox_now").set({ vid: firstVid, startedAt: Date.now() });
+      }
       const box = document.getElementById("jbPlayer");
       if (window.__s9ytPlayer && typeof window.__s9ytPlayer.loadVideoById === "function") {
         window.__s9ytPlayer.loadVideoById({ videoId: vid, startSeconds: elapsed });
