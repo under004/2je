@@ -2833,7 +2833,7 @@ boot().catch(err => {
       save(); form.reset();
       if (wasEmpty) playAt(0); else render();
     });
-    const next = document.getElementById("jbNextBtn");
+    const next = document.getElementById("jbNextBtn").onclick = async () => { if (!queue.length) return; const done = queue[0]; if (done && done.id && window.__s9db) { await window.__s9db.collection("jukebox").doc(done.id).delete().catch(()=>{}); } curIdx = 0; setTimeout(() => { if (queue.length) { playAt(0); if (window.__s9setLiveNow && queue[0]) window.__s9setLiveNow(queue[0].vid); } }, 350); };
     const prev = document.getElementById("jbPrevBtn");
     const clr = document.getElementById("jbClearBtn");
     if (next) next.onclick = () => playAt(0);
