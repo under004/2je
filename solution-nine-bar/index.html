@@ -2764,7 +2764,7 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
+              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
             }
           }
         }
@@ -2790,7 +2790,7 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
+              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
             }
           }
         }
@@ -2811,7 +2811,7 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
+              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
             }
           }
         }
@@ -2833,7 +2833,18 @@ boot().catch(err => {
       save(); form.reset();
       if (wasEmpty) playAt(0); else render();
     });
-    const next = document.getElementById("jbNextBtn").onclick = async () => { if (!queue.length) return; const done = queue[0]; if (done && done.id && window.__s9db) { await window.__s9db.collection("jukebox").doc(done.id).delete().catch(()=>{}); } curIdx = 0; setTimeout(() => { if (queue.length) { playAt(0); if (window.__s9setLiveNow && queue[0]) window.__s9setLiveNow(queue[0].vid); } }, 350); };
+    const next = document.getElementById("jbNextBtn"); /* jbNextBtnClean */
+    if (next) next.onclick = async () => {
+      if (!queue.length) return;
+      const done = queue[0];
+      if (done && done.id && window.__s9db) await window.__s9db.collection("jukebox").doc(done.id).delete().catch(() => {});
+      if (queue.length > 1) {
+        curIdx = 0;
+        setTimeout(() => { if (queue.length) { playAt(0); if (window.__s9setLiveNow && queue[0]) window.__s9setLiveNow(queue[0].vid); } }, 350);
+      } else {
+        try { if (window.__s9ytPlayer) window.__s9ytPlayer.stopVideo(); } catch(e){}
+      }
+    }; const done = queue[0]; if (done && done.id && window.__s9db) { await window.__s9db.collection("jukebox").doc(done.id).delete().catch(()=>{}); } curIdx = 0; setTimeout(() => { if (queue.length) { playAt(0); if (window.__s9setLiveNow && queue[0]) window.__s9setLiveNow(queue[0].vid); } }, 350); };
     const prev = document.getElementById("jbPrevBtn");
     const clr = document.getElementById("jbClearBtn");
     if (next) next.onclick = () => playAt(0);
