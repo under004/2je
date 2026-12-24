@@ -739,6 +739,103 @@ body { line-height: 1.72; }
 }
 #menu > *, #unicorn > *, #canvas > * { position: relative; z-index: 1; }
 
+
+/* === EVENT CARDS / WEBWHITEBOARD / JUKEBOX === */
+.event-grid-s9 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 780px) {
+  .event-grid-s9 { grid-template-columns: 1fr; }
+}
+.s9-ev-card {
+  border-radius: 20px;
+  padding: 24px 22px;
+  background: rgba(16, 13, 36, 0.78);
+  border: 1px solid rgba(155, 123, 255, 0.34);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+}
+.s9-ev-card.highlight {
+  border-color: rgba(255, 95, 210, 0.58);
+  background: linear-gradient(145deg, rgba(38, 16, 54, 0.82), rgba(14, 14, 34, 0.84));
+  box-shadow: 0 0 32px rgba(255, 95, 210, 0.18), 0 12px 34px rgba(0, 0, 0, 0.42);
+}
+.s9-ev-card h3 { margin: 10px 0 8px; font-size: 1.24rem; color: #fff; }
+.s9-ev-card p { margin: 0 0 8px; color: rgba(240, 234, 255, 0.9); line-height: 1.7; font-size: 0.96rem; }
+.s9-ev-card .ev-note { font-size: 0.84rem; color: rgba(212, 202, 240, 0.72); margin-bottom: 0; }
+.ev-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff4fc8, #9b7bff);
+}
+.ev-badge.mint { background: linear-gradient(90deg, #32d9c8, #60a5fa); color: #08121b; }
+.ev-badge.pink { background: linear-gradient(90deg, #f472b6, #a855f7); }
+.ev-badge.gold { background: linear-gradient(90deg, #f4d590, #f59e0b); color: #1f1304; }
+
+.wb-card, .jb-player-card, .jb-queue-card {
+  border-radius: 22px;
+  padding: 20px;
+  background: rgba(14, 12, 32, 0.84);
+  border: 1px solid rgba(155, 123, 255, 0.36);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+}
+.wb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.wb-btn-primary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  font-weight: 700; font-size: 0.92rem; text-decoration: none;
+  color: #0b0718; background: linear-gradient(90deg, #b692ff, #5ef2e6);
+  box-shadow: 0 0 22px rgba(94, 242, 230, 0.25);
+}
+.wb-btn-secondary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  font-weight: 600; font-size: 0.88rem; color: #ece6ff;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(182,146,255,0.38);
+}
+.wb-frame-wrap {
+  width: 100%; height: 500px; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(94,242,230,0.3); background: #0d0b1f;
+}
+.wb-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 780px) { .wb-frame-wrap { height: 340px; } }
+.wb-hint { margin: 10px 0 0; font-size: 0.8rem; color: rgba(215, 206, 242, 0.68); line-height: 1.55; }
+
+.jb-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .jb-grid { grid-template-columns: 1fr; } }
+.jb-now-label { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: 0.14em; color: #5ef2e6; font-weight: 700; }
+.jb-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4fc8; box-shadow: 0 0 10px #ff4fc8; }
+.jb-now-title { margin: 8px 0 12px; font-size: 1.02rem; font-weight: 700; color: #fff; }
+.jb-iframe-box { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #080614; border: 1px solid rgba(155,123,255,0.34); }
+.jb-iframe-box iframe, #jbPlayer { width: 100%; height: 100%; border: 0; display: block; }
+.jb-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.jb-form { display: flex; flex-direction: column; gap: 9px; }
+.jb-form label { font-size: 0.85rem; color: #ddd2ff; font-weight: 600; }
+.jb-form input {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(155,123,255,0.35); background: rgba(7,6,18,0.85); color: #fff; font-size: 0.9rem;
+}
+.jb-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 520px) { .jb-form-row { grid-template-columns: 1fr; } }
+.jb-list-head { display: flex; justify-content: space-between; margin: 16px 0 8px; font-size: 0.85rem; font-weight: 700; color: #f4d590; }
+.jb-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+.jb-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(155,123,255,0.22);
+  font-size: 0.86rem; color: #f1ebff;
+}
+.jb-item.playing { border-color: #5ef2e6; background: rgba(94,242,230,0.1); }
+.jb-item button { background: transparent; border: 0; color: #ff8fb8; cursor: pointer; font-size: 0.85rem; }
+.jb-empty { text-align: center; padding: 18px 8px; font-size: 0.84rem; color: rgba(210,200,235,0.58); }
+
 </style>
 </head>
 <body id="top">
@@ -756,7 +853,8 @@ body { line-height: 1.72; }
       <a href="#access">오시는 길</a>
       <a href="#unicorn">🦄 유니콘 신청서</a>
       <a href="#live">💬 방명록</a>
-      <a href="#canvas">🎨 낙서판</a>
+      <a href="#canvas">🎨 화이트보드</a>
+        <a href="#jukebox">🎵 신청곡</a>
     </nav>
     <div class="topbar-tools">
       <button class="chip gold" id="adminBtn" type="button">⚙ 관리자</button>
@@ -856,17 +954,41 @@ body { line-height: 1.72; }
   
 
   <!-- ===================== MENU ===================== -->
-  <section class="sec menu" id="menu">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">02 — SIGNATURE MENU · 크리스마스 스페셜 메뉴</p>
-        <h2 class="sec-title" id="menuTitle">크리스마스 스페셜 메뉴</h2>
-        <p class="sec-sub" id="menuSub">한 잔에 겨울의 온도와 네온 빛을 담았습니다.</p>
-      </div>
-      <div class="menu-grid" id="menuGrid"></div>
-      <p class="menu-note reveal" id="menuNote"></p>
+  <section id="menu" class="section" aria-label="크리스마스 스페셜 안내">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span>01 — CHRISTMAS SPECIAL</span> · <span>이벤트 &amp; 드레스코드</span></div>
+      <h2 class="section-title">크리스마스 스페셜 안내</h2>
+      <p class="section-sub">다들 메리 크리스마스! 오늘 밤 준비된 이벤트와 안내예요.</p>
     </div>
-  </section>
+    <div class="event-grid-s9">
+      <article class="s9-ev-card highlight">
+        <div class="ev-badge">MAIN EVENT</div>
+        <h3>🎁 야옹수레 증정 추첨</h3>
+        <p>신청자 집계 후, <strong>유니콘 신청자 중 1분</strong>께 <strong>야옹수레</strong>를 드려요!</p>
+        <p class="ev-note">이벤트 목적의 중복·무더기 신청은 아쉽지만 집계에서 제외됩니다. 정성스럽게 한 번씩 신청해 주시면 감사해요.</p>
+      </article>
+      <article class="s9-ev-card">
+        <div class="ev-badge mint">EVERY 30 MIN</div>
+        <h3>🤍 순백색 염료 나눔</h3>
+        <p>매장이 바쁘지 않을 경우, <strong>30분마다 순백색</strong>을 나눠 드려요!</p>
+        <p class="ev-note">진행 상황은 바 안과 방명록 전광판에서 바로 안내해 드려요.</p>
+      </article>
+      <article class="s9-ev-card">
+        <div class="ev-badge pink">SURPRISE</div>
+        <h3>✨ 깜짝 미니 이벤트</h3>
+        <p>진행 도중 <strong>중간중간 게릴라 이벤트</strong>도 열립니다!</p>
+        <p class="ev-note">늦게 오셔도 부담 없이 편하게 즐기다 가세요.</p>
+      </article>
+      <article class="s9-ev-card">
+        <div class="ev-badge gold">DRESS CODE</div>
+        <h3>🎄 패션 · 드레스코드</h3>
+        <p><strong>크리스마스 분위기 나는 옷</strong>이면 전부 좋아요!</p>
+        <p class="ev-note">레드·그린·화이트·골드, 산타 모자나 포인트 소품까지 모두 환영해요. 다들 메리 크리스마스!</p>
+      </article>
+    </div>
+  </div>
+</section>
 
   <!-- ===================== EVENTS & SCHEDULE ===================== -->
   <section class="sec events" id="events">
@@ -1007,39 +1129,64 @@ body { line-height: 1.72; }
   </section>
 
   <!-- ===================== CHRISTMAS CANVAS ===================== -->
-  <section class="sec canvas-sec" id="canvas">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">06 — CHRISTMAS CANVAS · 다같이 보는 낙서판</p>
-        <h2 class="sec-title sm">🎨 Christmas Canvas · 다같이 보는 낙서판</h2>
-        <p class="sec-sub" id="cvSub">네온 펜으로 오늘 밤을 그려 주세요. 마음에 들면 갤러리에 올려요!</p>
-      </div>
-      <div class="canvas-panel panel reveal">
-        <div class="canvas-tools">
-          <div class="swatches" id="swatches" aria-label="색상 선택"></div>
-          <label class="brush">브러시 <input id="brushSize" type="range" min="1" max="28" value="6" aria-label="브러시 크기"><output id="brushOut">6</output></label>
-          <div class="tool-btns">
-            <button id="eraserBtn" class="tool-btn" type="button">🧽 지우개</button>
-            <button id="undoBtn" class="tool-btn" type="button">↶ 실행 취소</button>
-            <button id="clearBtn" class="tool-btn" type="button">✕ 전체 지우기</button>
-          </div>
-        </div>
-        <div class="canvas-stage">
-          <canvas id="drawCanvas" aria-label="크리스마스 낙서판"></canvas>
-          <span class="canvas-hint" id="canvasHint">여기에 마우스나 손가락으로 그려 보세요 ✦</span>
-        </div>
-        <div class="canvas-submit">
-          <input id="drawName" type="text" maxlength="16" placeholder="닉네임 (비우면 익명의 손님)" aria-label="닉네임" />
-          <button id="publishBtn" class="submit-btn" type="button">🎨 갤러리에 올리기</button>
-        </div>
-      </div>
-      <div class="gallery-head">
-        <p class="panel-kicker">GALLERY · 크리스마스 낙서 갤러리</p>
-        <span class="count" id="galCount">0</span>
-      </div>
-      <div class="gallery" id="gallery"></div>
+  <section id="canvas" class="section" aria-label="실시간 공용 화이트보드">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span>06 — LIVE WHITEBOARD</span> · <span>다같이 보는 화이트보드</span></div>
+      <h2 class="section-title">🎨 실시간 공용 화이트보드</h2>
+      <p class="section-sub">모바일·PC 접속자 모두가 가입 없이 동시에 그림 그리고 메모를 남길 수 있어요! (무료 보드 24시간 유지)</p>
     </div>
-  </section>
+    <div class="wb-card">
+      <div class="wb-actions">
+        <a href="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk" target="_blank" rel="noopener noreferrer" class="wb-btn-primary">🎨 실시간 화이트보드 크게 열기 ↗</a>
+        <button type="button" class="wb-btn-secondary" onclick="navigator.clipboard.writeText('https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk').then(()=>alert('화이트보드 링크를 복사했어요!'))">🔗 보드 링크 복사</button>
+      </div>
+      <div class="wb-frame-wrap">
+        <iframe src="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk" title="SOLUTION NINE BAR 실시간 공용 화이트보드" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+      </div>
+      <p class="wb-hint">💡 휴대폰에서는 위 <strong>「크게 열기 ↗」</strong> 버튼으로 전체 화면에서 그리시면 훨씬 편해요!</p>
+    </div>
+  </div>
+</section>
+
+<section id="jukebox" class="section" aria-label="유튜브 신청곡 주크박스">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span>07 — JUKEBOX QUEUE</span> · <span>유튜브 신청곡 대기열</span></div>
+      <h2 class="section-title">🎵 유튜브 신청곡 주크박스</h2>
+      <p class="section-sub">유튜브 링크를 넣으면 대기열에 쌓이고, <strong>현재 곡이 끝나면 다음 곡이 순서대로 자동 재생</strong>돼요!</p>
+    </div>
+    <div class="jb-grid">
+      <div class="jb-player-card">
+        <div class="jb-now-label"><span class="jb-dot"></span> NOW PLAYING</div>
+        <div id="jbNowTitle" class="jb-now-title">재생 대기 중 — 아래에서 유튜브 링크를 추가해 주세요</div>
+        <div class="jb-iframe-box">
+          <div id="jbPlayer"></div>
+        </div>
+        <div class="jb-controls">
+          <button type="button" class="wb-btn-secondary" id="jbPrevBtn">⏮ 이전</button>
+          <button type="button" class="wb-btn-primary" id="jbNextBtn">다음 곡 ⏭</button>
+          <button type="button" class="wb-btn-secondary" id="jbClearBtn">대기열 비우기</button>
+        </div>
+        <p class="wb-hint">※ 브라우저 자동재생 정책상 처음 재생 버튼(▶)은 직접 한 번 눌러 주셔야 소리가 나요.</p>
+      </div>
+      <div class="jb-queue-card">
+        <form id="jbForm" class="jb-form">
+          <label for="jbUrl">유튜브 링크</label>
+          <input id="jbUrl" type="url" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required>
+          <div class="jb-form-row">
+            <input id="jbTitle" type="text" placeholder="곡 제목 (선택)">
+            <input id="jbNick" type="text" placeholder="신청자 닉네임 (선택)">
+          </div>
+          <button type="submit" class="wb-btn-primary" style="width:100%;justify-content:center;">➕ 대기열에 추가</button>
+        </form>
+        <div class="jb-list-head"><span>재생 대기열</span><span id="jbCount">0곡</span></div>
+        <ul id="jbList" class="jb-list"></ul>
+        <p class="wb-hint">※ 현재 정적 호스팅 기준으로는 브라우저별 대기열이 저장됩니다. 접속자 전원 실시간 동기화가 필요하면 무료 DB 연결로 확장할 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ===================== FOOTER ===================== -->
@@ -1054,7 +1201,7 @@ body { line-height: 1.72; }
     <a href="#access">오시는 길</a>
     <a href="#unicorn">🦄 유니콘 신청서</a>
     <a href="#live">💬 방명록</a>
-    <a href="#canvas">🎨 낙서판</a>
+    <a href="#canvas">🎨 화이트보드</a>
     <button type="button" id="adminBtn2">⚙ 관리자</button>
   </div>
   <p class="foot-copy">2026 CHRISTMAS SPECIAL · BAR — LOCAL PROTOTYPE</p>
@@ -2354,5 +2501,118 @@ boot().catch(err => {
 
 })();
 </script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+(function(){
+  const KEY = "s9_jukebox_queue_v1";
+  let queue = [];
+  try { queue = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ queue = []; }
+  let curIdx = 0;
+  let player = null;
+  let apiReady = false;
+
+  function parseYtId(url) {
+    try {
+      const u = new URL(url.trim());
+      if (u.hostname.includes("youtu.be")) return u.pathname.replace(/^\//,"").split("/")[0];
+      if (u.searchParams.get("v")) return u.searchParams.get("v");
+      const m = u.pathname.match(/\/(embed|shorts|live)\/([A-Za-z0-9_-]{6,})/);
+      if (m) return m[2];
+    } catch(e){}
+    return "";
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(queue)); } catch(e){} }
+  function render(){
+    const list = document.getElementById("jbList");
+    const cnt = document.getElementById("jbCount");
+    const now = document.getElementById("jbNowTitle");
+    if (!list) return;
+    cnt.textContent = queue.length + "곡";
+    if (!queue.length) {
+      now.textContent = "재생 대기 중 — 아래에서 유튜브 링크를 추가해 주세요";
+      list.innerHTML = "<li class=\"jb-empty\">아직 추가된 신청곡이 없어요. 첫 곡을 올려 주세요!</li>";
+      return;
+    }
+    if (curIdx >= queue.length) curIdx = 0;
+    const cur = queue[curIdx];
+    now.textContent = "#" + (curIdx+1) + " · " + (cur.title || cur.vid) + (cur.nick ? " — " + cur.nick : "");
+    list.innerHTML = "";
+    queue.forEach((item, i) => {
+      const li = document.createElement("li");
+      li.className = "jb-item" + (i === curIdx ? " playing" : "");
+      const span = document.createElement("span");
+      span.style.cursor = "pointer";
+      span.textContent = (i === curIdx ? "▶ " : "#" + (i+1) + " ") + (item.title || item.vid) + (item.nick ? " (" + item.nick + ")" : "");
+      span.onclick = () => playAt(i);
+      const del = document.createElement("button");
+      del.type = "button"; del.textContent = "삭제";
+      del.onclick = () => { queue.splice(i, 1); if (curIdx >= queue.length) curIdx = 0; save(); render(); };
+      li.append(span, del);
+      list.appendChild(li);
+    });
+  }
+  function playAt(i){
+    if (!queue.length) return;
+    curIdx = (i + queue.length) % queue.length;
+    const vid = queue[curIdx].vid;
+    render();
+    if (apiReady && player && player.loadVideoById) {
+      player.loadVideoById(vid);
+    } else if (apiReady && !player) {
+      player = new YT.Player("jbPlayer", {
+        videoId: vid,
+        playerVars: { autoplay: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
+              playAt(curIdx + 1);
+            }
+          }
+        }
+      });
+    }
+  }
+  window.onYouTubeIframeAPIReady = function(){
+    apiReady = true;
+    if (queue.length) {
+      player = new YT.Player("jbPlayer", {
+        videoId: queue[curIdx].vid,
+        playerVars: { autoplay: 0, rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
+              playAt(curIdx + 1);
+            }
+          }
+        }
+      });
+    }
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    render();
+    const form = document.getElementById("jbForm");
+    if (form) form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const url = document.getElementById("jbUrl").value;
+      const vid = parseYtId(url);
+      if (!vid) { alert("올바른 유튜브 영상 링크를 넣어 주세요!"); return; }
+      const title = document.getElementById("jbTitle").value.trim() || "신청곡 (" + vid + ")";
+      const nick = document.getElementById("jbNick").value.trim();
+      const wasEmpty = queue.length === 0;
+      queue.push({ vid, title, nick, ts: Date.now() });
+      save(); form.reset();
+      if (wasEmpty) playAt(0); else render();
+    });
+    const next = document.getElementById("jbNextBtn");
+    const prev = document.getElementById("jbPrevBtn");
+    const clr = document.getElementById("jbClearBtn");
+    if (next) next.onclick = () => playAt(curIdx + 1);
+    if (prev) prev.onclick = () => playAt(curIdx - 1);
+    if (clr) clr.onclick = () => { if (confirm("대기열을 비울까요?")) { queue = []; curIdx = 0; save(); render(); } };
+  });
+})();
+</script>
+
 </body>
 </html>
