@@ -3781,7 +3781,7 @@ if (!window.location.hash) {
       if (st === 1 && typeof pl.getDuration === "function" && typeof pl.getCurrentTime === "function") {
         const dur = Number(pl.getDuration() || 0);
         const cur = Number(pl.getCurrentTime() || 0);
-        if (dur > 10 && cur >= dur - 1.2) advanceToNext();
+        if (dur > 10 && cur >= dur - 0.25) advanceToNext();
       }
     } catch(e){}
   }, 1000);
@@ -4267,6 +4267,8 @@ if (!window.location.hash) {
       if (snap.empty) return;
       const firstDoc = snap.docs[0];
       if (!curVid || firstDoc.data().vid === curVid) {
+        const nowRec = cachedNow && cachedNow.vid === curVid ? Number(cachedNow.startedAt || 0) : 0;
+        if (nowRec > 0 && (Date.now() - nowRec) < 20000) return;
         await db.collection("jukebox").doc(firstDoc.id).delete().catch(() => {});
         const nextDoc = snap.docs[1];
         if (nextDoc) {
@@ -4346,7 +4348,7 @@ if (!window.location.hash) {
         if (st === 1 && typeof pl.getDuration === "function" && typeof pl.getCurrentTime === "function") {
           const dur = Number(pl.getDuration() || 0);
           const cur = Number(pl.getCurrentTime() || 0);
-          if (dur > 10 && cur >= dur - 1.2) forceAdvanceNow(curVid);
+          if (dur > 10 && cur >= dur - 0.25) forceAdvanceNow(curVid);
         }
       } catch(e){}
     }, 1000);
