@@ -83,7 +83,7 @@
   },
   "schedule": {
     "date": "2026.12.24 (목) — 12.25 (금)",
-    "hours": "21:00 — 24:00",
+    "hours": "새벽 02:00 ~ 마감 랜덤",
     "hoursNote": "서버 시간 기준 · 크리스마스 이브 & 당일",
     "datacenter": "Mana DC",
     "server": "Chocobo (초코보)",
