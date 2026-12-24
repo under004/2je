@@ -1128,6 +1128,9 @@ body:not(.admin-open) .jb-q-head {
 }
 #jbLiveSyncBtn:hover { filter: brightness(1.1); }
 
+
+body.admin-open #s9ClearCanvas { display: inline-block !important; }
+
 </style>
 </head>
 <body id="top">
@@ -1284,29 +1287,40 @@ body:not(.admin-open) .jb-q-head {
 
   <!-- ===================== CHRISTMAS CANVAS ===================== -->
   <section id="canvas" class="section" aria-label="실시간 공용 화이트보드">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow"><span>02 — LIVE WHITEBOARD</span> · <span>다같이 보는 화이트보드</span></div>
-      <h2 class="section-title">🎨 실시간 공용 화이트보드</h2>
-      <p class="section-sub">모바일·PC 접속자 모두가 가입 없이 동시에 그림 그리고 메모를 남길 수 있어요! (무료 보드 24시간 유지)</p>
-    </div>
-    <div class="wb-card">
-      <div class="wb-actions">
-        <a href="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk" target="_blank" rel="noopener noreferrer" class="wb-btn-primary">🎨 실시간 화이트보드 크게 열기 ↗</a>
-        <button type="button" class="wb-btn-secondary" onclick="navigator.clipboard.writeText('https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk').then(()=>alert('화이트보드 링크를 복사했어요!'))">🔗 보드 링크 복사</button>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">02 — LIVE WHITEBOARD · 다같이 그리는 실시간 그림판</span>
+        <h2 class="section-title">🎨 실시간 공용 그림판</h2>
+        <p class="section-sub">PC·모바일 접속자 모두가 로그인·보안인증 없이 바로 같이 그릴 수 있어요! 그린 그림은 모두에게 실시간으로 공유됩니다.</p>
       </div>
-      <div class="wb-frame-wrap">
-        <div id="wbLazyBox" style="width:100%;min-height:280px;border-radius:16px;background:radial-gradient(circle at 50% 35%, rgba(155,123,255,0.22), rgba(14,10,30,0.92));border:1px dashed rgba(94,242,230,0.48);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 20px;text-align:center;">
-          <div style="font-size:2.4rem;">🎨</div>
-          <div style="font-size:1.1rem;font-weight:800;color:#fff;">다같이 그리는 실시간 공용 화이트보드</div>
-          <div style="font-size:0.9rem;color:rgba(242,238,255,0.8);max-width:420px;line-height:1.6;">페이지가 자동으로 아래로 내려가지 않도록<br>버튼을 누를 때만 보드를 불러오게 정리했어요.</div>
-          <button type="button" id="wbLoadBtn" class="wb-btn-primary" style="cursor:pointer;border:0;font-size:0.95rem;padding:12px 24px;" data-wb-url="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk">🖌 이 화면에서 화이트보드 열기</button>
+      <div class="wb-card" style="padding:16px;border-radius:18px;background:rgba(16,12,34,0.92);border:1px solid rgba(94,242,230,0.35);">
+        <div id="s9DrawBar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <button type="button" class="s9-col on" data-col="#ff5fd2" style="width:28px;height:28px;border-radius:999px;border:2px solid #fff;background:#ff5fd2;cursor:pointer;" title="네온 핑크"></button>
+            <button type="button" class="s9-col" data-col="#5ef2e6" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#5ef2e6;cursor:pointer;" title="민트"></button>
+            <button type="button" class="s9-col" data-col="#f6dc9b" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#f6dc9b;cursor:pointer;" title="골드"></button>
+            <button type="button" class="s9-col" data-col="#b794ff" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#b794ff;cursor:pointer;" title="라벤더"></button>
+            <button type="button" class="s9-col" data-col="#ffffff" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#ffffff;cursor:pointer;" title="화이트"></button>
+            <button type="button" class="s9-col" data-col="#130f26" style="width:28px;height:28px;border-radius:999px;border:2px solid rgba(255,255,255,0.4);background:#130f26;cursor:pointer;" title="지우개"></button>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e6ddff;margin-left:6px;">굵기
+              <input id="s9BrushSize" type="range" min="2" max="24" value="5" style="width:88px;accent-color:#5ef2e6;">
+            </label>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="s9CanvasStatus" style="font-size:11px;color:#5ef2e6;font-weight:700;margin-right:4px;">🟢 실시간 연결</span>
+            <button type="button" id="s9SavePng" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(94,242,230,0.5);background:rgba(94,242,230,0.14);color:#dffef9;font-size:12px;font-weight:700;cursor:pointer;">💾 저장</button>
+            <button type="button" id="s9ClearCanvas" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,143,184,0.5);background:rgba(255,143,184,0.12);color:#ffc7dc;font-size:12px;font-weight:700;cursor:pointer;display:none;">🗑 전체 지우기</button>
+          </div>
         </div>
+        <div style="width:100%;border-radius:14px;overflow:hidden;border:1px solid rgba(155,123,255,0.42);background:#130f26;">
+          <canvas id="s9LiveCanvas" width="960" height="520" style="width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;"></canvas>
+        </div>
+        <p style="margin-top:10px;font-size:12px;color:rgba(232,224,255,0.72);text-align:center;">
+          ✨ 손가락·마우스로 그리면 펜을 뗄 때마다 Firebase를 통해 모든 접속자 화면에 즉시 동기화돼요! (전체 지우기는 <code>⚙ 관리자</code>에서만 표시)
+        </p>
       </div>
-      <p class="wb-hint">💡 휴대폰에서는 위 <strong>「크게 열기 ↗」</strong> 버튼으로 전체 화면에서 그리시면 훨씬 편해요!</p>
     </div>
-  </div>
-</section>
+  </section>
 
   <section id="jukebox" class="section" aria-label="유튜브 신청곡 주크박스">
   <div class="container">
@@ -3553,6 +3567,132 @@ if (!window.location.hash) {
       alert("동기화 실패: " + (err.message || err));
     }
   });
+})();
+</script>
+<script>
+(function(){
+  const cv = document.getElementById("s9LiveCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const statusEl = document.getElementById("s9CanvasStatus");
+  const brushEl = document.getElementById("s9BrushSize");
+  const clearBtn = document.getElementById("s9ClearCanvas");
+  const saveBtn = document.getElementById("s9SavePng");
+
+  // Fill initial obsidian background
+  ctx.fillStyle = "#130f26";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  let color = "#ff5fd2";
+  let drawing = false;
+  let lastX = 0, lastY = 0;
+  let lastRemoteTs = 0;
+  let isSyncing = false;
+
+  document.querySelectorAll(".s9-col").forEach(b => {
+    b.addEventListener("click", () => {
+      color = b.dataset.col;
+      document.querySelectorAll(".s9-col").forEach(x => x.style.borderColor = x === b ? "#ffffff" : "transparent");
+    });
+  });
+
+  function getPos(e){
+    const r = cv.getBoundingClientRect();
+    const t = (e.touches && e.touches[0]) ? e.touches[0] : e;
+    return {
+      x: (t.clientX - r.left) * (cv.width / r.width),
+      y: (t.clientY - r.top) * (cv.height / r.height)
+    };
+  }
+
+  function startDraw(e){
+    if (e.cancelable) e.preventDefault();
+    drawing = true;
+    const p = getPos(e);
+    lastX = p.x; lastY = p.y;
+    ctx.beginPath();
+    ctx.fillStyle = color;
+    ctx.arc(p.x, p.y, Number(brushEl.value || 5) / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  function moveDraw(e){
+    if (!drawing) return;
+    if (e.cancelable) e.preventDefault();
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Number(brushEl.value || 5);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  }
+  async function endDraw(){
+    if (!drawing) return;
+    drawing = false;
+    await pushCanvas();
+  }
+
+  cv.addEventListener("mousedown", startDraw);
+  cv.addEventListener("mousemove", moveDraw);
+  window.addEventListener("mouseup", endDraw);
+  cv.addEventListener("touchstart", startDraw, { passive: false });
+  cv.addEventListener("touchmove", moveDraw, { passive: false });
+  window.addEventListener("touchend", endDraw);
+
+  async function pushCanvas(){
+    const db = window.__s9db;
+    if (!db || isSyncing) return;
+    isSyncing = true;
+    try {
+      const img = cv.toDataURL("image/webp", 0.72);
+      const ts = Date.now();
+      lastRemoteTs = ts;
+      if (statusEl) statusEl.textContent = "⏳ 저장 중...";
+      await db.collection("unicorn_public").doc("live_canvas").set({ img, updatedAt: ts });
+      if (statusEl) statusEl.textContent = "🟢 실시간 동기화";
+    } catch (err) {
+      if (statusEl) statusEl.textContent = "⚠️ 저장 실패";
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  function applyRemote(data){
+    if (!data || !data.img || data.updatedAt === lastRemoteTs || drawing) return;
+    lastRemoteTs = data.updatedAt || Date.now();
+    const im = new Image();
+    im.onload = () => { ctx.drawImage(im, 0, 0, cv.width, cv.height); };
+    im.src = data.img;
+  }
+
+  function bindCanvasDb(){
+    const db = window.__s9db;
+    if (!db) { setTimeout(bindCanvasDb, 400); return; }
+    db.collection("unicorn_public").doc("live_canvas").onSnapshot(doc => {
+      if (doc.exists) applyRemote(doc.data());
+    }, () => {});
+  }
+  bindCanvasDb();
+
+  if (saveBtn) {
+    saveBtn.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = "solution-nine-board.png";
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    });
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener("click", async () => {
+      if (!confirm("그림판을 전체 지울까요?")) return;
+      ctx.fillStyle = "#130f26";
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      await pushCanvas();
+    });
+  }
 })();
 </script>
 </body>
