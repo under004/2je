@@ -1589,7 +1589,29 @@ img[src*="shirogane-46-map"] {
 
       </div>
     </div>
-  </section>
+  
+    <div id="s9PinPanel" style="max-width:1060px;margin:28px auto 0;padding:20px;border-radius:18px;background:rgba(16,12,34,0.94);border:1px solid rgba(255,95,210,0.48);box-sizing:border-box;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#ff8cd8;">STAFF ONLY · 비밀번호 잠금</div>
+          <h3 style="margin:4px 0 0;font-size:1.12rem;color:#fff;">🔒 유니콘 신청 확인 · 집계 관리</h3>
+        </div>
+        <div id="s9PinLockBar" style="display:flex;gap:8px;align-items:center;">
+          <input id="s9PinInput" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 4자리" style="width:130px;padding:9px 12px;border-radius:10px;border:1px solid rgba(155,123,255,0.48);background:rgba(10,8,22,0.95);color:#fff;font-size:14px;outline:none;">
+          <button type="button" id="s9PinUnlockBtn" style="padding:9px 16px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff5fd2,#9b7bff);color:#fff;font-weight:800;font-size:13px;cursor:pointer;">🔓 열기</button>
+        </div>
+        <button type="button" id="s9PinRelockBtn" style="display:none;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.08);color:#eee;font-size:12px;font-weight:700;cursor:pointer;">🔒 다시 잠그기</button>
+      </div>
+      <div id="s9PinBody" style="display:none;margin-top:16px;border-top:1px solid rgba(155,123,255,0.25);padding-top:14px;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;text-align:center;">
+          <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(155,123,255,0.28);"><div style="font-size:11px;color:rgba(232,224,255,0.7);">총 신청</div><div id="s9AdmTotal" style="font-size:1.35rem;font-weight:800;color:#fff;">0</div></div>
+          <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(94,242,230,0.32);"><div style="font-size:11px;color:rgba(232,224,255,0.7);">진행 완료</div><div id="s9AdmDone" style="font-size:1.35rem;font-weight:800;color:#5ef2e6;">0</div></div>
+          <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(246,220,155,0.32);"><div style="font-size:11px;color:rgba(232,224,255,0.7);">대기 중</div><div id="s9AdmWait" style="font-size:1.35rem;font-weight:800;color:#f6dc9b;">0</div></div>
+        </div>
+        <div id="s9AdmList" style="display:flex;flex-direction:column;gap:10px;max-height:480px;overflow-y:auto;"></div>
+      </div>
+    </div>
+</section>
 
   
 
