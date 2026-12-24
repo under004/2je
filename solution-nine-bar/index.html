@@ -2094,7 +2094,7 @@ $('#gbForm').addEventListener('submit', e => {
 let dicePick = null;
 function renderUniForm(){
   const u = STATE.unicorn;
-  $('#uniFields').innerHTML = (u.fields||[]).map(f => {
+  if((u.fields||[]).length) $('#uniFields').innerHTML = (u.fields||[]).map(f => {
     const req = f.key === 'requester';
     const ctrl = (f.type === 'input' || req)
       ? '<input class="uf-input" data-key="'+esc(f.key)+'" type="text" maxlength="90" placeholder="'+esc(f.placeholder||'')+'" autocomplete="off" />'
@@ -3241,7 +3241,7 @@ boot().catch(err => {
     }
 
     // Unicorn submit -> Firestore private submission + atomic public total++
-    const uForm = document.getElementById("uForm") || document.getElementById("unicornForm");
+    const uForm = document.getElementById("uniForm") || document.getElementById("uForm") || document.getElementById("unicornForm");
     if (uForm) {
       uForm.addEventListener("submit", async () => {
         const getVal = sel => (uForm.querySelector(sel)?.value || "").trim();
@@ -3377,6 +3377,111 @@ if (!window.location.hash) {
   });
   lb.addEventListener("click", closeMap);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMap(); });
+})();
+</script>
+<script>
+(function(){
+  const esc = s => String(s || "").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;","\"":"&quot;"}[c]));
+  function initS9Direct(){
+    const db = window.__s9db;
+    if (!db) { setTimeout(initS9Direct, 400); return; }
+    if (window.__s9directBound) return;
+    window.__s9directBound = true;
+
+    // A) Direct #gbForm -> Firestore guestbook + instant feedback
+    const gbForm = document.getElementById("gbForm");
+    if (gbForm) {
+      gbForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const nickEl = gbForm.querySelector("input[type=text], #gbName, [name=nick]");
+        const msgEl = gbForm.querySelector("textarea, #gbMsg, [name=msg]");
+        const emoEl = gbForm.querySelector(".emo.on, .emo.active, [data-emo].on, [data-emo].active");
+        const nick = (nickEl?.value || "").trim() || "익명";
+        const msg = (msgEl?.value || "").trim();
+        const emoji = (emoEl?.dataset?.emo || emoEl?.textContent || "🎄").trim().slice(0, 4);
+        if (!msg) return;
+        try {
+          await db.collection("guestbook").add({ nick, msg, emoji, ts: Date.now() });
+          if (msgEl) msgEl.value = "";
+        } catch (err) {
+          alert("방명록 저장 실패: " + (err.message || err));
+        }
+      }, true);
+    }
+
+    // B) Real-time guestbook -> BOTH guestbook list AND pinned top #tickerTrack!
+    db.collection("guestbook").orderBy("ts", "desc").limit(30).onSnapshot(snap => {
+      const list = document.getElementById("gbList") || document.querySelector(".gb-list");
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (list) {
+        if (!items.length) {
+          list.innerHTML = `<div style="padding:12px 0;font-size:13px;color:rgba(220,210,250,0.6);">아직 방명록이 없어요. 첫 인사를 남겨 주세요!</div>`;
+        } else {
+          list.innerHTML = items.map(it => {
+            const t = it.ts ? new Date(it.ts).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}) : "";
+            return `<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(155,123,255,0.28);margin-bottom:8px;font-size:13px;color:#f5f2ff;">
+              <strong style="color:#5ef2e6;">${esc(it.emoji||"🎄")} ${esc(it.nick||"익명")}</strong>
+              <span style="font-size:11px;color:rgba(220,210,250,0.55);margin-left:6px;">${t}</span>
+              <div style="margin-top:4px;line-height:1.5;">${esc(it.msg)}</div>
+            </div>`;
+          }).join("");
+        }
+      }
+      const ticker = document.getElementById("tickerTrack") || document.querySelector("#ticker .ticker-track");
+      if (ticker && items.length) {
+        const line = items.slice(0, 12).map(it => `<span style="margin-right:42px;">${esc(it.emoji||"✨")} [${esc(it.nick||"익명")}] ${esc(it.msg)}</span>`).join("");
+        ticker.innerHTML = line + line;
+      }
+    }, err => console.warn("gb snapshot err:", err));
+
+    // C) Direct #uniForm -> Firestore unicorn_submissions + instant confirmation
+    const uniForm = document.getElementById("uniForm");
+    if (uniForm) {
+      uniForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const getKey = k => (uniForm.querySelector(`[data-key="${k}"]`)?.value || "").trim();
+        const nick = getKey("requester");
+        if (!nick) { alert("1. 신청자 닉네임@서버 를 적어 주세요!"); return; }
+        const diceBtn = uniForm.querySelector(".dice-chip.on, .dice-chip.active");
+        const dice = diceBtn ? (diceBtn.dataset.dice || diceBtn.textContent.trim()) : "금주사위";
+        const payload = {
+          nick,
+          q1: getKey("q1"),
+          q2: getKey("q2"),
+          q3: getKey("q3"),
+          q4: getKey("q4"),
+          dice,
+          status: "pending",
+          ts: Date.now()
+        };
+        try {
+          await db.collection("unicorn_submissions").add(payload);
+          uniForm.querySelectorAll(".uf-input").forEach(el => { el.value = ""; });
+          alert("🦄 유니콘 신청이 접수되었어요! (관리자 창에서 바로 확인됩니다)");
+        } catch (err) {
+          alert("신청 저장 실패: " + (err.message || err));
+        }
+      }, true);
+    }
+
+    // D) Live Unicorn count synced to public counter cards!
+    db.collection("unicorn_submissions").onSnapshot(snap => {
+      const docs = snap.docs.map(d => d.data() || {});
+      const total = docs.length;
+      const doneCnt = docs.filter(d => d.status === "done").length;
+      const waitCnt = docs.filter(d => d.status !== "done").length;
+      const elTotal = document.getElementById("uniTotal") || document.getElementById("uTotal");
+      const elCur = document.getElementById("uniCurrent") || document.getElementById("uCurrent");
+      const elWait = document.getElementById("uniWait") || document.getElementById("uWait");
+      if (elTotal) elTotal.textContent = String(total);
+      if (elCur) elCur.textContent = String(doneCnt);
+      if (elWait) elWait.textContent = String(waitCnt);
+    }, () => {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initS9Direct);
+  else initS9Direct();
 })();
 </script>
 </body>
