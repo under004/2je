@@ -1401,7 +1401,7 @@ h2, h3, .section-title, .s9-ev-card h3 {
   </div>
   <button class="yt-btn" id="ytBtn" type="button" aria-expanded="false">
     <span class="yt-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span>🎵 PLAYLIST · NOW PLAYING</span>
+    <span>🎵 현재 같이 듣는 노래</span>
   </button>
 </div>
 
@@ -2736,7 +2736,12 @@ boot().catch(err => {
           onReady: (ev) => { try { ev.target.playVideo(); } catch(e){} },
           onStateChange: (ev) => {
             if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
-              playAt(curIdx + 1);
+              const finished = queue[curIdx] || queue[0];
+              if (finished && finished.id && window.__s9db) {
+                window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
+              }
+              curIdx = 0;
+              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
             }
           }
         }
@@ -2757,7 +2762,12 @@ boot().catch(err => {
         events: {
           onStateChange: (ev) => {
             if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
-              playAt(curIdx + 1);
+              const finished = queue[curIdx] || queue[0];
+              if (finished && finished.id && window.__s9db) {
+                window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
+              }
+              curIdx = 0;
+              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
             }
           }
         }
@@ -2773,7 +2783,12 @@ boot().catch(err => {
         events: {
           onStateChange: (ev) => {
             if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
-              playAt(curIdx + 1);
+              const finished = queue[curIdx] || queue[0];
+              if (finished && finished.id && window.__s9db) {
+                window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
+              }
+              curIdx = 0;
+              setTimeout(() => { if (queue.length > 0) playAt(0); }, 350);
             }
           }
         }
@@ -2798,7 +2813,7 @@ boot().catch(err => {
     const next = document.getElementById("jbNextBtn");
     const prev = document.getElementById("jbPrevBtn");
     const clr = document.getElementById("jbClearBtn");
-    if (next) next.onclick = () => playAt(curIdx + 1);
+    if (next) next.onclick = () => playAt(0);
     if (prev) prev.onclick = () => playAt(curIdx - 1);
     if (clr) clr.onclick = () => { if (confirm("대기열을 비울까요?")) { queue = []; curIdx = 0; save(); render(); } };
   });
