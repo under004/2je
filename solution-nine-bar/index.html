@@ -623,6 +623,81 @@ input[type=text],textarea{font-family:var(--sans)}
   text-align: center;
 }
 
+
+/* === CLUB NEON ROTATING LIGHTS + SPARKLE EFFECTS === */
+@keyframes clubSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes clubPulse {
+  0%, 100% { opacity: 0.34; }
+  50% { opacity: 0.62; }
+}
+@keyframes twinklePop {
+  0%, 100% { opacity: 0.15; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+}
+@keyframes neonBorderSweep {
+  0%, 100% { box-shadow: 0 0 24px rgba(155,123,255,0.28), 0 0 48px rgba(94,242,230,0.12), inset 0 0 0 1px rgba(155,123,255,0.42); }
+  50% { box-shadow: 0 0 32px rgba(255,95,210,0.34), 0 0 60px rgba(94,242,230,0.22), inset 0 0 0 1px rgba(94,242,230,0.58); }
+}
+@keyframes newFlash {
+  0% { transform: scale(1.06); box-shadow: 0 0 28px rgba(94,242,230,0.9); border-color: #5ef2e6; }
+  100% { transform: scale(1); }
+}
+.hero-club-beams {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 26deg,
+    rgba(255, 79, 200, 0.22) 38deg,
+    transparent 52deg 116deg,
+    rgba(94, 242, 230, 0.20) 128deg,
+    transparent 142deg 206deg,
+    rgba(165, 118, 255, 0.22) 218deg,
+    transparent 232deg 296deg,
+    rgba(244, 213, 144, 0.16) 308deg,
+    transparent 322deg 360deg
+  );
+  animation: clubSpin 22s linear infinite, clubPulse 4.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+.sparkle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.sp-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #ffffff 0%, #5ef2e6 38%, rgba(255,95,210,0) 75%);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: twinklePop 2.8s ease-in-out infinite;
+}
+.sp-dot.gold {
+  background: radial-gradient(circle, #fff8e2 0%, #f4d590 42%, rgba(244,213,144,0) 75%);
+}
+.sp-dot.pink {
+  background: radial-gradient(circle, #ffe4f8 0%, #ff5fd2 42%, rgba(255,95,210,0) 75%);
+}
+.card-neon-pulse, #unicorn .card, .unicorn-card, .status-card {
+  animation: neonBorderSweep 5.5s ease-in-out infinite;
+}
+.queue-chip:last-child, .q-pill.is-new {
+  animation: newFlash 1.4s ease-out;
+}
+body { line-height: 1.72; }
+.section p, .about-copy, .lead { line-height: 1.82; letter-spacing: 0.01em; }
+
 </style>
 </head>
 <body id="top">
@@ -650,7 +725,20 @@ input[type=text],textarea{font-family:var(--sans)}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero"
-    <div class="hero-s9-bg" aria-hidden="true"></div> id="hero">
+    <div class="hero-s9-bg" aria-hidden="true"></div>
+    <div class="hero-club-beams" aria-hidden="true"></div>
+    <div class="sparkle-layer" aria-hidden="true">
+      <span class="sp-dot" style="top:14%;left:12%;width:14px;height:14px;animation-delay:0s;"></span>
+      <span class="sp-dot gold" style="top:22%;left:82%;width:16px;height:16px;animation-delay:0.6s;"></span>
+      <span class="sp-dot pink" style="top:64%;left:18%;width:12px;height:12px;animation-delay:1.1s;"></span>
+      <span class="sp-dot" style="top:72%;left:86%;width:15px;height:15px;animation-delay:1.8s;"></span>
+      <span class="sp-dot gold" style="top:34%;left:26%;width:10px;height:10px;animation-delay:0.3s;"></span>
+      <span class="sp-dot pink" style="top:42%;left:74%;width:12px;height:12px;animation-delay:2.1s;"></span>
+      <span class="sp-dot" style="top:18%;left:54%;width:11px;height:11px;animation-delay:1.4s;"></span>
+      <span class="sp-dot gold" style="top:82%;left:42%;width:13px;height:13px;animation-delay:0.9s;"></span>
+      <span class="sp-dot pink" style="top:54%;left:9%;width:10px;height:10px;animation-delay:2.4s;"></span>
+      <span class="sp-dot" style="top:28%;left:92%;width:12px;height:12px;animation-delay:1.6s;"></span>
+    </div> id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-horizon" aria-hidden="true"></div>
@@ -707,7 +795,7 @@ input[type=text],textarea{font-family:var(--sans)}
     <p class="hero-en" id="heroTitleEn">SOLUTION NINE BAR</p>
     <p class="hero-sub" id="heroSub">네온 빛 눈이 내리는 밤, 솔루션 나인 한구석에서.</p>
     <div class="hero-badges">
-      <div class="status" id="heroStatus"><span class="dot"></span><span id="heroStatusText">OPEN TONIGHT · 크리스마스 이브 / 당일 스페셜</span></div>
+      <div class="status" id="heroStatus"><span class="dot"></span><span id="heroStatusText">OPEN 02:00 ~ 마감 랜덤 · 크리스마스 스페셜</span></div>
       <button class="status loc" id="heroLocBtn" type="button" title="눌러서 주소 복사">
         <span class="pin">⌖</span><span id="heroLoc">초코보 · 시로가네 11구 46번지 (대형)</span><span class="copy-ico">⧉ 복사</span>
       </button>
@@ -728,7 +816,7 @@ input[type=text],textarea{font-family:var(--sans)}
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="sec-kicker">01 — ABOUT · 컨셉</p>
-        <h2 class="sec-title" id="aboutTitle">늦가을의 끝, 네온이 켜지는 한 잔</h2>
+        <h2 class="sec-title" id="aboutTitle">새벽 2시, 네온이 돌아가는 클럽 나이트</h2>
       </div>
       <div class="about-grid">
         <div class="about-text reveal" id="aboutParas"></div>
@@ -1113,14 +1201,14 @@ input[type=text],textarea{font-family:var(--sans)}
     "title": "SOLUTION NINE",
     "titleEn": "SOLUTION NINE BAR",
     "subtitle": "네온 빛 눈이 내리는 밤, 솔루션 나인 한구석에서.",
-    "status": "OPEN TONIGHT · 크리스마스 이브 / 당일 스페셜",
+    "status": "OPEN 02:00 ~ 마감 랜덤 · 크리스마스 스페셜",
     "location": "초코보 · 시로가네 11구 46번지 (대형)"
   },
   "about": {
-    "title": "늦가을의 끝, 네온이 켜지는 한 잔",
+    "title": "새벽 2시, 네온이 돌아가는 클럽 나이트",
     "paragraphs": [
-      "솔루션 나인의 번화가 모퉁이, 네온 불빛이 바닥에 잔잔히 번지는 자리에 SOLUTION NINE가 문을 열었습니다. 늦가을의 끝자락에서 겨우내 이어지는 따뜻한 잔과, 자정을 넘길 때마다 미드나잇 재즈와 신스가 흐르는 조용한 바예요.",
-      "크리스마스 이브와 당일에는 홀리데이 스페셜 메뉴가 준비되어 있습니다. RP를 즐기는 손님도, 그냥 한 잔 쉬러 온 손님도 모두 반갑습니다. 부담 없이 문을 열고 들어오세요."
+      "솔루션 나인의 번화가 한가운데, 네온 레이저가 빙글빙글 도는 크리스마스 스페셜 SOLUTION NINE BAR가 열립니다. 네온 빛이 돌아가는 새벽 2시, 신나는 유니콘 바를 제대로 즐길 분들 모이는 크리스마스 클럽 라운지입니다! 마감은 그날 분위기 따라 랜덤이에요.",
+      "오늘 밤은 신나는 유니콘 & 홀리데이 스페셜로 달려 봅니다! RP 손님도, 친구 구하러 온 분도, 그냥 놀고 구경하러 온 분도 전부 환영해요. 편하게 문 열고 들어오세요."
     ],
     "features": [
       {
@@ -1228,7 +1316,7 @@ input[type=text],textarea{font-family:var(--sans)}
         "key": "requester",
         "label": "1. 신청자 닉네임@서버",
         "helper": "친구를 억만추 시키고 싶으시다고요? 그렇다면 신청자 닉네임@서버 대상자 닉네임@서버",
-        "placeholder": "예: 유림@초코보 대상자@초코보",
+        "placeholder": "예: 무기한@초코보 (판매)무기한@초코보",
         "type": "input"
       },
       {
@@ -1319,7 +1407,7 @@ input[type=text],textarea{font-family:var(--sans)}
     "seed": [
       {
         "id": "seed-g1",
-        "name": "유림님",
+        "name": "주인장",
         "emoji": "✨",
         "text": "메리 크리스마스! 오픈 축하해요",
         "time": "21:00",
@@ -1460,7 +1548,7 @@ function applyAll(){
 
   // About
   $('#aboutTitle').textContent = s.about.title;
-  $('#aboutParas').innerHTML = (s.about.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('') + '<p class="about-sig">SOLUTION NINE BAR · SOLUTION NINE · EST. 2026</p>';
+  $('#aboutParas').innerHTML = (s.about.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('') + '<p class="about-sig">SOLUTION NINE BAR · 02:00 ~ RANDOM CLOSE · EST. 2026</p>';
   $('#aboutFeats').innerHTML = (s.about.features||[]).map(f =>
     '<div class="feat"><span class="feat-ico">'+(ICONS[f.icon]||ICONS.star)+'</span><div><h3>'+esc(f.title)+'</h3><div class="en">'+esc(f.en)+'</div><p>'+esc(f.text)+'</p></div></div>'
   ).join('');
