@@ -836,6 +836,39 @@ body { line-height: 1.72; }
 .jb-item button { background: transparent; border: 0; color: #ff8fb8; cursor: pointer; font-size: 0.85rem; }
 .jb-empty { text-align: center; padding: 18px 8px; font-size: 0.84rem; color: rgba(210,200,235,0.58); }
 
+
+/* === HERO TOP SPACING & OVERFLOW FIX === */
+section.hero, .hero {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: calc(100svh - 0px) !important;
+  padding: 108px 20px 64px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+html, body {
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.hero-s9-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+}
+.hero-club-beams {
+  z-index: 1 !important;
+}
+.hero-inner, .hero-content {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
 </style>
 </head>
 <body id="top">
@@ -863,8 +896,7 @@ body { line-height: 1.72; }
 </header>
 
 <!-- ===================== HERO ===================== -->
-<section class="hero"
->
+<section class="hero" id="hero">
     <div class=\"hero-s9-bg\" aria-hidden="true"></div>
     <div class="hero-club-beams" aria-hidden="true"></div>
     <div class="sparkle-layer" aria-hidden="true">
