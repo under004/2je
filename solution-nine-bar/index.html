@@ -1508,7 +1508,7 @@ img[src*="shirogane-46-map"] {
         </div>
         <div class="map-card reveal" aria-hidden="true">
           <div class="real-shirogane-map" style="text-align:center;">
-  <img src="./assets/shirogane-46-map.jpg?v=46fixed" alt="[확장 구역] 시로가네 남부 · 11구 46번지 위치 지도" style="width:100%;max-width:460px;height:auto;border-radius:14px;border:1px solid rgba(255,95,210,0.48);box-shadow:0 12px 32px rgba(0,0,0,0.48),0 0 24px rgba(255,60,172,0.18);display:block;margin:0 auto;">
+  <img src="./assets/shirogane-46-map.jpg?v=46wide" alt="[확장 구역] 시로가네 남부 · 11구 46번지 위치 지도" style="width:100%;max-width:460px;height:auto;border-radius:14px;border:1px solid rgba(255,95,210,0.48);box-shadow:0 12px 32px rgba(0,0,0,0.48),0 0 24px rgba(255,60,172,0.18);display:block;margin:0 auto;">
   <div style="margin-top:10px;font-size:13px;color:#5ef2e6;font-weight:600;">[확장 구역] 시로가네 남부 · 11구 46번지 (대형)</div>
 </div>
         </div>
@@ -3509,7 +3509,7 @@ if (!window.location.hash) {
 </script>
 <div id="s9MapLightbox" role="dialog" aria-label="시로가네 확장 구역 지도 크게 보기">
   <button type="button" aria-label="닫기">×</button>
-  <img src="./assets/shirogane-46-map.jpg?v=46fixed" alt="[확장 구역] 시로가네 남부 11구 46번지 전체 지도">
+  <img src="./assets/shirogane-46-map.jpg?v=46wide" alt="[확장 구역] 시로가네 남부 11구 46번지 전체 지도">
 </div>
 <script>
 (function(){
@@ -3546,8 +3546,8 @@ if (!window.location.hash) {
       gbForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         e.stopImmediatePropagation();
-        const nickEl = gbForm.querySelector("input[type=text], #gbName, [name=nick]");
-        const msgEl = gbForm.querySelector("textarea, #gbMsg, [name=msg]");
+        const nickEl = document.getElementById("gbName");
+        const msgEl = document.getElementById("gbText");
         const emoEl = gbForm.querySelector(".emo.on, .emo.active, [data-emo].on, [data-emo].active");
         const nick = (nickEl?.value || "").trim() || "익명";
         const msg = (msgEl?.value || "").trim();
