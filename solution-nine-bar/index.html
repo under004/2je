@@ -1312,7 +1312,7 @@ img[src*="shirogane-46-map"] {
     <p class="hero-en" id="heroTitleEn">SOLUTION NINE BAR</p>
     <p class="hero-sub" id="heroSub">네온 빛 눈이 내리는 밤, 솔루션 나인 한구석에서.</p>
     <div class="hero-badges">
-      <div class="status" id="heroStatus"><span class="dot"></span><span id="heroStatusText">OPEN 02:00 ~ 마감 랜덤 · 크리스마스 스페셜</span></div>
+      <div class="status" id="heroStatus"><span class="dot"></span><span id="heroStatusText">OPEN 02:40 ~ 마감 랜덤 · 크리스마스 스페셜</span></div>
       <button class="status loc" id="heroLocBtn" type="button" title="눌러서 주소 복사">
         <span class="pin">⌖</span><span id="heroLoc">초코보 · [확장 구역] 시로가네 남부 · 11구 46번지 (대형)</span><span class="copy-ico">⧉ 복사</span>
       </button>
@@ -1462,7 +1462,7 @@ img[src*="shirogane-46-map"] {
         <article class="panel hours reveal">
           <p class="panel-kicker">OPEN HOURS · 운영 일시</p>
           <p class="hours-date" id="sDate">2026.12.24 (목) — 12.25 (금)</p>
-          <p class="hours-time" id="sHours">새벽 02:00 ~ 마감 랜덤</p>
+          <p class="hours-time" id="sHours">새벽 02:40 ~ 마감 랜덤</p>
           <p class="hours-note" id="sHoursNote">서버 시간 기준 · 크리스마스 이브 &amp; 당일</p>
           <div class="hours-chips">
             <span>🎄 크리스마스 스페셜 메뉴</span><span>✨ 홀리데이 네온 액세서리</span><span>🦄 유니콘 신청 환영</span>
@@ -1791,7 +1791,7 @@ img[src*="shirogane-46-map"] {
     "title": "SOLUTION NINE",
     "titleEn": "SOLUTION NINE BAR",
     "subtitle": "네온 빛 눈이 내리는 밤, 솔루션 나인 한구석에서.",
-    "status": "OPEN 02:00 ~ 마감 랜덤 · 크리스마스 스페셜",
+    "status": "OPEN 02:40 ~ 마감 랜덤 · 크리스마스 스페셜",
     "location": "초코보 · [확장 구역] 시로가네 남부 · 11구 46번지 (대형)"
   },
   "about": {
@@ -1870,7 +1870,7 @@ img[src*="shirogane-46-map"] {
   },
   "schedule": {
     "date": "2026.12.24 (목) — 12.25 (금)",
-    "hours": "새벽 02:00 ~ 마감 랜덤",
+    "hours": "새벽 02:40 ~ 마감 랜덤",
     "hoursNote": "서버 시간 기준 · 크리스마스 이브 & 당일",
     "datacenter": "Mana DC",
     "server": "Chocobo (초코보)",
@@ -2138,7 +2138,7 @@ function applyAll(){
 
   // About
   $('#aboutTitle').textContent = s.about.title;
-  $('#aboutParas').innerHTML = (s.about.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('') + '<p class="about-sig">SOLUTION NINE BAR · 02:00 ~ RANDOM CLOSE · EST. 2026</p>';
+  $('#aboutParas').innerHTML = (s.about.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('') + '<p class="about-sig">SOLUTION NINE BAR · 02:40 ~ RANDOM CLOSE · EST. 2026</p>';
   $('#aboutFeats').innerHTML = (s.about.features||[]).map(f =>
     '<div class="feat"><span class="feat-ico">'+(ICONS[f.icon]||ICONS.star)+'</span><div><h3>'+esc(f.title)+'</h3><div class="en">'+esc(f.en)+'</div><p>'+esc(f.text)+'</p></div></div>'
   ).join('');
