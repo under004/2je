@@ -3663,9 +3663,9 @@ if (!window.location.hash) {
       const total = docs.length;
       const doneCnt = docs.filter(d => d.status === "done").length;
       const waitCnt = docs.filter(d => d.status !== "done").length;
-      const elTotal = document.getElementById("uniTotal") || document.getElementById("uTotal");
-      const elCur = document.getElementById("uniCurrent") || document.getElementById("uCurrent");
-      const elWait = document.getElementById("uniWait") || document.getElementById("uWait");
+      const elTotal = document.getElementById("statTotal") || document.getElementById("uniTotal") || document.getElementById("uTotal");
+      const elCur = document.getElementById("statM") || document.getElementById("uniCurrent") || document.getElementById("uCurrent");
+      const elWait = document.getElementById("statWait") || document.getElementById("uniWait") || document.getElementById("uWait");
       if (elTotal) elTotal.textContent = String(total);
       if (elCur) elCur.textContent = String(doneCnt);
       if (elWait) elWait.textContent = String(waitCnt);
