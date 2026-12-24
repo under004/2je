@@ -1368,19 +1368,25 @@ img[src*="shirogane-46-map"] {
             <button type="button" class="s9-col" data-col="#f6dc9b" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#f6dc9b;cursor:pointer;" title="골드"></button>
             <button type="button" class="s9-col" data-col="#b794ff" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#b794ff;cursor:pointer;" title="라벤더"></button>
             <button type="button" class="s9-col" data-col="#ffffff" style="width:28px;height:28px;border-radius:999px;border:2px solid transparent;background:#ffffff;cursor:pointer;" title="화이트"></button>
-            <button type="button" class="s9-col" data-col="#130f26" style="width:28px;height:28px;border-radius:999px;border:2px solid rgba(255,255,255,0.4);background:#130f26;cursor:pointer;" title="지우개"></button>
+            <button type="button" class="s9-col" data-col="#130f26" style="padding:5px 11px;border-radius:999px;border:2px solid rgba(255,255,255,0.42);background:rgba(255,255,255,0.08);color:#fff;font-size:12px;font-weight:700;cursor:pointer;" title="지우개">🧹 지우개</button>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e6ddff;margin-left:6px;">굵기
               <input id="s9BrushSize" type="range" min="2" max="24" value="5" style="width:88px;accent-color:#5ef2e6;">
             </label>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <span id="s9CanvasStatus" style="font-size:11px;color:#5ef2e6;font-weight:700;margin-right:4px;">🟢 실시간 연결</span>
+            <div style="display:inline-flex;align-items:center;gap:4px;margin-right:4px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,0.06);border:1px solid rgba(155,123,255,0.32);">
+              <button type="button" id="s9ZoomOut" style="border:0;background:none;color:#fff;font-size:14px;font-weight:800;cursor:pointer;padding:2px 6px;">－</button>
+              <span id="s9ZoomLbl" style="font-size:11px;font-weight:700;color:#e6ddff;min-width:36px;text-align:center;">100%</span>
+              <button type="button" id="s9ZoomIn" style="border:0;background:none;color:#fff;font-size:14px;font-weight:800;cursor:pointer;padding:2px 6px;">＋</button>
+              <button type="button" id="s9ZoomReset" style="border:0;background:none;color:#5ef2e6;font-size:11px;font-weight:700;cursor:pointer;padding:2px 5px;">맞춤</button>
+            </div>
             <button type="button" id="s9SavePng" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(94,242,230,0.5);background:rgba(94,242,230,0.14);color:#dffef9;font-size:12px;font-weight:700;cursor:pointer;">💾 저장</button>
             <button type="button" id="s9ClearCanvas" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,143,184,0.5);background:rgba(255,143,184,0.12);color:#ffc7dc;font-size:12px;font-weight:700;cursor:pointer;display:none;">🗑 전체 지우기</button>
           </div>
         </div>
-        <div style="width:100%;border-radius:14px;overflow:hidden;border:1px solid rgba(155,123,255,0.42);background:#130f26;">
-          <canvas id="s9LiveCanvas" width="960" height="520" style="width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;"></canvas>
+        <div id="s9CanvasScroll" style="width:100%;max-height:560px;overflow:auto;border-radius:14px;border:1px solid rgba(155,123,255,0.42);background:#130f26;-webkit-overflow-scrolling:touch;">
+          <canvas id="s9LiveCanvas" width="960" height="520" style="width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;transition:width 0.15s ease;"></canvas>
         </div>
         <p style="margin-top:10px;font-size:12px;color:rgba(232,224,255,0.72);text-align:center;">
           ✨ 손가락·마우스로 그리면 펜을 뗄 때마다 Firebase를 통해 모든 접속자 화면에 즉시 동기화돼요! (전체 지우기는 <code>⚙ 관리자</code>에서만 표시)
@@ -3882,6 +3888,25 @@ if (!window.location.hash) {
       }
     }
   });
+})();
+</script>
+<script>
+(function(){
+  const cv = document.getElementById("s9LiveCanvas");
+  const zIn = document.getElementById("s9ZoomIn");
+  const zOut = document.getElementById("s9ZoomOut");
+  const zRes = document.getElementById("s9ZoomReset");
+  const zLbl = document.getElementById("s9ZoomLbl");
+  if (!cv || !zIn || !zOut || !zRes) return;
+  let zoom = 100;
+  function applyZoom(v){
+    zoom = Math.max(60, Math.min(250, v));
+    cv.style.width = zoom + "%";
+    if (zLbl) zLbl.textContent = zoom + "%";
+  }
+  zIn.addEventListener("click", () => applyZoom(zoom + 25));
+  zOut.addEventListener("click", () => applyZoom(zoom - 25));
+  zRes.addEventListener("click", () => applyZoom(100));
 })();
 </script>
 </body>
