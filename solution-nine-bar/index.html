@@ -4354,5 +4354,38 @@ if (!window.location.hash) {
   bootSSOT();
 })();
 </script>
+<script>
+(function(){
+  const form = document.getElementById("jbForm");
+  if (!form) return;
+  function extractVid(url){
+    try {
+      const m = String(url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    } catch(e){ return null; }
+  }
+  form.addEventListener("submit", async (ev) => {
+    const inp = document.getElementById("jbUrl");
+    const vid = extractVid(inp ? inp.value : "");
+    const db = window.__s9db;
+    if (!vid || !db) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    ev.stopImmediatePropagation();
+    try {
+      const qSnap = await db.collection("jukebox").where("vid", "==", vid).limit(1).get();
+      if (!qSnap.empty) {
+        alert("이미 대기열에 있는 곡이에요! 다른 곡으로 신청해 주세요 🎵");
+        return;
+      }
+      await db.collection("jukebox").add({ vid, title: "신청곡 (" + vid + ")", ts: Date.now() });
+      if (inp) inp.value = "";
+      alert("🎵 대기열에 추가됐어요!");
+    } catch(err) {
+      alert("추가 실패: " + (err && err.message ? err.message : err));
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
