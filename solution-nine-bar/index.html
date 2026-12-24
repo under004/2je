@@ -1011,6 +1011,17 @@ h2, h3, .section-title, .s9-ev-card h3 {
 #jbClear { display: none !important; }
 body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: none !important; }
 
+
+/* === ZERO BLANK SECTIONS: FORCE ALL CONTENT IMMEDIATELY VISIBLE === */
+.reveal, .reveal.in, section, .sec, .card, .ev-card, .acc-card, .comm-card, .s9-ev-card {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+.sec {
+  padding: 58px 20px !important;
+}
+
 </style>
 </head>
 <body id="top">
@@ -1165,6 +1176,69 @@ body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: 
   </div>
 </section>
 
+  <!-- ===================== CHRISTMAS CANVAS ===================== -->
+  <section id="canvas" class="section" aria-label="실시간 공용 화이트보드">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span>02 — LIVE WHITEBOARD</span> · <span>다같이 보는 화이트보드</span></div>
+      <h2 class="section-title">🎨 실시간 공용 화이트보드</h2>
+      <p class="section-sub">모바일·PC 접속자 모두가 가입 없이 동시에 그림 그리고 메모를 남길 수 있어요! (무료 보드 24시간 유지)</p>
+    </div>
+    <div class="wb-card">
+      <div class="wb-actions">
+        <a href="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk" target="_blank" rel="noopener noreferrer" class="wb-btn-primary">🎨 실시간 화이트보드 크게 열기 ↗</a>
+        <button type="button" class="wb-btn-secondary" onclick="navigator.clipboard.writeText('https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk').then(()=>alert('화이트보드 링크를 복사했어요!'))">🔗 보드 링크 복사</button>
+      </div>
+      <div class="wb-frame-wrap">
+        <div id="wbLazyBox" style="width:100%;min-height:280px;border-radius:16px;background:radial-gradient(circle at 50% 35%, rgba(155,123,255,0.22), rgba(14,10,30,0.92));border:1px dashed rgba(94,242,230,0.48);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 20px;text-align:center;">
+          <div style="font-size:2.4rem;">🎨</div>
+          <div style="font-size:1.1rem;font-weight:800;color:#fff;">다같이 그리는 실시간 공용 화이트보드</div>
+          <div style="font-size:0.9rem;color:rgba(242,238,255,0.8);max-width:420px;line-height:1.6;">페이지가 자동으로 아래로 내려가지 않도록<br>버튼을 누를 때만 보드를 불러오게 정리했어요.</div>
+          <button type="button" id="wbLoadBtn" class="wb-btn-primary" style="cursor:pointer;border:0;font-size:0.95rem;padding:12px 24px;" onclick="document.getElementById('wbLazyBox').outerHTML='<iframe src=\&quot;https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk\&quot; style=\&quot;width:100%;height:560px;border:0;border-radius:14px;background:#fff;display:block;\&quot; allow=\&quot;clipboard-read; clipboard-write\&quot;></iframe>';">🖌 이 화면에서 화이트보드 열기</button>
+        </div>
+      </div>
+      <p class="wb-hint">💡 휴대폰에서는 위 <strong>「크게 열기 ↗」</strong> 버튼으로 전체 화면에서 그리시면 훨씬 편해요!</p>
+    </div>
+  </div>
+</section>
+
+  <section id="jukebox" class="section" aria-label="유튜브 신청곡 주크박스">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span>03 — JUKEBOX QUEUE</span> · <span>유튜브 신청곡 대기열</span></div>
+      <h2 class="section-title">🎵 유튜브 신청곡 주크박스</h2>
+      <p class="section-sub">유튜브 링크를 넣으면 대기열에 쌓이고, <strong>현재 곡이 끝나면 다음 곡이 순서대로 자동 재생</strong>돼요!</p>
+    </div>
+    <div class="jb-grid">
+      <div class="jb-player-card">
+        <div class="jb-now-label"><span class="jb-dot"></span> 🎧 현재 같이 듣는 노래</div>
+        <div id="jbNowTitle" class="jb-now-title">재생 대기 중 — 아래에서 유튜브 링크를 추가해 주세요</div>
+        <div class="jb-iframe-box">
+          <div id="jbPlayer"></div>
+        </div>
+        <div class="jb-controls">
+          <button type="button" class="wb-btn-secondary" id="jbPrevBtn">⏮ 이전</button>
+          <button type="button" class="wb-btn-primary" id="jbNextBtn">다음 곡 ⏭</button>
+          
+        </div>
+        <p class="wb-hint">※ 브라우저 자동재생 정책상 처음 재생 버튼(▶)은 직접 한 번 눌러 주셔야 소리가 나요.</p>
+      </div>
+      <div class="jb-queue-card">
+        <form id="jbForm" class="jb-form">
+          <label for="jbUrl">유튜브 링크</label>
+          <input id="jbUrl" type="url" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required>
+          <button type="submit" class="wb-btn-primary" style="width:100%;justify-content:center;">➕ 추가하고 바로 듣기</button>
+        </form>
+        <div class="jb-list-head"><span>재생 대기열</span><span id="jbCount">0곡</span></div>
+        <ul id="jbList" class="jb-list"></ul>
+        <p class="wb-hint">✨ Firebase 실시간 연동 — 누가 곡을 올리든 모든 접속자의 대기열에 바로 공유돼요!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
   <!-- ===================== EVENTS & SCHEDULE ===================== -->
   <section class="sec events" id="events">
     <div class="wrap">
@@ -1200,7 +1274,7 @@ body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: 
   <section class="sec access" id="access">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-kicker">04 — ACCESS · 오시는 길</p>
+        <p class="sec-kicker">05 — ACCESS · 오시는 길</p>
         <h2 class="sec-title">솔루션 나인, 그 한구석</h2>
       </div>
       <div class="access-grid">
@@ -1233,7 +1307,7 @@ body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: 
   <section class="sec community" id="community">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-kicker">05 — UNICORN REQUEST · 유니콘 신청서</p>
+        <p class="sec-kicker">06 — UNICORN REQUEST · 유니콘 신청서</p>
         <h2 class="sec-title" id="uniTitle">유니콘 신청서</h2>
         <p class="sec-sub" id="uniIntro">다들 즐거운 시간 보내고 계신가요? 친구라도 구해봅시다!</p>
       </div>
@@ -1303,66 +1377,9 @@ body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: 
     </div>
   </section>
 
-  <!-- ===================== CHRISTMAS CANVAS ===================== -->
-  <section id="canvas" class="section" aria-label="실시간 공용 화이트보드">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow"><span>06 — LIVE WHITEBOARD</span> · <span>다같이 보는 화이트보드</span></div>
-      <h2 class="section-title">🎨 실시간 공용 화이트보드</h2>
-      <p class="section-sub">모바일·PC 접속자 모두가 가입 없이 동시에 그림 그리고 메모를 남길 수 있어요! (무료 보드 24시간 유지)</p>
-    </div>
-    <div class="wb-card">
-      <div class="wb-actions">
-        <a href="https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk" target="_blank" rel="noopener noreferrer" class="wb-btn-primary">🎨 실시간 화이트보드 크게 열기 ↗</a>
-        <button type="button" class="wb-btn-secondary" onclick="navigator.clipboard.writeText('https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk').then(()=>alert('화이트보드 링크를 복사했어요!'))">🔗 보드 링크 복사</button>
-      </div>
-      <div class="wb-frame-wrap">
-        <div id="wbLazyBox" style="width:100%;min-height:280px;border-radius:16px;background:radial-gradient(circle at 50% 35%, rgba(155,123,255,0.22), rgba(14,10,30,0.92));border:1px dashed rgba(94,242,230,0.48);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:36px 20px;text-align:center;">
-          <div style="font-size:2.4rem;">🎨</div>
-          <div style="font-size:1.1rem;font-weight:800;color:#fff;">다같이 그리는 실시간 공용 화이트보드</div>
-          <div style="font-size:0.9rem;color:rgba(242,238,255,0.8);max-width:420px;line-height:1.6;">페이지가 자동으로 아래로 내려가지 않도록<br>버튼을 누를 때만 보드를 불러오게 정리했어요.</div>
-          <button type="button" id="wbLoadBtn" class="wb-btn-primary" style="cursor:pointer;border:0;font-size:0.95rem;padding:12px 24px;" onclick="document.getElementById('wbLazyBox').outerHTML='<iframe src=\&quot;https://webwhiteboard.com/board/uXjVE_vMPCo=/?boardAccessToken=ebl8K4aKEDmobdHJsCjCMSq0kpgvw7Tk\&quot; style=\&quot;width:100%;height:560px;border:0;border-radius:14px;background:#fff;display:block;\&quot; allow=\&quot;clipboard-read; clipboard-write\&quot;></iframe>';">🖌 이 화면에서 화이트보드 열기</button>
-        </div>
-      </div>
-      <p class="wb-hint">💡 휴대폰에서는 위 <strong>「크게 열기 ↗」</strong> 버튼으로 전체 화면에서 그리시면 훨씬 편해요!</p>
-    </div>
-  </div>
-</section>
+  
 
-<section id="jukebox" class="section" aria-label="유튜브 신청곡 주크박스">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow"><span>07 — JUKEBOX QUEUE</span> · <span>유튜브 신청곡 대기열</span></div>
-      <h2 class="section-title">🎵 유튜브 신청곡 주크박스</h2>
-      <p class="section-sub">유튜브 링크를 넣으면 대기열에 쌓이고, <strong>현재 곡이 끝나면 다음 곡이 순서대로 자동 재생</strong>돼요!</p>
-    </div>
-    <div class="jb-grid">
-      <div class="jb-player-card">
-        <div class="jb-now-label"><span class="jb-dot"></span> 🎧 현재 같이 듣는 노래</div>
-        <div id="jbNowTitle" class="jb-now-title">재생 대기 중 — 아래에서 유튜브 링크를 추가해 주세요</div>
-        <div class="jb-iframe-box">
-          <div id="jbPlayer"></div>
-        </div>
-        <div class="jb-controls">
-          <button type="button" class="wb-btn-secondary" id="jbPrevBtn">⏮ 이전</button>
-          <button type="button" class="wb-btn-primary" id="jbNextBtn">다음 곡 ⏭</button>
-          
-        </div>
-        <p class="wb-hint">※ 브라우저 자동재생 정책상 처음 재생 버튼(▶)은 직접 한 번 눌러 주셔야 소리가 나요.</p>
-      </div>
-      <div class="jb-queue-card">
-        <form id="jbForm" class="jb-form">
-          <label for="jbUrl">유튜브 링크</label>
-          <input id="jbUrl" type="url" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required>
-          <button type="submit" class="wb-btn-primary" style="width:100%;justify-content:center;">➕ 추가하고 바로 듣기</button>
-        </form>
-        <div class="jb-list-head"><span>재생 대기열</span><span id="jbCount">0곡</span></div>
-        <ul id="jbList" class="jb-list"></ul>
-        <p class="wb-hint">✨ Firebase 실시간 연동 — 누가 곡을 올리든 모든 접속자의 대기열에 바로 공유돼요!</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <!-- ===================== FOOTER ===================== -->
