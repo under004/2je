@@ -3143,10 +3143,9 @@ boot().catch(err => {
       } else {
         try { if (window.__s9ytPlayer) window.__s9ytPlayer.stopVideo(); } catch(e){}
       }
-    }; const done = queue[0]; if (done && done.id && window.__s9db) { await window.__s9db.collection("jukebox").doc(done.id).delete().catch(()=>{}); } curIdx = 0; setTimeout(() => { if (queue.length) { playAt(0); if (window.__s9setLiveNow && queue[0]) window.__s9setLiveNow(queue[0].vid); } }, 350); };
+    };
     const prev = document.getElementById("jbPrevBtn");
     const clr = document.getElementById("jbClearBtn");
-    if (next) next.onclick = () => playAt(0);
     if (prev) prev.onclick = () => playAt(curIdx - 1);
     if (clr) clr.onclick = () => { if (confirm("대기열을 비울까요?")) { queue = []; curIdx = 0; save(); render(); } };
   });
