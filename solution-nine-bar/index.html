@@ -1107,12 +1107,10 @@ img[src*="shirogane-46-map"] {
 
 
 /* === CLEAN LIVE-RADIO MODE: HIDE PUBLIC QUEUE LIST === */
-body:not(.admin-open) .jb-list,
-body:not(.admin-open) .jb-list-head,
-body:not(.admin-open) #jbList,
-body:not(.admin-open) .jb-q-head {
-  display: none !important;
-}
+/* Always show read-only playlist sidebar to everyone! */
+#jbList { pointer-events: none !important; user-select: none !important; max-height: 360px !important; overflow-y: auto !important; }
+#jbList button { display: none !important; }
+#jbList li:first-child { border-color: rgba(94,242,230,0.7) !important; background: rgba(94,242,230,0.12) !important; }
 #jbLiveSyncBtn {
   width: 100%;
   margin-top: 12px;
