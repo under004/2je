@@ -885,6 +885,35 @@ html, body {
 .scroll-cue { position: absolute !important; bottom: 26px !important; z-index: 3 !important; }
 .ticker { position: absolute !important; top: 68px !important; left: 0 !important; right: 0 !important; z-index: 4 !important; }
 
+
+/* === CLEAN SPACING & READABILITY POLISH === */
+.section {
+  padding: 58px 20px !important;
+}
+.section-head {
+  margin-bottom: 24px !important;
+}
+.section-title {
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem) !important;
+  line-height: 1.25 !important;
+}
+.section-sub {
+  font-size: 0.96rem !important;
+  line-height: 1.65 !important;
+}
+.container {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+@media (max-width: 720px) {
+  .section { padding: 42px 14px !important; }
+  section.hero, .hero { padding: 118px 16px 56px !important; min-height: 82svh !important; }
+  .hero-title { font-size: clamp(2.6rem, 13vw, 4.2rem) !important; line-height: 1.08 !important; }
+  .wb-card, .jb-player-card, .jb-queue-card, .s9-ev-card { padding: 16px 14px !important; }
+  .site-header nav { gap: 8px !important; font-size: 12px !important; overflow-x: auto; max-width: 65vw; }
+}
+
 </style>
 </head>
 <body id="top">
@@ -1223,11 +1252,7 @@ html, body {
         <form id="jbForm" class="jb-form">
           <label for="jbUrl">유튜브 링크</label>
           <input id="jbUrl" type="url" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required>
-          <div class="jb-form-row">
-            <input id="jbTitle" type="text" placeholder="곡 제목 (선택)">
-            <input id="jbNick" type="text" placeholder="신청자 닉네임 (선택)">
-          </div>
-          <button type="submit" class="wb-btn-primary" style="width:100%;justify-content:center;">➕ 대기열에 추가</button>
+          <button type="submit" class="wb-btn-primary" style="width:100%;justify-content:center;">➕ 추가하고 바로 듣기</button>
         </form>
         <div class="jb-list-head"><span>재생 대기열</span><span id="jbCount">0곡</span></div>
         <ul id="jbList" class="jb-list"></ul>
@@ -2606,6 +2631,26 @@ boot().catch(err => {
     curIdx = (i + queue.length) % queue.length;
     const vid = queue[curIdx].vid;
     render();
+    if (apiReady && !player) {
+      player = new YT.Player("jbPlayer", {
+        videoId: vid,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: (ev) => { try { ev.target.playVideo(); } catch(e){} },
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED && queue.length > 0) {
+              playAt(curIdx + 1);
+            }
+          }
+        }
+      });
+      return;
+    }
+    if (!apiReady) {
+      const box = document.getElementById("jbPlayer");
+      if (box) box.outerHTML = `<iframe id="jbPlayer" src="https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;display:block;"></iframe>`;
+      return;
+    }
     if (apiReady && player && player.loadVideoById) {
       player.loadVideoById(vid);
     } else if (apiReady && !player) {
@@ -2646,8 +2691,8 @@ boot().catch(err => {
       const url = document.getElementById("jbUrl").value;
       const vid = parseYtId(url);
       if (!vid) { alert("올바른 유튜브 영상 링크를 넣어 주세요!"); return; }
-      const title = document.getElementById("jbTitle").value.trim() || "신청곡 (" + vid + ")";
-      const nick = document.getElementById("jbNick").value.trim();
+      const title = "신청곡 #" + (queue.length + 1);
+      const nick = "";
       const wasEmpty = queue.length === 0;
       queue.push({ vid, title, nick, ts: Date.now() });
       save(); form.reset();
@@ -2794,6 +2839,75 @@ boot().catch(err => {
     }
   }, err => console.warn("jukebox snapshot:", err));
 
+
+  // ---------- 5. LIVE FIRESTORE UNICORN SUBMISSIONS INSIDE ⚙ 관리자 ----------
+  function mountAdminSubmissions() {
+    const adminBody = document.querySelector(".admin-body, #adminDrawer, .drawer-body");
+    if (!adminBody || document.getElementById("fbUnicornAdminBox")) return;
+    const wrap = document.createElement("div");
+    wrap.id = "fbUnicornAdminBox";
+    wrap.style.cssText = "margin:14px 0 18px;padding:14px;border-radius:14px;background:rgba(24,18,48,0.92);border:1px solid rgba(255,95,210,0.45);";
+    wrap.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="color:#ff8cd8;font-size:0.95rem;">🦄 실시간 유니콘 신청서 목록</strong>
+        <span id="fbSubCount" style="font-size:12px;color:#5ef2e6;font-weight:700;">0건</span>
+      </div>
+      <div id="fbSubList" style="display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;">
+        <div style="font-size:12px;color:rgba(215,206,242,0.6);">불러오는 중...</div>
+      </div>`;
+    adminBody.prepend(wrap);
+
+    db.collection("unicorn_submissions").orderBy("ts", "asc").onSnapshot(snap => {
+      const listEl = document.getElementById("fbSubList");
+      const cntEl = document.getElementById("fbSubCount");
+      if (!listEl) return;
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      cntEl.textContent = docs.length + "건";
+      if (!docs.length) {
+        listEl.innerHTML = `<div style="font-size:12px;color:rgba(215,206,242,0.6);padding:8px 0;">아직 들어온 신청서가 없어요.</div>`;
+        return;
+      }
+      const esc = s => String(s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+      listEl.innerHTML = "";
+      docs.forEach((d, idx) => {
+        const card = document.createElement("div");
+        const stColor = d.status === "done" ? "#5ef2e6" : (d.status === "active" ? "#f4d590" : "#c7b8ff");
+        const stLabel = d.status === "done" ? "✓ 완료" : (d.status === "active" ? "▶ 진행중" : "대기");
+        card.style.cssText = "padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(155,123,255,0.3);font-size:12px;line-height:1.55;color:#f3eeff;";
+        const t = d.ts ? new Date(d.ts).toLocaleTimeString("ko-KR", {hour:"2-digit",minute:"2-digit"}) : "";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="color:#fff;">#${idx+1} · ${esc(d.nick || "(닉네임 없음)")}</strong>
+            <span style="color:${stColor};font-weight:700;">${stLabel} · ${t}</span>
+          </div>
+          ${d.dice ? `<div style="color:#f4d590;margin-bottom:4px;">🎲 ${esc(d.dice)}</div>` : ""}
+          ${d.q1 ? `<div>1) ${esc(d.q1)}</div>` : ""}
+          ${d.q2 ? `<div>2) ${esc(d.q2)}</div>` : ""}
+          ${d.q3 ? `<div>3) ${esc(d.q3)}</div>` : ""}
+          ${d.q4 ? `<div>4) ${esc(d.q4)}</div>` : ""}
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" data-act="active" style="padding:4px 9px;border-radius:999px;border:1px solid #f4d590;background:rgba(244,213,144,0.14);color:#f4d590;cursor:pointer;font-size:11px;">▶ 진행중</button>
+            <button type="button" data-act="done" style="padding:4px 9px;border-radius:999px;border:1px solid #5ef2e6;background:rgba(94,242,230,0.14);color:#5ef2e6;cursor:pointer;font-size:11px;">✓ 완료</button>
+            <button type="button" data-act="del" style="padding:4px 9px;border-radius:999px;border:1px solid #ff8fb8;background:rgba(255,143,184,0.12);color:#ff8fb8;cursor:pointer;font-size:11px;">🗑 삭제</button>
+          </div>`;
+        card.querySelector("[data-act=active]").onclick = async () => {
+          await db.collection("unicorn_submissions").doc(d.id).update({ status: "active" });
+          await db.collection("unicorn_public").doc("status").set({ total: docs.length, current: idx+1 }, { merge: true });
+        };
+        card.querySelector("[data-act=done]").onclick = async () => {
+          await db.collection("unicorn_submissions").doc(d.id).update({ status: "done" });
+          await db.collection("unicorn_public").doc("status").set({ total: docs.length, current: idx+1 }, { merge: true });
+        };
+        card.querySelector("[data-act=del]").onclick = async () => {
+          if (!confirm("#" + (idx+1) + " 신청서를 삭제할까요?")) return;
+          await db.collection("unicorn_submissions").doc(d.id).delete();
+          await db.collection("unicorn_public").doc("status").set({ total: Math.max(0, docs.length-1) }, { merge: true });
+        };
+        listEl.appendChild(card);
+      });
+    }, err => console.warn("unicorn_submissions snapshot:", err));
+  }
+  document.addEventListener("DOMContentLoaded", mountAdminSubmissions);
+
   // ---------- 4. INTERCEPT FORMS TO WRITE DIRECTLY TO FIRESTORE ----------
   document.addEventListener("DOMContentLoaded", () => {
     // Guestbook submit -> Firestore
@@ -2849,8 +2963,8 @@ boot().catch(err => {
     if (jbForm) {
       jbForm.addEventListener("submit", async () => {
         const url = document.getElementById("jbUrl")?.value || "";
-        const title = document.getElementById("jbTitle")?.value?.trim() || "";
-        const nick = document.getElementById("jbNick")?.value?.trim() || "";
+        const title = "";
+        const nick = "";
         let vid = "";
         try {
           const u = new URL(url.trim());
