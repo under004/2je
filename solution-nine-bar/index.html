@@ -3668,6 +3668,80 @@ if (!window.location.hash) {
 (function(){
   const btn = document.getElementById("jbLiveSyncBtn");
   if (!btn) return;
+  let advancing = false;
+
+  async function advanceToNext(){
+    if (advancing) return;
+    advancing = true;
+    try {
+      const db = window.__s9db;
+      if (!db) return;
+      const qSnap = await db.collection("jukebox").orderBy("ts", "asc").limit(2).get();
+      if (!qSnap.empty) {
+        await db.collection("jukebox").doc(qSnap.docs[0].id).delete().catch(() => {});
+      }
+      await db.collection("unicorn_public").doc("jukebox_now").delete().catch(() => {});
+      const nextSnap = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get();
+      if (nextSnap.empty) {
+        const el = document.getElementById("jbNowTitle");
+        if (el) el.textContent = "모든 곡이 끝났어요 — 새 곡을 추가해 주세요!";
+        btn.textContent = "🎵 대기 중인 곡이 없어요";
+        return;
+      }
+      const nextVid = nextSnap.docs[0].data().vid;
+      await db.collection("unicorn_public").doc("jukebox_now").set({ vid: nextVid, startedAt: Date.now() });
+      playSynced(nextVid, 0);
+      btn.textContent = "🔊 라이브 동기화 재생 중 (다음 곡 시작!)";
+    } finally {
+      setTimeout(() => { advancing = false; }, 2500);
+    }
+  }
+
+  function playSynced(vid, startSec){
+    const target = document.getElementById("jbPlayer");
+    if (window.__s9ytPlayer && typeof window.__s9ytPlayer.loadVideoById === "function") {
+      try {
+        window.__s9ytPlayer.loadVideoById({ videoId: vid, startSeconds: startSec });
+        window.__s9ytPlayer.playVideo();
+        return;
+      } catch(e){}
+    }
+    if (window.YT && window.YT.Player && target) {
+      window.__s9ytPlayer = new YT.Player("jbPlayer", {
+        videoId: vid,
+        playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: startSec, enablejsapi: 1 },
+        events: {
+          onReady: (ev) => { try { ev.target.seekTo(startSec, true); ev.target.playVideo(); } catch(e){} },
+          onStateChange: (ev) => { if (ev.data === 0) advanceToNext(); },
+          onError: () => { setTimeout(advanceToNext, 1200); }
+        }
+      });
+      return;
+    }
+    // Load YT IFrame API if missing and retry cleanly
+    if (!document.querySelector("script[src*=iframe_api]")) {
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+    setTimeout(() => playSynced(vid, startSec), 500);
+  }
+
+  // Backup 1-second watcher: if player reports ENDED (0) or reached final 1.2s, auto-advance!
+  setInterval(() => {
+    const pl = window.__s9ytPlayer;
+    if (!pl || typeof pl.getPlayerState !== "function") return;
+    try {
+      const st = pl.getPlayerState();
+      if (st === 0) { advanceToNext(); return; }
+      if (st === 1 && typeof pl.getDuration === "function" && typeof pl.getCurrentTime === "function") {
+        const dur = Number(pl.getDuration() || 0);
+        const cur = Number(pl.getCurrentTime() || 0);
+        if (dur > 10 && cur >= dur - 1.2) advanceToNext();
+      }
+    } catch(e){}
+  }, 1000);
+
   btn.addEventListener("click", async () => {
     const db = window.__s9db;
     if (!db) { alert("연결 중이에요. 1초 뒤 다시 눌러 주세요!"); return; }
@@ -3677,31 +3751,18 @@ if (!window.location.hash) {
       if (qSnap.empty) { btn.textContent = "🎵 대기 중인 곡이 없어요"; return; }
       const firstVid = qSnap.docs[0].data().vid;
       const nowSnap = await db.collection("unicorn_public").doc("jukebox_now").get();
-      let vid = firstVid, startedAt = Date.now();
+      let startedAt = Date.now();
       if (nowSnap.exists && nowSnap.data().vid === firstVid && Number(nowSnap.data().startedAt || 0) > 0) {
         startedAt = Number(nowSnap.data().startedAt);
       } else {
         await db.collection("unicorn_public").doc("jukebox_now").set({ vid: firstVid, startedAt });
       }
       let elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-      // If current song already ran longer than 6 min (stale track), advance straight to fresh start!
       if (elapsed > 360) {
         elapsed = 0;
         await db.collection("unicorn_public").doc("jukebox_now").set({ vid: firstVid, startedAt: Date.now() });
       }
-      const box = document.getElementById("jbPlayer");
-      if (window.__s9ytPlayer && typeof window.__s9ytPlayer.loadVideoById === "function") {
-        window.__s9ytPlayer.loadVideoById({ videoId: vid, startSeconds: elapsed });
-        window.__s9ytPlayer.playVideo();
-      } else if (box) {
-        const f = document.createElement("iframe");
-        f.id = "jbPlayer";
-        f.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&playsinline=1&rel=0&start=" + elapsed;
-        f.allow = "autoplay; encrypted-media; picture-in-picture";
-        f.allowFullscreen = true;
-        f.style.cssText = "width:100%;height:100%;border:0;display:block;";
-        box.replaceWith(f);
-      }
+      playSynced(firstVid, elapsed);
       const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
       const ss = String(elapsed % 60).padStart(2, "0");
       btn.textContent = "🔊 라이브 동기화 재생 중 (" + mm + ":" + ss + " 지점)";
