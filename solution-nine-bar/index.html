@@ -3784,5 +3784,104 @@ if (!window.location.hash) {
   }
 })();
 </script>
+<script>
+(function(){
+  const PIN = "0404";
+  const input = document.getElementById("s9PinInput");
+  const unlockBtn = document.getElementById("s9PinUnlockBtn");
+  const relockBtn = document.getElementById("s9PinRelockBtn");
+  const lockBar = document.getElementById("s9PinLockBar");
+  const body = document.getElementById("s9PinBody");
+  const listEl = document.getElementById("s9AdmList");
+  const totEl = document.getElementById("s9AdmTotal");
+  const doneEl = document.getElementById("s9AdmDone");
+  const waitEl = document.getElementById("s9AdmWait");
+  const esc = s => String(s || "").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;","\"":"&quot;"}[c]));
+
+  let unsub = null;
+  function startListen(){
+    const db = window.__s9db;
+    if (!db) { setTimeout(startListen, 350); return; }
+    if (unsub) return;
+    unsub = db.collection("unicorn_submissions").orderBy("ts", "asc").onSnapshot(snap => {
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const total = docs.length;
+      const done = docs.filter(d => d.status === "done").length;
+      const wait = docs.filter(d => d.status !== "done").length;
+      if (totEl) totEl.textContent = String(total);
+      if (doneEl) doneEl.textContent = String(done);
+      if (waitEl) waitEl.textContent = String(wait);
+      db.collection("unicorn_public").doc("status").set({ total, current: done }, { merge: true }).catch(() => {});
+      if (!listEl) return;
+      if (!docs.length) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:13px;color:rgba(220,210,250,0.65);">아직 들어온 유니콘 신청서가 없어요.</div>`;
+        return;
+      }
+      listEl.innerHTML = "";
+      docs.forEach((d, idx) => {
+        const card = document.createElement("div");
+        const stCol = d.status === "done" ? "#5ef2e6" : (d.status === "active" ? "#f6dc9b" : "#c7b8ff");
+        const stTxt = d.status === "done" ? "✓ 완료" : (d.status === "active" ? "▶ 진행중" : "대기");
+        const t = d.ts ? new Date(d.ts).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) : "";
+        card.style.cssText = "padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(155,123,255,0.34);font-size:13px;line-height:1.55;color:#f5f2ff;";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <strong style="font-size:0.95rem;color:#fff;">#${idx + 1} · ${esc(d.nick || "(닉네임 없음)")}</strong>
+            <span style="color:${stCol};font-weight:800;font-size:12px;">${stTxt} · ${t}</span>
+          </div>
+          ${d.dice ? `<div style="color:#f6dc9b;font-weight:700;margin-bottom:4px;">🎲 ${esc(d.dice)}</div>` : ""}
+          ${d.q1 ? `<div><b>1)</b> ${esc(d.q1)}</div>` : ""}
+          ${d.q2 ? `<div><b>2)</b> ${esc(d.q2)}</div>` : ""}
+          ${d.q3 ? `<div><b>3)</b> ${esc(d.q3)}</div>` : ""}
+          ${d.q4 ? `<div><b>4)</b> ${esc(d.q4)}</div>` : ""}
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" data-a="active" style="padding:6px 12px;border-radius:999px;border:1px solid #f6dc9b;background:rgba(246,220,155,0.16);color:#f6dc9b;cursor:pointer;font-size:12px;font-weight:700;">▶ 진행중</button>
+            <button type="button" data-a="done" style="padding:6px 12px;border-radius:999px;border:1px solid #5ef2e6;background:rgba(94,242,230,0.16);color:#5ef2e6;cursor:pointer;font-size:12px;font-weight:700;">✓ 완료</button>
+            <button type="button" data-a="pending" style="padding:6px 12px;border-radius:999px;border:1px solid #c7b8ff;background:rgba(199,184,255,0.12);color:#e2d9ff;cursor:pointer;font-size:12px;font-weight:700;">↺ 대기</button>
+            <button type="button" data-a="del" style="padding:6px 12px;border-radius:999px;border:1px solid #ff8fb8;background:rgba(255,143,184,0.14);color:#ff9ec3;cursor:pointer;font-size:12px;font-weight:700;">🗑 삭제</button>
+          </div>`;
+        card.querySelector("[data-a=active]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "active" });
+        card.querySelector("[data-a=done]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "done" });
+        card.querySelector("[data-a=pending]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "pending" });
+        card.querySelector("[data-a=del]").onclick = () => { if (confirm("#" + (idx + 1) + " 신청서를 삭제할까요?")) db.collection("unicorn_submissions").doc(d.id).delete(); };
+        listEl.appendChild(card);
+      });
+    });
+  }
+
+  function unlock(){
+    if ((input?.value || "").trim() !== PIN) {
+      alert("비밀번호가 맞지 않아요!");
+      return;
+    }
+    body.style.display = "block";
+    lockBar.style.display = "none";
+    relockBtn.style.display = "inline-block";
+    document.body.classList.add("admin-open");
+    startListen();
+  }
+  function relock(){
+    body.style.display = "none";
+    lockBar.style.display = "flex";
+    relockBtn.style.display = "none";
+    if (input) input.value = "";
+    document.body.classList.remove("admin-open");
+  }
+  if (unlockBtn) unlockBtn.addEventListener("click", unlock);
+  if (input) input.addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+  if (relockBtn) relockBtn.addEventListener("click", relock);
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b && b.textContent && b.textContent.includes("관리자")) {
+      const panel = document.getElementById("s9PinPanel");
+      if (panel) {
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { if (input && body.style.display !== "block") input.focus(); }, 450);
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
