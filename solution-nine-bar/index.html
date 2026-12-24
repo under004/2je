@@ -698,6 +698,47 @@ input[type=text],textarea{font-family:var(--sans)}
 body { line-height: 1.72; }
 .section p, .about-copy, .lead { line-height: 1.82; letter-spacing: 0.01em; }
 
+
+/* === SUBTLE LOWER-PAGE OFFICIAL S9 AMBIENT BACKDROPS === */
+.s9-ambient-bg {
+  position: relative;
+  isolation: isolate;
+}
+.s9-ambient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  filter: saturate(1.15) blur(1px);
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, transparent 100%);
+}
+.s9-ambient-bg > * {
+  position: relative;
+  z-index: 1;
+}
+#menu::before { background-image: url("./assets/s9-night.jpg"); }
+#unicorn::before { background-image: url("./assets/s9-arcade.jpg"); opacity: 0.12; }
+#canvas::before { background-image: url("./assets/s9-hero.jpg"); opacity: 0.11; }
+#menu, #unicorn, #canvas { position: relative; isolation: isolate; }
+#menu::before, #unicorn::before, #canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.12);
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+#menu > *, #unicorn > *, #canvas > * { position: relative; z-index: 1; }
+
 </style>
 </head>
 <body id="top">
@@ -709,7 +750,7 @@ body { line-height: 1.72; }
       <span class="b-star">✦</span><span class="b-ko">SOLUTION NINE</span><em>SOLUTION NINE BAR</em>
     </a>
     <nav class="navlinks" aria-label="주요 섹션">
-      <a href="#about">컨셉</a>
+      
       <a href="#menu">메뉴</a>
       <a href="#events">안내</a>
       <a href="#access">오시는 길</a>
@@ -812,35 +853,7 @@ body { line-height: 1.72; }
 
 <main>
   <!-- ===================== ABOUT ===================== -->
-  <section class="sec about" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">01 — ABOUT · 컨셉</p>
-        <h2 class="sec-title" id="aboutTitle">새벽 2시, 네온이 돌아가는 클럽 나이트</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text reveal" id="aboutParas"></div>
-        <div class="about-feats reveal" id="aboutFeats"></div>
-      </div>
-    
-      <div class="s9-gallery-grid" aria-label="FFXIV Solution Nine Official Images">
-        <figure class="s9-shot">
-          <img src="./assets/s9-hero.jpg" alt="FINAL FANTASY XIV Solution Nine Neon Street" loading="lazy">
-          <figcaption><span>Solution Nine · Neon District</span><span class="tag">OFFICIAL</span></figcaption>
-        </figure>
-        <figure class="s9-shot">
-          <img src="./assets/s9-night.jpg" alt="FINAL FANTASY XIV Solution Nine Skyline Towers" loading="lazy">
-          <figcaption><span>Everkeep · Skyline Towers</span><span class="tag">OFFICIAL</span></figcaption>
-        </figure>
-        <figure class="s9-shot">
-          <img src="./assets/s9-arcade.jpg" alt="FINAL FANTASY XIV Nexus Arcade Interior" loading="lazy">
-          <figcaption><span>Nexus Arcade · Commerce Sector</span><span class="tag">OFFICIAL</span></figcaption>
-        </figure>
-      </div>
-      <p class="sqex-credit">© SQUARE ENIX · FINAL FANTASY XIV: Dawntrail 공식 이미지 사용</p>
-
-</div>
-  </section>
+  
 
   <!-- ===================== MENU ===================== -->
   <section class="sec menu" id="menu">
@@ -1169,9 +1182,9 @@ body { line-height: 1.72; }
     "location": "초코보 · [확장 구역] 시로가네 남부 · 11구 46번지 (대형)"
   },
   "about": {
-    "title": "새벽 2시, 네온이 돌아가는 클럽 나이트",
+    "title": "",
     "paragraphs": [
-      "솔루션 나인의 번화가 한가운데, 네온 레이저가 빙글빙글 도는 크리스마스 스페셜 SOLUTION NINE BAR가 열립니다. 네온 빛이 돌아가는 새벽 2시, 신나는 유니콘 바를 제대로 즐길 분들 모이는 크리스마스 클럽 라운지입니다! 마감은 그날 분위기 따라 랜덤이에요.",
+      "솔루션 나인의 번화가 한가운데, 네온 레이저가 빙글빙글 도는 크리스마스 스페셜 SOLUTION NINE BAR가 열립니다. ",
       "오늘 밤은 신나는 유니콘 & 홀리데이 스페셜로 달려 봅니다! RP 손님도, 친구 구하러 온 분도, 그냥 놀고 구경하러 온 분도 전부 환영해요. 편하게 문 열고 들어오세요."
     ],
     "features": [
