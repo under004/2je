@@ -1633,6 +1633,7 @@ img[src*="shirogane-46-map"] {
           <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(94,242,230,0.32);"><div style="font-size:11px;color:rgba(232,224,255,0.7);">진행 완료</div><div id="s9AdmDone" style="font-size:1.35rem;font-weight:800;color:#5ef2e6;">0</div></div>
           <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(246,220,155,0.32);"><div style="font-size:11px;color:rgba(232,224,255,0.7);">대기 중</div><div id="s9AdmWait" style="font-size:1.35rem;font-weight:800;color:#f6dc9b;">0</div></div>
         </div>
+        <button type="button" id="s9AdmNextBtn" style="width:100%;margin-bottom:12px;padding:12px 16px;border-radius:12px;border:1px solid rgba(94,242,230,0.65);background:linear-gradient(90deg,rgba(94,242,230,0.22),rgba(155,123,255,0.28));color:#fff;font-size:14px;font-weight:800;cursor:pointer;">⏭ 현재 진행 완료 → 다음 신청자로 넘기기</button>
         <div id="s9AdmList" style="display:flex;flex-direction:column;gap:10px;max-height:480px;overflow-y:auto;"></div>
       </div>
     </div>
@@ -3894,7 +3895,11 @@ if (!window.location.hash) {
             <button type="button" data-a="del" style="padding:6px 12px;border-radius:999px;border:1px solid #ff8fb8;background:rgba(255,143,184,0.14);color:#ff9ec3;cursor:pointer;font-size:12px;font-weight:700;">🗑 삭제</button>
           </div>`;
         card.querySelector("[data-a=active]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "active" });
-        card.querySelector("[data-a=done]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "done" });
+        card.querySelector("[data-a=done]").onclick = async () => {
+          await db.collection("unicorn_submissions").doc(d.id).update({ status: "done" });
+          const nextPending = docs.find((x, j) => j > idx && x.status !== "done");
+          if (nextPending) await db.collection("unicorn_submissions").doc(nextPending.id).update({ status: "active" });
+        };
         card.querySelector("[data-a=pending]").onclick = () => db.collection("unicorn_submissions").doc(d.id).update({ status: "pending" });
         card.querySelector("[data-a=del]").onclick = () => { if (confirm("#" + (idx + 1) + " 신청서를 삭제할까요?")) db.collection("unicorn_submissions").doc(d.id).delete(); };
         listEl.appendChild(card);
@@ -3958,6 +3963,26 @@ if (!window.location.hash) {
     e.preventDefault();
     applyZoom(zoom + (e.deltaY < 0 ? 15 : -15));
   }, { passive: false });
+})();
+</script>
+<script>
+(function(){
+  const btn = document.getElementById("s9AdmNextBtn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const db = window.__s9db;
+    if (!db) return;
+    const snap = await db.collection("unicorn_submissions").orderBy("ts", "asc").get();
+    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const curIdx = docs.findIndex(d => d.status === "active");
+    const targetIdx = curIdx >= 0 ? curIdx : docs.findIndex(d => d.status !== "done");
+    if (targetIdx < 0) { alert("대기 중인 신청자가 없어요!"); return; }
+    await db.collection("unicorn_submissions").doc(docs[targetIdx].id).update({ status: "done" });
+    const nextIdx = docs.findIndex((d, i) => i > targetIdx && d.status !== "done");
+    if (nextIdx >= 0) {
+      await db.collection("unicorn_submissions").doc(docs[nextIdx].id).update({ status: "active" });
+    }
+  });
 })();
 </script>
 </body>
