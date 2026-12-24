@@ -1006,6 +1006,11 @@ h2, h3, .section-title, .s9-ev-card h3 {
   z-index: 200 !important;
 }
 
+
+/* === CLEAN RADIO UI: NO PUBLIC CLEAR/DELETE + ADMIN SUBMISSIONS GUARANTEE === */
+#jbClear { display: none !important; }
+body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: none !important; }
+
 </style>
 </head>
 <body id="top">
@@ -1341,7 +1346,7 @@ h2, h3, .section-title, .s9-ev-card h3 {
         <div class="jb-controls">
           <button type="button" class="wb-btn-secondary" id="jbPrevBtn">⏮ 이전</button>
           <button type="button" class="wb-btn-primary" id="jbNextBtn">다음 곡 ⏭</button>
-          <button type="button" class="wb-btn-secondary" id="jbClearBtn">대기열 비우기</button>
+          
         </div>
         <p class="wb-hint">※ 브라우저 자동재생 정책상 처음 재생 버튼(▶)은 직접 한 번 눌러 주셔야 소리가 나요.</p>
       </div>
@@ -2729,7 +2734,7 @@ boot().catch(err => {
     const vid = queue[curIdx].vid;
     render();
     if (apiReady && !player) {
-      player = new YT.Player("jbPlayer", {
+      player = window.__s9ytPlayer = new YT.Player("jbPlayer", {
         videoId: vid,
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
@@ -2750,13 +2755,13 @@ boot().catch(err => {
     }
     if (!apiReady) {
       const box = document.getElementById("jbPlayer");
-      if (box) box.outerHTML = `<iframe id="jbPlayer" src="https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;display:block;"></iframe>`;
+      if (box) box.outerHTML = `<iframe id="jbPlayer" src="https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1&rel=0&start=${(window.__s9liveVid===vid&&window.__s9startedAt)?Math.max(0,Math.floor((Date.now()-window.__s9startedAt)/1000)):0}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;display:block;"></iframe>`;
       return;
     }
     if (apiReady && player && player.loadVideoById) {
-      player.loadVideoById(vid);
+      player.loadVideoById(vid); if (window.__s9setLiveNow) window.__s9setLiveNow(vid);
     } else if (apiReady && !player) {
-      player = new YT.Player("jbPlayer", {
+      player = window.__s9ytPlayer = new YT.Player("jbPlayer", {
         videoId: vid,
         playerVars: { autoplay: 1, rel: 0, modestbranding: 1 },
         events: {
@@ -2777,7 +2782,7 @@ boot().catch(err => {
   window.onYouTubeIframeAPIReady = function(){
     apiReady = true;
     if (queue.length) {
-      player = new YT.Player("jbPlayer", {
+      player = window.__s9ytPlayer = new YT.Player("jbPlayer", {
         videoId: queue[curIdx].vid,
         playerVars: { autoplay: 0, rel: 0, modestbranding: 1 },
         events: {
@@ -3019,6 +3024,65 @@ boot().catch(err => {
     }, err => console.warn("unicorn_submissions snapshot:", err));
   }
   document.addEventListener("DOMContentLoaded", mountAdminSubmissions);
+
+  // ---------- 6. LIVE RADIO TIMESTAMP SYNC (everyone hears the same second!) ----------
+  let liveStartedAt = 0;
+  let liveVid = "";
+  const nowRef = db.collection("jukebox_state").doc("now");
+  window.__s9setLiveNow = async (vid) => {
+    if (!vid) return;
+    liveVid = vid;
+    liveStartedAt = Date.now();
+    await nowRef.set({ vid, startedAt: liveStartedAt }, { merge: true }).catch(() => {});
+  };
+  nowRef.onSnapshot(doc => {
+    if (!doc.exists) return;
+    const d = doc.data() || {};
+    if (!d.vid || !d.startedAt) return;
+    liveVid = d.vid;
+    liveStartedAt = Number(d.startedAt);
+    const elapsed = Math.max(0, Math.floor((Date.now() - liveStartedAt) / 1000));
+    try {
+      if (window.__s9ytPlayer && typeof window.__s9ytPlayer.getCurrentTime === "function") {
+        const cur = Number(window.__s9ytPlayer.getCurrentTime() || 0);
+        if (Math.abs(cur - elapsed) > 4) {
+          window.__s9ytPlayer.seekTo(elapsed, true);
+        }
+      }
+    } catch (e) {}
+  }, () => {});
+  // Periodically expose elapsed seconds on the player caption
+  setInterval(() => {
+    const el = document.getElementById("jbNowTitle");
+    if (!el || !liveStartedAt) return;
+    const sec = Math.max(0, Math.floor((Date.now() - liveStartedAt) / 1000));
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    let badge = document.getElementById("jbLiveClock");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.id = "jbLiveClock";
+      badge.style.cssText = "display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(255,79,163,0.22);border:1px solid rgba(255,79,163,0.55);color:#ff9ad0;font-size:11px;font-weight:700;";
+      el.appendChild(badge);
+    }
+    badge.textContent = "LIVE " + mm + ":" + ss;
+  }, 1000);
+  // Also make ⚙ 관리자 button ALWAYS open & scroll straight to #fbUnicornAdminBox + toggle admin-open class
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("#adminToggle, .admin-toggle, button");
+    if (btn && btn.textContent && btn.textContent.includes("관리자")) {
+      setTimeout(() => {
+        document.body.classList.add("admin-open");
+        if (typeof mountAdminSubmissions === "function") mountAdminSubmissions();
+        const box = document.getElementById("fbUnicornAdminBox");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+    if (btn && (btn.classList.contains("admin-close") || btn.textContent.trim() === "×" || btn.textContent.includes("닫기"))) {
+      document.body.classList.remove("admin-open");
+    }
+  });
+
 
   // ---------- 4. INTERCEPT FORMS TO WRITE DIRECTLY TO FIRESTORE ----------
   document.addEventListener("DOMContentLoaded", () => {
