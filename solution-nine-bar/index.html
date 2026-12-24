@@ -3758,7 +3758,7 @@ if (!window.location.hash) {
             if (ev.data === 1) enforcePostAdSeek(ev.target);
             if (ev.data === 0) advanceToNext();
           },
-          onError: () => { setTimeout(advanceToNext, 1200); }
+          onError: () => { /* do NOT delete shared queue from one visitor error */ }
         }
       });
       return;
@@ -4268,7 +4268,10 @@ if (!window.location.hash) {
       const firstDoc = snap.docs[0];
       if (!curVid || firstDoc.data().vid === curVid) {
         const nowRec = cachedNow && cachedNow.vid === curVid ? Number(cachedNow.startedAt || 0) : 0;
-        if (nowRec > 0 && (Date.now() - nowRec) < 20000) return;
+        let plDur = 0;
+        try { if (window.__s9ytPlayer && typeof window.__s9ytPlayer.getDuration === "function") plDur = Number(window.__s9ytPlayer.getDuration() || 0); } catch(e){}
+        const minWaitMs = plDur > 15 ? (plDur - 5) * 1000 : 120000;
+        if (nowRec > 0 && (Date.now() - nowRec) < minWaitMs) return;
         await db.collection("jukebox").doc(firstDoc.id).delete().catch(() => {});
         const nextDoc = snap.docs[1];
         if (nextDoc) {
@@ -4312,9 +4315,7 @@ if (!window.location.hash) {
           onStateChange: (ev) => {
             if (ev.data === 0) forceAdvanceNow(doc.vid);
           },
-          onError: () => {
-            setTimeout(() => forceAdvanceNow(doc.vid), 1000);
-          }
+          onError: () => { /* do NOT delete shared queue from one visitor error */ }
         }
       });
     }
