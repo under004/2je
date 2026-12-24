@@ -1023,6 +1023,52 @@ body:not(.admin-open) .jb-del, body:not(.admin-open) .jb-list button { display: 
   min-height: 0 !important;
 }
 
+
+/* === UNCROPPED MAP + CLICK-TO-ZOOM LIGHTBOX === */
+img[src*="shirogane-46-map"] {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 520px !important;
+  background: #0d0a1e !important;
+  cursor: zoom-in !important;
+  display: block !important;
+}
+#s9MapLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 4, 16, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  cursor: zoom-out;
+}
+#s9MapLightbox.open { display: flex; }
+#s9MapLightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 95, 210, 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+#s9MapLightbox button {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(18,14,36,0.9);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
 </style>
 </head>
 <body id="top">
@@ -3245,6 +3291,30 @@ if (!window.location.hash) {
     f.allow = "clipboard-read; clipboard-write";
     box.replaceWith(f);
   });
+})();
+</script>
+<div id="s9MapLightbox" role="dialog" aria-label="시로가네 확장 구역 지도 크게 보기">
+  <button type="button" aria-label="닫기">×</button>
+  <img src="./assets/shirogane-46-map.jpg" alt="[확장 구역] 시로가네 남부 11구 46번지 전체 지도">
+</div>
+<script>
+(function(){
+  const lb = document.getElementById("s9MapLightbox");
+  if (!lb) return;
+  const openMap = (src) => {
+    const im = lb.querySelector("img");
+    if (src) im.src = src;
+    lb.classList.add("open");
+  };
+  const closeMap = () => lb.classList.remove("open");
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest("img[src*="shirogane-46-map"]");
+    if (img && !img.closest("#s9MapLightbox")) {
+      openMap(img.currentSrc || img.src);
+    }
+  });
+  lb.addEventListener("click", closeMap);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMap(); });
 })();
 </script>
 </body>
