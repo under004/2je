@@ -4063,5 +4063,69 @@ if (!window.location.hash) {
   });
 })();
 </script>
+<script>
+(function(){
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(Number(sec || 0)));
+    return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  }
+  let cachedNow = null;
+  function attachQueuePanel(){
+    const db = window.__s9db;
+    if (!db) { setTimeout(attachQueuePanel, 500); return; }
+    db.collection("unicorn_public").doc("jukebox_now").onSnapshot(snap => {
+      cachedNow = snap.exists ? snap.data() : null;
+    });
+    db.collection("jukebox").orderBy("ts", "asc").onSnapshot(snap => {
+      const list = document.getElementById("jbList");
+      const cnt = document.getElementById("jbCount");
+      const nowEl = document.getElementById("jbNowTitle");
+      if (!list) return;
+      const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (cnt) cnt.textContent = docs.length + "곡";
+      list.innerHTML = docs.map((d, i) => {
+        const isNow = i === 0;
+        const badge = isNow
+          ? "<span style=\"color:#5ef2e6;font-weight:800;font-size:11px;margin-right:6px;white-space:nowrap;\">▶ 재생중</span>"
+          : "<span style=\"color:#9aa2c9;font-size:11px;margin-right:6px;white-space:nowrap;\">#" + (i + 1) + "</span>";
+        const timeTag = isNow ? "<span id=\"jbQueueNowTime\" style=\"margin-left:auto;color:#5ef2e6;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;\">LIVE</span>" : "";
+        const safeTitle = String(d.title || ("신청곡 (" + d.vid + ")")).replace(/[<>&]/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;" }[c]));
+        return "<li class=\"jb-item\" style=\"display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;border:1px solid " + (isNow ? "rgba(94,242,230,0.7)" : "rgba(255,255,255,0.12)") + ";background:" + (isNow ? "rgba(94,242,230,0.12)" : "rgba(255,255,255,0.03)") + ";pointer-events:none;user-select:none;\">" + badge + "<span style=\"font-size:12.5px;color:" + (isNow ? "#fff" : "#cfd4eb") + ";font-weight:" + (isNow ? "700" : "500") + ";overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;\">" + safeTitle + "</span>" + timeTag + "</li>";
+      }).join("");
+      if (nowEl && docs.length > 0 && !nowEl.dataset.lockClock) {
+        const titleOnly = String(docs[0].title || ("신청곡 (" + docs[0].vid + ")"));
+        let clockSpan = document.getElementById("jbLiveClock");
+        nowEl.textContent = "#1 · " + titleOnly + " ";
+        if (!clockSpan) {
+          clockSpan = document.createElement("span");
+          clockSpan.id = "jbLiveClock";
+          clockSpan.style.cssText = "display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(94,242,230,0.18);border:1px solid rgba(94,242,230,0.55);color:#5ef2e6;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;";
+        }
+        nowEl.appendChild(clockSpan);
+      }
+    });
+  }
+  attachQueuePanel();
+  setInterval(() => {
+    const pl = window.__s9ytPlayer;
+    let cur = null, dur = null;
+    if (pl && typeof pl.getCurrentTime === "function") {
+      try {
+        const c = Number(pl.getCurrentTime() || 0);
+        const d = Number(pl.getDuration() || 0);
+        if (d > 5) { cur = c; dur = d; }
+      } catch(e){}
+    }
+    if (cur === null && cachedNow && Number(cachedNow.startedAt || 0) > 0) {
+      cur = Math.max(0, (Date.now() - Number(cachedNow.startedAt)) / 1000);
+    }
+    const label = cur === null ? "대기 중" : (dur ? (fmt(cur) + " / " + fmt(dur)) : ("LIVE " + fmt(cur)));
+    const qt = document.getElementById("jbQueueNowTime");
+    if (qt) qt.textContent = label;
+    const cl = document.getElementById("jbLiveClock");
+    if (cl) cl.textContent = label;
+  }, 1000);
+})();
+</script>
 </body>
 </html>
