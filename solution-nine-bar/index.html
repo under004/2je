@@ -3024,7 +3024,20 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
+              (async () => {
+                const db = window.__s9db;
+                if (db) {
+                  await db.collection("unicorn_public").doc("jukebox_now").delete().catch(() => {});
+                  const nextQ = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get().catch(() => null);
+                  if (nextQ && !nextQ.empty) {
+                    const nv = nextQ.docs[0].data().vid;
+                    await db.collection("unicorn_public").doc("jukebox_now").set({ vid: nv, startedAt: Date.now() }).catch(() => {});
+                    try { if (window.__s9ytPlayer && window.__s9ytPlayer.loadVideoById) { window.__s9ytPlayer.loadVideoById({ videoId: nv, startSeconds: 0 }); return; } } catch(e){}
+                  }
+                }
+                try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){}
+                const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "모든 곡이 끝났어요 — 새 곡을 추가해 주세요!";
+              })();
             }
           }
         }
@@ -3050,7 +3063,20 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
+              (async () => {
+                const db = window.__s9db;
+                if (db) {
+                  await db.collection("unicorn_public").doc("jukebox_now").delete().catch(() => {});
+                  const nextQ = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get().catch(() => null);
+                  if (nextQ && !nextQ.empty) {
+                    const nv = nextQ.docs[0].data().vid;
+                    await db.collection("unicorn_public").doc("jukebox_now").set({ vid: nv, startedAt: Date.now() }).catch(() => {});
+                    try { if (window.__s9ytPlayer && window.__s9ytPlayer.loadVideoById) { window.__s9ytPlayer.loadVideoById({ videoId: nv, startSeconds: 0 }); return; } } catch(e){}
+                  }
+                }
+                try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){}
+                const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "모든 곡이 끝났어요 — 새 곡을 추가해 주세요!";
+              })();
             }
           }
         }
@@ -3071,7 +3097,20 @@ boot().catch(err => {
                 window.__s9db.collection("jukebox").doc(finished.id).delete().catch(() => {});
               }
               curIdx = 0;
-              try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){} const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "곡이 끝났어요 — 다음 곡을 추가하거나 재생을 눌러 주세요";
+              (async () => {
+                const db = window.__s9db;
+                if (db) {
+                  await db.collection("unicorn_public").doc("jukebox_now").delete().catch(() => {});
+                  const nextQ = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get().catch(() => null);
+                  if (nextQ && !nextQ.empty) {
+                    const nv = nextQ.docs[0].data().vid;
+                    await db.collection("unicorn_public").doc("jukebox_now").set({ vid: nv, startedAt: Date.now() }).catch(() => {});
+                    try { if (window.__s9ytPlayer && window.__s9ytPlayer.loadVideoById) { window.__s9ytPlayer.loadVideoById({ videoId: nv, startSeconds: 0 }); return; } } catch(e){}
+                  }
+                }
+                try { if (window.__s9ytPlayer && window.__s9ytPlayer.stopVideo) window.__s9ytPlayer.stopVideo(); } catch(e){}
+                const nowEl = document.getElementById("jbNowTitle"); if (nowEl) nowEl.textContent = "모든 곡이 끝났어요 — 새 곡을 추가해 주세요!";
+              })();
             }
           }
         }
@@ -3645,19 +3684,15 @@ if (!window.location.hash) {
     if (!db) { alert("연결 중이에요. 1초 뒤 다시 눌러 주세요!"); return; }
     btn.textContent = "🔄 동기화 중...";
     try {
+      const qSnap = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get();
+      if (qSnap.empty) { btn.textContent = "🎵 대기 중인 곡이 없어요"; return; }
+      const firstVid = qSnap.docs[0].data().vid;
       const nowSnap = await db.collection("unicorn_public").doc("jukebox_now").get();
-      let vid = "", startedAt = 0;
-      if (nowSnap.exists) {
-        const d = nowSnap.data() || {};
-        vid = d.vid || "";
-        startedAt = Number(d.startedAt || 0);
-      }
-      if (!vid) {
-        const qSnap = await db.collection("jukebox").orderBy("ts", "asc").limit(1).get();
-        if (qSnap.empty) { btn.textContent = "🎵 대기 중인 곡이 없어요"; return; }
-        vid = qSnap.docs[0].data().vid;
-        startedAt = Date.now();
-        await db.collection("unicorn_public").doc("jukebox_now").set({ vid, startedAt }, { merge: true });
+      let vid = firstVid, startedAt = Date.now();
+      if (nowSnap.exists && nowSnap.data().vid === firstVid && Number(nowSnap.data().startedAt || 0) > 0) {
+        startedAt = Number(nowSnap.data().startedAt);
+      } else {
+        await db.collection("unicorn_public").doc("jukebox_now").set({ vid: firstVid, startedAt });
       }
       const elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
       const box = document.getElementById("jbPlayer");
