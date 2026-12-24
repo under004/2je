@@ -2614,5 +2614,237 @@ boot().catch(err => {
 })();
 </script>
 
+
+<!-- === REAL-TIME FIREBASE FIRESTORE SYNC (solution-nine-bar) === -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  const firebaseConfig = {
+    apiKey: "AIzaSyAPK7UJrUGLdgd52quyxYCe0a54zsuIYwg",
+    authDomain: "solution-nine-bar.firebaseapp.com",
+    projectId: "solution-nine-bar",
+    storageBucket: "solution-nine-bar.firebasestorage.app",
+    messagingSenderId: "176238553633",
+    appId: "1:176238553633:web:1693961c2d380be9e99160",
+    measurementId: "G-9PWFW8R2RQ"
+  };
+
+  let db = null;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    window.__s9db = db;
+  } catch (e) {
+    console.warn("Firebase init skipped:", e);
+    return;
+  }
+
+  // Helper badge so user can see LIVE status
+  const liveBadge = document.createElement("div");
+  liveBadge.id = "s9LiveDbBadge";
+  liveBadge.textContent = "🟢 REAL-TIME LIVE";
+  liveBadge.style.cssText = "position:fixed;bottom:14px;right:14px;z-index:999;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#5ef2e6;background:rgba(10,12,28,0.82);border:1px solid rgba(94,242,230,0.45);backdrop-filter:blur(8px);pointer-events:none;";
+  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(liveBadge));
+
+  // ---------- 1. LIVE GUESTBOOK + TOP NEON TICKER ----------
+  function renderLiveGuestbook(items) {
+    const feed = document.getElementById("gbFeed") || document.querySelector(".gb-feed, #guestbookList");
+    const track = document.querySelector(".ticker-track, #tickerTrack");
+    if (feed) {
+      if (!items.length) {
+        feed.innerHTML = "<div style=\"text-align:center;padding:24px;color:rgba(215,206,242,0.6);font-size:0.9rem;\">아직 방명록이 없어요. 첫 인사를 남겨 주세요! 🎄</div>";
+      } else {
+        feed.innerHTML = items.map(it => {
+          const t = it.ts ? new Date(it.ts).toLocaleTimeString("ko-KR", {hour:"2-digit",minute:"2-digit"}) : "";
+          const esc = s => String(s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+          return `<div class="gb-item" style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(155,123,255,0.25);margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#f4d590;">${esc(it.emoji||"✨")} ${esc(it.nick||"익명")}</strong><span style="font-size:11px;color:rgba(210,200,235,0.55);">${t}</span></div><div style="color:#f3eeff;font-size:0.92rem;line-height:1.5;">${esc(it.msg)}</div></div>`;
+        }).join("");
+      }
+    }
+    if (track) {
+      const esc = s => String(s||"").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+      const line = items.length
+        ? items.slice(0, 12).map(it => `<span class="ticker-item">${esc(it.emoji||"✨")} <b>[${esc(it.nick||"익명")}]</b> ${esc(it.msg)}</span>`).join("")
+        : `<span class="ticker-item">🎄 <b>[SOLUTION NINE BAR]</b> 메리 크리스마스! 초코보 [확장 구역] 시로가네 남부 11구 46번지 대형 · 방명록을 남기면 여기에 흘러가요 ✨</span>`;
+      track.innerHTML = line + line;
+    }
+  }
+
+  db.collection("guestbook").orderBy("ts", "desc").limit(50).onSnapshot(snap => {
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    window.__s9Guestbook = items;
+    renderLiveGuestbook(items);
+  }, err => console.warn("guestbook snapshot:", err));
+
+  // ---------- 2. LIVE UNICORN QUEUE COUNTER (public aggregate only!) ----------
+  function renderLiveUnicorn(status) {
+    const total = Number(status.total || 0);
+    const current = Number(status.current || 0);
+    const waiting = Math.max(0, total - current);
+    const nums = document.querySelectorAll(".status-num, .stat-num, .u-stat-val");
+    if (nums.length >= 3) {
+      nums[0].innerHTML = `${total}<span>명</span>`;
+      nums[1].innerHTML = `${current}<span>번</span>`;
+      nums[2].innerHTML = `${waiting}<span>명</span>`;
+    }
+    const sub = document.querySelector(".status-sub, .u-status-sub, #uStatusSub");
+    if (sub) sub.textContent = total === 0 ? "아직 신청이 없어요 · 첫 신청을 기다리는 중!" : `현재 ${current}번째까지 진행 중 · 대기 ${waiting}명`;
+    const q = document.getElementById("uQueue") || document.querySelector(".queue-list, .u-queue");
+    if (q) {
+      if (total === 0) {
+        q.innerHTML = `<span class="queue-chip" style="opacity:0.6;">대기열 비어 있음</span>`;
+      } else {
+        const pills = [];
+        for (let i = 1; i <= total; i++) {
+          let label = `#${i} 대기`, cls = "queue-chip";
+          if (i < current) { label = `#${i} 완료`; cls += " done"; }
+          else if (i === current && current > 0) { label = `#${i} 진행중`; cls += " active"; }
+          pills.push(`<span class="${cls}">${label}</span>`);
+        }
+        q.innerHTML = pills.join("");
+      }
+    }
+  }
+
+  db.collection("unicorn_public").doc("status").onSnapshot(doc => {
+    const data = doc.exists ? doc.data() : { total: 0, current: 0 };
+    window.__s9UnicornStatus = data;
+    renderLiveUnicorn(data);
+  }, err => console.warn("unicorn status snapshot:", err));
+
+  // ---------- 3. LIVE SHARED YOUTUBE JUKEBOX QUEUE ----------
+  let jbQueue = [];
+  window.__s9JbSync = true;
+  db.collection("jukebox").orderBy("ts", "asc").limit(60).onSnapshot(snap => {
+    jbQueue = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const list = document.getElementById("jbList");
+    const cnt = document.getElementById("jbCount");
+    if (list && cnt) {
+      cnt.textContent = jbQueue.length + "곡";
+      if (!jbQueue.length) {
+        list.innerHTML = "<li class=\"jb-empty\">아직 추가된 신청곡이 없어요. 첫 곡을 올려 주세요!</li>";
+      } else {
+        list.innerHTML = "";
+        jbQueue.forEach((item, i) => {
+          const li = document.createElement("li");
+          li.className = "jb-item" + (i === (window.__s9JbCur||0) ? " playing" : "");
+          const sp = document.createElement("span");
+          sp.style.cursor = "pointer";
+          sp.textContent = (i === (window.__s9JbCur||0) ? "▶ " : "#" + (i+1) + " ") + (item.title || item.vid) + (item.nick ? " (" + item.nick + ")" : "");
+          sp.onclick = () => { window.__s9JbCur = i; if (window.__s9PlayVid) window.__s9PlayVid(item.vid, item.title, item.nick); };
+          const del = document.createElement("button");
+          del.type = "button"; del.textContent = "삭제";
+          del.onclick = () => db.collection("jukebox").doc(item.id).delete();
+          li.append(sp, del);
+          list.appendChild(li);
+        });
+      }
+      // Keep localStorage mirrored so existing player controls stay happy
+      try { localStorage.setItem("s9_jukebox_queue_v1", JSON.stringify(jbQueue)); } catch(e){}
+    }
+  }, err => console.warn("jukebox snapshot:", err));
+
+  // ---------- 4. INTERCEPT FORMS TO WRITE DIRECTLY TO FIRESTORE ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    // Guestbook submit -> Firestore
+    const gbForm = document.getElementById("gbForm") || document.querySelector(".gb-form");
+    if (gbForm) {
+      gbForm.addEventListener("submit", async (ev) => {
+        const nickEl = gbForm.querySelector("#gbNick, input[name=nick], input[type=text]");
+        const msgEl = gbForm.querySelector("#gbMsg, textarea, input[name=msg]");
+        const activeEmoji = gbForm.querySelector(".emoji-chip.active, .emoji-btn.active, [data-emoji].active");
+        const nick = (nickEl?.value || "").trim() || "익명";
+        const msg = (msgEl?.value || "").trim();
+        const emoji = activeEmoji?.dataset?.emoji || activeEmoji?.textContent?.trim() || "🎄";
+        if (!msg) return;
+        try {
+          await db.collection("guestbook").add({ nick, msg, emoji, ts: Date.now() });
+        } catch(e) { console.warn("gb write fail:", e); }
+      }, true);
+    }
+
+    // Unicorn submit -> Firestore private submission + atomic public total++
+    const uForm = document.getElementById("uForm") || document.getElementById("unicornForm");
+    if (uForm) {
+      uForm.addEventListener("submit", async () => {
+        const getVal = sel => (uForm.querySelector(sel)?.value || "").trim();
+        const fields = uForm.querySelectorAll("input[type=text], textarea");
+        const dice = uForm.querySelector("input[type=radio]:checked, .dice-chip.active, .chip.active")?.value ||
+                     uForm.querySelector(".dice-chip.active, .chip.active")?.textContent?.trim() || "";
+        const payload = {
+          nick: fields[0]?.value?.trim() || "",
+          q1: fields[1]?.value?.trim() || "",
+          q2: fields[2]?.value?.trim() || "",
+          q3: fields[3]?.value?.trim() || "",
+          q4: fields[4]?.value?.trim() || "",
+          q5: fields[5]?.value?.trim() || "",
+          dice,
+          status: "waiting",
+          ts: Date.now()
+        };
+        try {
+          await db.collection("unicorn_submissions").add(payload);
+          const ref = db.collection("unicorn_public").doc("status");
+          await db.runTransaction(async tx => {
+            const d = await tx.get(ref);
+            const cur = d.exists ? d.data() : { total: 0, current: 0 };
+            tx.set(ref, { total: (cur.total || 0) + 1, current: cur.current || 0 }, { merge: true });
+          });
+        } catch(e) { console.warn("unicorn write fail:", e); }
+      }, true);
+    }
+
+    // Jukebox submit -> Firestore
+    const jbForm = document.getElementById("jbForm");
+    if (jbForm) {
+      jbForm.addEventListener("submit", async () => {
+        const url = document.getElementById("jbUrl")?.value || "";
+        const title = document.getElementById("jbTitle")?.value?.trim() || "";
+        const nick = document.getElementById("jbNick")?.value?.trim() || "";
+        let vid = "";
+        try {
+          const u = new URL(url.trim());
+          if (u.hostname.includes("youtu.be")) vid = u.pathname.replace(/^\//,"").split("/")[0];
+          else if (u.searchParams.get("v")) vid = u.searchParams.get("v");
+          else { const m = u.pathname.match(/\/(embed|shorts|live)\/([A-Za-z0-9_-]{6,})/); if (m) vid = m[2]; }
+        } catch(e){}
+        if (!vid) return;
+        try {
+          await db.collection("jukebox").add({ vid, title: title || ("신청곡 (" + vid + ")"), nick, ts: Date.now() });
+        } catch(e) { console.warn("jb write fail:", e); }
+      }, true);
+    }
+
+    // Admin queue +/- controls injected right inside ⚙ 관리자 drawer
+    const adminBody = document.querySelector(".admin-body, #adminDrawer, .drawer-body");
+    if (adminBody) {
+      const box = document.createElement("div");
+      box.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:rgba(94,242,230,0.08);border:1px solid rgba(94,242,230,0.35);";
+      box.innerHTML = `<div style="font-weight:700;color:#5ef2e6;margin-bottom:8px;">🔴 실시간 유니콘 진행 번호 조절 (Firebase 공용)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="fbCurMinus" class="wb-btn-secondary">진행 -1</button>
+          <button type="button" id="fbCurPlus" class="wb-btn-primary">진행 +1 (다음 손님)</button>
+          <button type="button" id="fbResetAll" class="wb-btn-secondary" style="color:#ff8fb8;border-color:rgba(255,143,184,0.45);">집계 0 초기화</button>
+        </div>`;
+      adminBody.prepend(box);
+      const ref = db.collection("unicorn_public").doc("status");
+      box.querySelector("#fbCurPlus").onclick = async () => {
+        const d = await ref.get(); const c = d.exists ? d.data() : { total: 0, current: 0 };
+        await ref.set({ total: c.total || 0, current: Math.min((c.total||0), (c.current||0)+1) }, { merge: true });
+      };
+      box.querySelector("#fbCurMinus").onclick = async () => {
+        const d = await ref.get(); const c = d.exists ? d.data() : { total: 0, current: 0 };
+        await ref.set({ total: c.total || 0, current: Math.max(0, (c.current||0)-1) }, { merge: true });
+      };
+      box.querySelector("#fbResetAll").onclick = async () => {
+        if (!confirm("공개 유니콘 집계를 0명 / 0번으로 초기화할까요?")) return;
+        await ref.set({ total: 0, current: 0 });
+      };
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
