@@ -913,13 +913,17 @@ function renderAll() {
   startAutoReel('sile', S.osd, S.reels);
   document.getElementById('sileReels').innerHTML = '';
   document.getElementById('sileQuote').textContent = S.quote;
-  document.getElementById('sileKV').innerHTML = [
-    ['기본 정보', S.meta],
-    ['외형', S.look],
-    ['능력 · 전공', S.ability],
-    ['정령학을 배우는 이유', S.why],
-    ['성격 · 태도', S.personality]
-  ].map(([k,v]) => `<div class="kv-row"><b>${k}</b><span>${v}</span></div>`).join('');
+  const sileParts = (S.meta || '').split('·').map(s => s.trim()).filter(Boolean);
+  const sileRows = [];
+  if (sileParts[0]) sileRows.push(['나이', sileParts[0]]);
+  if (sileParts[1]) sileRows.push(['키', sileParts[1]]);
+  if (sileParts[2]) sileRows.push(['생일', sileParts[2]]);
+  if (sileParts[3]) sileRows.push(['MBTI', sileParts[3]]);
+  if (sileParts[4]) sileRows.push(['거주', sileParts[4]]);
+  sileRows.push(['능력 · 전공', S.ability]);
+  sileRows.push(['정령학을 배우는 이유', S.why]);
+  sileRows.push(['성격 · 태도', S.personality]);
+  document.getElementById('sileKV').innerHTML = sileRows.map(([k,v]) => `<div class="kv-row"><b>${k}</b><span>${v}</span></div>`).join('');
   document.getElementById('sileRelated').innerHTML = S.related.map(r =>
     `<div><img src="${r.img}" alt="${r.name}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;margin-bottom:8px;" /><div style="font-family:'Song Myung',serif;font-size:16px;color:var(--gold-hi);">${r.name}</div><div class="mono" style="color:var(--gold);font-size:10px;margin:2px 0 4px;">${r.house}</div><div style="font-size:12.8px;color:var(--ash);line-height:1.6;">${r.rel}</div></div>`
   ).join('');
