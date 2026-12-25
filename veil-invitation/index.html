@@ -29,30 +29,68 @@
     background: repeating-linear-gradient(0deg, rgba(255,244,225,0.018) 0 1px, transparent 1px 3px);
   }
 
-  /* Entry Curtain (B&W dual Sile + Mermaid) */
+  /* Entry Curtain (gothic teaser player + B&W dual Sile + Mermaid) */
   .entry {
     position: fixed; inset: 0; z-index: 80;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    padding: 36px 24px; background: var(--black);
+    display: flex; text-align: center;
+    padding: 26px 20px; background: var(--black);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
     transition: opacity 0.7s ease, visibility 0.7s ease;
   }
   .entry.hide { opacity: 0; visibility: hidden; pointer-events: none; }
   .entry-shade {
-    position: absolute; inset: 0;
+    position: fixed; inset: 0;
     background: radial-gradient(ellipse at 50% 45%, rgba(92,16,31,0.22), rgba(4,3,4,0.92) 72%);
   }
-  .entry-box { position: relative; z-index: 2; max-width: 580px; }
+  .entry-box {
+    position: relative; z-index: 2; margin: auto; width: 100%; max-width: 800px;
+    max-width: min(800px, max(320px, calc((100dvh - 250px) * 1.45 + 12px)));
+  }
+  .entry-head { margin-bottom: 14px; }
+  .entry-crest { color: var(--gold); letter-spacing: 0.28em; }
   .entry-h1 {
-    font-family: 'Cinzel Decorative', serif; font-size: clamp(2rem, 8.2vw, 3.8rem);
-    letter-spacing: 0.14em; color: var(--ivory); line-height: 1.18; margin: 12px 0;
+    font-family: 'Cinzel Decorative', serif; font-size: clamp(1.5rem, 5.6vw, 2.7rem);
+    letter-spacing: 0.14em; color: var(--ivory); line-height: 1.18; margin: 8px 0 6px;
     text-shadow: 0 0 32px rgba(176,32,58,0.45);
   }
-  .entry-sub { font-family: 'Cormorant Garamond', 'Song Myung', serif; font-size: 15px; letter-spacing: 0.22em; color: var(--gold-hi); margin-bottom: 22px; }
+  .entry-sub { font-family: 'Cormorant Garamond', 'Song Myung', serif; font-size: 12.5px; letter-spacing: 0.22em; color: var(--gold-hi); opacity: 0.9; margin-bottom: 6px; }
+  .entry-teaser-cap { font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 11px; letter-spacing: 0.18em; color: var(--gold); }
+  .entry-teaser-cap b { color: var(--gold-hi); font-weight: 400; }
   .entry-lead { font-size: 14.8px; line-height: 1.95; color: #ddd1c1; margin-bottom: 34px; word-break: keep-all; }
+  .entry-lead:empty { display: none; }
+  .entry-player {
+    position: relative; width: 100%; max-width: 760px; margin: 0 auto;
+    padding: 6px; background: linear-gradient(180deg, #0c0909 0%, #050405 100%);
+    border: 1px solid rgba(189,160,101,0.58);
+    box-shadow: 0 0 0 1px rgba(4,3,4,0.95), 0 0 0 5px rgba(189,160,101,0.10), 0 22px 60px rgba(0,0,0,0.82), 0 0 46px rgba(176,32,58,0.14);
+  }
+  .entry-player::before {
+    content: ""; position: absolute; inset: 5px; border: 1px solid rgba(189,160,101,0.2);
+    pointer-events: none;
+  }
+  .entry-player video {
+    position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1280 / 884;
+    background: #000; object-fit: contain;
+  }
+  .entry-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
   .entry-btn {
-    background: none; border: none; border-bottom: 1.5px solid var(--gold);
-    color: var(--gold-hi); padding: 8px 4px; cursor: pointer;
-    font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 12.5px; letter-spacing: 0.2em;
+    background: rgba(4,3,4,0.6); border: 1px solid rgba(189,160,101,0.55); border-radius: 999px;
+    color: var(--gold-hi); padding: 10px 26px; cursor: pointer; line-height: 1.4;
+    font-family: 'IBM Plex Mono', 'Gowun Batang', serif; font-size: 12.5px; letter-spacing: 0.16em;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  }
+  .entry-btn:hover, .entry-btn:focus-visible {
+    background: rgba(92,16,31,0.4); border-color: var(--gold-hi);
+    box-shadow: 0 0 24px rgba(176,32,58,0.4); outline: none;
+  }
+  .entry-btn-main { border-color: var(--gold); background: linear-gradient(180deg, rgba(92,16,31,0.42), rgba(12,5,7,0.62)); }
+  .entry-btn-main:hover, .entry-btn-main:focus-visible { background: linear-gradient(180deg, rgba(120,22,40,0.55), rgba(20,7,10,0.7)); }
+  @media (max-width: 520px) {
+    .entry { padding: 18px 14px; }
+    .entry-head { margin-bottom: 12px; }
+    .entry-teaser-cap { letter-spacing: 0.1em; }
+    .entry-actions { flex-direction: column; align-items: stretch; gap: 10px; max-width: 340px; margin-left: auto; margin-right: auto; }
+    .entry-btn { width: 100%; padding: 12px 18px; }
   }
 
   /* Compact Sticky Topbar */
@@ -398,19 +436,28 @@
 <body>
 <div class="crt-lines" aria-hidden="true"></div>
 
-<!-- ENTRY CURTAIN (B&W DUAL: SILE + MERMAID) -->
+<!-- ENTRY CURTAIN (GOTHIC TEASER PLAYER + B&W DUAL: SILE + MERMAID) -->
 <div class="entry" id="entryOverlay">
-  <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;">
+  <div style="position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;">
     <img src="https://tinyurl.com/2dfe2uqn" alt="사일 베일" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.28) brightness(0.54);opacity:0.55;" />
     <img src="https://tinyurl.com/2adxuvof" alt="인어 정령" style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.28) brightness(0.5);opacity:0.5;" />
   </div>
   <div class="entry-shade"></div>
   <div class="entry-box">
-    <div class="mono" style="color:var(--gold);" id="eCrest"></div>
-    <h1 class="entry-h1" id="eTitle"></h1>
-    <div class="entry-sub" id="eSub"></div>
-    <p class="entry-lead" id="eLead"></p>
-    <button class="entry-btn" onclick="enterArchive()" id="eCta"></button>
+    <div class="entry-head">
+      <div class="mono entry-crest" id="eCrest"></div>
+      <h1 class="entry-h1" id="eTitle"></h1>
+      <div class="entry-sub" id="eSub"></div>
+      <div class="entry-teaser-cap"><b>OFFICIAL TEASER</b> · 공식 예고편 · 소리를 켜고 감상하세요</div>
+      <p class="entry-lead" id="eLead"></p>
+    </div>
+    <div class="entry-player">
+      <video id="entryTeaserVideo" src="teaser.mp4?v=6" poster="images/manor-victorian.jpg" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="entry-actions">
+      <button class="entry-btn" id="entryPlayBtn" type="button" onclick="toggleTeaser()">▶ 예고편 재생</button>
+      <button class="entry-btn entry-btn-main" id="eCta" type="button" onclick="enterArchive()">아카이브 입장하기 →</button>
+    </div>
   </div>
 </div>
 
@@ -696,13 +743,58 @@ function toggleBgm(forceOn) {
   if (next && v === 0) { v = 18; if (s) s.value = '18'; try { localStorage.setItem('veil_bgm_vol', '18'); } catch (e) {} }
   a.volume = v / 100;
   if (next) {
+    const tv = document.getElementById('entryTeaserVideo');
+    if (tv && !tv.paused) tv.pause();
     a.play().then(() => { bgmOn = true; btn.textContent = '♪ ON'; btn.style.color = 'var(--gold-hi)'; }).catch(() => { bgmOn = false; btn.textContent = '♪ OFF'; });
   } else {
     a.pause(); bgmOn = false; btn.textContent = '♪ OFF'; btn.style.color = 'var(--dim)';
   }
 }
-function enterArchive() { document.getElementById('entryOverlay').classList.add('hide'); toggleBgm(true); }
+function toggleTeaser() {
+  const v = document.getElementById('entryTeaserVideo');
+  if (!v) return;
+  if (v.paused || v.ended) {
+    if (v.ended) { try { v.currentTime = 0; } catch (e) {} }
+    v.muted = false;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  } else {
+    v.pause();
+  }
+}
+function enterArchive() {
+  const v = document.getElementById('entryTeaserVideo');
+  if (v && !v.paused) v.pause();
+  document.getElementById('entryOverlay').classList.add('hide');
+  toggleBgm(true);
+}
 function reopenEntry() { document.getElementById('entryOverlay').classList.remove('hide'); }
+
+/* Entry teaser audio guard — ZERO double-audio with the siren BGM */
+(function initEntryTeaser() {
+  const v = document.getElementById('entryTeaserVideo');
+  const b = document.getElementById('entryPlayBtn');
+  if (!v) return;
+  const setLabel = () => {
+    if (!b) return;
+    b.textContent = (!v.paused && !v.ended) ? '⏸ 일시정지' : '▶ 예고편 재생';
+  };
+  v.addEventListener('play', () => {
+    const a = document.getElementById('sirenBgm');
+    if (a && !a.paused) {
+      if (bgmOn) toggleBgm(false);
+      else {
+        a.pause();
+        const btn = document.getElementById('bgmBtn');
+        if (btn) { btn.textContent = '♪ OFF'; btn.style.color = 'var(--dim)'; }
+      }
+    }
+    setLabel();
+  });
+  v.addEventListener('playing', setLabel);
+  v.addEventListener('pause', setLabel);
+  v.addEventListener('ended', setLabel);
+})();
 function showSec(id) {
   document.querySelectorAll('.sec').forEach(s => s.classList.toggle('active', s.id === 'sec-' + id));
   document.querySelectorAll('#dirNav button').forEach(b => b.classList.toggle('active', b.dataset.s === id));
@@ -720,7 +812,7 @@ function renderAll() {
   document.getElementById('eTitle').textContent = DATA.entry.title;
   document.getElementById('eSub').textContent = DATA.entry.subtitle;
   document.getElementById('eLead').textContent = DATA.entry.lead;
-  document.getElementById('eCta').textContent = DATA.entry.cta;
+  document.getElementById('eCta').textContent = '아카이브 입장하기 →';
   document.getElementById('tickerTrack').textContent = DATA.ticker;
 
   const famEl = document.getElementById('famPublic');
