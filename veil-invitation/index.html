@@ -492,6 +492,7 @@
       <img src="images/manor-live.webp" alt="베일 가문 저택" class="full-bleed" />
     </div>
     <div class="col">
+      <div class="prequel-foot" id="prequelFoot"></div>
       <span class="mono sec-tag">01 · HOUSE OF VALE</span>
       <h2 class="sec-h2">베일 가문</h2>
       <p class="fam-lead" id="famLead"></p>
@@ -499,6 +500,9 @@
       <div class="prose-stack" id="famPublic"></div>
       <div class="secret-line" id="famHidden" style="margin:28px 0 24px;line-height:1.95;word-break:keep-all;"></div>
       <div class="rule-item">
+        <div style="margin-bottom:14px;border:1px solid rgba(201,173,115,0.45);border-radius:4px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,0.45);">
+          <img src="images/butler-candelabra.webp" alt="베일 가문 노집사" style="display:block;width:100%;height:auto;" />
+        </div>
         <div class="mono" style="color:var(--gold);margin-bottom:4px;" id="butMeta"></div>
         <h3 style="font-family:'Song Myung',serif;font-size:18px;color:var(--gold-hi);margin-bottom:6px;" id="butName"></h3>
         <p class="prose" style="margin:0;" id="butNote"></p>
@@ -514,7 +518,6 @@
       <p class="prose" id="worldIntro"></p>
       <div id="worldHouses"></div>
       <div class="secret-line" id="worldMaring"></div>
-      <div class="prequel-foot" id="prequelFoot"></div>
     </div>
   </section>
 
@@ -872,7 +875,7 @@ function renderAll() {
     return `<div class="rule-item" style="display:flex;gap:14px;align-items:flex-start;${isVale?'padding:20px 12px;margin:6px -12px;background:linear-gradient(90deg,rgba(92,16,31,0.22),transparent);border-left:2px solid var(--burg-hi);':''}">${getCrest(h.name)}<div style="min-width:0;"><div class="mono" style="color:${isVale?'#eb9da7':'var(--gold)'};margin-bottom:4px;">${h.trait}</div><h3 style="font-family:'Song Myung',serif;font-size:19.5px;margin-bottom:6px;color:var(--gold-hi);">${h.name}</h3><p class="prose" style="margin:0;font-size:14.6px;">${h.desc}</p>${linkRow}</div></div>`;
   }).join('');
   document.getElementById('worldMaring').textContent = DATA.world.maring;
-  document.getElementById('prequelFoot').innerHTML = `<div style="margin-top:12px;padding-top:20px;border-top:1px solid var(--hair);text-align:left;"><div class="mono" style="color:var(--gold);margin-bottom:6px;">CONNECTED ARCHIVE · 연계 세계관 작품</div><div style="font-family:'Song Myung',serif;font-size:18px;color:var(--ivory);margin-bottom:8px;">${DATA.prequel.label}</div><div style="display:flex;gap:16px;" class="mono"><a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener" style="color:var(--gold-hi);border-bottom:1px solid var(--gold);text-decoration:none;padding-bottom:2px;">세이프티 바로가기 →</a><a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener" style="color:#eb9da7;border-bottom:1px solid var(--burg-hi);text-decoration:none;padding-bottom:2px;">언세이프티 바로가기 →</a></div></div>`;
+  document.getElementById('prequelFoot').innerHTML = `<div style="margin:0 0 28px;padding:0 0 20px;border-bottom:1px solid var(--hair);text-align:left;"><div class="mono" style="color:var(--gold);margin-bottom:6px;">CONNECTED ARCHIVE · 연계 세계관 작품</div><div style="font-family:'Song Myung',serif;font-size:18px;color:var(--ivory);margin-bottom:8px;">${DATA.prequel.label}</div><div style="display:flex;gap:16px;" class="mono"><a href="${DATA.prequel.safetyUrl}" target="_blank" rel="noopener" style="color:var(--gold-hi);border-bottom:1px solid var(--gold);text-decoration:none;padding-bottom:2px;">세이프티 바로가기 →</a><a href="${DATA.prequel.unsafetyUrl}" target="_blank" rel="noopener" style="color:#eb9da7;border-bottom:1px solid var(--burg-hi);text-decoration:none;padding-bottom:2px;">언세이프티 바로가기 →</a></div></div>`;
 
   document.getElementById('estateIntro').textContent = DATA.estate.intro;
   const estDir = document.getElementById('estateDir');
