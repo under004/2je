@@ -175,11 +175,11 @@ html.js [data-reveal="fade"]{ transform:none; }
    ========================================================= */
 .tape{ display:none !important; }
 
-.gate{ position:fixed; inset:0; z-index:100; display:flex; align-items:stretch; background:radial-gradient(110% 90% at 78% 30%, #0B0E13 0%, var(--bg) 58%); overflow:hidden; }
+.gate{ position:fixed; inset:0; height:100vh; height:100dvh; z-index:100; display:flex; align-items:stretch; background:radial-gradient(110% 90% at 78% 30%, #0B0E13 0%, var(--bg) 58%); overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
 .gate.is-leaving{ animation:gateOut .55s var(--ease) forwards; pointer-events:none; }
 @keyframes gateOut{ 0%{ opacity:1 } 100%{ opacity:0; visibility:hidden } }
-.gate-fog{ position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
-.gate-inner{ position:relative; z-index:2; width:min(1280px, calc(100% - 96px)); margin:0 auto; display:flex; flex-direction:column; padding:26px 0 20px; }
+.gate-fog{ position:fixed; inset:0; width:100%; height:100%; opacity:.55; pointer-events:none; }
+.gate-inner{ position:relative; z-index:2; width:min(1280px, calc(100% - 96px)); margin:0 auto; display:flex; flex-direction:column; padding:26px 0 calc(20px + env(safe-area-inset-bottom)); }
 .gate-head{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--line); }
 .gate-brand{ display:flex; align-items:center; gap:12px; }
 .gate-brand .brand-mark{ width:30px; height:30px; display:grid; place-items:center; }
@@ -1334,18 +1334,36 @@ html.js [data-reveal="fade"]{ transform:none; }
   .bgm-play{ width:34px; height:34px; border:1px solid var(--line-2); }
   .bgm-meta, .bgm-btns, .bgm-vol{ display:none; }
 
-  /* gate */
-  .gate-inner{ padding:18px 0 14px; }
-  .gate-grid{ grid-template-columns:1fr; padding:20px 0; }
+  /* gate — compact vertical rhythm so 승차하기 stays above the fold on short phones; .gate itself scrolls if needed */
+  .gate-inner{ width:calc(100% - 32px); padding:12px 0 calc(14px + env(safe-area-inset-bottom)); }
+  .gate-head{ padding-bottom:10px; gap:10px; }
+  .gate-brand{ gap:8px; }
+  .gate-brand .brand-mark{ width:24px; height:24px; }
+  .gate-brandtxt b{ font-size:12.5px; letter-spacing:.18em; }
+  .gate-brandtxt i{ display:none; }
+  .gate-grid{ grid-template-columns:1fr; padding:12px 0 0; }
   .shutter{ display:none; }
-  .gate-title{ font-size:clamp(38px,11vw,50px); }
-  .gate-quote{ margin-bottom:22px; }
-  .slip{ padding:16px 16px 14px; }
-  .slip-main{ grid-template-columns:minmax(0,1fr) auto; gap:14px; }
+  .gate-kicker{ font-size:9px; letter-spacing:.2em; margin-bottom:8px; }
+  .gate-title{ font-size:clamp(32px,8.8vw,42px); line-height:1.02; margin-bottom:10px; }
+  .gate-quote{ font-size:13px; line-height:1.58; margin-bottom:14px; }
+  .slip{ padding:12px 14px 11px; border-radius:14px; }
+  .slip-top{ font-size:8.5px; margin-bottom:8px; }
+  .slip-main{ grid-template-columns:minmax(0,1fr) auto; gap:12px; padding-bottom:10px; }
   .slip-cell:nth-of-type(3){ display:none; }
-  .slip-row{ grid-template-columns:1fr; gap:8px; }
-  .gate-foot{ flex-direction:column; gap:4px; font-size:9px; }
-  .gate-clock{ font-size:9px; letter-spacing:.1em; }
+  .slip .k{ font-size:8px; margin-bottom:3px; letter-spacing:.14em; }
+  .slip-pass b{ font-size:23px; }
+  .slip-cell b{ font-size:16px; }
+  .slip-row{ grid-template-columns:1fr; gap:5px; padding-top:9px; }
+  .slip-row > div{ display:flex; align-items:baseline; gap:6px; min-width:0; }
+  .slip-row .k{ margin-bottom:0; flex:none; }
+  .slip-row b{ font-size:11px; }
+  .slip-foot{ margin-top:9px; padding-top:8px; font-size:8px; }
+  .barcode{ width:88px; height:14px; }
+  .gate-actions{ margin-top:12px; gap:8px; }
+  .btn-board{ height:52px; padding:0 28px; font-size:15px; }
+  .gate-hint{ font-size:9px; line-height:1.5; }
+  .gate-foot{ flex-direction:column; gap:3px; margin-top:12px; padding-top:10px; font-size:8px; letter-spacing:.14em; }
+  .gate-clock{ font-size:8.5px; letter-spacing:.08em; }
 
   /* hero — masked standee as atmospheric key visual behind upper title */
   .hero{ min-height:0; padding:calc(var(--nav-h) + 12px) 0 0; }
