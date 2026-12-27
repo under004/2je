@@ -952,6 +952,491 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .stn.is-active .stn-dot::after{animation:none !important;opacity:.5;transform:translate(-50%,-50%) scale(1.8);}
 }
 
+/* =========================================================
+   13 · CADUCEUS — real character art 3인
+   자드 힐스 #FF4A1C · 클라인 #8B5CF6 · 제인 힐스 #F01D52
+   hero triptych · accent roster cards · graphic spotlight banners
+   dossier poster mode (cutout + stills preview + banner)
+   ========================================================= */
+
+/* ---------------- HERO TRIPTYCH ---------------- */
+.hero-trio{
+  position:absolute;right:3.4vw;bottom:0;z-index:1;margin:0;
+  width:min(57vw,860px);height:min(88svh,806px);
+  pointer-events:none;
+}
+.hero-foot{right:auto;left:calc(var(--pad) + 336px);}
+body:not(.is-boarded) .hero-trio{opacity:0;}
+body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
+
+.ht{position:absolute;bottom:0;display:flex;align-items:flex-end;justify-content:center;}
+.ht img{display:block;position:relative;z-index:2;filter:drop-shadow(0 28px 46px rgba(0,0,0,.62));}
+.ht-en{
+  position:absolute;z-index:0;font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-style:italic;
+  letter-spacing:-.055em;line-height:.8;color:var(--acc);opacity:.92;white-space:nowrap;
+  transform:rotate(-8deg);transform-origin:left bottom;pointer-events:none;text-transform:uppercase;
+}
+.ht-lab{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;
+  display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:#0B0B0B;
+  font-weight:700;font-size:9.5px;letter-spacing:.04em;padding:5px 8px;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(0,0,0,.35);
+}
+.ht-lab i{display:block;width:5px;height:5px;background:#0B0B0B;flex:none;}
+
+.ht--kl{left:0;height:80%;}
+.ht--kl img{height:100%;width:auto;}
+.ht--kl .ht-en{bottom:4%;left:4%;font-size:clamp(30px,3.8vw,60px);}
+
+.ht--jad{left:23%;height:100%;z-index:2;}
+.ht--jad img{height:100%;width:auto;}
+.ht--jad .ht-en{bottom:0;left:8%;font-size:clamp(32px,4.2vw,66px);}
+.ht--jad .ht-lab{bottom:40px;}
+
+.ht--jn{right:0;width:47%;z-index:3;}
+.ht--jn img{width:100%;height:auto;}
+.ht--jn .ht-en{bottom:44%;left:-4%;font-size:clamp(26px,3.2vw,50px);}
+.ht--jn .ht-lab{bottom:8px;}
+
+/* ---------------- ROSTER — real Caduceus cards ---------------- */
+.rcard--real{position:relative;--acc:#FF4A1C;}
+.rcard--real .rcard-media{
+  background:var(--cream);
+  background:color-mix(in srgb, var(--acc) 11%, var(--cream));
+  transition:background-color .35s ease;
+}
+.rcard--real .rcard-bg{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(114deg, transparent 0 21px, color-mix(in srgb, var(--acc) 24%, transparent) 21px 25px);
+  opacity:.75;
+}
+.rcard--real .rcard-bg::after{
+  content:'';position:absolute;right:-18%;top:-8%;width:70%;height:64%;
+  background:var(--acc);opacity:.15;clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+.rcard--real .rcard-bgname{
+  position:absolute;left:-3%;right:-4%;top:5%;z-index:1;
+  font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-style:italic;
+  font-size:clamp(30px,3vw,54px);line-height:.78;letter-spacing:-.055em;text-transform:uppercase;
+  color:var(--acc);transform:rotate(-7deg) skewX(-4deg);transform-origin:left top;white-space:nowrap;
+  transition:transform .4s var(--spring);
+}
+.rcard--real .rcard-cut{
+  position:absolute;left:50%;bottom:0;z-index:2;
+  width:auto;height:93%;max-width:none;object-fit:contain;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.26));
+  transition:transform .42s var(--spring), filter .25s ease;
+}
+.rcard--real[data-key="CD-03"] .rcard-cut{
+  width:116%;height:auto;top:auto;bottom:0;
+}
+.rcard--real:hover .rcard-cut,
+.rcard--real:focus-visible .rcard-cut{transform:translateX(-50%) scale(1.035);}
+.rcard--real:hover .rcard-bgname{transform:rotate(-7deg) skewX(-4deg) translateY(-3px);}
+.rcard--real .rcard-num{
+  z-index:3;left:6px;bottom:0;
+  font-size:clamp(42px,4vw,66px);
+  color:transparent;-webkit-text-stroke:1.5px rgba(14,14,14,.5);
+}
+.rcard--real .rcard-badge{
+  position:absolute;right:6px;top:6px;z-index:4;
+  background:var(--acc);color:#fff;font-family:var(--f-m);font-weight:700;
+  font-size:8px;letter-spacing:.1em;padding:4px 6px;line-height:1;
+  transition:background-color .3s ease;
+}
+.rcard-c{position:absolute;width:13px;height:13px;z-index:4;border:0 solid var(--ink);opacity:.85;}
+.rcard-c.tl{left:5px;top:5px;border-left-width:2px;border-top-width:2px;}
+.rcard-c.tr{right:5px;top:5px;border-right-width:2px;border-top-width:2px;}
+.rcard-c.bl{left:5px;bottom:5px;border-left-width:2px;border-bottom-width:2px;}
+.rcard-c.br{right:5px;bottom:5px;border-right-width:2px;border-bottom-width:2px;}
+.rcard--real .rcard-cap{position:relative;}
+.rcard--real .rcard-cap::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);
+  transform:scaleX(0);transform-origin:left;transition:transform .36s var(--spring), background-color .3s ease;
+}
+.rcard--real:hover .rcard-cap::after,.rcard--real:focus-visible .rcard-cap::after{transform:scaleX(1);}
+.rcard--real .rcard-code{color:var(--acc);}
+.rcard--real .rcard-role{font-size:19px;}
+
+/* ---------------- ROSTER SPOTLIGHT (3 graphic banners) ---------------- */
+.cad-spot{margin:0 0 26px;--acc:#FF4A1C;}
+.spot{position:relative;background:var(--ink);}
+.spot-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--hair-d);
+}
+.spot-k{display:inline-flex;align-items:center;gap:8px;color:rgba(244,241,234,.78);font-size:10px;letter-spacing:.12em;}
+.spot-k i{display:block;width:8px;height:8px;background:var(--acc);flex:none;}
+.spot-tabs{display:flex;gap:4px;flex-wrap:wrap;}
+.spot-tab{
+  position:relative;display:inline-flex;align-items:baseline;gap:7px;
+  padding:7px 12px 6px;border:1px solid rgba(244,241,234,.24);color:rgba(244,241,234,.72);
+  overflow:hidden;
+}
+.spot-tab b{font-weight:800;font-size:13px;letter-spacing:-.01em;}
+.spot-tab .mono{font-size:8.5px;opacity:.62;}
+.spot-tab:hover{color:var(--cream);border-color:rgba(244,241,234,.55);}
+.spot-tab.is-active{background:var(--acc);border-color:var(--acc);color:#0B0B0B;}
+.spot-tab.is-active .mono{opacity:.75;}
+
+.spot-stage{position:relative;aspect-ratio:1280/680;overflow:hidden;background:#0A0A0A;}
+.spot-slide{
+  position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;
+  transform:scale(.985);transition:opacity .42s ease, transform .5s var(--spring);
+}
+.spot-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+.spot-slide.is-active{opacity:1;transform:none;pointer-events:auto;z-index:1;}
+.spot-slide.is-active.from-right{animation:spotR .52s var(--spring) both;}
+.spot-slide.is-active.from-left{animation:spotL .52s var(--spring) both;}
+@keyframes spotR{0%{opacity:0;transform:translateX(22px) scale(.972);}100%{opacity:1;transform:none;}}
+@keyframes spotL{0%{opacity:0;transform:translateX(-22px) scale(.972);}100%{opacity:1;transform:none;}}
+.spot-stage.is-pulse{animation:spotPulse .4s var(--spring) both;}
+@keyframes spotPulse{0%{scale:1}50%{scale:.994}100%{scale:1}}
+.spot-arrow{
+  position:absolute;top:50%;z-index:3;transform:translateY(-50%);
+  width:44px;height:66px;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,6,6,.74);color:var(--cream);font-size:22px;font-weight:700;
+  overflow:hidden;
+}
+.spot-arrow:hover{background:var(--acc);color:#0B0B0B;}
+.spot-prev{left:0;}
+.spot-next{right:0;}
+.spot-hud{display:none;}
+
+.spot-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+  padding:12px 14px;border-top:3px solid var(--acc);background:var(--ink);color:var(--cream);
+}
+.spot-who{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;min-width:0;}
+.spot-who b{font-weight:900;font-size:20px;letter-spacing:-.03em;line-height:1.1;}
+.spot-who .mono{font-size:9.5px;color:var(--acc);letter-spacing:.14em;}
+.spot-quote{font-family:var(--f-s);font-weight:600;font-size:14px;line-height:1.5;color:rgba(244,241,234,.8);word-break:keep-all;}
+.spot-ctrl{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.spot-idx{font-size:10px;color:rgba(244,241,234,.55);}
+.spot-open{
+  position:relative;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;
+  background:var(--acc);color:#0B0B0B;font-weight:800;font-size:13px;letter-spacing:-.01em;overflow:hidden;
+}
+
+/* ---------------- MODAL — CADUCEUS poster mode ---------------- */
+.cm{--acc:#C93B22;}
+.cm-poster{position:absolute;inset:0;z-index:0;opacity:0;overflow:hidden;transition:opacity .3s ease;pointer-events:none;}
+.cm[data-real="1"] .cm-poster{opacity:1;}
+.cm[data-real="1"] .cm-visual{
+  background:#080808;
+  background:radial-gradient(120% 85% at 72% 24%, color-mix(in srgb, var(--acc) 34%, #070707) 0%, #080808 64%);
+  transition:background-color .3s ease;
+}
+.cm[data-real="1"] .cm-visual.is-still{background:#060606;}
+.cmp-stripes{
+  position:absolute;inset:-12%;
+  background:repeating-linear-gradient(112deg, transparent 0 24px, color-mix(in srgb, var(--acc) 30%, transparent) 24px 28px);
+  opacity:.5;
+}
+.cmp-ring{
+  position:absolute;left:49%;top:25%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border:2px solid var(--acc);border-radius:50%;opacity:.5;
+}
+.cmp-ring::after{content:'';position:absolute;inset:-16px;border:1px solid rgba(244,241,234,.16);border-radius:50%;}
+.cmp-bgname{
+  position:absolute;left:-7%;right:-7%;top:8%;
+  font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-style:italic;
+  font-size:clamp(70px,7.4vw,122px);line-height:.78;letter-spacing:-.055em;text-transform:uppercase;
+  color:var(--acc);transform:rotate(-7deg) skewX(-4deg);transform-origin:left top;white-space:nowrap;opacity:.96;
+}
+.cmp-code{
+  position:absolute;left:46px;top:14px;z-index:2;
+  font-size:9.5px;letter-spacing:.14em;color:var(--cream);
+  background:rgba(6,6,6,.62);padding:5px 8px;border-left:3px solid var(--acc);
+}
+.cmp-bar{
+  position:absolute;right:16px;top:20%;width:12px;height:96px;
+  background:repeating-linear-gradient(180deg,var(--cream) 0 2px,transparent 2px 5px,var(--cream) 5px 8px,transparent 8px 13px);
+  opacity:.72;
+}
+.cmp-c{position:absolute;width:26px;height:26px;border:0 solid var(--cream);opacity:.85;}
+.cmp-c.tl{left:12px;top:12px;border-left-width:3px;border-top-width:3px;}
+.cmp-c.tr{right:12px;top:60px;border-right-width:3px;border-top-width:3px;}
+.cmp-c.bl{left:12px;bottom:12px;border-left-width:3px;border-bottom-width:3px;}
+.cmp-c.br{right:12px;bottom:12px;border-right-width:3px;border-bottom-width:3px;}
+
+.cm[data-real="1"] .cm-visual #cmImg{
+  position:absolute;left:0;right:0;bottom:0;top:auto;z-index:1;
+  width:100%;height:92%;object-fit:contain;object-position:50% 100%;
+  padding:0 2%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));pointer-events:none;
+}
+.cm[data-real="1"] .cm-visual.is-still #cmImg{
+  height:100%;object-fit:contain;object-position:50% 50%;padding:0;filter:none;
+}
+.cm[data-real="1"] .cm-visual.is-still .cm-poster{opacity:.16;}
+.cm-visual.is-shot #cmImg{animation:shotIn .46s var(--spring) both;}
+@keyframes shotIn{0%{opacity:.15;scale:.972;}100%{opacity:1;scale:1;}}
+.cm-stillcap{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;
+  background:rgba(6,6,6,.84);color:var(--cream);
+}
+.cm-stillcap .mono{font-size:10px;letter-spacing:.12em;}
+.cm-still-back{font-family:var(--f-m);font-size:10px;letter-spacing:.08em;color:var(--cream);border:1px solid rgba(244,241,234,.4);padding:4px 8px;background:rgba(6,6,6,.4);}
+.cm-still-back:hover{background:var(--acc);border-color:var(--acc);color:#0B0B0B;}
+
+/* modal paper — accent tinted */
+.cm[data-real="1"] .cm-paper{
+  background:var(--cream);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 8%, var(--cream)) 0%, var(--cream) 42%);
+}
+.cm[data-real="1"] .m-meta{color:var(--acc);transition:color .3s ease;}
+.cm[data-real="1"] .m-quote{
+  display:inline-block;margin-top:20px;max-width:34em;
+  background:var(--acc);color:#fff;padding:9px 24px 11px 20px;
+  transform:skewX(-7deg);
+  font-family:var(--f-k);font-weight:800;font-size:clamp(17px,1.5vw,21px);line-height:1.5;letter-spacing:-.02em;
+}
+.cm[data-real="1"] .m-quote span{display:inline-block;transform:skewX(7deg);}
+.cm[data-real="1"] .m-specs dt i{background:var(--acc);}
+.cm[data-real="1"] .m-bio #cmDesc{font-size:14.6px;line-height:1.7;}
+
+.m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.chip{
+  display:inline-flex;align-items:center;padding:5px 9px 4px;border:1.5px solid var(--ink);
+  color:var(--ink);font-weight:800;font-size:12px;letter-spacing:-.01em;line-height:1.2;
+}
+.chip--acc{background:var(--acc);border-color:var(--acc);color:#fff;}
+
+.m-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair-l);}
+.m-stat-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:12px;font-weight:700;color:rgba(14,14,14,.72);}
+.m-stat-top b{font-size:12px;color:var(--acc);letter-spacing:.04em;}
+.m-stat-bar{display:block;height:8px;background:rgba(14,14,14,.12);}
+.m-stat-bar i{display:block;height:100%;background:var(--acc);transition:width .6s var(--spring);}
+
+.m-extra{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink);}
+.m-grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px 22px;}
+.m-lab{display:block;font-size:9px;color:var(--acc);letter-spacing:.14em;margin-bottom:5px;}
+.m-app{font-size:13px;line-height:1.65;color:rgba(14,14,14,.84);word-break:keep-all;}
+.m-traitchips{display:flex;flex-wrap:wrap;gap:5px;}
+.m-traitchips span{display:inline-block;background:var(--ink);color:var(--cream);font-weight:800;font-size:11.5px;letter-spacing:-.01em;padding:4px 8px 3px;}
+.m-first{margin-top:14px;padding:10px 12px 10px 14px;border-left:4px solid var(--acc);background:rgba(14,14,14,.045);}
+.m-first .m-lab{margin-bottom:4px;text-transform:none;}
+.m-first p{font-size:14px;font-weight:700;line-height:1.55;letter-spacing:-.02em;word-break:keep-all;}
+.m-record{margin-top:12px;border-top:1px solid var(--hair-l);}
+.m-record > div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--hair-l);align-items:baseline;}
+.m-record dt{font-size:9.5px;color:var(--acc);letter-spacing:.1em;}
+.m-record dd{font-size:13px;line-height:1.55;color:rgba(14,14,14,.86);word-break:keep-all;}
+
+.m-banner{margin-top:16px;}
+.m-banner img{display:block;width:100%;height:auto;border:1px solid var(--hair-l2);}
+.m-banner figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:9px;color:rgba(14,14,14,.55);}
+
+/* stills — real character thumbnails are selectable */
+.m-stills .m-still{
+  position:relative;display:block;aspect-ratio:16/9;overflow:hidden;padding:0;
+  background:#e6e1d6;border:2px solid transparent;
+}
+.m-stills .m-still img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .42s var(--spring);}
+.m-stills .m-still:hover img{scale:1.05;}
+.m-stills .m-still.is-active{border-color:var(--acc);}
+.m-stills .m-still figcaption{
+  position:absolute;left:0;bottom:0;padding:2px 5px;
+  background:rgba(14,14,14,.82);color:var(--cream);
+  font-family:var(--f-m);font-size:8px;letter-spacing:.1em;
+}
+.m-stills .m-still.is-active figcaption{background:var(--acc);color:#fff;}
+
+/* modal directional slide + accent settle (overrides mIn when dir class present) */
+.cm-panel.is-anim.dir-next .m-a,
+.cm-panel.is-anim.dir-prev .m-a{animation-name:mSlide;}
+.cm-panel.is-anim.dir-next .m-specs > div,
+.cm-panel.is-anim.dir-prev .m-specs > div{animation-name:mSlide;}
+.cm-panel.is-anim.dir-next{--sx:18px;}
+.cm-panel.is-anim.dir-prev{--sx:-18px;}
+@keyframes mSlide{
+  0%{opacity:0;transform:translateX(var(--sx,18px)) scale(.972);}
+  100%{opacity:1;transform:none;}
+}
+
+/* ---------------- responsive — caduceus parts ---------------- */
+@media (max-width:1040px){
+  .hero-trio{width:min(60vw,660px);height:min(78svh,660px);right:2vw;}
+}
+@media (max-width:860px){
+  .hero-trio{
+    position:relative;right:auto;left:auto;bottom:auto;
+    width:100%;height:min(34svh,252px);margin:6px auto 0;
+  }
+  .ht-en{display:none;}
+  .ht--kl{left:2%;height:78%;}
+  .ht--jad{left:24%;height:100%;}
+  .ht--jn{right:2%;width:45%;}
+  .ht-lab{font-size:8px;padding:3px 6px;bottom:0;}
+  .ht--jad .ht-lab{bottom:14px;}
+  .ht--jn .ht-lab{bottom:0;}
+
+  .spot-head{padding:9px 10px;}
+  .spot-k{font-size:9px;letter-spacing:.08em;}
+  .spot-tabs{gap:3px;width:100%;overflow-x:auto;scrollbar-width:none;}
+  .spot-tabs::-webkit-scrollbar{display:none;}
+  .spot-tab{flex:none;padding:6px 9px 5px;}
+  .spot-tab b{font-size:12px;}
+  .spot-arrow{width:34px;height:54px;font-size:18px;}
+  .spot-foot{padding:10px 12px;gap:8px;}
+  .spot-who b{font-size:17px;}
+  .spot-quote{font-size:12.5px;flex-basis:100%;}
+  .spot-open{height:34px;padding:0 12px;font-size:12px;}
+
+  .cm[data-real="1"] .cm-visual #cmImg{height:100%;padding:0 4%;}
+  .cmp-bgname{font-size:clamp(58px,15vw,92px);top:9%;}
+  .cmp-code{left:40px;top:10px;font-size:8px;}
+  .cmp-c.tr{top:50px;}
+  .cmp-bar{display:none;}
+  .cm[data-real="1"] .m-quote{font-size:15.5px;padding:8px 16px 9px 14px;}
+  .m-grid2{grid-template-columns:1fr;gap:10px;}
+  .core-test{grid-template-columns:1fr;gap:18px;}
+  .m-status{gap:8px 14px;}
+  .m-first p{font-size:13px;}
+  .m-record dd{font-size:12.5px;}
+  .m-banner figcaption{font-size:8px;}
+}
+
+/* =========================================================
+   14 · TACTILE — spring bounce, ripple, core pressure test,
+   mobile bottom navigation, safe-area & reduced-motion guards
+   ========================================================= */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);}
+
+/* ---------- spring press on every control ---------- */
+.rcard,.fbtn,.spot-tab,.spot-arrow,.spot-open,.mbtn,.cm-close,.cm-still-back,.m-still,.stn,.btn-solid,
+.car-row,.secret-btn,.bgm-btn,.bgm-sw,.menu-btn,.cd-q,.cd-close,.link-under,.bnav a,.ct-hold{
+  transition:scale .4s var(--spring), background-color .22s ease, color .22s ease, border-color .22s ease, opacity .22s ease;
+  will-change:scale;
+}
+.is-down{scale:.95 !important;transition-duration:.09s !important;transition-timing-function:ease-out !important;}
+.is-sprung{animation:springPop .46s var(--spring) both;}
+@keyframes springPop{0%{scale:.95}55%{scale:1.045}100%{scale:1}}
+
+/* ripple / flash highlight on tap */
+.rcard,.mbtn,.btn-solid{position:relative;}
+.rip{
+  position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(circle 86px at var(--rx,50%) var(--ry,50%), rgba(255,255,255,.5), rgba(255,255,255,0) 72%);
+}
+.rip.is-go{animation:ripFlash .52s ease-out both;}
+@keyframes ripFlash{0%{opacity:.9}100%{opacity:0}}
+
+/* ---------- CORE PRESSURE TEST (02 WORLD) ---------- */
+.core-test{
+  position:relative;overflow:hidden;margin-top:clamp(30px,5vh,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,3.6vw,56px);align-items:center;
+  padding:clamp(22px,3.4vh,36px) clamp(18px,3vw,38px);
+  background:var(--ink);color:var(--cream);
+}
+.core-test::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(112deg, transparent 0 30px, rgba(244,241,234,.045) 30px 33px);
+}
+.ct-copy,.ct-console{position:relative;z-index:1;}
+.ct-kicker{display:inline-flex;align-items:center;gap:8px;font-size:10px;color:var(--verm-on-d);margin-bottom:12px;letter-spacing:.12em;}
+.ct-kicker::before{content:'';display:block;width:8px;height:8px;background:var(--verm-on-d);}
+.ct-copy h3{font-weight:900;font-size:clamp(24px,2.7vw,40px);line-height:1.12;letter-spacing:-.04em;color:var(--cream);margin-bottom:12px;word-break:keep-all;}
+.ct-desc{font-size:14.5px;line-height:1.7;color:rgba(244,241,234,.66);max-width:44ch;word-break:keep-all;}
+
+.ct-console{display:flex;flex-direction:column;gap:10px;}
+.ct-top{display:flex;align-items:baseline;gap:10px;}
+.ct-top > .mono{font-size:10px;color:rgba(244,241,234,.55);letter-spacing:.14em;}
+.ct-read{margin-left:auto;display:inline-flex;align-items:baseline;gap:2px;color:var(--cream);font-family:var(--f-en);font-weight:700;}
+.ct-read b{font-size:clamp(44px,4.4vw,64px);line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+.ct-read i{font-style:normal;font-size:18px;color:var(--verm-on-d);font-weight:700;}
+.ct-state{font-size:9px;letter-spacing:.12em;color:rgba(244,241,234,.52);align-self:center;}
+.ct-console.is-charging .ct-state{color:var(--verm-on-d);}
+.ct-console.is-done .ct-state{color:#0B0B0B;background:var(--cream);padding:3px 7px;letter-spacing:.06em;}
+
+.ct-screen{position:relative;height:96px;border:1px solid rgba(244,241,234,.2);background:#0A0A0A;overflow:hidden;}
+.ct-wave{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.ct-grid{fill:none;stroke:rgba(244,241,234,.07);stroke-width:1;}
+.ct-wave-base{fill:none;stroke:rgba(244,241,234,.18);stroke-width:1;stroke-dasharray:3 6;}
+.ct-wave-line{fill:none;stroke:var(--verm-on-d);stroke-width:2.2;vector-effect:non-scaling-stroke;transition:stroke .25s ease;}
+.ct-screen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(6,6,6,.72),transparent 12%,transparent 88%,rgba(6,6,6,.72));}
+.ct-console.is-done .ct-wave-line{stroke:var(--cream);}
+.ct-bar{height:10px;background:rgba(244,241,234,.12);}
+.ct-bar i{display:block;height:100%;width:0;background:var(--verm-on-d);transition:background-color .25s ease;}
+.ct-console.is-done .ct-bar i{background:var(--cream);}
+
+.ct-hold{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;height:54px;padding:0 16px;background:var(--cream);color:var(--ink);text-align:left;
+  overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;
+}
+.ct-hold-t{font-weight:900;font-size:16px;letter-spacing:-.02em;}
+.ct-hold-s{font-size:9px;letter-spacing:.14em;color:rgba(14,14,14,.55);}
+.ct-hold.is-hold{background:var(--verm);color:var(--cream);}
+.ct-hold.is-hold .ct-hold-s{color:rgba(244,241,234,.72);}
+.ct-hold.is-done{background:var(--cream);color:var(--ink);}
+.ct-console.is-burst .ct-screen{animation:ctBurst .5s var(--spring) both;}
+@keyframes ctBurst{0%{scale:1.04}55%{scale:1.02}100%{scale:1}}
+
+/* ---------- MOBILE BOTTOM NAV (≤760px) ---------- */
+.bnav{display:none;}
+@media (max-width:760px){
+  .bnav{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    position:fixed;left:0;right:0;bottom:0;z-index:88;
+    background:rgba(6,6,6,.97);border-top:1px solid var(--hair-d);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bnav a{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    height:52px;color:rgba(244,241,234,.55);font-size:10px;font-weight:700;letter-spacing:.01em;
+  }
+  .bnav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:miter;stroke-linecap:square;}
+  .bnav a span{line-height:1;}
+  .bnav a.is-active{color:var(--cream);}
+  .bnav a.is-active svg{stroke:var(--verm-on-d);}
+  .bnav a.is-active::before{content:'';position:absolute;top:0;left:50%;width:26px;height:3px;transform:translateX(-50%);background:var(--verm-on-d);}
+  .bnav a.is-pop{animation:bnavPop .42s var(--spring) both;}
+  .bnav a.is-pop svg{animation:bnavIcon .42s var(--spring) both;}
+  @keyframes bnavPop{0%{scale:.94}60%{scale:1.05}100%{scale:1}}
+  @keyframes bnavIcon{0%{scale:.86}60%{scale:1.12}100%{scale:1}}
+
+  /* bottom nav replaces the hamburger */
+  .menu-btn{display:none !important;}
+  .mnav{display:none !important;}
+
+  /* compact BGM toggle tucked into the top bar (no floating overlap) */
+  .bgm{
+    top:9px;right:84px;left:auto;bottom:auto;z-index:91;
+    width:34px;height:34px;padding:0;justify-content:center;gap:0;
+    background:var(--black);border-color:var(--hair-d2);
+  }
+  .bgm-info,.bgm-sw,.bgm-mute,.bgm-vol{display:none !important;}
+  .bgm-btn{width:32px;height:32px;}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  .hero-copy{padding-bottom:calc(112px + env(safe-area-inset-bottom));}
+  /* enough tail room so the last card never hides behind nav */
+  #start{padding-bottom:56px;}
+  .core-test{grid-template-columns:1fr;gap:18px;}
+  .ct-screen{height:84px;}
+  .ct-hold{height:50px;}
+  .ct-hold-t{font-size:15px;}
+}
+@media (max-width:420px){
+  .ct-hold-s{display:none;}
+  .ct-state{font-size:8px;}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce){
+  .is-sprung,.is-pop,.is-pop svg,.bnav a.is-pop,.bnav a.is-pop svg,.ct-console.is-burst .ct-screen,
+  .spot-slide.is-active.from-right,.spot-slide.is-active.from-left,.spot-stage.is-pulse,
+  .cm-visual.is-shot #cmImg{animation:none !important;}
+  .is-down{scale:1 !important;}
+  .rip.is-go{animation:none !important;opacity:0 !important;}
+  .cm-panel.is-anim.dir-next .m-a,.cm-panel.is-anim.dir-prev .m-a,
+  .cm-panel.is-anim.dir-next .m-specs > div,.cm-panel.is-anim.dir-prev .m-specs > div{animation:none !important;}
+  .rcard--real .rcard-cut,.rcard--real .rcard-bgname{transition:none !important;}
+  .spot-slide{transition:none !important;}
+  body:not(.is-boarded) .hero-trio{opacity:1;}
+}
+
 </style>
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
@@ -1031,8 +1516,22 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       <span>LINE 00 —</span>
       <span>THE FOG</span>
     </div>
-    <figure class="hero-fig">
-      <img src="./images/hero-standee.png" alt="우로보로스 선장 전신" width="864" height="1152">
+    <figure class="hero-trio" id="heroTrio" aria-label="〈카두세우스〉 3인 — 클라인, 자드 힐스, 제인 힐스">
+      <div class="ht ht--kl" style="--acc:#8B5CF6">
+        <span class="ht-en" aria-hidden="true">KLEIN</span>
+        <img src="./images/caduceus/klein-cut.webp" alt="클라인 — 카두세우스 의무관" width="826" height="1200">
+        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—02 · 클라인</span>
+      </div>
+      <div class="ht ht--jad" style="--acc:#FF4A1C">
+        <span class="ht-en" aria-hidden="true">JAD HILLS</span>
+        <img src="./images/caduceus/jad-hills-cut.webp" alt="자드 힐스 — 카두세우스 행동대장" width="740" height="1200">
+        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—01 · 자드 힐스</span>
+      </div>
+      <div class="ht ht--jn" style="--acc:#F01D52">
+        <span class="ht-en" aria-hidden="true">JANE HILLS</span>
+        <img src="./images/caduceus/jane-hills-cut.webp" alt="제인 힐스 — 카두세우스 정찰 · 교란" width="1225" height="848">
+        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—03 · 제인 힐스</span>
+      </div>
     </figure>
     <div class="hero-copy">
       <span class="hero-kicker mono">LINE 00 · OUROBOROS · 순환 철로 대륙 아카이브</span>
@@ -1102,6 +1601,35 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
           <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 남단 지선</figcaption>
         </figure>
       </article>
+
+      <!-- 정화 코어 압력 체험 — 길게 누르면 0 → 100% -->
+      <aside class="core-test" id="coreTest" aria-labelledby="coreTitle">
+        <div class="ct-copy">
+          <span class="ct-kicker mono">CORE PRESSURE TEST · 정화 코어 압력 체험</span>
+          <h3 id="coreTitle">길게 눌러, 정화 코어를 100%까지 올려라.</h3>
+          <p class="ct-desc">누르고 있는 동안 압력이 차오르고, 손을 떼면 천천히 식는다. 100%에 닿는 순간 — 탑승 허가가 떨어진다.</p>
+        </div>
+        <div class="ct-console" id="ctConsole" style="--p:0">
+          <div class="ct-top">
+            <span class="mono">PRESSURE</span>
+            <span class="ct-read"><b id="ctPct">0</b><i>%</i></span>
+            <span class="ct-state mono" id="ctState" role="status" aria-live="polite">STANDBY</span>
+          </div>
+          <div class="ct-screen">
+            <svg class="ct-wave" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ct-grid" d="M0 24 H560 M0 48 H560 M0 72 H560"/>
+              <path class="ct-wave-base" d="M0 48 H560"/>
+              <path class="ct-wave-line" id="ctWave" d="M0 48 H560"/>
+            </svg>
+            <span class="ct-scan" aria-hidden="true"></span>
+          </div>
+          <div class="ct-bar" aria-hidden="true"><i id="ctFill"></i></div>
+          <button class="ct-hold" id="ctHold" type="button" aria-pressed="false">
+            <span class="ct-hold-t" id="ctHoldT">길게 눌러 정화 시작</span>
+            <span class="ct-hold-s mono">HOLD TO CHARGE</span>
+          </button>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -1188,7 +1716,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       <header class="sec-head">
         <span class="sec-no mono">04 — CHARACTERS · 11 SLOTS</span>
         <h2 id="rosterTitle" class="sec-h">열한 명, 세 갈래 길드</h2>
-        <p class="sec-lede">카드를 누르면 인물 도시에가 열린다. 이름과 설정은 모두 가칭 · 초안.</p>
+        <p class="sec-lede">카드를 누르면 인물 도시에가 열린다. 〈카두세우스〉 세 사람은 실제 일러스트 확정 — 나머지 여덟은 가칭 슬롯.</p>
       </header>
 
       <div class="filters" id="filters" role="tablist" aria-label="길드별 인물 필터">
@@ -1200,6 +1728,8 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
           <button class="fbtn" type="button" role="tab" aria-selected="false" data-filter="dead"><span class="fdot" aria-hidden="true"></span><span class="fbox">카두세우스 <b>3</b></span></button>
         </div>
       </div>
+
+      <div class="cad-spot" id="cadSpot" aria-label="〈카두세우스〉 스포트라이트" hidden></div>
 
       <div class="guild-strip" id="guildStrip" hidden>
         <figure>
@@ -1284,6 +1814,27 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 </footer>
 
 <!-- =========================================================
+     MOBILE BOTTOM NAV (≤760px) — 5 icons, safe-area aware
+     ========================================================= -->
+<nav class="bnav" id="bnav" aria-label="모바일 하단 메뉴">
+  <a href="#home" data-sec="home" class="is-active">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.4l9 7.8V21h-6.4v-6.3H9.4V21H3z"/></svg><span>홈</span>
+  </a>
+  <a href="#world" data-sec="world">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c3.1 3.2 3.1 14 0 17.2M12 3.4c-3.1 3.2-3.1 14 0 17.2"/></svg><span>세계관</span>
+  </a>
+  <a href="#route" data-sec="route">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.4v3M12 17.6v3M3.4 12h3M17.6 12h3"/></svg><span>노선</span>
+  </a>
+  <a href="#roster" data-sec="roster">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.2" r="3.2"/><path d="M2.8 20c0-3.4 2.7-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><circle cx="17.2" cy="9.2" r="2.2"/><path d="M16 14.8c3 .2 5.2 2.2 5.2 5.2"/></svg><span>인물</span>
+  </a>
+  <a href="#start" data-sec="start">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4h15.2v4.1a2.3 2.3 0 0 0 0 4.5V20H4.4v-7.4a2.3 2.3 0 0 0 0-4.5z"/><path d="M10.2 9.3 15 12l-4.8 2.7z"/></svg><span>시작</span>
+  </a>
+</nav>
+
+<!-- =========================================================
      BGM BAR — flat 0px, bottom-left
      ========================================================= -->
 <aside class="bgm" id="bgm" aria-label="배경 음악">
@@ -1347,16 +1898,25 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 </aside>
 
 <!-- =========================================================
-     CHARACTER DOSSIER MODAL — 산킨도쿄 split layout
+     CHARACTER DOSSIER MODAL — 산킨도쿄 split layout (+ 카두세우스 그래픽 포스터 모드)
      ========================================================= -->
 <div class="cm" id="charModal" hidden>
   <div class="cm-scrim" id="cmScrim"></div>
-  <div class="cm-panel" role="dialog" aria-modal="true" aria-labelledby="cmRole">
+  <div class="cm-panel" id="cmPanel" role="dialog" aria-modal="true" aria-labelledby="cmRole">
     <button class="cm-close" id="cmClose" type="button" aria-label="도시에 닫기">✕</button>
     <figure class="cm-visual" id="cmVisual">
+      <div class="cm-poster" id="cmPoster" aria-hidden="true">
+        <span class="cmp-stripes"></span>
+        <span class="cmp-ring"></span>
+        <span class="cmp-bgname" id="cmBgName"></span>
+        <span class="cmp-code mono" id="cmPosterCode"></span>
+        <span class="cmp-bar"></span>
+        <span class="cmp-c tl"></span><span class="cmp-c tr"></span><span class="cmp-c bl"></span><span class="cmp-c br"></span>
+      </div>
       <img id="cmImg" src="./images/member-full-l0-01.png" alt="">
       <div class="cm-bgmedia" id="cmBgMedia" aria-hidden="true" hidden></div>
       <div class="cm-bgscrim" aria-hidden="true"></div>
+      <div class="cm-stillcap" id="cmStillCap" hidden><span class="mono" id="cmStillCapTxt">STILL 01</span><button class="cm-still-back mono" id="cmStillBack" type="button">← 포스터로</button></div>
     </figure>
     <div class="cm-paper" id="cmPaper">
       <div class="cm-head m-a" style="--d:1">
@@ -1364,26 +1924,53 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
         <h2 id="cmRole">선장</h2>
         <span class="m-sub" id="cmSub">L0—01 · 지휘 · 기관사</span>
       </div>
-      <blockquote class="m-quote m-a" id="cmQuote" style="--d:2">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</blockquote>
+      <blockquote class="m-quote m-a" id="cmQuote" style="--d:2"><span id="cmQuoteTxt">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</span></blockquote>
+      <div class="m-chips m-a" id="cmChips" style="--d:2.4" hidden></div>
       <hr class="m-rule m-a" style="--d:3">
-      <dl class="m-specs">
+      <dl class="m-specs" id="cmSpecs">
         <div style="--d:4;--r:0"><dt class="mono"><i aria-hidden="true"></i>ROLE</dt><dd id="cmRoleVal">지휘 · 기관사</dd></div>
         <div style="--d:4;--r:1"><dt class="mono"><i aria-hidden="true"></i>GUILD</dt><dd id="cmGuildVal">모이라이 · 4인</dd></div>
         <div style="--d:4;--r:2"><dt class="mono"><i aria-hidden="true"></i>PROFILE</dt><dd id="cmProfileVal" class="is-slot">미확정 — 나이 · 키 슬롯</dd></div>
         <div style="--d:4;--r:3"><dt class="mono"><i aria-hidden="true"></i>ZONE</dt><dd id="cmZoneVal">기관실 · CAR 01</dd></div>
       </dl>
+      <div class="m-status" id="cmStatus" hidden></div>
       <div class="m-bio m-a" style="--d:5.4">
         <p id="cmDesc"></p>
         <p class="m-rel" id="cmRel"></p>
         <p class="m-key mono" id="cmKeys"></p>
       </div>
+
+      <!-- 카두세우스 전용 — APPEARANCE / PERSONALITY / FIRST DAY / RECORD -->
+      <div class="m-extra m-a" id="cmExtra" style="--d:5.8" hidden>
+        <div class="m-grid2">
+          <div>
+            <span class="m-lab mono">APPEARANCE</span>
+            <p class="m-app" id="cmAppearance"></p>
+          </div>
+          <div>
+            <span class="m-lab mono">PERSONALITY</span>
+            <div class="m-traitchips" id="cmTraits"></div>
+          </div>
+        </div>
+        <blockquote class="m-first" id="cmFirst">
+          <span class="m-lab mono">FIRST DAY · {user}에게</span>
+          <p id="cmFirstTxt"></p>
+        </blockquote>
+        <dl class="m-record" id="cmRecord"></dl>
+      </div>
+
+      <figure class="m-banner m-a" id="cmBannerWrap" style="--d:6.1" hidden>
+        <img id="cmBanner" src="" alt="" width="1280" height="680">
+        <figcaption class="mono"><span>GRAPHIC FILE — 1280×680</span><span id="cmBannerCap"></span></figcaption>
+      </figure>
+
       <div class="m-pass m-a" style="--d:6.6" aria-label="ID PASS">
         <div class="mp-l"><span class="mono">ID / PASS</span><b id="cmPassCode">L0—01</b></div>
         <div class="mp-m"><span class="mono" id="cmPassGuild">MOIRAI · OUROBOROS</span><b id="cmPassRole">선장</b></div>
         <div class="mp-barcode" aria-hidden="true"></div>
       </div>
       <div class="m-stills-wrap m-a" style="--d:7.8">
-        <span class="m-stills-k mono">STILLS 01 / 02 / 03</span>
+        <span class="m-stills-k mono" id="cmStillsK">STILLS 01 / 02 / 03</span>
         <div class="m-stills" id="cmStills" aria-label="장면 컷 3종"></div>
       </div>
       <footer class="m-nav m-a" style="--d:9">
@@ -1548,21 +2135,37 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   window.L00 = {
     ART: {
       hero: './images/hero-standee.png',
+      /* 〈카두세우스〉 3인 — 실제 캐릭터 일러스트(누끼) · 그래픽 배너 */
+      cut: {
+        'CD-01': './images/caduceus/jad-hills-cut.webp',
+        'CD-02': './images/caduceus/klein-cut.webp',
+        'CD-03': './images/caduceus/jane-hills-cut.webp'
+      },
+      banner: {
+        'CD-01': './images/caduceus/banner-jad-hills.webp',
+        'CD-02': './images/caduceus/banner-klein.webp',
+        'CD-03': './images/caduceus/banner-jane-hills.webp'
+      },
       zone: id => ZONE_POSTER[id] || `./images/zone-${id}.png`,
       group: {
         crew: './images/guild-l0-group.png',
         rust: './images/guild-rd-group.png',
-        dead: './images/guild-ds-group.png'
+        dead: './images/caduceus/caduceus-trio.webp'
       },
       full: {
         'L0-01': './images/member-full-l0-01.png', 'L0-02': './images/member-full-l0-02.png',
         'L0-03': './images/member-full-l0-03.png', 'L0-04': './images/member-full-l0-04.png',
         'RD-01': './images/member-full-rd-01.png', 'RD-02': './images/member-full-rd-02.png',
-        'RD-03': './images/member-full-rd-03.png', 'RD-04': './images/member-full-rd-04.png',
-        'DS-01': './images/member-full-ds-01.png', 'DS-02': './images/member-full-ds-02.png',
-        'DS-03': './images/member-full-ds-03.png'
+        'RD-03': './images/member-full-rd-03.png', 'RD-04': './images/member-full-rd-04.png'
       }
     },
+
+    /* 히어로 3인 트립티크 — 클라인(왼) · 자드 힐스(중앙) · 제인 힐스(오른) */
+    HERO_TRIO: [
+      { key: 'CD-02', name: '클라인', en: 'KLEIN', role: '의무관', accent: '#8B5CF6', cut: './images/caduceus/klein-cut.webp', cls: 'ht--kl' },
+      { key: 'CD-01', name: '자드 힐스', en: 'JAD HILLS', role: '행동대장', accent: '#FF4A1C', cut: './images/caduceus/jad-hills-cut.webp', cls: 'ht--jad' },
+      { key: 'CD-03', name: '제인 힐스', en: 'JANE HILLS', role: '정찰 · 교란', accent: '#F01D52', cut: './images/caduceus/jane-hills-cut.webp', cls: 'ht--jn' }
+    ],
 
     GUILD_META: {
       crew: { name: '모이라이', en: 'MOIRAI', short: '모이라이', desc: '우로보로스 승무원', count: 4 },
@@ -1638,9 +2241,9 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     ],
 
     CHAR_ZONE: {
+      'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
-      'RD-01': '01 재터 · 승강장', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 고철 산', 'RD-04': '01 재터 · 수거대',
-      'DS-01': '02 네온구 · 지하 신호망', 'DS-02': '02 네온구 · 싱크홀 시장', 'DS-03': '선로 전역 · 홀로그램'
+      'RD-01': '01 재터 · 승강장', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 고철 산', 'RD-04': '01 재터 · 수거대'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
@@ -1648,13 +2251,51 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
        나중에 움짤/영상을 주면 경로만 넣으면 된다: './images/char-l0-01-loop.mp4' (.mp4/.webm 영상, .webp/.gif 이미지)
        불투명도는 BG_MEDIA_OPACITY(0.45~0.55) + 아래쪽 어두운 그라데이션 스크림이 함께 깔린다. */
     BG_MEDIA: {
+      'CD-01': '', 'CD-02': '', 'CD-03': '',
       'L0-01': '', 'L0-02': '', 'L0-03': '', 'L0-04': '',
-      'RD-01': '', 'RD-02': '', 'RD-03': '', 'RD-04': '',
-      'DS-01': '', 'DS-02': '', 'DS-03': ''
+      'RD-01': '', 'RD-02': '', 'RD-03': '', 'RD-04': ''
     },
     BG_MEDIA_OPACITY: 0.5,
 
     CHARS: [
+      /* ========== 〈카두세우스〉 CADUCEUS — 실제 일러스트 확정 3인 ========== */
+      { key: 'CD-01', code: 'CD—01', guild: 'dead', role: '행동대장', name: '자드 힐스', en: 'JAD HILLS',
+        sub: '행동대장 · 돌격 돌파', accent: '#FF4A1C', real: true,
+        line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
+        specs: [['소속', '카두세우스 · 행동대장'], ['관계', '제인 힐스의 오빠'], ['주무기', '돌격 돌파 · 근접 화기'], ['특징', '정차 시한 0초에 가장 먼저 뛰쳐나감']],
+        status: [{ k: '위험도', v: 88, txt: '88%' }, { k: '돌파력', v: 96, txt: '96%' }],
+        desc: '문이 열리는 순간 가장 먼저 승강장으로 뛰어내리는 사람. 생각은 발이 먼저 내디딘 뒤에 따라온다. 정차 시한이 걸린 자리는 늘 그가 제일 앞에서 열었고, 그래서 카두세우스의 현장은 언제나 그가 먼저 걷는다.',
+        rel: '여동생 제인과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아보는 쪽.',
+        appearance: '흐트러진 금발, 붉은 눈, 주황빛 보머 재킷 아래 검은 터틀넥. 찢어진 데님과 낡은 부츠.',
+        personality: ['돌격', '직진', '의리', '무모', '화끈'],
+        firstDay: '“신입? 좋아. 내 뒤에 붙어. 뒤처지면 못 기다려 줘.”',
+        record: [['과거', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다.'], ['현재', '카두세우스 행동대장. 정차 때마다 가장 먼저 승강장으로 내린다.'], ['목표', '제인을 바깥 정차에 혼자 남기지 않는 것.']],
+        tags: ['돌격', '직진', '의리'], hashtags: ['#카두세우스', '#행동대장'], species: '인간' },
+      { key: 'CD-02', code: 'CD—02', guild: 'dead', role: '의무관', name: '클라인', en: 'KLEIN',
+        sub: '의무관 · 구역 내 유일한 의사', accent: '#8B5CF6', real: true,
+        line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
+        specs: [['소속', '카두세우스 · 의무관'], ['지위', '구역 내 유일한 의사'], ['호칭', '클라인 / 닥터 클라인'], ['특징', '피 묻은 장갑 벗기 전엔 누구 말도 안 들음']],
+        status: [{ k: '의무 권한', v: 100, txt: 'MAX' }, { k: '위험도', v: 64, txt: '64%' }],
+        desc: '마취약과 메스를 같이 쥘 수 있는 구역 유일의 의사. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않고, 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다. 대가는 정직하게 받는다 — 살린 목숨의 주인이 직접 갚는 방식으로.',
+        rel: '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.',
+        appearance: '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥, 찢어진 데님과 검은 부츠.',
+        personality: ['과묵', '정밀', '냉정', '옅은 유머', '원칙'],
+        firstDay: '“거기 앉아. 어디가 아픈지부터 말해. …피는 안 나오네, 다행이야.”',
+        record: [['과거', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다.'], ['현재', '구역 내 유일한 의사. 값은 열차가 떠난 뒤에 받는다.'], ['목표', '필터가 끊기는 마지막 날에도 수술대 불이 켜져 있게.']],
+        tags: ['과묵', '정밀', '냉정'], hashtags: ['#카두세우스', '#닥터클라인'], species: '인간' },
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', role: '정찰 · 교란', name: '제인 힐스', en: 'JANE HILLS',
+        sub: '정찰 · 교란', accent: '#F01D52', real: true, metaNote: ' · 설정 일부 확정 중',
+        line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
+        specs: [['소속', '카두세우스 · 가족(동생)'], ['관계', '자드 힐스의 여동생'], ['인상', '붉은 크롭 재킷 · 하트 동공'], ['특징', '오빠가 사고 치기 전에 먼저 판 흔들어 놓는 쪽']],
+        status: [{ k: '교란도', v: 92, txt: '92%' }, { k: '기동력', v: 89, txt: '89%' }],
+        desc: '붉은 크롭 재킷을 입고 오빠보다 한 발 먼저 현장을 훑는 쪽. 눈으로 먼저 읽고, 발로 먼저 흔든다. 오빠가 크게 사고 치기 전에 판을 한 번 뒤집어 놓는 게 그녀의 방식이고, 도착한 순간 이미 다음 수는 정해져 있다.',
+        rel: '오빠 자드와 닮아도 다른 길을 걷는다. 평소에는 티격태격해도 위험 앞에서는 누구보다 먼저 등을 맞댄다.',
+        appearance: '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.',
+        personality: ['빠름', '능글', '호기심', '장난', '경계'],
+        firstDay: '“너가 새로 온 {user}? 축하해 — 오늘 내가 제일 먼저 발견했어.”',
+        record: [['과거', '오빠를 따라다니며 재터의 폐철로에서 눈을 키웠다.'], ['현재', '카두세우스의 정찰·교란 담당. 먼저 훑고, 먼저 판을 흔든다.'], ['목표', '오빠가 또 무모하게 굴기 전에 한 수 앞서 움직이는 것.']],
+        tags: ['빠름', '능글', '호기심'], hashtags: ['#카두세우스', '#제인힐스'], species: '인간' },
+
       { key: 'L0-01', code: 'L0—01', guild: 'crew', role: '선장', sub: '지휘 · 기관사',
         desc: '노선과 정차 시간을 정하는 열차의 최고 책임자. 기관사 출신이라 코어 소리만으로 상태를 안다.',
         tags: ['판단', '책임', '고집'],
@@ -1702,28 +2343,13 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
         tags: ['호기심', '낙천', '손재주'],
         line: '“이거… 고치면 되잖아요? 저 바깥도, 고칠 수 있는 거죠?”',
         rel: '수거대장(RD—01)의 수거대에서 자랐다.',
-        species: '비인간 슬롯 (가칭)' },
-      { key: 'DS-01', code: 'DS—01', guild: 'dead', role: '해커', sub: '신호 해독 · 예측',
-        desc: '낡은 철도 신호망을 읽고 쓴다. 우로보로스가 어디서 멈출지 남보다 먼저 안다.',
-        tags: ['느긋', '독설', '구멍'],
-        line: '“우로보로스가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.”',
-        rel: '〈케르베로스〉와 정차 좌표를 암거래한다.',
-        species: '인간 (가칭)' },
-      { key: 'DS-02', code: 'DS—02', guild: 'dead', role: '의수 위조꾼', sub: '의수 · 가짜 탑승권',
-        desc: '기계 의수와 가짜 탑승권을 만든다. 정품보다 잘 만들겠다는 게 문제다.',
-        tags: ['화려', '능글', '거래'],
-        line: '“정품보다 잘 만들면 정품이지. 뭐가 문제야?”',
-        rel: '에어락 경비(L0—04)에게는 늘 쫓기는 쪽.',
-        species: '인간 (가칭)' },
-      { key: 'DS-03', code: 'DS—03', guild: 'dead', role: '홀로그램 전령', sub: '소문 · 전령',
-        desc: '네온구 곳곳에 자기 홀로그램을 남겨 두고, 소문을 팔러 선로를 따라다닌다.',
-        tags: ['유령', '다정', '소문'],
-        line: '“어디선가 내가 또 보이거든, 그냥 소문이라고 불러 줘.”',
-        rel: '해커(DS—01)의 신호를 받아 소문을 전한다.',
         species: '비인간 슬롯 (가칭)' }
     ],
 
     STILLS: {
+      'CD-01': ['./images/caduceus/jad-hills-still-01.webp', './images/caduceus/jad-hills-still-02.webp', './images/caduceus/jad-hills-still-03.webp'],
+      'CD-02': ['./images/caduceus/klein-still-01.webp', './images/caduceus/klein-still-02.webp', './images/caduceus/klein-still-03.webp'],
+      'CD-03': ['./images/caduceus/jane-hills-still-01.webp', './images/caduceus/jane-hills-still-02.webp', './images/caduceus/jane-hills-still-03.webp'],
       'L0-01': ['guild-l0-group', 'zone-06', 'zone-07'],
       'L0-02': ['guild-l0-group', 'zone-05', 'zone-04'],
       'L0-03': ['guild-l0-group', 'zone-06', 'zone-04'],
@@ -1731,10 +2357,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       'RD-01': ['guild-rd-group', 'zone-01', 'zone-06'],
       'RD-02': ['guild-rd-group', 'zone-01', 'zone-03'],
       'RD-03': ['guild-rd-group', 'zone-01', 'zone-05'],
-      'RD-04': ['guild-rd-group', 'zone-01', 'zone-04'],
-      'DS-01': ['guild-ds-group', 'zone-02', 'zone-06'],
-      'DS-02': ['guild-ds-group', 'zone-02', 'zone-01'],
-      'DS-03': ['guild-ds-group', 'zone-02', 'zone-07']
+      'RD-04': ['guild-rd-group', 'zone-01', 'zone-04']
     }
   };
 })();
@@ -1880,7 +2503,11 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
      NAV — mobile menu + scroll spy
      --------------------------------------------------------- */
   const menuBtn = $('#menuBtn'), mnav = $('#mobileNav');
-  const navLinks = $$('.nav a, .mnav a');
+  const navLinks = $$('.nav a, .mnav a, .bnav a');
+  $$('.bnav a').forEach(a => a.addEventListener('click', () => {
+    a.classList.remove('is-pop'); void a.offsetWidth; a.classList.add('is-pop');
+    a.addEventListener('animationend', () => a.classList.remove('is-pop'), { once: true });
+  }));
   function closeMenu() { mnav.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
   menuBtn.addEventListener('click', () => {
     const open = mnav.hidden;
@@ -2064,28 +2691,153 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
      --------------------------------------------------------- */
   const grid = $('#rosterGrid'), filterBtns = $$('.fbtn');
   const guildStrip = $('#guildStrip'), gsImg = $('#gsImg'), gsEn = $('#gsEn'), gsName = $('#gsName');
+  const cadSpot = $('#cadSpot');
   const cards = [];
+
+  /* ---------- accent tween (smooth cross-fade between signature colors) ---------- */
+  function hexToRgb(h) {
+    const t = String(h || '#C93B22').replace('#', '');
+    const n = parseInt(t.length === 3 ? t.split('').map(c => c + c).join('') : t, 16);
+    if (!Number.isFinite(n)) return [201, 59, 34];
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  }
+  function tweenAccent(el, target, dur) {
+    if (!el) return;
+    if (el.__accTween) cancelAnimationFrame(el.__accTween);
+    const cur = el.style.getPropertyValue('--acc') || '#C93B22';
+    if (!dur || reduceMotion()) { el.style.setProperty('--acc', target); return; }
+    const from = hexToRgb(cur), to = hexToRgb(target);
+    const t0 = performance.now();
+    const state = { raf: 0 };
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      el.style.setProperty('--acc', rgbToHex(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e, from[2] + (to[2] - from[2]) * e));
+      if (t < 1) state.raf = requestAnimationFrame(step);
+    };
+    state.raf = requestAnimationFrame(step);
+    el.__accTween = state;
+  }
+
   L.CHARS.forEach((c, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'rcard is-armed';
     b.dataset.key = c.key;
     b.dataset.guild = c.guild;
-    b.setAttribute('aria-label', `${pad2(i + 1)} ${c.role} — 도시에 열기`);
-    b.innerHTML =
-      `<span class="rcard-media">` +
-        `<img src="${L.ART.full[c.key]}" alt="${c.role} 일러스트" width="720" height="960">` +
-        `<span class="rcard-num" aria-hidden="true">${pad2(i + 1)}</span>` +
-      `</span>` +
-      `<span class="rcard-cap">` +
-        `<span class="rcard-code">${c.code}</span>` +
-        `<strong class="rcard-role">${c.role}</strong>` +
-      `</span>` +
-      `<span class="rcard-meta">${c.tags.join(' · ')}</span>`;
+    const dispName = c.name || c.role;
+    b.setAttribute('aria-label', `${pad2(i + 1)} ${dispName} — 도시에 열기`);
+    if (c.real) {
+      b.className = 'rcard rcard--real is-armed';
+      b.style.setProperty('--acc', c.accent);
+      b.innerHTML =
+        `<span class="rcard-media">` +
+          `<span class="rcard-bg" aria-hidden="true"></span>` +
+          `<span class="rcard-bgname" aria-hidden="true">${c.en.replace(' ', '<br>')}</span>` +
+          `<img class="rcard-cut" src="${L.ART.cut[c.key]}" alt="${c.name} 일러스트" width="${c.key === 'CD-03' ? 1225 : 760}" height="${c.key === 'CD-03' ? 848 : 1200}" loading="lazy">` +
+          `<span class="rcard-num" aria-hidden="true">${pad2(i + 1)}</span>` +
+          `<span class="rcard-badge mono">CONFIRMED</span>` +
+          `<span class="rcard-c tl" aria-hidden="true"></span><span class="rcard-c tr" aria-hidden="true"></span><span class="rcard-c bl" aria-hidden="true"></span><span class="rcard-c br" aria-hidden="true"></span>` +
+        `</span>` +
+        `<span class="rcard-cap">` +
+          `<span class="rcard-code">${c.code} · ${c.role}</span>` +
+          `<strong class="rcard-role">${c.name}</strong>` +
+        `</span>` +
+        `<span class="rcard-meta">${c.tags.join(' · ')}</span>`;
+    } else {
+      b.className = 'rcard is-armed';
+      b.innerHTML =
+        `<span class="rcard-media">` +
+          `<img src="${L.ART.full[c.key]}" alt="${c.role} 일러스트" width="720" height="960">` +
+          `<span class="rcard-num" aria-hidden="true">${pad2(i + 1)}</span>` +
+        `</span>` +
+        `<span class="rcard-cap">` +
+          `<span class="rcard-code">${c.code}</span>` +
+          `<strong class="rcard-role">${c.role}</strong>` +
+        `</span>` +
+        `<span class="rcard-meta">${c.tags.join(' · ')}</span>`;
+    }
     b.addEventListener('click', () => openModal(i));
     grid.appendChild(b);
     cards.push(b);
   });
+
+  /* ---------------------------------------------------------
+     CADUCEUS SPOTLIGHT — 3 graphic banners, ←/→ slide + accent cross-fade
+     --------------------------------------------------------- */
+  const SPOT_KEYS = ['CD-01', 'CD-02', 'CD-03'];
+  let spotIdx = 0;
+  function showSpot(i, dir) {
+    if (!cadSpot) return;
+    const n = SPOT_KEYS.length;
+    const prev = spotIdx;
+    spotIdx = ((i % n) + n) % n;
+    const c = L.CHARS.find(x => x.key === SPOT_KEYS[spotIdx]);
+    if (!c) return;
+    tweenAccent(cadSpot, c.accent, dir ? 420 : 0);
+    $$('.spot-slide', cadSpot).forEach((sl, k) => {
+      const on = k === spotIdx;
+      sl.classList.toggle('is-active', on);
+      sl.classList.toggle('from-left', on && !!dir && dir < 0);
+      sl.classList.toggle('from-right', on && !!dir && dir > 0);
+    });
+    $$('.spot-tab', cadSpot).forEach((t, k) => {
+      t.classList.toggle('is-active', k === spotIdx);
+      t.setAttribute('aria-selected', String(k === spotIdx));
+    });
+    const code = $('#spotCode', cadSpot), role = $('#spotRole', cadSpot), name = $('#spotName', cadSpot),
+      en = $('#spotEn', cadSpot), quote = $('#spotQuote', cadSpot), idx = $('#spotIdx', cadSpot), open = $('#spotOpen', cadSpot);
+    if (code) code.textContent = c.code;
+    if (role) role.textContent = c.role;
+    if (name) name.textContent = c.name;
+    if (en) en.textContent = c.en;
+    if (quote) quote.textContent = c.line;
+    if (idx) idx.textContent = `${pad2(spotIdx + 1)} / ${pad2(n)}`;
+    if (open) open.dataset.key = c.key;
+    if (prev !== spotIdx) {
+      const stage = $('#spotStage', cadSpot);
+      if (stage) { stage.classList.remove('is-pulse'); void stage.offsetWidth; stage.classList.add('is-pulse'); }
+    }
+  }
+  if (cadSpot) {
+    const members = SPOT_KEYS.map(k => L.CHARS.find(c => c.key === k)).filter(Boolean);
+    cadSpot.style.setProperty('--acc', members[0].accent);
+    cadSpot.innerHTML =
+      `<div class="spot" id="spot">` +
+        `<div class="spot-head">` +
+          `<span class="spot-k mono"><i aria-hidden="true"></i>SPOTLIGHT // CADUCEUS — CONFIRMED FILES</span>` +
+          `<div class="spot-tabs" role="tablist" aria-label="카두세우스 멤버 선택">` +
+            members.map((c, i) => `<button class="spot-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${c.accent}"><b>${c.name}</b><span class="mono">${c.code}</span></button>`).join('') +
+          `</div>` +
+        `</div>` +
+        `<div class="spot-stage" id="spotStage">` +
+          members.map((c, i) => `<figure class="spot-slide${i === 0 ? ' is-active' : ''}" data-i="${i}"><img src="${L.ART.banner[c.key]}" alt="${c.name} 그래픽 배너" width="1280" height="680" loading="lazy"></figure>`).join('') +
+          `<button class="spot-arrow spot-prev" type="button" aria-label="이전 멤버">←</button>` +
+          `<button class="spot-arrow spot-next" type="button" aria-label="다음 멤버">→</button>` +
+          `<div class="spot-hud" aria-hidden="true"><span class="mono" id="spotCode">CD—01</span><b id="spotRole">행동대장</b></div>` +
+        `</div>` +
+        `<div class="spot-foot">` +
+          `<div class="spot-who"><b id="spotName">자드 힐스</b><span class="mono" id="spotEn">JAD HILLS</span><span class="spot-quote" id="spotQuote"></span></div>` +
+          `<div class="spot-ctrl">` +
+            `<span class="mono spot-idx" id="spotIdx">01 / 03</span>` +
+            `<button class="spot-open" type="button" id="spotOpen">도시에 열기 <span aria-hidden="true">→</span></button>` +
+          `</div>` +
+        `</div>` +
+      `</div>`;
+    $$('.spot-tab', cadSpot).forEach(t => t.addEventListener('click', () => {
+      const k = Number(t.dataset.i);
+      showSpot(k, k > spotIdx ? 1 : -1);
+    }));
+    $('.spot-prev', cadSpot).addEventListener('click', () => showSpot(spotIdx - 1, -1));
+    $('.spot-next', cadSpot).addEventListener('click', () => showSpot(spotIdx + 1, 1));
+    $('#spotOpen', cadSpot).addEventListener('click', () => {
+      const idx = L.CHARS.findIndex(c => c.key === SPOT_KEYS[spotIdx]);
+      if (idx >= 0) openModal(idx);
+    });
+    showSpot(0, 0);
+  }
 
   let filter = 'all', rosterShown = false;
   function stagger(list) {
@@ -2096,6 +2848,9 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       el.style.setProperty('--i', String(i));
       el.classList.remove('is-armed');
       el.classList.add('is-in');
+      el.addEventListener('animationend', function onEnd(ev) {
+        if (ev.animationName === 'rIn') { el.classList.remove('is-in'); el.removeEventListener('animationend', onEnd); }
+      });
     });
   }
   function applyFilter(f, animate) {
@@ -2121,22 +2876,24 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       c.hidden = !on;
       c.classList.remove('is-in');
     });
-    if (f === 'all') {
-      guildStrip.hidden = true;
-    } else {
+    if (f === 'crew' || f === 'rust') {
       const gm = L.GUILD_META[f];
       gsImg.src = L.ART.group[f];
       gsImg.alt = `${gm.name} 단체 컷`;
       gsEn.textContent = gm.en;
       gsName.textContent = gm.name;
       guildStrip.hidden = false;
+    } else {
+      guildStrip.hidden = true;
     }
+    if (cadSpot) cadSpot.hidden = !(f === 'all' || f === 'dead');
     if (animate !== false) {
       rosterShown = true;
       stagger(visible);
     }
   }
   filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter, true)));
+  applyFilter('all', false);
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
@@ -2155,10 +2912,12 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 
   /* ---------------------------------------------------------
      CHARACTER DOSSIER MODAL — 산킨도쿄 split layout
+     (+ CADUCEUS graphic poster mode: accent tint, poster layers,
+      stills preview switch, APPEARANCE / PERSONALITY / FIRST DAY / RECORD)
      --------------------------------------------------------- */
   const modal = $('#charModal'), panel = $('.cm-panel', modal), cmImg = $('#cmImg'), paper = $('#cmPaper');
   const cmVisual = $('#cmVisual'), cmBgMedia = $('#cmBgMedia');
-  let curChar = 0, lastFocus = null;
+  let curChar = 0, lastFocus = null, activeStill = -1;
 
   /* optional looping bg media (BG_MEDIA map) — empty today → exact static portrait, zero requests */
   function fillBgMedia(src, label) {
@@ -2187,48 +2946,174 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     if (cmVisual) cmVisual.classList.add('has-media');
   }
 
-  function fillModal(i) {
+  function currentImgSrc(c) { return c.real ? L.ART.cut[c.key] : L.ART.full[c.key]; }
+
+  function resetStill() {
+    activeStill = -1;
+    cmVisual.classList.remove('is-still');
+    const cap = $('#cmStillCap');
+    if (cap) cap.hidden = true;
+    $$('.m-still.is-active', modal).forEach(el => el.classList.remove('is-active'));
+  }
+
+  function previewStill(btn) {
+    const c = L.CHARS[curChar];
+    if (!c || !c.real) return;
+    const k = Number(btn.dataset.k);
+    if (activeStill === k) {
+      resetStill();
+      cmImg.src = currentImgSrc(c);
+      cmImg.alt = `${c.name} 일러스트`;
+      return;
+    }
+    activeStill = k;
+    $$('.m-still', modal).forEach(el => el.classList.toggle('is-active', el === btn));
+    cmImg.src = btn.dataset.src;
+    cmImg.alt = `${c.name} 장면 컷 0${k + 1}`;
+    cmVisual.classList.add('is-still');
+    const cap = $('#cmStillCap');
+    if (cap) { cap.hidden = false; const t = $('#cmStillCapTxt'); if (t) t.textContent = `STILL 0${k + 1} · ${c.en}`; }
+    cmVisual.classList.remove('is-shot');
+    void cmVisual.offsetWidth;
+    cmVisual.classList.add('is-shot');
+  }
+
+  function fillModal(i, dir) {
     const n = L.CHARS.length;
     curChar = ((i % n) + n) % n;
     const c = L.CHARS[curChar], g = L.GUILD_META[c.guild];
-    $('#cmMeta').textContent = `${pad2(curChar + 1)} / ${pad2(n)} · ${g.en} · 가칭`;
-    $('#cmRole').textContent = c.role;
-    $('#cmSub').textContent = `${c.code} · ${c.sub}`;
-    $('#cmQuote').textContent = c.line;
-    $('#cmRoleVal').textContent = c.sub;
-    $('#cmGuildVal').textContent = `${g.name} · ${g.count}인`;
-    $('#cmProfileVal').textContent = L.CHAR_PROFILE;
-    $('#cmZoneVal').textContent = L.CHAR_ZONE[c.key] || '';
+    const isReal = !!c.real;
+    resetStill();
+
+    /* signature accent (smooth cross-fade) + tint mode */
+    tweenAccent(modal, isReal ? c.accent : '#C93B22', dir ? 300 : 0);
+    modal.dataset.real = isReal ? '1' : '0';
+    modal.dataset.key = c.key;
+
+    $('#cmMeta').textContent = isReal
+      ? `${pad2(curChar + 1)} / ${pad2(n)} · ${g.en} · CONFIRMED${c.metaNote || ''}`
+      : `${pad2(curChar + 1)} / ${pad2(n)} · ${g.en} · 가칭`;
+    $('#cmRole').textContent = c.name || c.role;
+    $('#cmSub').textContent = isReal ? `${c.code} · ${g.short} · ${c.role}` : `${c.code} · ${c.sub}`;
+    $('#cmQuoteTxt').textContent = c.line;
+
+    /* hashtag / role chips */
+    const chips = $('#cmChips');
+    if (isReal) {
+      chips.hidden = false;
+      const tags = c.hashtags || [];
+      const dup = tags.some(t => t.replace('#', '') === String(c.role).replace(/\s/g, ''));
+      chips.innerHTML = tags.map((t, k) => `<span class="chip${k === 0 ? ' chip--acc' : ''}">${t}</span>`).join('') +
+        (dup ? '' : `<span class="chip">${c.role}</span>`);
+    } else {
+      chips.hidden = true;
+      chips.innerHTML = '';
+    }
+
+    /* spec rows (dynamic per character) */
+    const specs = $('#cmSpecs');
+    if (isReal) {
+      specs.innerHTML = c.specs.map(([k, v], r) =>
+        `<div style="--d:4;--r:${r}"><dt class="mono"><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`
+      ).join('');
+    } else {
+      specs.innerHTML =
+        `<div style="--d:4;--r:0"><dt class="mono"><i aria-hidden="true"></i>ROLE</dt><dd>${c.sub}</dd></div>` +
+        `<div style="--d:4;--r:1"><dt class="mono"><i aria-hidden="true"></i>GUILD</dt><dd>${g.name} · ${g.count}인</dd></div>` +
+        `<div style="--d:4;--r:2"><dt class="mono"><i aria-hidden="true"></i>PROFILE</dt><dd class="is-slot">${L.CHAR_PROFILE}</dd></div>` +
+        `<div style="--d:4;--r:3"><dt class="mono"><i aria-hidden="true"></i>ZONE</dt><dd>${L.CHAR_ZONE[c.key] || ''}</dd></div>`;
+    }
+
+    /* STATUS // mini bars */
+    const status = $('#cmStatus');
+    if (isReal && c.status) {
+      status.hidden = false;
+      status.innerHTML = c.status.map(s =>
+        `<div class="m-stat"><div class="m-stat-top"><span>${s.k}</span><b class="mono">${s.txt || (s.v + '%')}</b></div><span class="m-stat-bar" aria-hidden="true"><i style="width:${s.v}%"></i></span></div>`
+      ).join('');
+    } else {
+      status.hidden = true;
+      status.innerHTML = '';
+    }
+
     $('#cmDesc').textContent = c.desc;
     $('#cmRel').textContent = c.rel;
     $('#cmKeys').textContent = `KEYWORDS — ${c.tags.join(' / ')} · SPECIES — ${c.species}`;
+
+    /* APPEARANCE · PERSONALITY · FIRST DAY · RECORD */
+    const extra = $('#cmExtra');
+    if (isReal) {
+      extra.hidden = false;
+      $('#cmAppearance').textContent = c.appearance || '';
+      $('#cmTraits').innerHTML = (c.personality || []).map(p => `<span>${p}</span>`).join('');
+      $('#cmFirstTxt').textContent = (c.firstDay || '').replace('{user}', '당신');
+      $('#cmRecord').innerHTML = (c.record || []).map(([k, v]) =>
+        `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('');
+    } else {
+      extra.hidden = true;
+    }
+
+    /* landscape graphic banner */
+    const bw = $('#cmBannerWrap');
+    if (isReal && L.ART.banner[c.key]) {
+      bw.hidden = false;
+      $('#cmBanner').src = L.ART.banner[c.key];
+      $('#cmBanner').alt = `${c.name} 그래픽 배너`;
+      $('#cmBannerCap').textContent = `${c.code} · ${c.en}`;
+    } else {
+      bw.hidden = true;
+      $('#cmBanner').removeAttribute('src');
+    }
+
+    /* left visual */
+    cmImg.src = currentImgSrc(c);
+    cmImg.alt = isReal ? `${c.name} 일러스트` : `${c.role} 전신 일러스트`;
+    if (isReal) {
+      $('#cmBgName').innerHTML = c.en.replace(' ', '<br>');
+      $('#cmPosterCode').textContent = `${c.code} · ${g.en}`;
+    }
+    fillBgMedia(L.BG_MEDIA ? L.BG_MEDIA[c.key] : '', c.name || c.role);
+
+    /* pass + stills */
     $('#cmPassCode').textContent = c.code;
     $('#cmPassGuild').textContent = `${g.en} · OUROBOROS`;
-    $('#cmPassRole').textContent = c.role;
-    cmImg.src = L.ART.full[c.key];
-    cmImg.alt = `${c.role} 전신 일러스트`;
-    modal.dataset.key = c.key;
-    fillBgMedia(L.BG_MEDIA ? L.BG_MEDIA[c.key] : '', c.role);
+    $('#cmPassRole').textContent = c.name || c.role;
     const st = L.STILLS[c.key] || [];
-    $('#cmStills').innerHTML = st.map((s, k) =>
-      `<figure><img src="./images/${s}.png" alt="${c.role} 장면 컷 ${pad2(k + 1)}"><figcaption>0${k + 1}</figcaption></figure>`
-    ).join('');
-    $('#cmPrevName').textContent = L.CHARS[(curChar - 1 + n) % n].role;
-    $('#cmNextName').textContent = L.CHARS[(curChar + 1) % n].role;
+    const stillsHost = $('#cmStills');
+    if (isReal) {
+      stillsHost.innerHTML = st.map((src, k) =>
+        `<button class="m-still" type="button" data-src="${src}" data-k="${k}" aria-label="${c.name} 장면 컷 0${k + 1} 크게 보기">` +
+          `<img src="${src}" alt="${c.name} 장면 컷 0${k + 1}"><figcaption>0${k + 1}</figcaption>` +
+        `</button>`
+      ).join('');
+      $('#cmStillsK').textContent = 'STILLS 01 / 02 / 03 — 눌러서 크게 보기';
+    } else {
+      stillsHost.innerHTML = st.map((src, k) => {
+        const u = src.startsWith('./') ? src : `./images/${src}.png`;
+        return `<figure><img src="${u}" alt="${c.role} 장면 컷 0${k + 1}"><figcaption>0${k + 1}</figcaption></figure>`;
+      }).join('');
+      $('#cmStillsK').textContent = 'STILLS 01 / 02 / 03';
+    }
+
+    const prevC = L.CHARS[(curChar - 1 + n) % n], nextC = L.CHARS[(curChar + 1) % n];
+    $('#cmPrevName').textContent = prevC.name || prevC.role;
+    $('#cmNextName').textContent = nextC.name || nextC.role;
     $('#cmCount').textContent = `${pad2(curChar + 1)} / ${pad2(n)}`;
     paper.scrollTop = 0;
   }
-  function replayModal() {
-    panel.classList.remove('is-anim');
+  function replayModal(dir) {
+    panel.classList.remove('is-anim', 'dir-next', 'dir-prev');
     void panel.offsetWidth;
+    if (dir > 0) panel.classList.add('dir-next');
+    else if (dir < 0) panel.classList.add('dir-prev');
     if (!reduceMotion()) panel.classList.add('is-anim');
   }
   function openModal(i) {
     lastFocus = document.activeElement;
-    fillModal(i);
+    fillModal(i, 0);
     modal.hidden = false;
     root.classList.add('is-locked');
-    requestAnimationFrame(replayModal);
+    requestAnimationFrame(() => replayModal(0));
     $('#cmClose').focus({ preventScroll: true });
     document.dispatchEvent(new CustomEvent('l00:char', { detail: { index: curChar, key: L.CHARS[curChar].key } }));
   }
@@ -2236,16 +3121,27 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     if (modal.hidden) return;
     modal.hidden = true;
     root.classList.remove('is-locked');
+    resetStill();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function stepModal(d) {
-    fillModal(curChar + d);
-    replayModal();
+    fillModal(curChar + d, d);
+    replayModal(d);
   }
   $('#cmClose').addEventListener('click', closeModal);
   $('#cmScrim').addEventListener('click', closeModal);
   $('#cmPrev').addEventListener('click', () => stepModal(-1));
   $('#cmNext').addEventListener('click', () => stepModal(1));
+  $('#cmStills').addEventListener('click', e => {
+    const b = e.target.closest('.m-still');
+    if (b) previewStill(b);
+  });
+  $('#cmStillBack').addEventListener('click', () => {
+    const c = L.CHARS[curChar];
+    resetStill();
+    cmImg.src = currentImgSrc(c);
+    cmImg.alt = c.real ? `${c.name} 일러스트` : `${c.role} 전신 일러스트`;
+  });
 
   /* ---------------------------------------------------------
      CLASSIFIED DRAWER — 비밀
@@ -2374,14 +3270,173 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   }
 
   /* ---------------------------------------------------------
+     TACTILE — spring press + ripple/flash highlight on every control
+     --------------------------------------------------------- */
+  (function tactile() {
+    const SEL = '.rcard, .fbtn, .spot-tab, .spot-arrow, .spot-open, .mbtn, .cm-close, .cm-still-back, .m-still, .stn, .btn-solid, .car-row, .ct-hold, .secret-btn, .bgm-btn, .bgm-sw, .menu-btn, .cd-q, .cd-close, .link-under, .bnav a';
+    let lastEl = null;
+    document.addEventListener('pointerdown', e => {
+      const el = e.target.closest && e.target.closest(SEL);
+      if (!el) return;
+      lastEl = el;
+      el.classList.remove('is-sprung');
+      el.classList.add('is-down');
+      if (el.matches('.rcard, .btn-solid, .spot-open, .spot-arrow, .mbtn, .stn, .m-still, .ct-hold, .spot-tab, .fbtn, .bnav a')) {
+        const r = el.getBoundingClientRect();
+        let rip = el.querySelector(':scope > .rip');
+        if (!rip) { rip = document.createElement('span'); rip.className = 'rip'; rip.setAttribute('aria-hidden', 'true'); el.appendChild(rip); }
+        rip.style.setProperty('--rx', (e.clientX - r.left).toFixed(1) + 'px');
+        rip.style.setProperty('--ry', (e.clientY - r.top).toFixed(1) + 'px');
+        rip.classList.remove('is-go');
+        void rip.offsetWidth;
+        rip.classList.add('is-go');
+      }
+    }, { passive: true });
+    const release = e => {
+      const el = lastEl || (e.target.closest && e.target.closest(SEL));
+      if (!el) return;
+      if (el.classList.contains('is-down')) {
+        el.classList.remove('is-down');
+        if (!reduceMotion()) {
+          el.classList.remove('is-sprung');
+          void el.offsetWidth;
+          el.classList.add('is-sprung');
+          el.addEventListener('animationend', function onEnd(ev) {
+            if (ev.animationName === 'springPop') { el.classList.remove('is-sprung'); el.removeEventListener('animationend', onEnd); }
+          });
+        }
+      }
+      lastEl = null;
+    };
+    document.addEventListener('pointerup', release, { passive: true });
+    document.addEventListener('pointercancel', release, { passive: true });
+  })();
+
+  /* ---------------------------------------------------------
+     CORE PRESSURE TEST — hold to charge 0 → 100 % (정화 코어 압력 체험)
+     --------------------------------------------------------- */
+  let coreApi = null;
+  (function coreTest() {
+    const el = $('#coreTest'), hold = $('#ctHold'), pct = $('#ctPct'), fill = $('#ctFill'),
+      wave = $('#ctWave'), state = $('#ctState'), con = $('#ctConsole'), holdT = $('#ctHoldT');
+    if (!el || !hold || !wave) return;
+    let pressure = 0, charging = false, done = false, raf = 0, lastT = 0, phase = 0;
+    const W = 560, H = 96, MID = 48, N = 56;
+
+    function wavePath(t, p) {
+      const amp = done ? 30 : 1.5 + p * 0.30;
+      const speed = 0.0026 + p * 0.006;
+      let d = '';
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const x = u * W;
+        const env = Math.sin(u * Math.PI);
+        const k = Math.sin(i * (0.28 + p * 0.34) + t * speed);
+        const k2 = Math.sin(i * 0.12 - t * speed * 0.7) * 0.4;
+        const y = MID - (k + k2) * amp * (0.25 + 0.75 * env) * (0.4 + 0.6 * env);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + Math.max(4, Math.min(H - 4, y)).toFixed(1);
+      }
+      return d;
+    }
+    function paint() {
+      con.style.setProperty('--p', String((pressure / 100).toFixed(3)));
+      pct.textContent = String(Math.round(pressure));
+      fill.style.width = pressure.toFixed(1) + '%';
+      wave.setAttribute('d', wavePath(phase, pressure));
+      con.classList.toggle('is-charging', charging && !done);
+      con.classList.toggle('is-done', done);
+    }
+    function tick(now) {
+      raf = 0;
+      if (!lastT) lastT = now;
+      const dt = Math.min(64, now - lastT);
+      lastT = now;
+      if (!reduceMotion()) phase += dt;
+      if (done) { paint(); return; }
+      if (charging) {
+        pressure += dt * (100 / 1900);
+        if (pressure >= 100) {
+          pressure = 100; done = true; charging = false;
+          state.textContent = '정화 완료 · 탑승 허가';
+          holdT.textContent = '정화 완료 · 탑승 허가';
+          const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'CLEARED · TAP TO RESET';
+          hold.classList.remove('is-hold');
+          hold.classList.remove('is-done'); void hold.offsetWidth; hold.classList.add('is-done', 'is-sprung');
+          hold.setAttribute('aria-pressed', 'false');
+          con.classList.remove('is-charging');
+          con.classList.remove('is-burst'); void con.offsetWidth; con.classList.add('is-burst');
+          document.dispatchEvent(new CustomEvent('l00:core', { detail: { done: true } }));
+          paint();
+          return;
+        }
+      } else {
+        pressure -= dt * (100 / 2600);
+        if (pressure <= 0) {
+          pressure = 0;
+          state.textContent = 'STANDBY';
+          con.classList.remove('is-charging');
+          paint();
+          return;
+        }
+        state.textContent = '압력 방출 중';
+      }
+      paint();
+      raf = requestAnimationFrame(tick);
+    }
+    function kick() { lastT = 0; if (!raf) raf = requestAnimationFrame(tick); }
+    function start() {
+      if (done) {
+        done = false; pressure = 0;
+        hold.classList.remove('is-done');
+        con.classList.remove('is-done', 'is-burst');
+        holdT.textContent = '길게 눌러 정화 시작';
+        const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'HOLD TO CHARGE';
+      }
+      charging = true;
+      hold.classList.add('is-hold');
+      hold.setAttribute('aria-pressed', 'true');
+      state.textContent = '충전 중 · CHARGING';
+      kick();
+    }
+    function stop() {
+      if (!charging) return;
+      charging = false;
+      hold.classList.remove('is-hold');
+      hold.setAttribute('aria-pressed', 'false');
+      if (!done) { state.textContent = '압력 방출 중 · VENTING'; kick(); }
+    }
+    hold.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      start();
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, stop));
+    hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
+    hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
+    hold.addEventListener('contextmenu', e => e.preventDefault());
+    hold.style.touchAction = 'none';
+    paint();
+
+    coreApi = {
+      start, stop,
+      state: () => ({ pressure: Math.round(pressure), done, charging, label: state.textContent, text: holdT.textContent }),
+      reset: () => { done = false; charging = false; pressure = 0; phase = 0; hold.classList.remove('is-done', 'is-hold'); con.classList.remove('is-done', 'is-burst', 'is-charging'); holdT.textContent = '길게 눌러 정화 시작'; const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'HOLD TO CHARGE'; state.textContent = 'STANDBY'; paint(); }
+    };
+  })();
+
+  /* ---------------------------------------------------------
      QA HOOK
      --------------------------------------------------------- */
   window.__L00__ = {
     state: () => ({
       boarded, gateDone: gate.classList.contains('is-done'), modalOpen: !modal.hidden,
-      modalKey: L.CHARS[curChar].key, filter, zone: curZone, drawerOpen: cdOpen, bgm: BGM.state()
+      modalKey: L.CHARS[curChar].key, filter, zone: curZone, drawerOpen: cdOpen, bgm: BGM.state(),
+      spot: spotIdx, still: activeStill, accent: modal.style.getPropertyValue('--acc').trim(),
+      modalReal: modal.dataset.real, core: coreApi ? coreApi.state() : null
     }),
-    board, openModal, closeModal, applyFilter, selectZone, openCd, closeCd
+    board, openModal, closeModal, applyFilter, selectZone, openCd, closeCd, stepModal,
+    showSpot: (i, d) => showSpot(i, d || 0),
+    previewStill: k => { const b = modal.querySelector(`.m-still[data-k="${k}"]`); if (b) previewStill(b); return activeStill; },
+    core: coreApi
   };
 })();
 
