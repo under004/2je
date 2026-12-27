@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101211">
 <meta name="color-scheme" content="dark">
-<title>LINE 00 — 순환 철로 대륙 아카이브 (가칭 · 초안)</title>
-<meta name="description" content="37년 전 대기 정화 탑이 폭발한 뒤, 1~2년에 한 바퀴 대륙을 도는 거대 순환 열차 〈방주 0호〉. LINE 00 세계관 로컬 시안 v3 — 시네마틱 승차 연출 · 히어로 스탠디 슬롯 · 실시간 통신 미리보기 창.">
+<title>LINE 00 — 우로보로스 · 순환 철로 대륙 아카이브 (가칭 · 초안)</title>
+<meta name="description" content="37년 전 대기 정화 탑이 폭발한 뒤, 1~2년에 한 바퀴 대륙을 도는 거대 순환 열차 〈우로보로스〉(OUROBOROS). LINE 00 세계관 로컬 시안 v4 — 길드별 챕터 · 스포트라이트 로스터 · 장갑 기관차.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -196,6 +196,7 @@ blockquote{font-style:normal}
 .sh-plate{position:relative; z-index:2; font-family:var(--font-m),monospace; font-size:10px; letter-spacing:.26em; color:#B4BBB5; border:1px solid rgba(235,233,224,.24); background:rgba(9,11,10,.55); padding:4px 11px}
 .sh-stencil{position:relative; z-index:2; font-family:var(--font-c),sans-serif; font-weight:700; font-size:clamp(84px,10vw,142px); line-height:.86; color:#E7E3D6; opacity:.9; letter-spacing:0; text-shadow:4px 4px 0 rgba(232,122,62,.55), -1px -1px 0 rgba(0,0,0,.6)}
 .sh-name{position:relative; z-index:2; font-weight:800; font-size:20px; letter-spacing:.24em; color:var(--mint); text-shadow:0 0 18px rgba(73,242,194,.55); margin-top:8px; padding-left:.24em}
+.sh-name-en{position:relative; z-index:2; font-family:var(--font-m),monospace; font-size:9.5px; letter-spacing:.3em; color:var(--sec); margin-top:1px; padding-left:.24em}
 .sh-arrow{position:relative; z-index:2; font-family:var(--font-m),monospace; font-size:11px; letter-spacing:.2em; color:var(--bone); opacity:.78; margin-top:6px}
 .sh-tape{position:absolute; z-index:2; left:-4%; right:-4%; bottom:13%; height:26px; transform:rotate(-1.6deg); background:repeating-linear-gradient(-45deg, var(--rust) 0 14px, #101312 14px 28px); border-top:1px solid rgba(0,0,0,.55); border-bottom:1px solid rgba(0,0,0,.55)}
 .shutter-box .rivet{z-index:3}
@@ -302,9 +303,19 @@ blockquote{font-style:normal}
 .hero-train{transition:transform .9s var(--ease) .34s}
 
 .hero-standee{position:relative; z-index:3; align-self:end; justify-self:end; display:flex; align-items:flex-end; justify-content:flex-end; width:100%; min-width:0}
-.hero-train{position:absolute; z-index:1; right:-3%; bottom:-6px; width:min(640px,48vw); opacity:.52; pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 36%); mask-image:linear-gradient(90deg, transparent 0, #000 36%)}
+.hero-train{position:absolute; z-index:1; right:-6%; bottom:-10px; width:min(820px,60vw); opacity:.68; pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, rgba(0,0,0,.4) 16%, #000 44%); mask-image:linear-gradient(90deg, transparent 0, rgba(0,0,0,.4) 16%, #000 44%)}
 .hero-train svg{width:100%; height:auto}
+.ht-vent{transform-box:fill-box; transform-origin:center; animation:htPulse 3.2s ease-in-out infinite}
+.ht-vent:nth-child(2){animation-delay:.5s}
+.ht-vent:nth-child(3){animation-delay:1s}
+@keyframes htPulse{0%,100%{opacity:1; filter:drop-shadow(0 0 5px rgba(73,242,194,.9))}50%{opacity:.55; filter:drop-shadow(0 0 2px rgba(73,242,194,.4))}}
+.ht-smoke{transform-box:fill-box; transform-origin:50% 100%; animation:htSmoke 7s ease-in-out infinite}
+@keyframes htSmoke{0%,100%{transform:translate(0,0) scale(1); opacity:.22}50%{transform:translate(-14px,-9px) scale(1.12); opacity:.12}}
+.ht-blink{animation:htBlink 2.4s steps(1) infinite}
+@keyframes htBlink{0%,58%{opacity:1}59%,100%{opacity:.15}}
+.ht-beam{animation:htBeam 4.2s ease-in-out infinite}
+@keyframes htBeam{0%,100%{opacity:.55}50%{opacity:.28}}
 
 /* ---------- foreground hero standee slot (transparent PNG drop-in) ---------- */
 .standee{position:relative; z-index:2; display:flex; flex-direction:column; width:min(304px,74%); margin:0 6px 0 0; min-width:0}
@@ -417,6 +428,9 @@ blockquote{font-style:normal}
 .map-stage{position:relative; min-width:0; aspect-ratio:900/620; border:1px solid var(--line2); background:radial-gradient(92% 92% at 50% 46%, rgba(20,25,23,.94), rgba(9,12,11,.98)); overflow:hidden; clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%)}
 .map-stage::before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:radial-gradient(rgba(235,233,224,.2) 1px, transparent 1.2px); background-size:7px 7px; opacity:.3; -webkit-mask-image:linear-gradient(135deg, #000, transparent 40%); mask-image:linear-gradient(135deg, #000, transparent 40%)}
 .map-svg{position:absolute; inset:0; width:100%; height:100%}
+.map-train{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+.mt-beam{animation:mtBeam 2.8s ease-in-out infinite}
+@keyframes mtBeam{0%,100%{opacity:.75}50%{opacity:.42}}
 .map-plate{position:absolute; z-index:3; left:14px; top:11px; font-size:9.5px; letter-spacing:.16em; color:var(--mut); pointer-events:none}
 .map-plate--r{left:auto; right:14px}
 .map-nodes{position:absolute; inset:0; z-index:4}
@@ -525,6 +539,11 @@ blockquote{font-style:normal}
 .car-svg.is-active .car-frame{stroke:var(--mint); stroke-width:2.4}
 .car-svg:hover{opacity:.7}
 .car-svg.is-active:hover{opacity:1}
+.car-svg .roof-hull{transition:stroke .3s, stroke-opacity .3s}
+.car-svg.is-active .roof-hull{stroke:var(--mint); stroke-opacity:.85}
+.car-svg.is-active{filter:drop-shadow(0 0 16px rgba(73,242,194,.12))}
+.car-steam{transform-box:fill-box; transform-origin:50% 100%; animation:carSteam 4.5s ease-in-out infinite}
+@keyframes carSteam{0%,100%{transform:translate(0,0) scale(1); opacity:.22}50%{transform:translate(-5px,-4px) scale(1.15); opacity:.1}}
 .spin-slow{transform-box:fill-box; transform-origin:center; animation:spinSlow 14s linear infinite}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
 
@@ -811,6 +830,7 @@ blockquote{font-style:normal}
   .step-visual{min-height:220px}
 }
 @media (max-width:760px){
+  .map-plate{display:none}
   .board{grid-template-columns:minmax(0,1fr)}
   .board-cell + .board-cell{border-left:0; border-top:1px solid var(--line)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -954,6 +974,8 @@ blockquote{font-style:normal}
 @keyframes cineSlam{0%{opacity:0; transform:scale(1.18); letter-spacing:.2em; filter:blur(9px)} 60%{opacity:1; filter:blur(0)} 100%{opacity:1; transform:scale(1); letter-spacing:-.025em; filter:blur(0)}}
 .cine-ko{display:block; font-family:var(--font-k),sans-serif; font-weight:800; font-size:clamp(38px,7vw,112px); line-height:1.04; letter-spacing:-.04em; color:var(--mint); margin-top:clamp(2px,.6vw,10px); opacity:0; white-space:nowrap; text-shadow:0 0 44px rgba(73,242,194,.35)}
 .is-run .cine-ko{animation:cineSlamKo .6s cubic-bezier(.16,1,.3,1) .38s both}
+.cine-ko-en{display:block; font-family:var(--font-m),monospace; font-size:clamp(10px,1.05vw,14px); letter-spacing:.42em; color:rgba(235,233,224,.72); margin-top:clamp(6px,.8vw,12px); opacity:0; padding-left:.2em}
+.is-run .cine-ko-en{animation:cineUp .4s ease .62s both}
 @keyframes cineSlamKo{0%{opacity:0; transform:scale(1.14); letter-spacing:.16em; filter:blur(8px)} 60%{opacity:1; filter:blur(0)} 100%{opacity:1; transform:scale(1); letter-spacing:-.04em; filter:blur(0)}}
 .cine-sub{margin-top:clamp(14px,2vw,26px); min-height:1.6em; font-family:var(--font-m),monospace; font-size:clamp(12px,1.24vw,17px); letter-spacing:.02em; color:rgba(235,233,224,.92); opacity:0; word-break:keep-all}
 .is-run .cine-sub{animation:cineUp .3s ease .5s both}
@@ -1038,7 +1060,8 @@ blockquote{font-style:normal}
   .hero-standee{justify-self:stretch; justify-content:center; margin-top:clamp(8px,2vw,18px)}
   .standee{width:min(248px,56vw); margin:0}
   .standee-shadow{right:50%; transform:translateX(50%); width:min(236px,54vw)}
-  .hero-train{width:min(560px,80vw); right:-2%; opacity:.42}
+  .hero-train{width:min(660px,94vw); right:auto; left:50%; translate:-50% 0; bottom:-6px; opacity:.5;
+    -webkit-mask-image:radial-gradient(86% 96% at 50% 100%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%); mask-image:radial-gradient(86% 96% at 50% 100%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%)}
   .hbt-1{font-size:clamp(80px,17vw,150px)}
   .hbt-2{font-size:clamp(44px,10vw,96px)}
   .hbt-3{font-size:clamp(38px,8vw,76px)}
@@ -1059,7 +1082,8 @@ blockquote{font-style:normal}
   .standee-cap{padding:7px 10px 8px 11px}
   .standee-cap b{font-size:14.5px}
   .standee-cap i{display:none}
-  .hero-train{display:none}
+  .hero-train{display:block; width:min(470px,100vw); right:auto; left:50%; translate:-50% 0; bottom:-2px; opacity:.38;
+    -webkit-mask-image:radial-gradient(86% 96% at 50% 100%, #000 50%, rgba(0,0,0,.55) 78%, transparent 100%); mask-image:radial-gradient(86% 96% at 50% 100%, #000 50%, rgba(0,0,0,.55) 78%, transparent 100%)}
   .sb-word{font-size:clamp(46px,17vw,150px)}
 }
 @media (max-width:400px){
@@ -1069,7 +1093,7 @@ blockquote{font-style:normal}
 
 @media (prefers-reduced-motion: reduce){
   .sb-word, .hbt{transform:none !important}
-  .is-run .cine-kicker, .is-run .cine-en, .is-run .cine-ko, .is-run .cine-sub, .is-run .cine-mark, .is-run .cine-bars i, .is-run .cine-scan{animation-delay:0s !important}
+  .is-run .cine-kicker, .is-run .cine-en, .is-run .cine-ko, .is-run .cine-ko-en, .is-run .cine-sub, .is-run .cine-mark, .is-run .cine-bars i, .is-run .cine-scan{animation-delay:0s !important}
 }
 
 /* =========================================================
@@ -1225,6 +1249,195 @@ blockquote{font-style:normal}
   .bgm-led{animation:none !important}
 }
 
+/* =========================================================
+   13 GUILD CHAPTERS (v4) — 3 distinct stacked guild chapters
+   01 모이라이 MOIRAI (acid-mint precision dossier)
+   02 〈케르베로스〉 CERBERUS (rust field / bounty board)
+   03 〈카두세우스〉 CADUCEUS (rose-neon underground terminal)
+   ========================================================= */
+.guild-chapters{display:flex; flex-direction:column; gap:clamp(24px,3vw,42px)}
+.gchapter{--c:var(--mint); --cd:rgba(73,242,194,.12); position:relative; min-width:0; overflow:hidden;
+  padding:clamp(18px,2vw,30px); padding-top:clamp(24px,2.2vw,34px);
+  border:1px solid var(--line2); background:linear-gradient(170deg, rgba(28,33,30,.94), rgba(14,17,15,.97))}
+.gchapter--crew{--c:var(--mint); --cd:rgba(73,242,194,.12)}
+.gchapter--rust{--c:var(--rust); --cd:rgba(232,122,62,.13)}
+.gchapter--dead{--c:var(--rose); --cd:rgba(228,92,146,.13)}
+
+/* ---------- chapter header (shared) ---------- */
+.gch-head{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:clamp(12px,1.6vw,22px); align-items:center; margin-bottom:clamp(12px,1.5vw,18px)}
+.gch-index{display:flex; flex-direction:column; align-items:flex-start; line-height:1; padding-right:clamp(10px,1.2vw,18px); border-right:1px solid var(--line2)}
+.gch-index .mono{font-size:9.5px; letter-spacing:.2em; color:var(--c)}
+.gch-index b{font-family:var(--font-c),sans-serif; font-weight:700; font-size:clamp(42px,4vw,60px); line-height:.9; color:transparent; -webkit-text-stroke:1.3px var(--c); letter-spacing:-.01em}
+.gch-kicker{display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:.18em; color:var(--c); text-transform:uppercase}
+.gch-kicker i{width:18px; height:2px; background:var(--c); display:inline-block; flex:none}
+.gch-title{font-family:var(--font-k),sans-serif; font-weight:800; font-size:clamp(25px,2.6vw,38px); letter-spacing:-.03em; line-height:1.12; margin-top:4px}
+.gch-title em{font-style:normal; color:var(--c)}
+.gch-title small{font-family:var(--font-e),sans-serif; font-weight:800; font-size:.34em; letter-spacing:.16em; color:var(--mut); margin-left:10px; vertical-align:middle; white-space:nowrap}
+.gch-desc{margin-top:4px; font-size:13px; line-height:1.65; color:#BFC5BF; word-break:keep-all; max-width:780px}
+.gch-stamp{justify-self:end; position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 14px 8px; border:1.5px solid var(--c); color:var(--c); transform:rotate(-3deg); background:rgba(10,13,11,.55); white-space:nowrap}
+.gch-stamp b{font-family:var(--font-e),sans-serif; font-weight:800; font-size:13.5px; letter-spacing:.12em}
+.gch-stamp .mono{font-size:8.5px; letter-spacing:.16em; opacity:.85}
+.gch-stamp i{font-style:normal; font-size:8.5px; letter-spacing:.14em; opacity:.7}
+
+/* ---------- chapter 01 · 모이라이 — clean straight precision dossier ---------- */
+.gchapter--crew{border-top:3px solid var(--mint)}
+.gchapter--crew::before{content:""; position:absolute; left:0; right:0; top:0; height:9px; pointer-events:none;
+  background:repeating-linear-gradient(90deg, rgba(73,242,194,.6) 0 1px, transparent 1px 11px); opacity:.8}
+.gchapter--crew::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:var(--mint); opacity:.85}
+.gchapter--crew .gch-stamp{border-style:double; border-width:3px; transform:rotate(-2deg)}
+.gchapter--crew .gch-stamp::before{content:""; position:absolute; inset:3px; border:1px dashed rgba(73,242,194,.5); pointer-events:none}
+.gchapter--crew .gch-banner::after{content:""; position:absolute; inset:8px; border:1px solid rgba(73,242,194,.45); pointer-events:none; z-index:2}
+
+/* ---------- chapter 02 · 〈케르베로스〉 — rugged rust field / bounty board ---------- */
+.gchapter--rust{border:1px solid rgba(232,122,62,.45); border-left:3px solid var(--rust); border-right:3px solid var(--rust);
+  background:linear-gradient(172deg, rgba(38,31,24,.96), rgba(17,14,11,.98))}
+.gchapter--rust::before{content:""; position:absolute; left:0; right:0; top:0; height:11px; pointer-events:none;
+  background:repeating-linear-gradient(-45deg, var(--rust) 0 10px, rgba(20,14,10,.88) 10px 20px); opacity:.88}
+.gchapter--rust::after{content:""; position:absolute; inset:7px; border:1px dashed rgba(232,122,62,.22); pointer-events:none}
+.gchapter--rust .gch-stamp{border-style:dashed; border-width:2px; transform:rotate(2.5deg); color:var(--rust)}
+.gch-tape{position:absolute; right:-38px; top:20px; width:168px; height:24px; transform:rotate(38deg); pointer-events:none; z-index:2;
+  background:repeating-linear-gradient(-45deg, rgba(232,122,62,.88) 0 8px, rgba(19,13,9,.92) 8px 16px);
+  border-top:1px solid rgba(232,122,62,.75); border-bottom:1px solid rgba(232,122,62,.75); opacity:.82}
+.gchapter--rust .gch-banner{border-color:rgba(232,122,62,.42)}
+.gchapter--rust .gch-banner::after{content:""; position:absolute; left:0; right:0; bottom:0; height:9px; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(-45deg, rgba(232,122,62,.85) 0 9px, rgba(14,10,8,.85) 9px 18px); opacity:.9}
+.gchapter--rust .gch-title em{text-shadow:0 0 26px rgba(232,122,62,.3)}
+
+/* ---------- chapter 03 · 〈카두세우스〉 — electric rose-neon underground terminal ---------- */
+.gchapter--dead{border:1px solid rgba(228,92,146,.4); border-top:2px solid var(--rose);
+  background:linear-gradient(172deg, rgba(30,25,35,.96), rgba(13,11,17,.98));
+  box-shadow:0 0 0 1px rgba(228,92,146,.07), 0 0 48px rgba(228,92,146,.12), inset 0 0 80px rgba(228,92,146,.05)}
+.gchapter--dead::before{content:""; position:absolute; right:0; top:0; width:min(280px,44%); height:84px; pointer-events:none; opacity:.55;
+  background:repeating-linear-gradient(180deg, rgba(228,92,146,.42) 0 1px, transparent 1px 4px);
+  -webkit-mask-image:linear-gradient(225deg, #000, transparent 78%); mask-image:linear-gradient(225deg, #000, transparent 78%)}
+.gchapter--dead::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, transparent, var(--rose) 28%, rgba(228,92,146,.25) 70%, transparent); box-shadow:0 0 16px rgba(228,92,146,.65)}
+.gchapter--dead .gch-banner{border-color:rgba(228,92,146,.4); box-shadow:0 0 26px rgba(228,92,146,.1)}
+.gchapter--dead .gch-banner::after{content:""; position:absolute; right:0; top:0; width:34%; height:100%; pointer-events:none; z-index:2; opacity:.5;
+  background:repeating-linear-gradient(180deg, rgba(228,92,146,.35) 0 1px, transparent 1px 4px);
+  -webkit-mask-image:linear-gradient(225deg, #000, transparent 80%); mask-image:linear-gradient(225deg, #000, transparent 80%)}
+.gchapter--dead .gch-title em{text-shadow:0 0 26px rgba(228,92,146,.4)}
+.gch-telemetry{display:flex; flex-wrap:wrap; gap:5px 12px; align-items:center; margin-top:7px; font-size:9px; letter-spacing:.14em; color:var(--rose)}
+.gch-tel-bars{display:inline-flex; gap:2px; align-items:flex-end; height:11px}
+.gch-tel-bars i{display:block; width:3px; background:var(--rose); opacity:.85; box-shadow:0 0 6px rgba(228,92,146,.6)}
+.gch-tel-live{display:inline-flex; align-items:center; gap:5px}
+.gch-tel-live i{width:5px; height:5px; border-radius:50%; background:var(--rose); box-shadow:0 0 8px rgba(228,92,146,.9); animation:ledPulse 1.8s ease-in-out infinite}
+.gch-signal{justify-self:end; position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 14px 8px; border:1px solid var(--rose); color:var(--rose); background:rgba(10,8,13,.65); box-shadow:0 0 18px rgba(228,92,146,.26); white-space:nowrap; transform:none}
+.gch-signal::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.45; background:repeating-linear-gradient(180deg, rgba(228,92,146,.35) 0 1px, transparent 1px 3px)}
+.gch-signal b{position:relative; font-family:var(--font-m),monospace; font-weight:700; font-size:12px; letter-spacing:.14em}
+.gch-signal .mono, .gch-signal i{position:relative; font-style:normal; font-size:8.5px; letter-spacing:.15em; opacity:.8}
+
+/* ---------- guild group-shot banner slot ---------- */
+.gch-banner{position:relative; margin:0 0 clamp(12px,1.5vw,18px); aspect-ratio:21/9; overflow:hidden; border:1px solid var(--line2); background:#0C100E}
+.gch-banner-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%; filter:saturate(.96) brightness(.88) contrast(1.05); transition:transform .7s var(--ease), filter .3s}
+.gch-banner:hover .gch-banner-img{transform:scale(1.03); filter:saturate(1.02) brightness(.96) contrast(1.05)}
+.gch-banner-shade{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(8,11,10,.55), rgba(8,11,10,.04) 32%, rgba(8,11,10,.02) 62%, rgba(10,13,12,.78) 100%)}
+.gch-banner-pill{position:absolute; left:12px; top:12px; z-index:3; display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border:1px solid rgba(235,233,224,.35); background:rgba(8,11,10,.78); font-size:8.5px; font-weight:700; letter-spacing:.16em; color:var(--bone); white-space:nowrap}
+.gch-banner-pill i{width:5px; height:5px; border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c); flex:none}
+.gch-banner-meta{position:absolute; right:12px; bottom:10px; z-index:3; display:inline-flex; align-items:center; gap:6px; padding:3px 8px; background:rgba(8,11,10,.74); font-size:9px; letter-spacing:.14em; color:var(--sec); white-space:nowrap}
+.gch-banner-meta b{color:var(--bone); font-weight:700}
+.gch-banner.is-noart{background:radial-gradient(80% 80% at 50% 40%, var(--cd), transparent 70%), linear-gradient(160deg, rgba(32,37,34,.95), rgba(12,15,13,.98))}
+.gch-banner.is-noart .gch-banner-img{display:none}
+.gchapter--rust .gch-banner-meta{bottom:16px}
+
+/* ---------- interactive spotlight roster stage ---------- */
+.spot{position:relative; display:grid; grid-template-columns:clamp(240px, 30%, 372px) minmax(0,1fr); gap:clamp(14px,1.8vw,28px); align-items:stretch}
+.spot-full{position:relative; min-width:0; display:flex; flex-direction:column; gap:6px}
+.spot-full-frame{position:relative; width:100%; aspect-ratio:3/4; overflow:hidden; border:1.5px solid var(--c); background:radial-gradient(80% 70% at 50% 34%, var(--cd), transparent 66%), #0D1110; box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.spot-full-frame::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(180deg, rgba(235,233,224,.05) 0 1px, transparent 1px 5px); opacity:.4; -webkit-mask-image:linear-gradient(180deg, #000, transparent 52%); mask-image:linear-gradient(180deg, #000, transparent 52%)}
+.spot-full-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; z-index:1; filter:saturate(.96) contrast(1.03)}
+.spot-full-frame.is-noart .spot-full-img{display:none}
+.spot-full-shade{position:absolute; left:0; right:0; bottom:0; height:26%; z-index:2; pointer-events:none; background:linear-gradient(180deg, transparent, rgba(8,11,10,.84))}
+.spot-full-tag{position:absolute; left:8px; bottom:8px; z-index:3; font-size:8.5px; font-weight:700; letter-spacing:.12em; color:var(--bone); background:rgba(8,11,9,.84); border:1px solid var(--line2); padding:2px 6px; white-space:nowrap}
+.spot-full-code{position:absolute; left:8px; top:8px; z-index:3; font-size:11px; font-weight:700; color:var(--ink); background:var(--c); padding:2px 6px; white-space:nowrap}
+.spot-full-name{position:absolute; right:8px; top:8px; z-index:3; font-size:8.5px; font-weight:700; letter-spacing:.12em; color:var(--c); background:rgba(8,11,9,.82); border:1px solid var(--c); padding:2px 6px; white-space:nowrap}
+.spot-full-note{font-size:8.5px; letter-spacing:.12em; color:var(--mut); text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.spot-main{position:relative; min-width:0; display:flex; flex-direction:column; gap:clamp(8px,1vw,14px)}
+.spot-top{display:grid; grid-template-columns:clamp(112px, 23%, 172px) minmax(0,1fr); gap:clamp(12px,1.5vw,22px); align-items:start}
+.spot-face{min-width:0}
+.spot-face .face-frame{width:100%; aspect-ratio:1/1}
+.spot-id{min-width:0}
+.spot-kicker{display:block; font-size:10px; letter-spacing:.15em; color:var(--c)}
+.spot-role{font-family:var(--font-k),sans-serif; font-weight:800; font-size:clamp(28px,3.1vw,48px); letter-spacing:-.03em; line-height:1.08; margin-top:4px}
+.spot-sub{font-size:13px; font-weight:700; color:var(--c); margin-top:2px}
+.spot-desc{margin-top:8px; font-size:13.5px; line-height:1.7; color:#C8CDC7; word-break:keep-all}
+.spot-tags{display:flex; flex-wrap:wrap; gap:6px}
+.spot-tags li{font-family:var(--font-m),monospace; font-size:10.5px; padding:3px 9px; border:1px solid var(--c); color:var(--c); background:rgba(14,17,15,.5)}
+.spot-tags li.spot-sp{border-color:var(--line2); color:var(--sec)}
+.spot-line{margin:0; padding:11px 14px 11px 16px; border-left:2px solid var(--c); background:rgba(12,15,13,.62); font-size:14.5px; line-height:1.68; color:var(--bone); word-break:keep-all}
+.spot-rel{font-size:11.5px; line-height:1.62; color:var(--mut); letter-spacing:-.005em; word-break:keep-all}
+.spot-actions{margin-top:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:6px}
+.spot-open{border-color:var(--c); color:var(--bone)}
+.spot-open:hover{background:var(--c); color:var(--ink)}
+.spot-open span{font-family:var(--font-m),monospace}
+.spot-hint{font-size:9px; letter-spacing:.14em; color:var(--mut); white-space:nowrap}
+
+/* ---------- roster selector strip ---------- */
+.roster{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:clamp(12px,1.4vw,18px)}
+.gchapter--dead .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rc-chip{position:relative; display:flex; align-items:center; gap:9px; min-width:0; padding:7px 10px 7px 7px; border:1px solid var(--line); background:rgba(19,23,21,.72); text-align:left; transition:border-color .2s, background .2s, transform .2s var(--ease), box-shadow .2s}
+.rc-chip:hover{border-color:var(--line2); transform:translateY(-1px)}
+.rc-chip.is-active{border-color:var(--c); background:linear-gradient(180deg, var(--cd), rgba(19,23,21,.85)); box-shadow:inset 0 -2px 0 var(--c)}
+.rc-thumb{position:relative; flex:none; width:42px; height:42px; border:1px solid var(--line2); background:#0F1311; overflow:hidden}
+.rc-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1}
+.rc-chip.is-active .rc-thumb{border-color:var(--c)}
+.rc-txt{display:flex; flex-direction:column; min-width:0; line-height:1.2}
+.rc-txt b{font-size:10px; letter-spacing:.06em; color:var(--c); font-weight:700}
+.rc-txt i{font-style:normal; font-size:12.5px; font-weight:700; color:var(--bone); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+
+/* ---------- responsive ---------- */
+@media (max-width:1040px){
+  .gch-header, .gch-head{gap:12px}
+}
+@media (max-width:900px){
+  .gchapter{padding:18px 16px 20px; padding-top:22px}
+  .gch-head{grid-template-columns:auto minmax(0,1fr); align-items:center}
+  .gch-stamp, .gch-signal{display:none}
+  .spot{grid-template-columns:minmax(0,1fr); gap:14px}
+  .spot-full{align-items:center}
+  .spot-full-frame{width:min(300px,68%)}
+  .spot-full-note{text-align:center}
+  .spot-main{width:100%}
+}
+@media (max-width:640px){
+  .guild-chapters{gap:20px}
+  .gchapter{padding:16px 13px 18px; padding-top:20px}
+  .gch-head{grid-template-columns:auto minmax(0,1fr); gap:10px; margin-bottom:12px}
+  .gch-index{padding-right:10px}
+  .gch-index b{font-size:38px}
+  .gch-kicker{font-size:8.5px; letter-spacing:.12em; line-height:1.5}
+  .gch-title{font-size:23px}
+  .gch-title small{font-size:.32em; margin-left:6px; letter-spacing:.1em}
+  .gch-desc{font-size:12.5px; line-height:1.62}
+  .gch-telemetry{font-size:8px; gap:4px 8px; letter-spacing:.1em}
+  .gch-banner{aspect-ratio:16/9}
+  .gch-banner-pill{left:8px; top:8px; font-size:7.5px; letter-spacing:.1em; padding:3px 6px}
+  .gch-banner-meta{right:8px; bottom:8px; font-size:8px; letter-spacing:.08em; padding:2px 6px}
+  .gchapter--rust .gch-banner-meta{bottom:14px}
+  .gch-tape{display:none}
+  .spot-rel{font-size:11px; line-height:1.55}
+  .spot-full-frame{width:min(270px,74%)}
+  .spot-full-note{font-size:8px}
+  .spot-top{grid-template-columns:104px minmax(0,1fr); gap:12px}
+  .spot-kicker{font-size:8.5px; letter-spacing:.1em}
+  .spot-role{font-size:26px; margin-top:2px}
+  .spot-sub{font-size:12px}
+  .spot-desc{font-size:12.5px; line-height:1.62; margin-top:6px}
+  .spot-tags li{font-size:10px; padding:2px 7px}
+  .spot-line{font-size:13px; line-height:1.62; padding:9px 11px 9px 12px}
+  .spot-hint{display:none}
+  .spot-actions .spot-open{width:100%}
+  .roster, .gchapter--dead .roster{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+  .rc-chip{padding:6px 8px 6px 6px; gap:7px}
+  .rc-thumb{width:36px; height:36px}
+  .rc-txt b{font-size:9px}
+  .rc-txt i{font-size:12px}
+}
+@media (max-width:400px){
+  .spot-top{grid-template-columns:92px minmax(0,1fr); gap:10px}
+  .rc-thumb{width:32px; height:32px}
+}
+
 </style>
 </head>
 <body>
@@ -1255,8 +1468,8 @@ blockquote{font-style:normal}
 
     <div class="gate-grid">
       <div class="gate-copy">
-        <span class="gate-kicker mono">가칭 · 초안 시안 — DRAFT v3.0</span>
-        <h1 id="gateTitle" class="gate-title">방주 0호,<br><em>출발</em> 대기 중.</h1>
+        <span class="gate-kicker mono">OUROBOROS · 가칭 · 초안 시안 — DRAFT v4.0</span>
+        <h1 id="gateTitle" class="gate-title">우로보로스,<br><em>출발</em> 대기 중.</h1>
         <p class="gate-quote serif">“37년 전, 대기 정화 탑이 폭발했다.<br>그 뒤로 이 열차만이 맑은 공기를 달고 대륙을 돈다.”</p>
 
         <div class="slip" aria-label="승차권">
@@ -1289,7 +1502,8 @@ blockquote{font-style:normal}
             <div class="sh-door-tex"></div>
             <span class="sh-plate mono">BOARDING PLATFORM</span>
             <b class="sh-stencil">00</b>
-            <span class="sh-name">방주 0호</span>
+            <span class="sh-name">우로보로스</span>
+            <span class="sh-name-en mono">OUROBOROS · CLASS 00</span>
             <span class="sh-arrow mono">↓ 승차구</span>
             <span class="sh-tape"></span>
             <i class="rivet rv-tl"></i><i class="rivet rv-tr"></i><i class="rivet rv-bl"></i><i class="rivet rv-br"></i>
@@ -1319,11 +1533,12 @@ blockquote{font-style:normal}
     <span class="cine-kicker mono">PURIFIER AIRLOCK · PASS VERIFIED</span>
     <div class="cine-slam">
       <b class="cine-en">BOARDING</b>
-      <b class="cine-ko">방주 0호.</b>
+      <b class="cine-ko">우로보로스.</b>
+      <span class="cine-ko-en mono">OUROBOROS</span>
     </div>
     <p class="cine-sub mono"><span id="cineType"></span><i class="cine-caret" aria-hidden="true"></i></p>
   </div>
-  <span class="cine-mark cine-mark--l mono">LINE 00 · AIRLOCK SEQUENCE</span>
+  <span class="cine-mark cine-mark--l mono">LINE 00 · OUROBOROS · AIRLOCK SEQUENCE</span>
   <span class="cine-mark cine-mark--r mono">CLICK ANYWHERE · 건너뛰기</span>
 </div>
 
@@ -1334,7 +1549,7 @@ blockquote{font-style:normal}
   <div class="nav-in">
     <a class="brand" href="#home" aria-label="LINE 00 홈">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M1 1H21L29 9V29H1Z" fill="#49F2C2"/><path d="M7.5 7.5V22.5H14.5" stroke="#0E1210" stroke-width="3" fill="none"/><circle cx="19.8" cy="15.6" r="5.2" stroke="#0E1210" stroke-width="3" fill="none"/></svg></span>
-      <span class="brand-txt"><b>LINE 00</b><i class="mono">방주 0호 · 순환 철로</i></span>
+      <span class="brand-txt"><b>LINE 00</b><i class="mono">우로보로스 · 순환 철로</i></span>
     </a>
     <div class="nav-tel mono" aria-hidden="true">
       <span class="led"></span><span id="navClock">--:--</span>
@@ -1387,16 +1602,16 @@ blockquote{font-style:normal}
   </div>
   <div class="wrap">
     <div class="hero-top">
-      <span class="hero-chip mono"><i class="led"></i>LINE 00 — CIRCULAR RAIL CONTINENT ARCHIVE</span>
+      <span class="hero-chip mono"><i class="led"></i>LINE 00 — OUROBOROS · CIRCULAR RAIL</span>
       <span class="hero-chip hero-chip--warn mono">가칭 · 초안</span>
-      <span class="hero-chip hero-chip--dim mono">DRAFT v3.0</span>
+      <span class="hero-chip hero-chip--dim mono">DRAFT v4.0</span>
     </div>
 
     <div class="hero-stage">
       <div class="hero-copy">
         <p class="hero-stamp mono">FIELD RECORD · NO. 00 <i></i></p>
         <h1 class="hero-title"><span class="ht-l"><i>37년 뒤에도,</i></span><span class="ht-l"><i>이 열차는 <em>정시에</em></i></span><span class="ht-l"><i>출발한다.</i></span></h1>
-        <p class="hero-lead">독성 네온 안개가 대지를 덮은 지 37년. 바깥은 숨 쉬기 힘든 폐허지만, 1~2년에 한 바퀴 대륙을 도는 거대 순환 열차 <strong>〈방주 0호〉</strong> 내부에는 아직 맑은 공기와 온실이 살아 있습니다.</p>
+        <p class="hero-lead">독성 네온 안개가 대지를 덮은 지 37년. 바깥은 숨 쉬기 힘든 폐허지만, 1~2년에 한 바퀴 대륙을 도는 거대 순환 열차 <strong>〈우로보로스〉</strong> 내부에는 아직 맑은 공기와 온실이 살아 있습니다.</p>
         <div class="hero-cta">
           <a class="btn btn--mint" href="#brief">세계관 브리핑 <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="#map">노선도 열기 <span aria-hidden="true">↘</span></a>
@@ -1405,107 +1620,179 @@ blockquote{font-style:normal}
 
       <div class="hero-standee">
         <div class="hero-train" aria-hidden="true">
-          <svg viewBox="0 0 520 400" role="img" aria-label="〈방주 0호〉 기관차 측면 스케치">
+          <svg viewBox="0 0 760 444" role="img" aria-label="〈우로보로스〉 장갑 기관차 측면 스케치">
           <defs>
             <pattern id="hp" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="0.95" fill="#EBE9E0" opacity=".5"/></pattern>
             <pattern id="hr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4.5" height="9" fill="#E87A3E" opacity=".85"/></pattern>
             <pattern id="hm" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4.5" height="9" fill="#49F2C2" opacity=".55"/></pattern>
-            <linearGradient id="hFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#49F2C2" stop-opacity="0"/><stop offset=".5" stop-color="#49F2C2" stop-opacity=".22"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></linearGradient>
-            <radialGradient id="hGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#49F2C2" stop-opacity=".55"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></radialGradient>
-            <filter id="hBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+            <radialGradient id="hGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#49F2C2" stop-opacity=".5"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></radialGradient>
+            <linearGradient id="hWin" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#49F2C2" stop-opacity=".5"/><stop offset=".55" stop-color="#B7E9CF" stop-opacity=".28"/><stop offset="1" stop-color="#F0C36B" stop-opacity=".44"/></linearGradient>
+            <linearGradient id="hBeam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#49F2C2" stop-opacity=".5"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></linearGradient>
+            <filter id="hBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+            <g id="htWheel">
+              <circle r="26" fill="#131614" stroke="#EBE9E0" stroke-width="1.8"/>
+              <circle r="17.5" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"/>
+              <circle r="8" fill="#1E2421" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.3"/>
+              <path d="M0-25V-19M0 25V19M-25 0H-19M25 0H19M-17.7-17.7L-13.4-13.4M17.7 17.7L13.4 13.4M17.7-17.7L13.4-13.4M-17.7 17.7L-13.4 13.4" stroke="#EBE9E0" stroke-opacity=".34" stroke-width="1.2"/>
+              <circle r="3.2" fill="#49F2C2"/>
+            </g>
           </defs>
 
           <!-- backdrop -->
-          <circle cx="318" cy="186" r="150" fill="url(#hp)" opacity=".32"/>
-          <path d="M14 286C92 210 160 250 214 176S332 62 430 54" fill="none" stroke="#EBE9E0" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 7"/>
-          <path d="M-6 318C80 236 150 280 208 206S340 96 470 92" fill="none" stroke="#49F2C2" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 9"/>
-          <ellipse cx="290" cy="356" rx="250" ry="16" fill="url(#hGlow)" opacity=".35"/>
+          <circle cx="380" cy="230" r="226" fill="url(#hp)" opacity=".26"/>
+          <path d="M14 322C96 240 170 280 228 206S352 92 470 84" fill="none" stroke="#EBE9E0" stroke-opacity=".1" stroke-width="1" stroke-dasharray="3 7"/>
+          <path d="M-8 350C84 268 158 312 218 236S366 120 520 114" fill="none" stroke="#49F2C2" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 9"/>
+          <ellipse cx="380" cy="396" rx="352" ry="14" fill="url(#hGlow)" opacity=".5"/>
 
           <!-- rails + sleepers -->
-          <g stroke="#EBE9E0" stroke-opacity=".28" stroke-width="2">
-            <path d="M6 352H514M6 366H514"/>
-          </g>
-          <g stroke="#EBE9E0" stroke-opacity=".22" stroke-width="3" stroke-dasharray="5 15">
-            <path d="M6 348H514M6 372H514"/>
-          </g>
+          <g stroke="#EBE9E0" stroke-opacity=".28" stroke-width="2"><path d="M6 390H754M6 404H754"/></g>
+          <g stroke="#EBE9E0" stroke-opacity=".2" stroke-width="3" stroke-dasharray="5 16"><path d="M6 386H754M6 410H754"/></g>
 
-          <!-- steam puffs -->
-          <g fill="#49F2C2" opacity=".2">
-            <circle cx="165" cy="100" r="13"/><circle cx="146" cy="82" r="17"/><circle cx="122" cy="64" r="19" opacity=".7"/><circle cx="96" cy="50" r="15" opacity=".45"/>
+          <!-- exhaust smoke -->
+          <g class="ht-smoke" fill="#49F2C2" opacity=".22">
+            <circle cx="186" cy="96" r="12"/><circle cx="160" cy="74" r="16"/><circle cx="130" cy="52" r="20" opacity=".7"/><circle cx="96" cy="38" r="15" opacity=".45"/>
           </g>
 
-          <!-- ===== engine (facing left) ===== -->
-          <!-- cowcatcher + beam -->
-          <path d="M56 352L94 298H110V352Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M66 340L94 312M72 352L98 322" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.2"/>
-          <rect x="92" y="298" width="16" height="56" fill="url(#hr)" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1"/>
+          <!-- ===== armored locomotive (facing left) ===== -->
+          <!-- sloped wedge cowcatcher / plow -->
+          <path d="M26 390 L84 308 H112 V390 Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M46 390 L90 329 M64 390 L96 339 M82 390 L102 350" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1.2"/>
+          <path d="M92 390 V308 H112 V390 Z" fill="url(#hr)" stroke="#E87A3E" stroke-opacity=".55" stroke-width="1"/>
+          <circle cx="102" cy="316" r="2.2" fill="#EBE9E0" opacity=".6"/>
 
-          <!-- boiler -->
-          <rect x="100" y="196" width="162" height="104" rx="34" fill="#1D221F" stroke="#EBE9E0" stroke-width="1.6"/>
-          <circle cx="114" cy="248" r="31" fill="#151918" stroke="#EBE9E0" stroke-width="1.6"/>
-          <circle cx="114" cy="248" r="22" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 4"/>
-          <circle cx="114" cy="248" r="6" fill="#49F2C2" opacity=".9"/>
-          <path d="M152 198V298M210 198V298M250 198V298" stroke="#EBE9E0" stroke-opacity=".22" stroke-width="1.2"/>
-          <!-- chimney + dome -->
-          <path d="M160 196V142H190V196" fill="#202622" stroke="#EBE9E0" stroke-width="1.6"/>
-          <rect x="153" y="128" width="44" height="14" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
-          <path d="M220 196V180C220 168 232 164 238 164C244 164 256 168 256 180V196Z" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
-          <!-- purify core window -->
-          <rect x="138" y="232" width="92" height="28" rx="7" fill="#49F2C2" fill-opacity=".12" stroke="#49F2C2" stroke-width="1.5"/>
-          <rect x="146" y="241" width="76" height="10" rx="4" fill="#49F2C2" filter="url(#hBlur)" opacity=".8"/>
-          <rect x="146" y="241" width="76" height="10" rx="4" fill="#49F2C2"/>
-          <g fill="#0E1210"><rect x="146" y="238" width="3" height="16"/><rect x="168" y="238" width="3" height="16"/><rect x="190" y="238" width="3" height="16"/><rect x="212" y="238" width="3" height="16"/></g>
-          <!-- rivets -->
-          <g fill="#EBE9E0" opacity=".5"><circle cx="128" cy="290" r="1.6"/><circle cx="146" cy="292" r="1.6"/><circle cx="164" cy="292" r="1.6"/><circle cx="182" cy="292" r="1.6"/><circle cx="200" cy="292" r="1.6"/><circle cx="218" cy="292" r="1.6"/><circle cx="236" cy="292" r="1.6"/></g>
+          <!-- headlamp + beam -->
+          <path class="ht-beam" d="M114 232 L46 204 V260 Z" fill="url(#hBeam)" opacity=".55"/>
+          <circle cx="116" cy="232" r="14" fill="#49F2C2" opacity=".22" filter="url(#hBlur)"/>
+          <circle cx="116" cy="232" r="6.5" fill="#49F2C2" stroke="#0E1210" stroke-width="1.2"/>
 
-          <!-- cab -->
-          <rect x="258" y="140" width="116" height="160" rx="5" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
-          <rect x="247" y="126" width="138" height="16" rx="3" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
-          <rect x="272" y="156" width="34" height="46" rx="2" fill="#49F2C2" fill-opacity=".2" stroke="#49F2C2" stroke-width="1.4"/>
-          <rect x="316" y="156" width="34" height="46" rx="2" fill="#49F2C2" fill-opacity=".08" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/>
-          <path d="M289 156V202M333 156V202" stroke="#EBE9E0" stroke-opacity=".25" stroke-width="1"/>
-          <text x="316" y="232" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="800" font-size="21" letter-spacing="1.2" fill="#EBE9E0">LINE 00</text>
-          <text x="316" y="246" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.6" fill="#9DA49E">CAR 01 · BRIDGE</text>
-          <rect x="260" y="272" width="112" height="26" fill="url(#hr)" opacity=".6"/>
-          <rect x="258" y="140" width="116" height="160" rx="5" fill="none" stroke="#EBE9E0" stroke-width="1.6"/>
-
-          <!-- coupling -->
-          <rect x="362" y="296" width="24" height="10" fill="#262D28" stroke="#EBE9E0" stroke-width="1.4"/>
-
-          <!-- car 02 (tender) -->
-          <rect x="384" y="170" width="116" height="130" rx="5" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
-          <rect x="378" y="160" width="128" height="12" rx="3" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
-          <rect x="400" y="184" width="38" height="36" rx="2" fill="#49F2C2" fill-opacity=".16" stroke="#49F2C2" stroke-width="1.3"/>
-          <rect x="452" y="184" width="34" height="78" rx="2" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"/>
-          <text x="469" y="226" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="11.5" letter-spacing=".5" fill="#EBE9E0" opacity=".85">방주 0호</text>
-          <rect x="386" y="274" width="112" height="14" fill="url(#hr)" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1"/>
-          <rect x="384" y="170" width="116" height="130" rx="5" fill="none" stroke="#EBE9E0" stroke-width="1.6"/>
-
-          <!-- wheels -->
-          <g>
-            <g transform="translate(150,324)"><circle r="28" fill="#131614" stroke="#EBE9E0" stroke-width="1.8"/><circle r="11" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.4"/><path d="M0-26V26M-26 0H26M-18-18L18 18M18-18L-18 18" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.2"/><circle r="3.4" fill="#49F2C2"/></g>
-            <g transform="translate(228,324)"><circle r="28" fill="#131614" stroke="#EBE9E0" stroke-width="1.8"/><circle r="11" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.4"/><path d="M0-26V26M-26 0H26M-18-18L18 18M18-18L-18 18" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.2"/><circle r="3.4" fill="#49F2C2"/></g>
-            <g transform="translate(322,330)"><circle r="22" fill="#131614" stroke="#EBE9E0" stroke-width="1.8"/><circle r="8" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.3"/><path d="M0-20V20M-20 0H20" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.1"/><circle r="3" fill="#EBE9E0"/></g>
-            <g transform="translate(410,334)"><circle r="18" fill="#131614" stroke="#EBE9E0" stroke-width="1.7"/><circle r="7" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/><path d="M0-16V16M-16 0H16" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1"/><circle r="2.6" fill="#EBE9E0"/></g>
-            <g transform="translate(466,334)"><circle r="18" fill="#131614" stroke="#EBE9E0" stroke-width="1.7"/><circle r="7" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/><path d="M0-16V16M-16 0H16" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1"/><circle r="2.6" fill="#EBE9E0"/></g>
-            <path d="M150 324H228L322 330" fill="none" stroke="#EBE9E0" stroke-width="2.6" stroke-linecap="round"/>
-            <rect x="92" y="318" width="62" height="11" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.4"/>
+          <!-- armored hull -->
+          <path d="M108 320 V242 L142 202 H322 L340 224 V320 Z" fill="#1D221F" stroke="#EBE9E0" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M112 248 L144 208 H318 L334 228 V254 H112 Z" fill="#242B26" stroke="#EBE9E0" stroke-opacity=".32" stroke-width="1.1"/>
+          <rect x="108" y="286" width="232" height="34" fill="url(#hm)" opacity=".1"/>
+          <path d="M108 286 H340 M108 320 H340" stroke="#EBE9E0" stroke-opacity=".34" stroke-width="1.2"/>
+          <path d="M178 210 V286 M238 210 V286 M296 210 V286" stroke="#EBE9E0" stroke-opacity=".2" stroke-width="1.1"/>
+          <g fill="#EBE9E0" opacity=".5">
+            <circle cx="122" cy="296" r="1.7"/><circle cx="142" cy="296" r="1.7"/><circle cx="162" cy="296" r="1.7"/><circle cx="182" cy="296" r="1.7"/><circle cx="202" cy="296" r="1.7"/><circle cx="222" cy="296" r="1.7"/><circle cx="242" cy="296" r="1.7"/><circle cx="262" cy="296" r="1.7"/><circle cx="282" cy="296" r="1.7"/><circle cx="302" cy="296" r="1.7"/><circle cx="322" cy="296" r="1.7"/>
+            <circle cx="160" cy="216" r="1.7"/><circle cx="180" cy="216" r="1.7"/><circle cx="200" cy="216" r="1.7"/><circle cx="220" cy="216" r="1.7"/><circle cx="240" cy="216" r="1.7"/><circle cx="260" cy="216" r="1.7"/><circle cx="280" cy="216" r="1.7"/><circle cx="300" cy="216" r="1.7"/>
           </g>
+
+          <!-- front armored cap -->
+          <circle cx="136" cy="262" r="22" fill="#151918" stroke="#EBE9E0" stroke-width="1.6"/>
+          <circle cx="136" cy="262" r="14.5" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="136" cy="262" r="5" fill="#49F2C2"/>
+
+          <!-- triple recessed purifier core vents -->
+          <rect x="170" y="224" width="150" height="54" rx="8" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".45" stroke-width="1.3"/>
+          <g class="ht-vents">
+            <g class="ht-vent">
+              <rect x="180" y="232" width="30" height="38" rx="6" fill="#49F2C2" fill-opacity=".16" stroke="#49F2C2" stroke-width="1.4"/>
+              <rect x="187" y="238" width="16" height="26" rx="4" fill="#49F2C2" opacity=".9"/>
+              <path d="M180 246 H210 M180 254 H210 M180 262 H210" stroke="#0E1210" stroke-opacity=".55" stroke-width="1.3"/>
+            </g>
+            <g class="ht-vent">
+              <rect x="230" y="232" width="30" height="38" rx="6" fill="#49F2C2" fill-opacity=".16" stroke="#49F2C2" stroke-width="1.4"/>
+              <rect x="237" y="238" width="16" height="26" rx="4" fill="#49F2C2" opacity=".9"/>
+              <path d="M230 246 H260 M230 254 H260 M230 262 H260" stroke="#0E1210" stroke-opacity=".55" stroke-width="1.3"/>
+            </g>
+            <g class="ht-vent">
+              <rect x="280" y="232" width="30" height="38" rx="6" fill="#49F2C2" fill-opacity=".16" stroke="#49F2C2" stroke-width="1.4"/>
+              <rect x="287" y="238" width="16" height="26" rx="4" fill="#49F2C2" opacity=".9"/>
+              <path d="M280 246 H310 M280 254 H310 M280 262 H310" stroke="#0E1210" stroke-opacity=".55" stroke-width="1.3"/>
+            </g>
+          </g>
+
+          <!-- dorsal exhaust stacks · dome · comms antenna -->
+          <path d="M164 204 V150 L176 138 H204 V204 Z" fill="#202622" stroke="#EBE9E0" stroke-width="1.5"/>
+          <rect x="158" y="128" width="52" height="13" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.5"/>
+          <path d="M170 136 V168 M182 136 V170 M194 136 V168" stroke="#EBE9E0" stroke-opacity=".22" stroke-width="1"/>
+          <path d="M240 206 V168 H264 V206 Z" fill="#202622" stroke="#EBE9E0" stroke-width="1.5"/>
+          <rect x="236" y="158" width="32" height="10" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.5"/>
+          <path d="M284 206 V188 C284 174 294 168 302 168 C310 168 320 174 320 188 V206 Z" fill="#262D28" stroke="#EBE9E0" stroke-width="1.5"/>
+          <path d="M326 206 V118" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.4"/>
+          <path d="M318 132 H334 M320 146 H332" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/>
+          <circle class="ht-blink" cx="326" cy="116" r="2.2" fill="#49F2C2"/>
+
+          <!-- armored cab with visor window -->
+          <path d="M338 320 V214 L356 168 H482 V320 Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="350" y="154" width="136" height="16" rx="3" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
+          <path d="M354 186 H470 L480 198 H366 Z" fill="#262D28" stroke="#EBE9E0" stroke-width="1.4"/>
+          <path d="M368 232 V204 L382 196 H454 V232 Z" fill="url(#hWin)" stroke="#49F2C2" stroke-width="1.5"/>
+          <rect x="378" y="206" width="68" height="20" rx="4" fill="#49F2C2" opacity=".26" filter="url(#hBlur)"/>
+          <path d="M368 214 H454 M368 223 H454" stroke="#0E1210" stroke-opacity=".35" stroke-width="1.1"/>
+          <path d="M398 196 V232 M430 196 V232" stroke="#0E1210" stroke-opacity=".55" stroke-width="1.6"/>
+          <text x="411" y="260" text-anchor="middle" font-family="'Inter',sans-serif" font-weight="800" font-size="23" letter-spacing="1.2" fill="#EBE9E0">LINE 00</text>
+          <text x="411" y="274" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.8" fill="#9DA49E">CAR 01 · BRIDGE</text>
+          <rect x="342" y="288" width="136" height="20" fill="url(#hr)" opacity=".55"/>
+          <g fill="#EBE9E0" opacity=".5"><circle cx="356" cy="280" r="1.7"/><circle cx="376" cy="280" r="1.7"/><circle cx="396" cy="280" r="1.7"/><circle cx="416" cy="280" r="1.7"/><circle cx="436" cy="280" r="1.7"/><circle cx="456" cy="280" r="1.7"/></g>
+          <path d="M482 320 H466 V234 H482" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.1"/>
+
+          <!-- coupling + bellows -->
+          <rect x="482" y="304" width="28" height="12" fill="#262D28" stroke="#EBE9E0" stroke-width="1.4"/>
+          <path d="M506 296 V322 M512 296 V322 M518 296 V322" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.2"/>
+
+          <!-- tender car 02 -->
+          <path d="M508 320 V212 L522 186 H742 V320 Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="502" y="176" width="244" height="14" rx="3" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
+          <rect x="540" y="166" width="26" height="10" rx="2" fill="#202622" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+          <rect x="660" y="166" width="26" height="10" rx="2" fill="#202622" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+          <path d="M510 222 H740" stroke="#EBE9E0" stroke-opacity=".25" stroke-width="1.1"/>
+          <path d="M562 222 V302 M620 222 V302 M724 222 V302" stroke="#EBE9E0" stroke-opacity=".18" stroke-width="1.1"/>
+          <!-- purifier window -->
+          <rect x="528" y="236" width="66" height="42" rx="5" fill="#49F2C2" fill-opacity=".12" stroke="#49F2C2" stroke-width="1.4"/>
+          <rect x="536" y="246" width="50" height="22" rx="3" fill="#49F2C2" opacity=".32" filter="url(#hBlur)"/>
+          <path d="M552 246 V270 M569 246 V270" stroke="#0E1210" stroke-opacity=".6" stroke-width="1.5"/>
+          <!-- name plate -->
+          <rect x="614" y="210" width="112" height="72" rx="3" fill="none" stroke="#EBE9E0" stroke-opacity=".36" stroke-width="1.1"/>
+          <text x="670" y="244" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="18.5" letter-spacing=".4" fill="#EBE9E0">우로보로스</text>
+          <text x="670" y="262" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6.6" letter-spacing="1.2" fill="#9DA49E">TENDER 02 · OUROBOROS</text>
+          <!-- louvres + hazard band -->
+          <g stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1.2"><path d="M614 284 H726 M614 290 H726 M614 296 H726"/></g>
+          <rect x="510" y="304" width="232" height="12" fill="url(#hr)" opacity=".55"/>
+
+          <!-- bogie frames -->
+          <rect x="124" y="350" width="142" height="22" rx="6" fill="#202622" stroke="#EBE9E0" stroke-width="1.3"/>
+          <path d="M178 360 l7 -5 l7 5 l7 -5 l7 5 l7 -5 l7 5" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.3"/>
+          <rect x="276" y="352" width="204" height="20" rx="6" fill="#202622" stroke="#EBE9E0" stroke-width="1.3"/>
+          <path d="M310 362 l6 -4 l6 4 l6 -4 l6 4 l6 -4 l6 4" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.2"/>
+          <rect x="544" y="362" width="194" height="16" rx="5" fill="#202622" stroke="#EBE9E0" stroke-width="1.3"/>
+
+          <!-- wheels: dual articulated bogies + tender bogie -->
+          <use href="#htWheel" transform="translate(154,364)"/>
+          <use href="#htWheel" transform="translate(236,364)"/>
+          <use href="#htWheel" transform="translate(302,366) scale(.8)"/>
+          <use href="#htWheel" transform="translate(398,366) scale(.8)"/>
+          <use href="#htWheel" transform="translate(462,366) scale(.8)"/>
+          <use href="#htWheel" transform="translate(566,372) scale(.68)"/>
+          <use href="#htWheel" transform="translate(640,372) scale(.68)"/>
+          <use href="#htWheel" transform="translate(712,372) scale(.68)"/>
+
+          <!-- connecting rods -->
+          <path d="M154 364 H236" stroke="#EBE9E0" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M154 350 H236" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="154" cy="350" r="2.6" fill="#49F2C2"/><circle cx="236" cy="350" r="2.6" fill="#49F2C2"/>
+          <path d="M302 370 H398 H462" stroke="#EBE9E0" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="94" y="342" width="18" height="16" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.2"/>
 
           <!-- callouts -->
           <g font-family="'JetBrains Mono',monospace">
-            <rect x="16" y="26" width="118" height="32" fill="#121614" stroke="#49F2C2" stroke-opacity=".55"/>
-            <text x="24" y="40" font-size="10" fill="#EBE9E0">01 정화 코어</text>
-            <text x="24" y="51" font-size="7.5" letter-spacing="1.2" fill="#49F2C2">PURIFY CORE · 98.4%</text>
-            <path d="M134 42H146V232" fill="none" stroke="#49F2C2" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4"/>
-            <circle cx="146" cy="232" r="2.6" fill="#49F2C2"/>
+            <rect x="14" y="14" width="130" height="34" fill="#121614" stroke="#49F2C2" stroke-opacity=".55"/>
+            <text x="22" y="29" font-size="10" fill="#EBE9E0">01 정화 코어</text>
+            <text x="22" y="41" font-size="7.2" letter-spacing="1.1" fill="#49F2C2">PURIFY CORE · 98.4%</text>
+            <path d="M144 31 H160 V252 H180" fill="none" stroke="#49F2C2" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="180" cy="252" r="2.6" fill="#49F2C2"/>
 
-            <rect x="392" y="26" width="112" height="32" fill="#121614" stroke="#E87A3E" stroke-opacity=".6"/>
-            <text x="400" y="40" font-size="10" fill="#EBE9E0">02 에어락</text>
-            <text x="400" y="51" font-size="7.5" letter-spacing="1.2" fill="#E87A3E">AIRLOCK · CAR 04</text>
-            <path d="M456 58V160" fill="none" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 4"/>
-            <circle cx="456" cy="160" r="2.6" fill="#E87A3E"/>
+            <rect x="612" y="12" width="134" height="34" fill="#121614" stroke="#E87A3E" stroke-opacity=".6"/>
+            <text x="620" y="27" font-size="10" fill="#EBE9E0">02 장갑 객차</text>
+            <text x="620" y="39" font-size="7.2" letter-spacing="1.1" fill="#E87A3E">TENDER 02 · CAR 04</text>
+            <path d="M668 46 V120 H560 V236" fill="none" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="560" cy="236" r="2.6" fill="#E87A3E"/>
           </g>
+
+          <!-- technical footer -->
+          <path d="M14 424 H746" stroke="#EBE9E0" stroke-opacity=".16"/>
+          <path d="M14 420 V428 M50 422 V426 M90 420 V428 M130 422 V426 M170 420 V428 M210 422 V426 M250 420 V428 M290 422 V426 M330 420 V428 M370 422 V426 M410 420 V428 M450 422 V426 M490 420 V428 M530 422 V426 M570 420 V428 M610 422 V426 M650 420 V428 M690 422 V426 M730 420 V428" stroke="#EBE9E0" stroke-opacity=".22"/>
+          <text x="14" y="440" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.8" fill="#6D746E">LINE 00 · OUROBOROS · ARMORED LOCOMOTIVE</text>
+          <text x="746" y="440" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.4" fill="#6D746E">장갑 순환 열차 · 아트 스케치</text>
         </svg>
         </div>
 
@@ -1677,6 +1964,7 @@ blockquote{font-style:normal}
             <pattern id="mHatchM" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#49F2C2" opacity=".32"/></pattern>
             <radialGradient id="mGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#49F2C2" stop-opacity=".2"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></radialGradient>
             <filter id="mBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+            <linearGradient id="mBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#49F2C2" stop-opacity=".85"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></linearGradient>
             <path id="loopPath" d="M450 92 C300 92 130 170 130 300 C130 390 180 440 250 455 C320 470 380 505 450 505 C560 505 620 480 650 455 C720 430 770 380 770 300 C770 200 620 285 450 285 C450 200 450 150 450 92 Z"/>
           </defs>
 
@@ -1766,13 +2054,45 @@ blockquote{font-style:normal}
             <path d="M470 192 l-9 0 l4 -9"/>
           </g>
 
-          <!-- moving train marker -->
-          <g>
-            <rect x="-13" y="-6" width="26" height="12" rx="4" fill="#49F2C2"/>
-            <rect x="-13" y="-6" width="26" height="12" rx="4" fill="none" stroke="#0E1210" stroke-width="1.4"/>
-            <rect x="-7" y="-2.6" width="6" height="5.2" rx="1" fill="#0E1210"/>
-            <rect x="2" y="-2.6" width="6" height="5.2" rx="1" fill="#0E1210"/>
-            <circle cx="13" cy="0" r="6" fill="#49F2C2" opacity=".35" filter="url(#mBlur)"/>
+          <!-- moving train — articulated miniature: wedge locomotive + headlight cone + 2 trailing cars -->
+          <g class="map-train">
+            <ellipse cx="-1" cy="8.2" rx="28" ry="3.1" fill="#000" opacity=".5"/>
+            <!-- headlight cone -->
+            <path class="mt-beam" d="M27 -1.2 L51 -7.2 L51 7.2 L27 1.2 Z" fill="url(#mBeam)" opacity=".75"/>
+            <!-- trailing core car -->
+            <g>
+              <path d="M-10 -6 H0.6 L2.8 -3.4 V4.6 H-10 Z" fill="#1C2521" stroke="#49F2C2" stroke-width="1.15" stroke-linejoin="round"/>
+              <rect x="-7.6" y="-3.4" width="2.4" height="3.7" rx=".5" fill="#49F2C2"/>
+              <rect x="-3.9" y="-3.4" width="2.4" height="3.7" rx=".5" fill="#49F2C2" opacity=".6"/>
+              <rect x="-0.4" y="-3.4" width="1.5" height="3.7" rx=".4" fill="#F0C36B" opacity=".9"/>
+              <rect x="-6.8" y="-7.7" width="5.4" height="1.9" rx=".6" fill="#232A26" stroke="#49F2C2" stroke-opacity=".6" stroke-width=".6"/>
+              <circle cx="-6.5" cy="5.6" r="1.75" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".75" stroke-width=".6"/>
+              <circle cx="-1.5" cy="5.6" r="1.75" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".75" stroke-width=".6"/>
+            </g>
+            <path d="M1.2 0 H4.8" stroke="#EBE9E0" stroke-opacity=".7" stroke-width="1.3"/>
+            <!-- locomotive (front at +x) -->
+            <g>
+              <path d="M28 0 L22.2 -6.2 H10.6 L5 -2.4 V4.8 H25.2 L28 2.2 Z" fill="#49F2C2" stroke="#0E1210" stroke-width="1.25" stroke-linejoin="round"/>
+              <path d="M12.5 -6.2 L11 -3.4 H2.8" fill="none" stroke="#0E1210" stroke-opacity=".45" stroke-width=".8"/>
+              <rect x="12.4" y="-4.8" width="4.8" height="2.9" rx=".5" fill="#0E1210"/>
+              <rect x="18.8" y="-4.6" width="3.6" height="2.7" rx="5" fill="#0E1210" opacity=".8"/>
+              <rect x="14.2" y="-8.5" width="7.8" height="2.3" rx=".8" fill="#2A312D" stroke="#0E1210" stroke-width=".7"/>
+              <circle cx="7.6" cy="5.4" r="1.9" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".8" stroke-width=".6"/>
+              <circle cx="16.4" cy="5.4" r="1.9" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".8" stroke-width=".6"/>
+              <circle cx="24.2" cy="5.4" r="1.9" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".8" stroke-width=".6"/>
+              <circle cx="27.4" cy="-.3" r="1.8" fill="#EBE9E0"/>
+            </g>
+            <!-- trailing passenger car -->
+            <g>
+              <path d="M-23.5 -5.8 H-12.6 L-10.6 -3.4 V4.6 H-23.5 Z" fill="#1C2521" stroke="#49F2C2" stroke-width="1.15" stroke-linejoin="round"/>
+              <rect x="-21.3" y="-3.4" width="2.3" height="3.6" rx=".5" fill="#49F2C2" opacity=".85"/>
+              <rect x="-17.5" y="-3.4" width="2.3" height="3.6" rx=".5" fill="#49F2C2" opacity=".85"/>
+              <rect x="-13.7" y="-3.4" width="2.3" height="3.6" rx=".5" fill="#49F2C2" opacity=".6"/>
+              <rect x="-20.4" y="-7.5" width="5.4" height="1.9" rx=".6" fill="#232A26" stroke="#49F2C2" stroke-opacity=".6" stroke-width=".6"/>
+              <circle cx="-20.4" cy="5.6" r="1.75" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".75" stroke-width=".6"/>
+              <circle cx="-15.2" cy="5.6" r="1.75" fill="#0E1210" stroke="#49F2C2" stroke-opacity=".75" stroke-width=".6"/>
+            </g>
+            <path d="M-12.6 0 H-10.2" stroke="#EBE9E0" stroke-opacity=".7" stroke-width="1.3"/>
             <animateMotion dur="26s" repeatCount="indefinite" rotate="auto"><mpath href="#loopPath"/></animateMotion>
           </g>
 
@@ -1832,7 +2152,7 @@ blockquote{font-style:normal}
       <div class="sec-no"><span class="mono">SEC.</span><b>03</b></div>
       <div class="sec-headmain">
         <span class="kicker mono"><i></i>CUTAWAY · INSIDE THE TRAIN</span>
-        <h2 class="sec-title"><span class="sr-in"><i>〈방주 0호〉 열차 단면도</i></span></h2>
+        <h2 class="sec-title"><span class="sr-in"><i>〈우로보로스〉 열차 단면도</i></span></h2>
       </div>
       <p class="sec-desc">네 칸을 눌러 단면을 들여다봅니다. 가장 앞칸은 정화 코어, 가장 끝칸은 바깥과 맞닿은 문입니다.</p>
     </header>
@@ -1846,158 +2166,285 @@ blockquote{font-style:normal}
       </div>
 
       <div class="cutaway" id="cutaway" aria-hidden="true">
-        <svg viewBox="0 0 1200 430" role="img" aria-label="방주 0호 4칸 단면도">
+        <svg viewBox="0 0 1200 430" role="img" aria-label="우로보로스 4칸 단면도">
           <defs>
             <pattern id="cHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4" height="8" fill="#E87A3E" opacity=".85"/></pattern>
             <pattern id="cDot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="0.85" fill="#EBE9E0" opacity=".4"/></pattern>
+            <pattern id="cLouver" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="#EBE9E0" opacity=".3"/></pattern>
             <radialGradient id="cGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#49F2C2" stop-opacity=".45"/><stop offset="1" stop-color="#49F2C2" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cGlowAmber" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F0C36B" stop-opacity=".32"/><stop offset="1" stop-color="#F0C36B" stop-opacity="0"/></radialGradient>
             <linearGradient id="cFog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DA49E" stop-opacity="0"/><stop offset="1" stop-color="#9DA49E" stop-opacity=".35"/></linearGradient>
+            <linearGradient id="cHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39423D"/><stop offset=".55" stop-color="#262D28"/><stop offset="1" stop-color="#171C19"/></linearGradient>
+            <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49F2C2" stop-opacity=".18"/><stop offset="1" stop-color="#49F2C2" stop-opacity=".02"/></linearGradient>
+            <linearGradient id="cMintWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#49F2C2" stop-opacity=".34"/><stop offset="1" stop-color="#49F2C2" stop-opacity=".07"/></linearGradient>
+            <linearGradient id="cWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C36B" stop-opacity=".4"/><stop offset="1" stop-color="#F0C36B" stop-opacity=".08"/></linearGradient>
+            <linearGradient id="cSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303733"/><stop offset="1" stop-color="#191E1B"/></linearGradient>
             <filter id="cBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+            <g id="cWheel">
+              <circle r="20" fill="#141816" stroke="#EBE9E0" stroke-width="1.8"/>
+              <circle r="13.5" fill="none" stroke="#EBE9E0" stroke-opacity=".34" stroke-width="1.1"/>
+              <circle r="6.4" fill="#232A26" stroke="#EBE9E0" stroke-opacity=".6" stroke-width="1.2"/>
+              <path d="M0-19V-14.5M0 19V14.5M-19 0H-14.5M19 0H14.5M-13.4-13.4L-10.2-10.2M13.4 13.4L10.2 10.2M13.4-13.4L10.2-10.2M-13.4 13.4L-10.2 10.2" stroke="#EBE9E0" stroke-opacity=".42" stroke-width="1.2"/>
+              <circle r="2.5" fill="#49F2C2"/>
+            </g>
+            <g id="cBogieFrame">
+              <rect x="-48" y="-9" width="96" height="15" rx="4" fill="#202622" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.3"/>
+              <path d="M-30 -1 l5 -3.5 l5 3.5 l5 -3.5 l5 3.5 l5 -3.5 l5 3.5 l5 -3.5 l5 3.5 l5 -3.5 l5 3.5" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/>
+              <circle cx="-32" cy="0" r="3" fill="#49F2C2" opacity=".85"/>
+              <circle cx="32" cy="0" r="3" fill="#49F2C2" opacity=".85"/>
+            </g>
           </defs>
 
           <!-- ground -->
-          <circle cx="600" cy="120" r="330" fill="url(#cDot)" opacity=".16"/>
-          <g stroke="#EBE9E0" stroke-opacity=".26" stroke-width="2"><path d="M10 386H1190M10 398H1190"/></g>
-          <g stroke="#EBE9E0" stroke-opacity=".2" stroke-width="3" stroke-dasharray="5 17"><path d="M10 392H1190"/></g>
-          <text x="20" y="30" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.8" fill="#6D746E">CUTAWAY SECTION · LINE 00 · 4 CARS · 가칭 초안</text>
+          <circle cx="600" cy="130" r="330" fill="url(#cDot)" opacity=".15"/>
+          <g stroke="#EBE9E0" stroke-opacity=".26" stroke-width="2"><path d="M10 390H1190M10 402H1190"/></g>
+          <g stroke="#EBE9E0" stroke-opacity=".2" stroke-width="3" stroke-dasharray="5 17"><path d="M10 384H1190M10 408H1190"/></g>
+          <text x="20" y="30" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.8" fill="#6D746E">CUTAWAY SECTION · OUROBOROS · LINE 00 · 4 CARS · 가칭 초안</text>
 
-          <!-- ===== CAR 01 ===== -->
+          <!-- ===== CAR 01 · ENGINE &amp; BRIDGE ===== -->
           <g class="car-svg" data-car="0">
-            <rect class="car-frame" x="30" y="120" width="268" height="242" rx="12"/>
-            <!-- wheels -->
-            <g fill="#131614" stroke="#EBE9E0" stroke-width="1.8"><circle cx="96" cy="378" r="24"/><circle cx="176" cy="378" r="24"/><circle cx="244" cy="378" r="18"/></g>
-            <g fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"><circle cx="96" cy="378" r="9"/><circle cx="176" cy="378" r="9"/><circle cx="244" cy="378" r="7"/></g>
-            <path d="M96 378H176L244 378" stroke="#49F2C2" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- cowcatcher -->
-            <path d="M22 362L44 322H56V362Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
-            <!-- core -->
-            <circle cx="106" cy="236" r="52" fill="url(#cGlow)"/>
-            <circle cx="106" cy="236" r="40" fill="#111413" stroke="#49F2C2" stroke-width="2"/>
-            <circle cx="106" cy="236" r="28" fill="none" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="4 5" class="spin-slow"/>
-            <circle cx="106" cy="236" r="12" fill="#49F2C2"/>
-            <path d="M106 176V186M106 286V296M46 236H56M156 236H166" stroke="#49F2C2" stroke-opacity=".7" stroke-width="1.6"/>
-            <text x="106" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" letter-spacing="1.4" fill="#49F2C2">PURIFY CORE</text>
-            <!-- pipes -->
-            <path d="M146 216H176V178H204M146 252H196V270H236" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="2"/>
-            <!-- chimney -->
-            <path d="M56 120V78H84V120" fill="#202622" stroke="#EBE9E0" stroke-width="1.6"/>
-            <rect x="50" y="66" width="40" height="12" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.6"/>
-            <g fill="#49F2C2" opacity=".2"><circle cx="60" cy="48" r="9"/><circle cx="44" cy="34" r="12" opacity=".7"/></g>
+            <path class="roof-hull" d="M38 122 L52 102 H276 L290 122 Z" fill="url(#cHull)" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.4"/>
+            <path d="M60 108 H268" stroke="#EBE9E0" stroke-opacity=".25" stroke-width="1" stroke-dasharray="14 8"/>
+            <path d="M68 104 V70 L78 58 H104 V104 Z" fill="#202622" stroke="#EBE9E0" stroke-width="1.5"/>
+            <rect x="62" y="48" width="44" height="12" rx="2" fill="#262D28" stroke="#EBE9E0" stroke-width="1.5"/>
+            <path d="M74 56 V88 M86 56 V90 M98 56 V88" stroke="#EBE9E0" stroke-opacity=".22" stroke-width="1"/>
+            <g class="car-steam" fill="#49F2C2" opacity=".22"><circle cx="84" cy="34" r="9"/><circle cx="66" cy="20" r="12" opacity=".7"/></g>
+            <rect x="196" y="92" width="44" height="10" rx="2.5" fill="url(#cLouver)" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+            <path d="M258 102 V74" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/>
+            <path d="M252 82 H264 M254 90 H262" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1"/>
+            <circle cx="258" cy="72" r="2" fill="#49F2C2"/>
+            <rect class="car-frame" x="30" y="120" width="268" height="242" rx="6"/>
+            <rect x="38" y="128" width="252" height="226" rx="3" fill="url(#cGlow)" opacity=".5"/>
+            <rect x="42" y="132" width="244" height="218" rx="2" fill="none" stroke="#49F2C2" stroke-opacity=".22" stroke-dasharray="2 6"/>
+            <rect x="36" y="336" width="256" height="18" fill="url(#cHatch)" opacity=".26"/>
+            <path d="M34 336 H294" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1.1"/>
+            <!-- bridge windows -->
+            <rect x="212" y="142" width="80" height="26" rx="2" fill="url(#cMintWin)" stroke="#49F2C2" stroke-opacity=".7" stroke-width="1.2"/>
+            <path d="M232 142 V168 M252 142 V168 M272 142 V168" stroke="#0E1210" stroke-opacity=".55" stroke-width="1.4"/>
+            <!-- purify core -->
+            <circle cx="106" cy="232" r="60" fill="url(#cGlow)"/>
+            <circle cx="106" cy="232" r="46" fill="#111413" stroke="#EBE9E0" stroke-width="1.6"/>
+            <circle cx="106" cy="232" r="40" fill="none" stroke="#49F2C2" stroke-width="2"/>
+            <circle cx="106" cy="232" r="28" fill="none" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="4 5" class="spin-slow"/>
+            <circle cx="106" cy="232" r="17" fill="none" stroke="#49F2C2" stroke-opacity=".75" stroke-width="1.2"/>
+            <circle cx="106" cy="232" r="10" fill="#49F2C2" filter="url(#cBlur)" opacity=".85"/>
+            <circle cx="106" cy="232" r="9" fill="#49F2C2"/>
+            <g fill="#EBE9E0" opacity=".55"><circle cx="106" cy="190" r="1.8"/><circle cx="106" cy="274" r="1.8"/><circle cx="64" cy="232" r="1.8"/><circle cx="148" cy="232" r="1.8"/></g>
+            <path d="M106 170V180M106 284V294M44 232H54M158 232H168" stroke="#49F2C2" stroke-opacity=".7" stroke-width="1.6"/>
+            <text x="138" y="316" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.1" fill="#49F2C2">PURIFY CORE · 98.4%</text>
+            <!-- pipes + valves -->
+            <path d="M152 208 H188 V174 H214 M152 250 H202 V280 H244" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="2.2"/>
+            <circle cx="188" cy="174" r="4" fill="#1B201D" stroke="#49F2C2" stroke-width="1.3"/>
+            <circle cx="202" cy="280" r="4" fill="#1B201D" stroke="#E87A3E" stroke-width="1.3"/>
             <!-- console -->
-            <rect x="206" y="196" width="76" height="60" rx="4" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
-            <path d="M214 246L232 220L248 234L272 204" fill="none" stroke="#49F2C2" stroke-width="2"/>
-            <g fill="#49F2C2"><circle cx="214" cy="206" r="2.6"/><circle cx="226" cy="206" r="2.6"/><circle cx="238" cy="206" r="2.6" fill="#E87A3E"/></g>
-            <rect x="206" y="268" width="76" height="40" rx="3" fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"/>
-            <text x="244" y="292" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.2" fill="#9DA49E">BRIDGE</text>
-            <text x="178" y="108" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 01 · ENGINE &amp; BRIDGE</text>
+            <rect x="210" y="190" width="78" height="66" rx="4" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
+            <rect x="218" y="198" width="62" height="30" rx="2" fill="url(#cMintWin)" stroke="#49F2C2" stroke-opacity=".5" stroke-width="1"/>
+            <path d="M222 222 L236 208 L248 216 L268 200" fill="none" stroke="#49F2C2" stroke-width="2"/>
+            <g fill="#49F2C2"><circle cx="218" cy="242" r="2.6"/><circle cx="230" cy="242" r="2.6"/><circle cx="242" cy="242" r="2.6" fill="#E87A3E"/></g>
+            <rect x="250" y="236" width="30" height="10" rx="2" fill="none" stroke="#49F2C2" stroke-opacity=".5"/>
+            <rect x="210" y="264" width="78" height="46" rx="3" fill="url(#cSteel)" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.2"/>
+            <path d="M220 274 H278 M220 282 H278" stroke="#EBE9E0" stroke-opacity=".26" stroke-width="1.2"/>
+            <text x="249" y="300" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.2" fill="#9DA49E">BRIDGE</text>
+            <!-- cowcatcher -->
+            <path d="M20 362 L42 314 H56 V362 Z" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.6"/>
+            <path d="M30 362 L46 332" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"/>
+            <path d="M44 362 L56 346 V362 Z" fill="url(#cHatch)" opacity=".8"/>
+            <text x="200" y="54" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 01 · ENGINE &amp; BRIDGE</text>
+            <!-- bogies + wheels -->
+            <use href="#cBogieFrame" transform="translate(116,376)"/>
+            <use href="#cBogieFrame" transform="translate(244,376)"/>
+            <use href="#cWheel" transform="translate(84,376)"/>
+            <use href="#cWheel" transform="translate(148,376)"/>
+            <use href="#cWheel" transform="translate(212,376)"/>
+            <use href="#cWheel" transform="translate(276,376)"/>
           </g>
 
-          <!-- ===== CAR 02 ===== -->
+          <!-- ===== CAR 02 · ATRIUM GREENHOUSE ===== -->
           <g class="car-svg" data-car="1">
-            <rect class="car-frame" x="310" y="120" width="288" height="242" rx="12"/>
-            <g fill="#131614" stroke="#EBE9E0" stroke-width="1.8"><circle cx="364" cy="378" r="20"/><circle cx="432" cy="378" r="20"/><circle cx="500" cy="378" r="20"/><circle cx="556" cy="378" r="20"/></g>
-            <g fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"><circle cx="364" cy="378" r="8"/><circle cx="432" cy="378" r="8"/><circle cx="500" cy="378" r="8"/><circle cx="556" cy="378" r="8"/></g>
+            <path class="roof-hull" d="M318 122 L330 104 H578 L590 122 Z" fill="url(#cHull)" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.4"/>
             <!-- glass dome -->
-            <path d="M318 168 A132 84 0 0 1 590 168" fill="#49F2C2" fill-opacity=".06" stroke="#49F2C2" stroke-width="1.8"/>
-            <path d="M454 86V168M378 168Q398 108 454 88M530 168Q510 108 454 88M330 150Q352 106 454 88M578 150Q556 106 454 88" fill="none" stroke="#EBE9E0" stroke-opacity=".26" stroke-width="1.2"/>
-            <circle cx="536" cy="128" r="15" fill="none" stroke="#49F2C2" stroke-width="1.6"/>
-            <path d="M536 104V96M536 152V160M512 128H504M560 128H568" stroke="#49F2C2" stroke-width="1.4"/>
-            <!-- trees -->
-            <g>
-              <path d="M386 346V282" stroke="#49F2C2" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="386" cy="262" r="28" fill="#49F2C2" fill-opacity=".14" stroke="#49F2C2" stroke-width="1.8"/>
-              <circle cx="362" cy="284" r="16" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.5"/>
-              <circle cx="410" cy="284" r="16" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.5"/>
-              <path d="M520 346V292" stroke="#49F2C2" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="520" cy="274" r="24" fill="#49F2C2" fill-opacity=".14" stroke="#49F2C2" stroke-width="1.8"/>
-              <circle cx="498" cy="292" r="13" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.4"/>
-              <circle cx="542" cy="292" r="13" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.4"/>
-            </g>
+            <path d="M326 122 C348 54 560 54 582 122 Z" fill="url(#cSky)" stroke="#49F2C2" stroke-width="1.8"/>
+            <path d="M352 122 C356 100 364 86 376 76 M398 122 C402 94 414 78 430 70 M454 122 V64 M510 122 C506 94 494 78 478 70 M556 122 C552 100 544 86 532 76" fill="none" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1.2"/>
+            <path d="M336 106 Q454 86 572 106 M352 90 Q454 62 556 90" fill="none" stroke="#49F2C2" stroke-opacity=".28" stroke-width="1.1"/>
+            <path d="M454 64 V122" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1.2"/>
+            <circle cx="536" cy="108" r="11" fill="none" stroke="#49F2C2" stroke-width="1.6"/>
+            <path d="M536 89V83M536 127V133M517 108H511M555 108H561" stroke="#49F2C2" stroke-width="1.3"/>
+            <rect x="336" y="98" width="26" height="8" rx="2" fill="url(#cLouver)" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1"/>
+            <rect class="car-frame" x="310" y="120" width="288" height="242" rx="6"/>
+            <rect x="318" y="128" width="272" height="226" rx="3" fill="url(#cGlow)" opacity=".42"/>
+            <rect x="322" y="132" width="264" height="218" rx="2" fill="none" stroke="#49F2C2" stroke-opacity=".2" stroke-dasharray="2 6"/>
+            <!-- planters + trees -->
+            <rect x="342" y="330" width="76" height="18" rx="2" fill="#1B201D" stroke="#49F2C2" stroke-opacity=".45" stroke-width="1.2"/>
+            <path d="M380 330 V286" stroke="#49F2C2" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="380" cy="260" r="26" fill="#49F2C2" fill-opacity=".14" stroke="#49F2C2" stroke-width="1.8"/>
+            <circle cx="356" cy="282" r="15" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.5"/>
+            <circle cx="404" cy="282" r="15" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.5"/>
+            <path d="M380 288 l-8 -10 M380 276 l9 -8" stroke="#49F2C2" stroke-opacity=".5" stroke-width="1.3"/>
+            <rect x="486" y="330" width="76" height="18" rx="2" fill="#1B201D" stroke="#49F2C2" stroke-opacity=".45" stroke-width="1.2"/>
+            <path d="M524 330 V282" stroke="#49F2C2" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="524" cy="258" r="23" fill="#49F2C2" fill-opacity=".14" stroke="#49F2C2" stroke-width="1.8"/>
+            <circle cx="502" cy="280" r="13" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.4"/>
+            <circle cx="546" cy="280" r="13" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-width="1.4"/>
+            <path d="M524 286 l-7 -9 M524 274 l8 -7" stroke="#49F2C2" stroke-opacity=".5" stroke-width="1.2"/>
             <!-- fountain -->
-            <ellipse cx="454" cy="342" rx="44" ry="8" fill="none" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.5"/>
+            <ellipse cx="454" cy="342" rx="42" ry="8" fill="none" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.5"/>
+            <ellipse cx="454" cy="340" rx="30" ry="4.5" fill="#49F2C2" fill-opacity=".22" stroke="#49F2C2" stroke-opacity=".5" stroke-width="1"/>
             <path d="M454 334V296M454 316Q430 292 420 330M454 316Q478 292 488 330" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.5"/>
-            <line x1="322" y1="346" x2="586" y2="346" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.4"/>
-            <text x="454" y="112" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 02 · ATRIUM GREENHOUSE</text>
-            <text x="580" y="350" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.2" fill="#49F2C2">37Y-OLD SKY · INSIDE</text>
+            <!-- floor + ribs -->
+            <line x1="322" y1="348" x2="586" y2="348" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.4"/>
+            <path d="M330 348 V166 M354 348 V166 M486 348 V166 M510 348 V166 M558 348 V166 M580 348 V166" stroke="#EBE9E0" stroke-opacity=".18" stroke-width="1.1"/>
+            <text x="580" y="360" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.2" fill="#49F2C2">37Y-OLD SKY · INSIDE</text>
+            <text x="454" y="54" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 02 · ATRIUM GREENHOUSE</text>
+            <use href="#cBogieFrame" transform="translate(368,376)"/>
+            <use href="#cBogieFrame" transform="translate(540,376)"/>
+            <use href="#cWheel" transform="translate(336,376)"/>
+            <use href="#cWheel" transform="translate(400,376)"/>
+            <use href="#cWheel" transform="translate(508,376)"/>
+            <use href="#cWheel" transform="translate(572,376)"/>
           </g>
 
-          <!-- ===== CAR 03 ===== -->
+          <!-- ===== CAR 03 · LIVING &amp; SHOPS ===== -->
           <g class="car-svg" data-car="2">
-            <rect class="car-frame" x="610" y="120" width="288" height="242" rx="12"/>
-            <g fill="#131614" stroke="#EBE9E0" stroke-width="1.8"><circle cx="662" cy="378" r="20"/><circle cx="730" cy="378" r="20"/><circle cx="798" cy="378" r="20"/><circle cx="854" cy="378" r="20"/></g>
-            <g fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"><circle cx="662" cy="378" r="8"/><circle cx="730" cy="378" r="8"/><circle cx="798" cy="378" r="8"/><circle cx="854" cy="378" r="8"/></g>
-            <path d="M622 176H886" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 6"/>
-            <!-- shops -->
+            <path class="roof-hull" d="M618 122 L630 104 H878 L890 122 Z" fill="url(#cHull)" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.4"/>
+            <path d="M642 110 H870" stroke="#EBE9E0" stroke-opacity=".22" stroke-width="1" stroke-dasharray="14 8"/>
+            <!-- roof AC unit + pantograph + vent -->
+            <rect x="668" y="88" width="46" height="16" rx="3" fill="#202622" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.2"/>
+            <circle cx="682" cy="96" r="5" fill="none" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+            <path d="M682 91 V101 M677 96 H687" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1"/>
+            <g stroke="#EBE9E0" stroke-opacity=".6" stroke-width="1.3" fill="none">
+              <path d="M730 104 L748 74 L766 104 M738 104 L748 84 L758 104"/>
+              <path d="M736 70 H760" stroke-width="1.7"/>
+            </g>
+            <rect x="792" y="94" width="40" height="10" rx="2.5" fill="url(#cLouver)" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+            <rect class="car-frame" x="610" y="120" width="288" height="242" rx="6"/>
+            <rect x="618" y="128" width="272" height="226" rx="3" fill="url(#cGlowAmber)" opacity=".95"/>
+            <rect x="622" y="132" width="264" height="218" rx="2" fill="none" stroke="#F0C36B" stroke-opacity=".24" stroke-dasharray="2 6"/>
+            <rect x="616" y="336" width="276" height="18" fill="url(#cHatch)" opacity=".22"/>
+            <path d="M614 336 H894" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1.1"/>
+            <!-- upper walkway rail -->
+            <path d="M624 176 H884" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="3 6"/>
+            <!-- CAFE -->
             <g>
               <rect x="632" y="206" width="54" height="118" rx="3" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.5"/>
-              <path d="M630 206l6-14h46l6 14z" fill="#49F2C2" fill-opacity=".25" stroke="#49F2C2" stroke-width="1.4"/>
-              <circle cx="659" cy="236" r="10" fill="none" stroke="#49F2C2" stroke-width="1.4"/>
-              <rect x="644" y="264" width="30" height="36" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1.1"/>
+              <path d="M630 206l6-14h46l6 14z" fill="#49F2C2" fill-opacity=".28" stroke="#49F2C2" stroke-width="1.4"/>
+              <circle cx="659" cy="236" r="8.5" fill="none" stroke="#49F2C2" stroke-width="1.4"/>
+              <path d="M655 236 H663 M659 232 V240" stroke="#49F2C2" stroke-width="1.2"/>
+              <rect x="642" y="254" width="34" height="36" fill="url(#cWarm)" stroke="#F0C36B" stroke-opacity=".7" stroke-width="1.1"/>
+              <path d="M659 254 V290 M642 272 H676" stroke="#0E1210" stroke-opacity=".5" stroke-width="1.4"/>
+              <rect x="648" y="296" width="22" height="26" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.1"/>
               <text x="659" y="342" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.2" fill="#6D746E">CAFE</text>
             </g>
+            <!-- STAY -->
             <g>
               <rect x="696" y="206" width="54" height="118" rx="3" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.5"/>
-              <path d="M694 206l6-14h46l6 14z" fill="#EBE9E0" fill-opacity=".12" stroke="#EBE9E0" stroke-opacity=".6" stroke-width="1.3"/>
-              <rect x="708" y="232" width="30" height="26" fill="none" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2"/>
-              <path d="M714 268h18v34h-18z" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.2"/>
+              <path d="M694 206l6-14h46l6 14z" fill="#EBE9E0" fill-opacity=".13" stroke="#EBE9E0" stroke-opacity=".6" stroke-width="1.3"/>
+              <rect x="706" y="230" width="34" height="24" fill="none" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2"/>
+              <path d="M723 230 V254 M706 242 H740" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1"/>
+              <rect x="706" y="258" width="34" height="20" fill="url(#cWarm)" stroke="#F0C36B" stroke-opacity=".55" stroke-width="1"/>
+              <rect x="714" y="286" width="20" height="36" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.2"/>
               <text x="723" y="342" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.2" fill="#6D746E">STAY</text>
             </g>
+            <!-- CLINIC -->
             <g>
               <rect x="760" y="206" width="54" height="118" rx="3" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.5"/>
-              <path d="M758 206l6-14h46l6 14z" fill="#49F2C2" fill-opacity=".25" stroke="#49F2C2" stroke-width="1.4"/>
-              <path d="M787 230v26M777 240h20" stroke="#49F2C2" stroke-width="2.4" stroke-linecap="round"/>
-              <rect x="772" y="264" width="30" height="36" fill="#49F2C2" fill-opacity=".1" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1.1"/>
+              <path d="M758 206l6-14h46l6 14z" fill="#49F2C2" fill-opacity=".28" stroke="#49F2C2" stroke-width="1.4"/>
+              <path d="M787 228v26M777 240h20" stroke="#49F2C2" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="770" y="258" width="34" height="32" fill="url(#cMintWin)" stroke="#49F2C2" stroke-opacity=".7" stroke-width="1.1"/>
+              <path d="M787 258 V290 M770 274 H804" stroke="#0E1210" stroke-opacity=".5" stroke-width="1.4"/>
+              <rect x="776" y="294" width="22" height="28" fill="none" stroke="#49F2C2" stroke-opacity=".45" stroke-width="1.1"/>
               <text x="787" y="342" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.2" fill="#6D746E">CLINIC</text>
             </g>
+            <!-- SHOP -->
             <g>
               <rect x="824" y="206" width="54" height="118" rx="3" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.5"/>
-              <path d="M822 206l6-14h46l6 14z" fill="#E87A3E" fill-opacity=".3" stroke="#E87A3E" stroke-width="1.4"/>
-              <rect x="838" y="232" width="26" height="20" fill="none" stroke="#E87A3E" stroke-opacity=".7" stroke-width="1.2"/>
-              <rect x="836" y="264" width="30" height="36" fill="#E87A3E" fill-opacity=".12" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1.1"/>
+              <path d="M822 206l6-14h46l6 14z" fill="#E87A3E" fill-opacity=".32" stroke="#E87A3E" stroke-width="1.4"/>
+              <rect x="836" y="230" width="30" height="18" fill="none" stroke="#E87A3E" stroke-opacity=".75" stroke-width="1.2"/>
+              <rect x="834" y="254" width="34" height="36" fill="url(#cWarm)" stroke="#E87A3E" stroke-opacity=".6" stroke-width="1"/>
+              <path d="M851 254 V290 M834 272 H868" stroke="#0E1210" stroke-opacity=".5" stroke-width="1.4"/>
+              <rect x="840" y="296" width="22" height="26" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.1"/>
               <text x="851" y="342" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.2" fill="#6D746E">SHOP</text>
             </g>
             <!-- hanging lamps -->
             <g stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1"><path d="M640 176V190M723 176V190M787 176V190M870 176V190"/></g>
-            <g fill="#49F2C2"><circle cx="640" cy="194" r="3"/><circle cx="723" cy="194" r="3"/><circle cx="787" cy="194" r="3"/><circle cx="870" cy="194" r="3" fill="#E87A3E"/></g>
-            <text x="754" y="108" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 03 · LIVING &amp; SHOPS</text>
+            <g><circle cx="640" cy="196" r="8" fill="#F0C36B" opacity=".16" filter="url(#cBlur)"/><circle cx="723" cy="196" r="8" fill="#F0C36B" opacity=".16" filter="url(#cBlur)"/><circle cx="787" cy="196" r="8" fill="#F0C36B" opacity=".16" filter="url(#cBlur)"/><circle cx="870" cy="196" r="8" fill="#E87A3E" opacity=".16" filter="url(#cBlur)"/></g>
+            <g fill="#F0C36B"><circle cx="640" cy="194" r="3"/><circle cx="723" cy="194" r="3"/><circle cx="787" cy="194" r="3"/><circle cx="870" cy="194" r="3" fill="#E87A3E"/></g>
+            <text x="754" y="54" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 03 · LIVING &amp; SHOPS</text>
+            <use href="#cBogieFrame" transform="translate(668,376)"/>
+            <use href="#cBogieFrame" transform="translate(840,376)"/>
+            <use href="#cWheel" transform="translate(636,376)"/>
+            <use href="#cWheel" transform="translate(700,376)"/>
+            <use href="#cWheel" transform="translate(808,376)"/>
+            <use href="#cWheel" transform="translate(872,376)"/>
           </g>
 
-          <!-- ===== CAR 04 ===== -->
+          <!-- ===== CAR 04 · AIRLOCK &amp; PLATFORM ===== -->
           <g class="car-svg" data-car="3">
-            <rect class="car-frame" x="910" y="120" width="268" height="242" rx="12"/>
-            <g fill="#131614" stroke="#EBE9E0" stroke-width="1.8"><circle cx="962" cy="378" r="20"/><circle cx="1030" cy="378" r="20"/><circle cx="1098" cy="378" r="20"/><circle cx="1144" cy="378" r="16"/></g>
-            <g fill="none" stroke="#EBE9E0" stroke-opacity=".4" stroke-width="1.2"><circle cx="962" cy="378" r="8"/><circle cx="1030" cy="378" r="8"/><circle cx="1098" cy="378" r="8"/><circle cx="1144" cy="378" r="6"/></g>
-            <!-- inside/outside split -->
-            <rect x="924" y="146" width="104" height="176" rx="3" fill="none" stroke="#EBE9E0" stroke-opacity=".45" stroke-width="1.2"/>
-            <rect x="932" y="154" width="88" height="160" fill="#49F2C2" fill-opacity=".05"/>
-            <text x="976" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.4" fill="#49F2C2">INNER · 열차 안</text>
-            <text x="1100" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.4" fill="#E87A3E">OUTER · 바깥</text>
+            <path class="roof-hull" d="M918 122 L930 104 H1158 L1170 122 Z" fill="url(#cHull)" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.4"/>
+            <path d="M942 110 H1150" stroke="#EBE9E0" stroke-opacity=".22" stroke-width="1" stroke-dasharray="14 8"/>
+            <rect x="958" y="92" width="46" height="10" rx="2.5" fill="url(#cLouver)" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+            <rect x="1078" y="92" width="46" height="10" rx="2.5" fill="url(#cLouver)" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.1"/>
+            <rect class="car-frame" x="910" y="120" width="268" height="242" rx="6"/>
+            <!-- inside / outside glow -->
+            <rect x="922" y="146" width="110" height="178" rx="3" fill="url(#cMintWin)" opacity=".6" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1.2"/>
+            <rect x="920" y="146" width="106" height="178" rx="3" fill="none" stroke="#EBE9E0" stroke-opacity=".35" stroke-width="1"/>
+            <rect x="1098" y="146" width="68" height="178" rx="3" fill="#E87A3E" fill-opacity=".06" stroke="#E87A3E" stroke-opacity=".45" stroke-width="1"/>
+            <text x="977" y="138" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.4" fill="#49F2C2">INNER · 열차 안</text>
+            <text x="1132" y="138" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing="1.4" fill="#E87A3E">OUTER · 바깥</text>
+            <!-- pressure gauge -->
+            <circle cx="998" cy="172" r="12" fill="#111413" stroke="#49F2C2" stroke-width="1.4"/>
+            <path d="M998 172 L1005 166" stroke="#49F2C2" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M990 172 H992 M1004 172 H1006 M998 164 V166 M998 178 V180" stroke="#49F2C2" stroke-opacity=".6" stroke-width="1"/>
             <!-- airlock door -->
             <rect x="1038" y="152" width="56" height="170" rx="3" fill="#1B201D" stroke="#EBE9E0" stroke-width="1.8"/>
-            <rect x="1046" y="160" width="40" height="154" fill="none" stroke="#E87A3E" stroke-width="1.3" stroke-dasharray="5 4"/>
-            <path d="M1066 168V306M1038 220H1094M1038 268H1094" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.4"/>
-            <rect x="1038" y="312" width="56" height="12" fill="url(#cHatch)"/>
-            <circle cx="1066" cy="190" r="5" fill="#E87A3E"/>
+            <rect x="1046" y="160" width="18" height="154" fill="none" stroke="#E87A3E" stroke-opacity=".85" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <rect x="1068" y="160" width="18" height="154" fill="none" stroke="#49F2C2" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <path d="M1066 160 V320 M1038 224 H1094" stroke="#EBE9E0" stroke-opacity=".5" stroke-width="1.4"/>
+            <circle cx="1066" cy="190" r="6" fill="none" stroke="#E87A3E" stroke-width="1.6"/><path d="M1060 190 H1072 M1066 184 V196" stroke="#E87A3E" stroke-width="1.2"/>
+            <circle cx="1066" cy="286" r="6" fill="none" stroke="#49F2C2" stroke-width="1.6"/><path d="M1060 286 H1072 M1066 280 V292" stroke="#49F2C2" stroke-width="1.2"/>
+            <rect x="1038" y="310" width="56" height="12" fill="url(#cHatch)"/>
             <!-- arrows: fog in → filter → clean out -->
-            <path d="M968 228H1032M1020 219l12 9l-12 9" fill="none" stroke="#49F2C2" stroke-width="2.2"/>
-            <path d="M1100 228H1128M1118 221l10 7l-10 7" fill="none" stroke="#E87A3E" stroke-opacity=".8" stroke-width="1.8"/>
+            <path d="M966 236 H1030 M1020 227l10 9l-10 9" fill="none" stroke="#49F2C2" stroke-width="2.2"/>
+            <path d="M1100 236 H1158 M1148 228l10 8l-10 8" fill="none" stroke="#E87A3E" stroke-opacity=".85" stroke-width="1.9"/>
             <!-- filter cylinders -->
-            <rect x="944" y="246" width="13" height="58" rx="6" fill="#222724" stroke="#49F2C2" stroke-width="1.4"/>
-            <rect x="960" y="246" width="13" height="58" rx="6" fill="#222724" stroke="#49F2C2" stroke-width="1.4"/>
-            <text x="958" y="320" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.1" fill="#6D746E">FILTER</text>
+            <rect x="938" y="250" width="12" height="58" rx="6" fill="#222724" stroke="#49F2C2" stroke-width="1.4"/>
+            <rect x="954" y="250" width="12" height="58" rx="6" fill="#222724" stroke="#49F2C2" stroke-width="1.4"/>
+            <rect x="970" y="250" width="12" height="58" rx="6" fill="#222724" stroke="#49F2C2" stroke-width="1.4"/>
+            <path d="M940 264 H948 M956 264 H964 M972 264 H980 M940 280 H948 M956 280 H964 M972 280 H980" stroke="#49F2C2" stroke-opacity=".45" stroke-width="1"/>
+            <text x="960" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" letter-spacing="1.1" fill="#6D746E">FILTER ×3</text>
             <!-- outside fog -->
             <g fill="none" stroke="#E87A3E" stroke-opacity=".5" stroke-width="1.4">
-              <path d="M1108 196q10-10 20 0t20 0t20 0" opacity=".9"/>
-              <path d="M1108 222q10-10 20 0t20 0t20 0" opacity=".7"/>
-              <path d="M1108 248q10-10 20 0t20 0t20 0" opacity=".55"/>
-              <path d="M1108 274q10-10 20 0t20 0t20 0" opacity=".4"/>
+              <path d="M1106 196q10-10 20 0t20 0t20 0" opacity=".9"/>
+              <path d="M1106 222q10-10 20 0t20 0t20 0" opacity=".7"/>
+              <path d="M1106 248q10-10 20 0t20 0t20 0" opacity=".55"/>
+              <path d="M1106 274q10-10 20 0t20 0t20 0" opacity=".4"/>
+              <path d="M1106 300q10-10 20 0t20 0t20 0" opacity=".3"/>
             </g>
-            <text x="1044" y="108" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 04 · AIRLOCK &amp; PLATFORM</text>
+            <text x="1044" y="54" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#6D746E">CAR 04 · AIRLOCK &amp; PLATFORM</text>
+            <use href="#cBogieFrame" transform="translate(966,376)"/>
+            <use href="#cBogieFrame" transform="translate(1122,376)"/>
+            <use href="#cWheel" transform="translate(934,376)"/>
+            <use href="#cWheel" transform="translate(998,376)"/>
+            <use href="#cWheel" transform="translate(1090,376)"/>
+            <use href="#cWheel" transform="translate(1154,376)"/>
           </g>
 
-          <!-- couplers -->
-          <g fill="#262D28" stroke="#EBE9E0" stroke-width="1.4"><rect x="298" y="312" width="12" height="12"/><rect x="598" y="312" width="12" height="12"/><rect x="898" y="312" width="12" height="12"/></g>
-          <text x="1184" y="420" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.6" fill="#6D746E">FOG IN → FILTER → CLEAN AIR</text>
+          <!-- coupled gangways -->
+          <g class="gangway">
+            <rect x="298" y="178" width="12" height="152" rx="2" fill="#202622" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2"/>
+            <path d="M301 184 V324 M304 184 V324 M307 184 V324" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1"/>
+            <rect x="297" y="308" width="14" height="12" fill="#262D28" stroke="#EBE9E0" stroke-width="1.3"/>
+          </g>
+          <g class="gangway">
+            <rect x="598" y="178" width="12" height="152" rx="2" fill="#202622" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2"/>
+            <path d="M601 184 V324 M604 184 V324 M607 184 V324" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1"/>
+            <rect x="597" y="308" width="14" height="12" fill="#262D28" stroke="#EBE9E0" stroke-width="1.3"/>
+          </g>
+          <g class="gangway">
+            <rect x="898" y="178" width="12" height="152" rx="2" fill="#202622" stroke="#EBE9E0" stroke-opacity=".55" stroke-width="1.2"/>
+            <path d="M901 184 V324 M904 184 V324 M907 184 V324" stroke="#EBE9E0" stroke-opacity=".3" stroke-width="1"/>
+            <rect x="897" y="308" width="14" height="12" fill="#262D28" stroke="#EBE9E0" stroke-width="1.3"/>
+          </g>
+          <text x="1184" y="419" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.6" fill="#6D746E">FOG IN → FILTER → CLEAN AIR</text>
         </svg>
       </div>
 
@@ -2025,41 +2472,197 @@ blockquote{font-style:normal}
         <span class="kicker mono"><i></i>GUILDS &amp; ARCHIVE — 4 · 4 · 3</span>
         <h2 class="sec-title"><span class="sr-in"><i>3대 길드 · 11인 아카이브</i></span></h2>
       </div>
-      <p class="sec-desc">방주 승무원 4 · 폐기 4 · 사이버 3. 정식 이름과 종족 슬롯은 아직 확정되지 않은 <b>가칭</b> 시안입니다. 카드를 누르면 얼굴(1:1)·전신(3:4) 슬롯이 있는 도시에가 열립니다.</p>
+      <p class="sec-desc">모이라이 4 · 〈케르베로스〉 4 · 〈카두세우스〉 3. 길드 이름은 확정, 개별 인물의 정식 이름과 종족 슬롯은 아직 <b>가칭</b> 시안입니다. 길드별 챕터에서 단체 컷과 대표 인물의 전신(3:4)·얼굴(1:1)을 크게 보고, 아래 명단 칩으로 인물을 바꿉니다.</p>
     </header>
 
-    <div class="guild-strip">
-      <article class="guild-card guild-card--crew" data-reveal>
-        <span class="gc-no mono">GUILD 01 · 시작 거점</span>
-        <div class="gc-title"><h3>방주 승무원</h3><b>4<small>인</small></b></div>
-        <p>〈방주 0호〉 전 칸. 열차를 운전하고 공기와 온실, 에어락을 지키는 승무원들.</p>
-        <span class="gc-foot mono">4 MEMBERS · 가칭</span>
-      </article>
-      <article class="guild-card guild-card--rust" data-reveal style="--d:90ms">
-        <span class="gc-no mono">GUILD 02 · 거점 01 재터</span>
-        <div class="gc-title"><h3>〈러스트 독스〉</h3><b>4<small>인</small></b></div>
-        <p>방독면 · 고철 · 수거 현장파. 역에 붙박여 방주가 올 때마다 부품과 생존자를 넘긴다.</p>
-        <span class="gc-foot mono">4 MEMBERS · 가칭</span>
-      </article>
-      <article class="guild-card guild-card--dead" data-reveal style="--d:180ms">
-        <span class="gc-no mono">GUILD 03 · 출몰 02 네온구</span>
-        <div class="gc-title"><h3>〈데드 시그널〉</h3><b>3<small>인</small></b></div>
-        <p>의수 · 홀로그램 · 해킹 유목파. 선로를 따라 움직이며 정보와 가짜 표를 판다.</p>
-        <span class="gc-foot mono">3 MEMBERS · 가칭</span>
-      </article>
-    </div>
-
     <div class="filter-row" data-reveal>
-      <div class="filter" id="guildFilter" role="tablist" aria-label="길드 필터">
+      <div class="filter" id="guildFilter" role="tablist" aria-label="길드 챕터 필터">
         <button class="filter-btn is-active" type="button" role="tab" data-filter="all" aria-selected="true">전체 <span>11</span></button>
-        <button class="filter-btn" type="button" role="tab" data-filter="crew" aria-selected="false">방주 4</button>
-        <button class="filter-btn" type="button" role="tab" data-filter="rust" aria-selected="false">폐기 4</button>
-        <button class="filter-btn" type="button" role="tab" data-filter="dead" aria-selected="false">사이버 3</button>
+        <button class="filter-btn" type="button" role="tab" data-filter="crew" aria-selected="false">모이라이 <span>4</span></button>
+        <button class="filter-btn" type="button" role="tab" data-filter="rust" aria-selected="false">케르베로스 <span>4</span></button>
+        <button class="filter-btn" type="button" role="tab" data-filter="dead" aria-selected="false">카두세우스 <span>3</span></button>
       </div>
       <span class="filter-count mono" id="filterCount">11 / 11</span>
     </div>
 
-    <div class="members" id="members"></div>
+    <div class="guild-chapters" id="guildChapters">
+
+      <!-- ===== CHAPTER 01 · 모이라이 (MOIRAI) — clean acid-mint precision dossier ===== -->
+      <section class="gchapter gchapter--crew" data-guild="crew" aria-labelledby="gchTitleCrew" data-reveal>
+        <header class="gch-head">
+          <div class="gch-index"><span class="mono">CHAPTER</span><b>01</b></div>
+          <div class="gch-titles">
+            <span class="gch-kicker mono"><i></i>GUILD 01 · MOIRAI · 우로보로스 승무원 · 4 MEMBERS</span>
+            <h3 class="gch-title" id="gchTitleCrew"><em>모이라이</em><small>MOIRAI</small></h3>
+            <p class="gch-desc">〈우로보로스〉 전 칸을 지키는 승무원 4인. 시간표와 정화 코어, 온실과 에어락 — 열차가 37년을 버틴 이유를 이 사람들이 매일 손으로 확인한다.</p>
+          </div>
+          <div class="gch-stamp" aria-hidden="true"><span class="mono">L0 · CLASS 00</span><b>CREW PASS</b><i class="mono">4 / 11 · VERIFIED</i></div>
+        </header>
+        <figure class="gch-banner">
+          <img class="gch-banner-img" src="./images/guild-l0-group.png" alt="모이라이 단체 컷 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.gch-banner').classList.add('is-noart'); this.remove()">
+          <span class="gch-banner-shade" aria-hidden="true"></span>
+          <span class="gch-banner-pill mono"><i aria-hidden="true"></i>GROUP ART · SAMPLE · 교체 예정</span>
+          <span class="gch-banner-meta mono"><b>GROUP SHOT</b> · guild-l0-group.png</span>
+        </figure>
+        <div class="spot" id="spot-crew">
+          <div class="spot-full">
+            <div class="spot-full-frame">
+              <img class="spot-full-img" id="spotFull-crew" src="./images/member-full-l0-01.png" alt="L0—01 선장 전신 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.spot-full-frame').classList.add('is-noart'); this.remove()">
+              <span class="spot-full-shade" aria-hidden="true"></span>
+              <span class="spot-full-code mono" id="spotFullCode-crew">L0—01</span>
+              <span class="spot-full-name mono" id="spotFullName-crew">가칭</span>
+              <span class="spot-full-tag mono">FULL · 3:4 · 교체 예정</span>
+            </div>
+            <span class="spot-full-note mono" id="spotFullNote-crew">FULL 3:4 · member-full-l0-01.png</span>
+          </div>
+          <div class="spot-main">
+            <div class="spot-top">
+              <div class="spot-face">
+                <div class="face-frame has-art" id="spotFace-crew">
+                  <img class="face-img" id="spotFaceImg-crew" src="./images/char-l0-01.png" alt="L0—01 선장 얼굴 임시 아트" loading="lazy" decoding="async" style="object-position:50% 30%" onerror="this.remove()">
+                  <span class="ff-code mono" id="spotFaceCode-crew">L0—01</span>
+                  <span class="ff-stamp mono">가칭</span>
+                  <span class="ff-label mono">FACE · 1:1</span>
+                </div>
+              </div>
+              <div class="spot-id">
+                <span class="spot-kicker mono" id="spotKicker-crew">L0—01 · 모이라이 · MEMBER 01 / 04</span>
+                <h4 class="spot-role" id="spotRole-crew">선장</h4>
+                <p class="spot-sub" id="spotSub-crew">지휘 · 기관사</p>
+                <p class="spot-desc" id="spotDesc-crew">노선과 정차 시간을 정하는 열차의 최고 책임자. 기관사 출신이라 코어 소리만으로 상태를 안다.</p>
+              </div>
+            </div>
+            <ul class="spot-tags" id="spotTags-crew"><li>판단</li><li>책임</li><li>고집</li></ul>
+            <blockquote class="spot-line serif" id="spotLine-crew">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</blockquote>
+            <p class="spot-rel" id="spotRel-crew"></p>
+            <div class="spot-actions">
+              <button class="spot-open btn btn--ghost btn--sm" type="button" data-open-spot="L0-01">도시에 전체 열기 <span aria-hidden="true">→</span></button>
+              <span class="spot-hint mono">ROSTER CHIP · 인물 전환</span>
+            </div>
+          </div>
+        </div>
+        <div class="roster" id="roster-crew" role="tablist" aria-label="모이라이 4인 선택"></div>
+      </section>
+
+      <!-- ===== CHAPTER 02 · 〈케르베로스〉 (CERBERUS) — rugged rust field / bounty board ===== -->
+      <section class="gchapter gchapter--rust" data-guild="rust" aria-labelledby="gchTitleRust" data-reveal>
+        <span class="gch-tape" aria-hidden="true"></span>
+        <header class="gch-head">
+          <div class="gch-index"><span class="mono">CHAPTER</span><b>02</b></div>
+          <div class="gch-titles">
+            <span class="gch-kicker mono"><i></i>GUILD 02 · CERBERUS · 거점 01 재터 · 4 MEMBERS</span>
+            <h3 class="gch-title" id="gchTitleRust"><em>〈케르베로스〉</em><small>CERBERUS</small></h3>
+            <p class="gch-desc">방독면·고철·수거 현장파 4인. 01 재터의 협곡과 고철 산에서 살아남으며, 우로보로스가 정차할 때마다 부품과 생존자를 승강장에서 넘긴다.</p>
+          </div>
+          <div class="gch-stamp" aria-hidden="true"><span class="mono">RD · FIELD UNIT</span><b>BOUNTY CREW</b><i class="mono">4 / 11 · 01 재터</i></div>
+        </header>
+        <figure class="gch-banner">
+          <img class="gch-banner-img" src="./images/guild-rd-group.png" alt="〈케르베로스〉 단체 컷 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.gch-banner').classList.add('is-noart'); this.remove()">
+          <span class="gch-banner-shade" aria-hidden="true"></span>
+          <span class="gch-banner-pill mono"><i aria-hidden="true"></i>GROUP ART · SAMPLE · 교체 예정</span>
+          <span class="gch-banner-meta mono"><b>GROUP SHOT</b> · guild-rd-group.png</span>
+        </figure>
+        <div class="spot" id="spot-rust">
+          <div class="spot-full">
+            <div class="spot-full-frame">
+              <img class="spot-full-img" id="spotFull-rust" src="./images/member-full-rd-01.png" alt="RD—01 수거대장 전신 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.spot-full-frame').classList.add('is-noart'); this.remove()">
+              <span class="spot-full-shade" aria-hidden="true"></span>
+              <span class="spot-full-code mono" id="spotFullCode-rust">RD—01</span>
+              <span class="spot-full-name mono" id="spotFullName-rust">가칭</span>
+              <span class="spot-full-tag mono">FULL · 3:4 · 교체 예정</span>
+            </div>
+            <span class="spot-full-note mono" id="spotFullNote-rust">FULL 3:4 · member-full-rd-01.png</span>
+          </div>
+          <div class="spot-main">
+            <div class="spot-top">
+              <div class="spot-face">
+                <div class="face-frame has-art art-v1" id="spotFace-rust">
+                  <img class="face-img" id="spotFaceImg-rust" src="./images/char-rd-02.png" alt="RD—01 수거대장 얼굴 임시 아트" loading="lazy" decoding="async" style="object-position:50% 28%" onerror="this.remove()">
+                  <span class="ff-code mono" id="spotFaceCode-rust">RD—01</span>
+                  <span class="ff-stamp mono">가칭</span>
+                  <span class="ff-label mono">FACE · 1:1</span>
+                </div>
+              </div>
+              <div class="spot-id">
+                <span class="spot-kicker mono" id="spotKicker-rust">RD—01 · 〈케르베로스〉 · MEMBER 01 / 04</span>
+                <h4 class="spot-role" id="spotRole-rust">수거대장</h4>
+                <p class="spot-sub" id="spotSub-rust">현장 지휘 · 흥정</p>
+                <p class="spot-desc" id="spotDesc-rust">재터 협곡의 수거대를 이끈다. 다음 정차까지 버텨 내는 게 이 사람의 일이다.</p>
+              </div>
+            </div>
+            <ul class="spot-tags" id="spotTags-rust"><li>현장</li><li>흥정</li><li>책임</li></ul>
+            <blockquote class="spot-line serif" id="spotLine-rust">“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”</blockquote>
+            <p class="spot-rel" id="spotRel-rust"></p>
+            <div class="spot-actions">
+              <button class="spot-open btn btn--ghost btn--sm" type="button" data-open-spot="RD-01">도시에 전체 열기 <span aria-hidden="true">→</span></button>
+              <span class="spot-hint mono">ROSTER CHIP · 인물 전환</span>
+            </div>
+          </div>
+        </div>
+        <div class="roster" id="roster-rust" role="tablist" aria-label="케르베로스 4인 선택"></div>
+      </section>
+
+      <!-- ===== CHAPTER 03 · 〈카두세우스〉 (CADUCEUS) — electric rose-neon underground terminal ===== -->
+      <section class="gchapter gchapter--dead" data-guild="dead" aria-labelledby="gchTitleDead" data-reveal>
+        <header class="gch-head">
+          <div class="gch-index"><span class="mono">CHAPTER</span><b>03</b></div>
+          <div class="gch-titles">
+            <span class="gch-kicker mono"><i></i>GUILD 03 · CADUCEUS · 출몰 02 네온구 · 3 MEMBERS</span>
+            <h3 class="gch-title" id="gchTitleDead"><em>〈카두세우스〉</em><small>CADUCEUS</small></h3>
+            <p class="gch-desc">의수·홀로그램·해킹 유목파 3인. 02 네온구 지하와 선로를 따라 움직이며, 정보와 가짜 탑승권을 조용히 거래한다.</p>
+            <div class="gch-telemetry mono" aria-hidden="true">
+              <span class="gch-tel-bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:5px"></i><i style="height:10px"></i><i style="height:6px"></i></span>
+              <span>CH-03 · SIG 118.4 MHz</span><span>3 NODES · ENCRYPTED</span><span class="gch-tel-live"><i></i>LIVE</span>
+            </div>
+          </div>
+          <div class="gch-signal" aria-hidden="true"><span class="mono">CRT · CAM 03</span><b>SIGNAL LOCKED</b><i class="mono">3 / 11 · ENCRYPTED</i></div>
+        </header>
+        <figure class="gch-banner">
+          <img class="gch-banner-img" src="./images/guild-ds-group.png" alt="〈카두세우스〉 단체 컷 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.gch-banner').classList.add('is-noart'); this.remove()">
+          <span class="gch-banner-shade" aria-hidden="true"></span>
+          <span class="gch-banner-pill mono"><i aria-hidden="true"></i>GROUP ART · SAMPLE · 교체 예정</span>
+          <span class="gch-banner-meta mono"><b>GROUP SHOT</b> · guild-ds-group.png</span>
+        </figure>
+        <div class="spot" id="spot-dead">
+          <div class="spot-full">
+            <div class="spot-full-frame">
+              <img class="spot-full-img" id="spotFull-dead" src="./images/member-full-ds-01.png" alt="DS—01 해커 전신 임시 아트" loading="lazy" decoding="async" onerror="this.closest('.spot-full-frame').classList.add('is-noart'); this.remove()">
+              <span class="spot-full-shade" aria-hidden="true"></span>
+              <span class="spot-full-code mono" id="spotFullCode-dead">DS—01</span>
+              <span class="spot-full-name mono" id="spotFullName-dead">가칭</span>
+              <span class="spot-full-tag mono">FULL · 3:4 · 교체 예정</span>
+            </div>
+            <span class="spot-full-note mono" id="spotFullNote-dead">FULL 3:4 · member-full-ds-01.png</span>
+          </div>
+          <div class="spot-main">
+            <div class="spot-top">
+              <div class="spot-face">
+                <div class="face-frame has-art" id="spotFace-dead">
+                  <img class="face-img" id="spotFaceImg-dead" src="./images/char-ds-01.png" alt="DS—01 해커 얼굴 임시 아트" loading="lazy" decoding="async" style="object-position:50% 30%" onerror="this.remove()">
+                  <span class="ff-code mono" id="spotFaceCode-dead">DS—01</span>
+                  <span class="ff-stamp mono">가칭</span>
+                  <span class="ff-label mono">FACE · 1:1</span>
+                </div>
+              </div>
+              <div class="spot-id">
+                <span class="spot-kicker mono" id="spotKicker-dead">DS—01 · 〈카두세우스〉 · MEMBER 01 / 03</span>
+                <h4 class="spot-role" id="spotRole-dead">해커</h4>
+                <p class="spot-sub" id="spotSub-dead">신호 해독 · 예측</p>
+                <p class="spot-desc" id="spotDesc-dead">낡은 철도 신호망을 읽고 쓴다. 우로보로스가 어디서 멈출지 남보다 먼저 안다.</p>
+              </div>
+            </div>
+            <ul class="spot-tags" id="spotTags-dead"><li>느긋</li><li>독설</li><li>구멍</li></ul>
+            <blockquote class="spot-line serif" id="spotLine-dead">“우로보로스가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.”</blockquote>
+            <p class="spot-rel" id="spotRel-dead"></p>
+            <div class="spot-actions">
+              <button class="spot-open btn btn--ghost btn--sm" type="button" data-open-spot="DS-01">도시에 전체 열기 <span aria-hidden="true">→</span></button>
+              <span class="spot-hint mono">ROSTER CHIP · 인물 전환</span>
+            </div>
+          </div>
+        </div>
+        <div class="roster" id="roster-dead" role="tablist" aria-label="카두세우스 3인 선택"></div>
+      </section>
+    </div>
 
     <!-- Guild dynamics -->
     <div class="dynamics" id="dynamics" data-reveal>
@@ -2070,7 +2673,7 @@ blockquote{font-style:normal}
       </div>
 
       <div class="dyn-desktop">
-        <svg viewBox="0 0 1000 450" role="img" aria-label="방주 승무원, 러스트 독스, 데드 시그널의 관계도">
+        <svg viewBox="0 0 1000 450" role="img" aria-label="모이라이, 케르베로스, 카두세우스의 관계도">
           <defs>
             <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#EBE9E0"/></marker>
             <marker id="arwR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#E45C92"/></marker>
@@ -2084,7 +2687,7 @@ blockquote{font-style:normal}
             <path d="M-30 380C90 300 210 340 300 280S470 190 620 210S860 200 1040 120"/>
             <path d="M-30 420C100 340 220 380 310 320S480 230 630 250S860 240 1040 160"/>
           </g>
-          <text x="16" y="26" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.8" fill="#6D746E">RELATION CHART · 4 · 4 · 3 · 가칭 초안</text>
+          <text x="16" y="26" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.8" fill="#6D746E">RELATION CHART · MOIRAI · CERBERUS · CADUCEUS</text>
 
           <!-- edges -->
           <path d="M342 100 C432 42 568 42 658 100" fill="none" stroke="#EBE9E0" stroke-opacity=".65" stroke-width="2" stroke-dasharray="7 6" marker-start="url(#arw)" marker-end="url(#arw)"/>
@@ -2128,17 +2731,17 @@ blockquote{font-style:normal}
           <g>
             <path d="M66 64H310L336 90V184H66Z" fill="#171B19" stroke="#49F2C2" stroke-width="1.8"/>
             <rect x="66" y="64" width="10" height="120" fill="#49F2C2"/>
-            <text x="94" y="92" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#49F2C2">GUILD 01 · 방주</text>
-            <text x="94" y="130" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">방주 승무원</text>
-            <text x="94" y="154" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.2" fill="#9DA49E">4 MEMBERS · 방주 0호 전 칸</text>
+            <text x="94" y="92" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#49F2C2">GUILD 01 · MOIRAI</text>
+            <text x="94" y="130" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">모이라이</text>
+            <text x="94" y="154" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.2" fill="#9DA49E">4 MEMBERS · 우로보로스 승무원</text>
             <text x="94" y="174" font-family="'Pretendard','Noto Sans KR',sans-serif" font-size="12" fill="#9DA49E">차를 지키는 쪽 — 운전 · 온실 · 정화 · 에어락</text>
           </g>
           <!-- node B -->
           <g>
             <path d="M664 64H908L934 90V184H664Z" fill="#171B19" stroke="#E87A3E" stroke-width="1.8"/>
             <rect x="664" y="64" width="10" height="120" fill="#E87A3E"/>
-            <text x="692" y="92" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#E87A3E">GUILD 02 · 폐기</text>
-            <text x="692" y="130" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">〈러스트 독스〉</text>
+            <text x="692" y="92" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#E87A3E">GUILD 02 · CERBERUS</text>
+            <text x="692" y="130" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">〈케르베로스〉</text>
             <text x="692" y="154" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.2" fill="#9DA49E">4 MEMBERS · 01 재터 거점</text>
             <text x="692" y="174" font-family="'Pretendard','Noto Sans KR',sans-serif" font-size="12" fill="#9DA49E">차가 버릴 것을 줍는 쪽 — 수거 · 정찰 · 고철</text>
           </g>
@@ -2146,8 +2749,8 @@ blockquote{font-style:normal}
           <g>
             <path d="M362 292H606L632 318V412H362Z" fill="#171B19" stroke="#E45C92" stroke-width="1.8"/>
             <rect x="362" y="292" width="10" height="120" fill="#E45C92"/>
-            <text x="390" y="320" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#E45C92">GUILD 03 · 사이버</text>
-            <text x="390" y="358" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">〈데드 시그널〉</text>
+            <text x="390" y="320" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.6" fill="#E45C92">GUILD 03 · CADUCEUS</text>
+            <text x="390" y="358" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="800" font-size="30" letter-spacing="-.6" fill="#EBE9E0">〈카두세우스〉</text>
             <text x="390" y="382" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1.2" fill="#9DA49E">3 MEMBERS · 02 네온구 출몰</text>
             <text x="390" y="402" font-family="'Pretendard','Noto Sans KR',sans-serif" font-size="12" fill="#9DA49E">차를 속여 타는 쪽 — 해킹 · 위조 · 소문</text>
           </g>
@@ -2156,17 +2759,17 @@ blockquote{font-style:normal}
 
       <ul class="dyn-list" aria-label="길드 관계 요약">
         <li>
-          <div class="dl-head mono"><span class="dl-a">방주 승무원</span><i>⇄</i><span class="dl-b">러스트 독스</span><em>거래 · 정차 시 교환</em></div>
+          <div class="dl-head mono"><span class="dl-a">모이라이</span><i>⇄</i><span class="dl-b">케르베로스</span><em>거래 · 정차 시 교환</em></div>
           <p class="dl-line">부품·필터 ⇄ 물·약품</p>
           <p class="dl-sub">정차할 때마다 승강장에서 교환한다. 정원 밖 생존자와의 줄다리기.</p>
         </li>
         <li>
-          <div class="dl-head mono"><span class="dl-a">방주 승무원</span><i>⇄</i><span class="dl-b">데드 시그널</span><em class="em-rose">마찰 · 위조</em></div>
+          <div class="dl-head mono"><span class="dl-a">모이라이</span><i>⇄</i><span class="dl-b">카두세우스</span><em class="em-rose">마찰 · 위조</em></div>
           <p class="dl-line">가짜 탑승권 · 정보 탈취</p>
           <p class="dl-sub">문이 열릴 때마다 벌어지는 밀고 당김.</p>
         </li>
         <li>
-          <div class="dl-head mono"><span class="dl-a">러스트 독스</span><i>⇄</i><span class="dl-b">데드 시그널</span><em class="em-rust">암거래 · 공생</em></div>
+          <div class="dl-head mono"><span class="dl-a">케르베로스</span><i>⇄</i><span class="dl-b">카두세우스</span><em class="em-rust">암거래 · 공생</em></div>
           <p class="dl-line">고철 부품 ⇄ 신호·좌표</p>
           <p class="dl-sub">선로 밖에서만 성립하는 거래.</p>
         </li>
@@ -2222,7 +2825,7 @@ blockquote{font-style:normal}
     <div class="route-toggle" id="routeToggle" role="tablist" aria-label="시작 루트 선택" data-reveal>
       <button class="route-btn is-active" type="button" role="tab" data-route="a" aria-selected="true">
         <span class="rb-no mono">ROUTE A</span>
-        <b>방주 내부 시작</b>
+        <b>우로보로스 내부 시작</b>
         <small>맑은 봄 · 온실 아트리움에서 첫 장면</small>
         <i class="rb-rail" aria-hidden="true"></i>
       </button>
@@ -2269,14 +2872,14 @@ blockquote{font-style:normal}
     <div class="foot-top">
       <div class="foot-brand">
         <span class="brand-mark brand-mark--lg" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M1 1H21L29 9V29H1Z" fill="#49F2C2"/><path d="M7.5 7.5V22.5H14.5" stroke="#0E1210" stroke-width="3" fill="none"/><circle cx="19.8" cy="15.6" r="5.2" stroke="#0E1210" stroke-width="3" fill="none"/></svg></span>
-        <div><b class="foot-logo">LINE 00</b><p>순환 철로 대륙 아카이브 · DRAFT v3.0</p></div>
+        <div><b class="foot-logo">LINE 00</b><p>OUROBOROS · 순환 철로 대륙 아카이브 · DRAFT v4.0</p></div>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
           <span class="mono">ARCHIVE</span>
           <a href="#brief">01 한눈에 보는 세계관</a>
           <a href="#map">02 7대 구역 순환 철로 지도</a>
-          <a href="#train">03 방주 0호 열차 단면도</a>
+          <a href="#train">03 우로보로스 열차 단면도</a>
         </div>
         <div class="foot-col">
           <span class="mono">PEOPLE</span>
@@ -2294,7 +2897,7 @@ blockquote{font-style:normal}
     </div>
     <div class="foot-bottom mono">
       <span>가칭·초안 시안 — 명칭과 설정은 변경될 수 있습니다</span>
-      <span>2JE · 2026 · LOCAL DRAFT v3.0</span>
+      <span>2JE · 2026 · LOCAL DRAFT v4.0</span>
     </div>
   </div>
 </footer>
@@ -2349,7 +2952,7 @@ blockquote{font-style:normal}
       <div class="cp-who">
         <span class="cp-code mono" id="cpCode">L0—01</span>
         <b class="cp-name" id="cpName">선장</b>
-        <span class="cp-guild mono" id="cpGuild">방주 승무원 · 방주</span>
+        <span class="cp-guild mono" id="cpGuild">모이라이 · 우로보로스 승무원</span>
       </div>
     </div>
     <p class="cp-line" id="cpLine" aria-live="polite"><span id="cpText"></span><i class="cp-caret" aria-hidden="true"></i></p>
@@ -2413,7 +3016,7 @@ blockquote{font-style:normal}
   <div class="cm-panel" role="dialog" aria-modal="true" aria-labelledby="cmRole">
     <header class="cm-head">
       <div class="cm-headtxt">
-        <span class="mono cm-meta" id="cmMeta">L0—01 · 방주 승무원 · 가칭</span>
+        <span class="mono cm-meta" id="cmMeta">L0—01 · 모이라이 · 가칭</span>
         <h2 id="cmRole">선장</h2>
         <p class="cm-sub" id="cmSub">지휘 · 기관사</p>
       </div>
@@ -2808,9 +3411,9 @@ blockquote{font-style:normal}
     },
     {
       dot: '순환', kicker: 'LOOP · 1–2 YR',
-      title: '1~2년에 한 바퀴, 거대 순환 열차 〈방주 0호〉',
+      title: '1~2년에 한 바퀴, 거대 순환 열차 〈우로보로스〉',
       body: '유일하게 살아남은 거대 열차는 원형 대륙 철로를 시계 방향으로 돕니다. 한 바퀴에 1~2년, 7대 구역에 잠깐씩 멈췄다가 다시 떠난다. 바깥에 사는 사람에게 그 경적은 곧 시간표다.',
-      chips: ['방주 0호', '7대 구역', '시계 방향 · 1~2년'],
+      chips: ['우로보로스', '7대 구역', '시계 방향 · 1~2년'],
       svg: stepFrame(`
         <defs><path id="bLoop" d="M210 66C298 66 350 120 350 174C350 234 288 264 210 264C132 264 70 234 70 174C70 120 122 66 210 66Z"/></defs>
         <circle cx="210" cy="166" r="118" stroke="#EBE9E0" stroke-opacity=".08" stroke-dasharray="2 9"/>
@@ -2878,8 +3481,8 @@ blockquote{font-style:normal}
     {
       dot: '길드', kicker: '3 GUILDS · 4 · 4 · 3',
       title: '열한 명이 맞물리는 세 갈래 길드',
-      body: '방주 4인 · 폐기 4인 · 사이버 3인. 한쪽은 차를 지키고, 한쪽은 차가 버릴 것을 줍고, 한쪽은 차를 속여 탄다. 셋은 서로를 필요로 하면서도 결코 한편이 아니다.',
-      chips: ['방주 승무원 4인', '폐기 4인', '사이버 3인'],
+      body: '우로보로스 4인 · 폐기 4인 · 사이버 3인. 한쪽은 차를 지키고, 한쪽은 차가 버릴 것을 줍고, 한쪽은 차를 속여 탄다. 셋은 서로를 필요로 하면서도 결코 한편이 아니다.',
+      chips: ['모이라이 4인', '폐기 4인', '사이버 3인'],
       svg: stepFrame(`
         <text x="210" y="76" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="44" letter-spacing="1.5" fill="#EBE9E0">4 · 4 · 3</text>
         <g>
@@ -2895,9 +3498,9 @@ blockquote{font-style:normal}
           <rect x="278" y="140" width="84" height="26" fill="#E45C92" fill-opacity=".2" stroke="#E45C92"/>
           <rect x="278" y="172" width="84" height="26" fill="#E45C92" fill-opacity=".2" stroke="#E45C92"/>
         </g>
-        <text x="100" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#49F2C2">방주 승무원</text>
-        <text x="210" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#E87A3E">러스트 독스</text>
-        <text x="320" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#E45C92">데드 시그널</text>
+        <text x="100" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#49F2C2">모이라이</text>
+        <text x="210" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#E87A3E">케르베로스</text>
+        <text x="320" y="258" text-anchor="middle" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="700" font-size="12" fill="#E45C92">카두세우스</text>
         <path d="M148 170H162M258 170H272" stroke="#EBE9E0" stroke-opacity=".5" stroke-dasharray="3 3"/>
         <text x="210" y="296" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.6" fill="#6D746E">GUARDS ⇄ SCAVENGERS ⇄ SPOOFERS</text>`, 'GUILDS · 4 · 4 · 3')
     },
@@ -2926,7 +3529,7 @@ blockquote{font-style:normal}
       tag: '길드 거점 · 4인', hazard: 92, x: 50, y: 14.84, pos: 'top',
       form: '구세계 공장과 고철 산이 쌓인 협곡. 안개가 짙어 방독면 없이는 반나절도 버티기 어렵다.',
       items: ['유품(무기)', '방독면 필터', '철로 부품'],
-      link: '〈러스트 독스〉(가칭) 4인 거점. 방주가 정차할 때마다 부품과 생존자를 넘기고 맑은 물과 약품을 받는다.',
+      link: '〈케르베로스〉 4인 거점. 우로보로스가 정차할 때마다 부품과 생존자를 넘기고 맑은 물과 약품을 받는다.',
       emblem: `<svg viewBox="0 0 112 74" aria-hidden="true"><path d="M2 66L14 52L22 58L34 32L40 40V24H46V40L52 36V18H58V36L66 32L72 44L84 48L94 42L110 66Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M52 14q-7-4-2-10M58 14q7-4 2-10" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="1.3"/><path d="M88 44V22M84 28l4-6l4 6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="18" r="9" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 3"/><path d="M2 70H110" stroke="currentColor" stroke-opacity=".45"/></svg>`
     },
     {
@@ -2934,7 +3537,7 @@ blockquote{font-style:normal}
       tag: '길드 출몰 · 3인', hazard: 78, x: 14.44, y: 48.39, pos: 'left',
       form: '무너진 마천루 지하, 고장 난 홀로그램이 번쩍이는 사이버 슬럼. 지하 싱크홀을 따라 시장이 이어진다.',
       items: ['기계 의수', '홀로그램', '해킹칩'],
-      link: '〈데드 시그널〉(가칭) 3인이 선로를 따라 나타나는 곳. 정보와 가짜 표가 가장 싸게 거래된다.',
+      link: '〈카두세우스〉 3인이 선로를 따라 나타나는 곳. 정보와 가짜 표가 가장 싸게 거래된다.',
       emblem: `<svg viewBox="0 0 112 74" aria-hidden="true"><circle cx="30" cy="22" r="13" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="2 4"/><path d="M14 66V36H26V66M30 66V26H46V66M50 66V42H60V66M64 66V30H82V66M86 66V48H98V66" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M38 26V10M35 14h6" stroke="currentColor" stroke-width="1.3"/><path d="M14 38H26M30 44H46M64 42H82" stroke="currentColor" stroke-opacity=".5"/><path d="M2 66H110" stroke="currentColor" stroke-opacity=".5"/><circle cx="100" cy="16" r="2" fill="currentColor"/></svg>`
     },
     {
@@ -2950,7 +3553,7 @@ blockquote{font-style:normal}
       tag: '식수 공급지', hazard: 55, x: 72.22, y: 73.39, pos: 'right',
       form: '댐이 터져 1~3층이 물에 잠긴 도시. 옥상끼리 현수교로 이어져 있고, 배가 골목을 대신한다.',
       items: ['맑은 식수', '정수 장치', '수중 부품'],
-      link: '바깥에서 가장 귀한 깨끗한 물이 나는 산지. 방주의 식수도 여기서 채운다.',
+      link: '바깥에서 가장 귀한 깨끗한 물이 나는 산지. 우로보로스의 식수도 여기서 채운다.',
       emblem: `<svg viewBox="0 0 112 74" aria-hidden="true"><path d="M18 64V30H32V64M38 64V18H54V64M60 64V36H74V64M80 64V24H96V64" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 52q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 60q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M36 40q20-13 40 0" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-dasharray="3 3"/></svg>`
     },
     {
@@ -2994,7 +3597,7 @@ blockquote{font-style:normal}
     },
     {
       no: '02', kicker: 'CAR 02 — ATRIUM GREENHOUSE', title: '온실 구역 · 아트리움',
-      body: '유리 천장 아래 나무와 분수가 살아 있는 거대 온실. 37년 전 맑은 하늘을 그대로 옮겨 놓은 듯한, 방주에서 가장 봄다운 곳이다.',
+      body: '유리 천장 아래 나무와 분수가 살아 있는 거대 온실. 37년 전 맑은 하늘을 그대로 옮겨 놓은 듯한, 우로보로스에서 가장 봄다운 곳이다.',
       specs: [
         ['주요 시설', '유리 돔 · 분수대 · 재배 화단'],
         ['상주', '온실장(L0—02) · 승객들'],
@@ -3025,9 +3628,9 @@ blockquote{font-style:normal}
      10. DATA — 3 guilds · 11 characters (가칭)
      ========================================================= */
   const GUILD_META = {
-    crew: { name: '방주 승무원', short: '방주', color: '#49F2C2', count: 4 },
-    rust: { name: '〈러스트 독스〉', short: '폐기', color: '#E8873E', count: 4 },
-    dead: { name: '〈데드 시그널〉', short: '사이버', color: '#E45C92', count: 3 }
+    crew: { name: '모이라이', en: 'MOIRAI', short: '우로보로스 승무원', color: '#49F2C2', count: 4 },
+    rust: { name: '〈케르베로스〉', en: 'CERBERUS', short: '01 재터', color: '#E8873E', count: 4 },
+    dead: { name: '〈카두세우스〉', en: 'CADUCEUS', short: '02 네온구', color: '#E45C92', count: 3 }
   };
   const CHARS = [
     { key: 'L0-01', code: 'L0—01', guild: 'crew', role: '선장', sub: '지휘 · 기관사',
@@ -3052,19 +3655,19 @@ blockquote{font-style:normal}
       desc: '문이 열릴 때마다 가장 먼저 바깥 공기를 마주하는 사람. 들어오는 것과 나가는 것을 모두 센다.',
       tags: ['경계', '무뚝뚝', '직감'],
       line: '“문이 열리면 셋을 센다. 들어온 것, 나간 것, 돌아오지 않은 것.”',
-      rel: '〈러스트 독스〉 수거대와 정차 때마다 가장 먼저 마주한다.',
+      rel: '〈케르베로스〉 수거대와 정차 때마다 가장 먼저 마주한다.',
       species: '비인간 슬롯 (가칭)', speciesTag: '비인간 슬롯' },
     { key: 'RD-01', code: 'RD—01', guild: 'rust', role: '수거대장', sub: '현장 지휘 · 흥정',
       desc: '재터 협곡의 수거대를 이끈다. 다음 정차까지 버텨 내는 게 이 사람의 일이다.',
       tags: ['현장', '흥정', '책임'],
       line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
-      rel: '방주 승무원(L0—01)과 정차 때마다 교환을 흥정한다.',
+      rel: '모이라이(L0—01)과 정차 때마다 교환을 흥정한다.',
       species: '인간 (가칭)', speciesTag: null },
     { key: 'RD-02', code: 'RD—02', guild: 'rust', role: '방독면 정찰', sub: '정찰 · 안개 읽기',
       desc: '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 센다.',
       tags: ['조용', '예민', '안개'],
       line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
-      rel: '〈데드 시그널〉의 신호를 주워 듣고, 안개 속에서 길을 찾는다.',
+      rel: '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 길을 찾는다.',
       species: '비인간 슬롯 (가칭)', speciesTag: '비인간 슬롯' },
     { key: 'RD-03', code: 'RD—03', guild: 'rust', role: '고철 도끼', sub: '돌격 · 부품 수거',
       desc: '열차 부품을 쇠도끼로 뜯어 오는 현장 주력. 말보다 손이 빠르다.',
@@ -3079,10 +3682,10 @@ blockquote{font-style:normal}
       rel: '수거대장(RD—01)의 수거대에서 자랐다.',
       species: '비인간 슬롯 (가칭)', speciesTag: '비인간 슬롯' },
     { key: 'DS-01', code: 'DS—01', guild: 'dead', role: '해커', sub: '신호 해독 · 예측',
-      desc: '낡은 철도 신호망을 읽고 쓴다. 방주가 어디서 멈출지 남보다 먼저 안다.',
+      desc: '낡은 철도 신호망을 읽고 쓴다. 우로보로스가 어디서 멈출지 남보다 먼저 안다.',
       tags: ['느긋', '독설', '구멍'],
-      line: '“방주가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.”',
-      rel: '〈러스트 독스〉와 정차 좌표를 암거래한다.',
+      line: '“우로보로스가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.”',
+      rel: '〈케르베로스〉와 정차 좌표를 암거래한다.',
       species: '인간 (가칭)', speciesTag: null },
     { key: 'DS-02', code: 'DS—02', guild: 'dead', role: '의수 위조꾼', sub: '의수 · 가짜 탑승권',
       desc: '기계 의수와 가짜 탑승권을 만든다. 정품보다 잘 만들겠다는 게 문제다.',
@@ -3106,13 +3709,13 @@ blockquote{font-style:normal}
       def: '37년 전 대기 정화 탑이 무너진 직후, 대지를 덮은 독성 네온 안개를 현장에서 부르는 말. 회색이 아니라 초록과 자홍으로 번지기 때문에 붙은 이름이다.',
       quote: '“오늘 그레이 아웃이 옅다” — 안개가 비교적 옅어 바깥 활동에 숨 쉴 틈이 있다는 뜻. (가칭 초안)' },
     { code: 'G-02', term: '정화 코어', en: 'PURIFY CORE', cat: '설비',
-      def: '〈방주 0호〉의 공기를 맑게 유지하는 심장. 코어가 감당할 수 있는 인원이 정해져 있어, 탑승은 정원제로만 허가된다.',
+      def: '〈우로보로스〉의 공기를 맑게 유지하는 심장. 코어가 감당할 수 있는 인원이 정해져 있어, 탑승은 정원제로만 허가된다.',
       quote: '“코어가 숨 쉬는 낮은 소리가 바닥을 타고 흐른다.” — 기관실 벽에 귀를 대면 들린다. (가칭 초안)' },
     { code: 'G-03', term: '방독면 필터', en: 'FILTER', cat: '소모품',
       def: '바깥 안개 속에서 숨을 쉬기 위한 필수 소모품. 교체 주기가 곧 목숨이라, 01 재터에서 가장 비싸게 거래된다.',
-      quote: '“필터 교체 주기를 초 단위로 센다.” — 〈러스트 독스〉 정찰의 습관. (가칭 초안)' },
+      quote: '“필터 교체 주기를 초 단위로 센다.” — 〈케르베로스〉 정찰의 습관. (가칭 초안)' },
     { code: 'G-04', term: '순환 주기', en: 'LOOP CYCLE', cat: '운행',
-      def: '〈방주 0호〉가 대륙 철로를 한 바퀴 도는 데 걸리는 시간. 1~2년이며, 역마다 정차 시각이 따로 정해져 있다.',
+      def: '〈우로보로스〉가 대륙 철로를 한 바퀴 도는 데 걸리는 시간. 1~2년이며, 역마다 정차 시각이 따로 정해져 있다.',
       quote: '“바깥에 사는 사람에게 그 경적은 곧 시간표다.” (가칭 초안)' },
     { code: 'G-05', term: '정원제', en: 'QUOTA', cat: '규정',
       def: '정화 코어가 감당할 수 있는 인원만 탑승을 허가하는 제도. 이 세계에서 탑승권 한 장은 곧 목숨 한 장이다.',
@@ -3125,18 +3728,18 @@ blockquote{font-style:normal}
   const ROUTES = {
     a: {
       quote: '“다음 정차, 01 재터. 바깥 안개 농도 — 경보.”<br>아트리움의 유리 천장으로 오전의 빛이 떨어진다. 맑은 봄이다.',
-      cite: 'ROUTE A · 방주 내부 시작',
-      place: '방주 0호 · 02 온실 구역(아트리움)',
+      cite: 'ROUTE A · 우로보로스 내부 시작',
+      place: '우로보로스 · 02 온실 구역(아트리움)',
       mood: '맑은 봄 · 유리 천장 아래 햇빛 · 그러나 시선은 조용히 경계한다',
-      meet: '방주 승무원 4인 — 선장이 탑승 명단에서 {user}의 이름을 확인한다',
+      meet: '모이라이 4인 — 선장이 탑승 명단에서 {user}의 이름을 확인한다',
       goal: '정원제 탑승권을 지켜라. 다음 정차역 01 재터에서 문이 열리고, 바깥 길드와 처음 부딪힌다.'
     },
     b: {
       quote: '“한 시간 뒤면 그 문이 닫혀.”<br>안개 너머에서 1년 반 만에, 낮은 경적이 울린다.',
       cite: 'ROUTE B · 바깥 유랑자 시작',
       place: '01 재터 승강장 · 독성 안개 · 방독면 필터 1개',
-      mood: '안개 · 고철 · 셈하는 소리 · 다시 울린 방주의 경적',
-      meet: '〈러스트 독스〉 수거대 — 오늘 밤, 방주가 온다',
+      mood: '안개 · 고철 · 셈하는 소리 · 다시 울린 우로보로스의 경적',
+      meet: '〈케르베로스〉 수거대 — 오늘 밤, 우로보로스가 온다',
       goal: '정차 시한 안에 필터를 구하고, 진짜든 가짜든 탑승권을 손에 넣어라.'
     }
   };
@@ -3201,6 +3804,14 @@ blockquote{font-style:normal}
   const ART = {
     hero: './images/hero-standee.png',
     zone: id => `./images/zone-${id}.png`,
+    /* 길드 단체 컷 슬롯 (21:9 · 1493×640) — 같은 파일명으로 덮어쓰기 */
+    group: { crew: './images/guild-l0-group.png', rust: './images/guild-rd-group.png', dead: './images/guild-ds-group.png' },
+    /* 멤버 전신/반신 FULL 3:4 슬롯 (720×960) — 같은 파일명으로 덮어쓰기 */
+    full: {
+      'L0-01': './images/member-full-l0-01.png', 'L0-02': './images/member-full-l0-02.png', 'L0-03': './images/member-full-l0-03.png', 'L0-04': './images/member-full-l0-04.png',
+      'RD-01': './images/member-full-rd-01.png', 'RD-02': './images/member-full-rd-02.png', 'RD-03': './images/member-full-rd-03.png', 'RD-04': './images/member-full-rd-04.png',
+      'DS-01': './images/member-full-ds-01.png', 'DS-02': './images/member-full-ds-02.png', 'DS-03': './images/member-full-ds-03.png'
+    },
     chars: {
       'L0-01': { src: './images/char-l0-01.png', v: 0, pos: '50% 30%' },
       'L0-02': { src: './images/char-l0-01.png', v: 1, pos: '56% 28%' },
@@ -3214,8 +3825,6 @@ blockquote{font-style:normal}
       'DS-02': { src: './images/char-ds-01.png', v: 1, pos: '54% 30%' },
       'DS-03': { src: './images/char-ds-03.png', v: 0, pos: '50% 26%' }
     },
-    /* 도시에 모달 FULL/HALF 3:4 슬롯 — 지정이 없으면 chars의 src를 세로 크롭해 씁니다 */
-    full: { 'L0-01': './images/hero-standee.png' },
     /* 통신 미리보기 창 아바타 (CP 3인) */
     cp: { 'L0-01': './images/char-l0-01.png', 'RD-02': './images/char-rd-02.png', 'DS-01': './images/char-ds-01.png' }
   };
@@ -3315,34 +3924,71 @@ blockquote{font-style:normal}
   }
 
   /* =========================================================
-     15. GUILDS — 11 character cards (FACE 1:1) + modal
+     15. GUILDS — 3 guild chapters · spotlight roster stage (FULL 3:4 + FACE 1:1)
      ========================================================= */
-  function memberCardHTML(c) {
-    const g = GUILD_META[c.guild];
+  const GUILD_ORDER = ['crew', 'rust', 'dead'];
+  const spotState = { crew: 0, rust: 0, dead: 0 };
+  function guildMembers(g) { return CHARS.filter(c => c.guild === g); }
+
+  function rosterChipHTML(c, i) {
     const a = ART.chars[c.key] || {};
     const v = a.v ? ` art-v${a.v}` : '';
-    return `<article class="mcard" data-guild="${c.guild}" data-id="${c.key}" style="--c:${g.color}">
-      <div class="mcard-face"><div class="face-frame has-art${v}">
-        ${faceGuide()}
-        <img class="face-img" src="${a.src || ''}" alt="${c.code} ${c.role} 임시 일러스트" loading="lazy" decoding="async" style="object-position:${a.pos || '50% 30%'}" onerror="this.remove()">
-        <span class="ff-code mono">${c.code}</span><span class="ff-stamp mono">가칭</span>
-        <span class="ff-label mono">FACE · 1:1</span><span class="ff-hint mono">SAMPLE · 임시</span>
-      </div></div>
-      <div class="mcard-body">
-        <span class="mcard-kicker mono">${g.name} · ${g.count}인</span>
-        <div class="mcard-roleline"><h3 class="mcard-role">${c.role}</h3>${c.speciesTag ? `<span class="mcard-sp mono">${c.speciesTag}</span>` : ''}</div>
-        <p class="mcard-sub">${c.sub}</p>
-        <p class="mcard-desc">${c.desc}</p>
-        <ul class="mcard-tags">${c.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-      </div>
-      <footer class="mcard-foot"><span class="mono">정식 이름 미확정</span><span class="mono mcard-more">도시에 열기 →</span></footer>
-      <button class="mcard-hit" type="button" data-open="${c.key}" aria-haspopup="dialog" aria-label="${c.code} ${c.role} 도시에 열기"></button>
-    </article>`;
+    const on = i === spotState[c.guild];
+    return `<button class="rc-chip${on ? ' is-active' : ''}" type="button" role="tab" aria-selected="${on ? 'true' : 'false'}" data-guild="${c.guild}" data-i="${i}" aria-label="${c.code} ${c.role} 선택">
+      <span class="rc-thumb${v}"><img src="${a.src || ''}" alt="" loading="lazy" decoding="async" style="object-position:${a.pos || '50% 30%'}" onerror="this.remove()"></span>
+      <span class="rc-txt"><b class="mono">${c.code}</b><i>${c.role}</i></span>
+    </button>`;
   }
-  function renderMembers() { const box = $('#members'); if (box) box.innerHTML = CHARS.map(memberCardHTML).join(''); }
+  function renderRosters() {
+    GUILD_ORDER.forEach(g => {
+      const box = $(`#roster-${g}`); if (!box) return;
+      const ms = guildMembers(g); if (spotState[g] >= ms.length) spotState[g] = 0;
+      box.innerHTML = ms.map((c, i) => rosterChipHTML(c, i)).join('');
+    });
+  }
+  function paintSpotlight(g, animate, silent) {
+    const ms = guildMembers(g), c = ms[spotState[g]]; if (!c) return;
+    const gmeta = GUILD_META[c.guild];
+    const a = ART.chars[c.key] || {};
+    const v = a.v ? ` art-v${a.v}` : '';
+    const set = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
+    const full = $(`#spotFull-${g}`);
+    if (full) { full.src = ART.full[c.key] || a.src || ''; full.alt = `${c.code} ${c.role} 전신 임시 아트`; }
+    const frame = $(`#spotFace-${g}`);
+    if (frame) frame.className = `face-frame has-art${v}`;
+    const faceImg = $(`#spotFaceImg-${g}`);
+    if (faceImg) { faceImg.src = a.src || ''; faceImg.style.objectPosition = a.pos || '50% 30%'; faceImg.alt = `${c.code} ${c.role} 얼굴 임시 아트`; }
+    const note = $(`#spotFullNote-${g}`);
+    if (note) note.textContent = `FULL 3:4 · ${(ART.full[c.key] || '').split('/').pop()}`;
+    set(`#spotFullCode-${g}`, c.code); set(`#spotFaceCode-${g}`, c.code); set(`#spotFullName-${g}`, '가칭');
+    set(`#spotKicker-${g}`, `${c.code} · ${gmeta.name} · MEMBER ${pad2(spotState[g] + 1)} / ${pad2(ms.length)}`);
+    set(`#spotRole-${g}`, c.role); set(`#spotSub-${g}`, c.sub); set(`#spotDesc-${g}`, c.desc);
+    const tags = $(`#spotTags-${g}`);
+    if (tags) tags.innerHTML = c.tags.map(t => `<li>${t}</li>`).join('') + (c.speciesTag ? `<li class="spot-sp">${c.speciesTag}</li>` : '');
+    const line = $(`#spotLine-${g}`); if (line) line.textContent = c.line;
+    const rel = $(`#spotRel-${g}`); if (rel) rel.textContent = c.rel;
+    const op = $(`#spot-${g} [data-open-spot]`); if (op) op.dataset.openSpot = c.key;
+    $$(`#roster-${g} .rc-chip`).forEach((b, i) => { const on = i === spotState[g]; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if (animate && !RM) {
+      const spot = $(`#spot-${g}`);
+      if (spot) [spot.querySelector('.spot-full'), spot.querySelector('.spot-main')].forEach(el => {
+        if (el && el.animate) el.animate([{ opacity: .25, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      });
+    }
+    if (!silent) fire('l00:char', { key: c.key, code: c.code, role: c.role, guild: c.guild });
+  }
+  function setSpot(g, i) {
+    const ms = guildMembers(g); if (!ms.length) return;
+    spotState[g] = ((i % ms.length) + ms.length) % ms.length;
+    paintSpotlight(g, true, false);
+  }
   function applyFilter(f) {
     let shown = 0;
-    $$('#members .mcard').forEach(m => { const on = f === 'all' || m.dataset.guild === f; m.hidden = !on; if (on) shown++; });
+    $$('#guildChapters .gchapter').forEach(ch => {
+      const on = f === 'all' || ch.dataset.guild === f;
+      ch.hidden = !on;
+      if (on) shown += guildMembers(ch.dataset.guild).length;
+    });
     $$('#guildFilter .filter-btn').forEach(x => { const on = x.dataset.filter === f; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
     const c = $('#filterCount'); if (c) c.textContent = `${shown} / ${CHARS.length}`;
     fire('l00:filter', { filter: f });
@@ -3513,14 +4159,27 @@ blockquote{font-style:normal}
     if (cut) cut.addEventListener('click', e => { const g = e.target.closest ? e.target.closest('.car-svg') : null; if (g) selectCar(Number(g.dataset.car)); });
 
     /* guilds */
-    renderMembers();
+    renderRosters();
+    GUILD_ORDER.forEach(g => paintSpotlight(g, false, true));
     const gf = $('#guildFilter');
     if (gf) gf.addEventListener('click', e => { const b = e.target.closest('.filter-btn'); if (b) applyFilter(b.dataset.filter); });
-    const mem = $('#members');
-    if (mem) mem.addEventListener('click', e => {
-      const hit = e.target.closest('[data-open]'); if (!hit) return;
-      const idx = CHARS.findIndex(c => c.key === hit.dataset.open);
-      if (idx >= 0) openChar(idx, hit);
+    const gch = $('#guildChapters');
+    if (gch) gch.addEventListener('click', e => {
+      const chip = e.target.closest('.rc-chip');
+      if (chip) { setSpot(chip.dataset.guild, Number(chip.dataset.i)); return; }
+      const hit = e.target.closest('[data-open-spot]');
+      if (hit) {
+        const idx = CHARS.findIndex(c => c.key === hit.dataset.openSpot);
+        if (idx >= 0) openChar(idx, hit);
+      }
+    });
+    if (gch) gch.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const chip = e.target.closest('.rc-chip'); if (!chip) return;
+      e.preventDefault();
+      const g = chip.dataset.guild, ms = guildMembers(g), d = e.key === 'ArrowRight' ? 1 : -1;
+      setSpot(g, (Number(chip.dataset.i) + d + ms.length) % ms.length);
+      const nb = $(`#roster-${g} .rc-chip[data-i="${spotState[g]}"]`); if (nb) nb.focus({ preventScroll: true });
     });
     const cmClose = $('#cmClose'), cmScrim = $('#cmScrim'), cmPrev = $('#cmPrev'), cmNext = $('#cmNext');
     if (cmClose) cmClose.addEventListener('click', closeChar);
@@ -3594,7 +4253,7 @@ blockquote{font-style:normal}
   updateRail();
 
   /* QA / debug hooks (not linked from UI) */
-  window.__LINE00__ = { revealAll, selectStation, selectCar, selectGloss, setRoute, openChar, closeChar, openCd, closeCd, updateRail, goZone, applyFilter, board };
+  window.__LINE00__ = { revealAll, selectStation, selectCar, selectGloss, setRoute, openChar, closeChar, openCd, closeCd, updateRail, goZone, applyFilter, setSpot, paintSpotlight, board };
 })();
 
 /* =========================================================
@@ -3608,7 +4267,7 @@ blockquote{font-style:normal}
   const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* =========================================================
-     A. CINEMATIC ENTRANCE — PLATFORM 00 → BOARDING / 방주 0호. → Home
+     A. CINEMATIC ENTRANCE — PLATFORM 00 → BOARDING / 우로보로스. → Home
      ========================================================= */
   const cine = $('#cine'), cineType = $('#cineType');
   const CINE_LINE = '“공기 정화 완료. {user}님, 정시 출발합니다.”';
@@ -3731,11 +4390,11 @@ blockquote{font-style:normal}
      ========================================================= */
   const CP = [
     {
-      key: 'L0-01', code: 'L0—01', role: '선장', guild: '방주 승무원', short: '방주',
+      key: 'L0-01', code: 'L0—01', role: '선장', guild: '모이라이', short: '우로보로스 승무원',
       color: '#49F2C2', dim: 'rgba(73,242,194,.15)',
       lines: {
         arrival: [
-          '어서 오세요, {user}. 방주 0호는 37년째 정시에 출발합니다. 오늘도 예외는 없지요.',
+          '어서 오세요, {user}. 우로보로스는 37년째 정시에 출발합니다. 오늘도 예외는 없지요.',
           '탑승 확인. 공기 정화 완료, 정원 한 자 남았습니다. — 안내는 제가 맡죠.'
         ],
         sec: {
@@ -3748,29 +4407,29 @@ blockquote{font-style:normal}
           user: ['{user}의 시작 설정이군요. 어디서 시작하든, 명단에 이름이 올라야 문이 열립니다.']
         },
         zone: {
-          '01': ['01 재터. 안개 위험도 92%. 방독면 없이 반나절이 한계죠. 〈러스트 독스〉가 거기서 삽니다.'],
-          '02': ['02 네온구. 고장 난 홀로그램이 번쩍이는 지하 슬럼. 〈데드 시그널〉의 소굴이지요.'],
+          '01': ['01 재터. 안개 위험도 92%. 방독면 없이 반나절이 한계죠. 〈케르베로스〉가 거기서 삽니다.'],
+          '02': ['02 네온구. 고장 난 홀로그램이 번쩍이는 지하 슬럼. 〈카두세우스〉의 소굴이지요.'],
           '03': ['03 백사선. 낮에는 통과하지 않습니다. 유리가 모래 대신 눈을 태우니까요.'],
-          '04': ['04 수몰구. 방주가 채우는 물의 원천입니다. 옥상 현수교는… 저도 동의한 적 없습니다만.'],
+          '04': ['04 수몰구. 우로보로스가 채우는 물의 원천입니다. 옥상 현수교는… 저도 동의한 적 없습니다만.'],
           '05': ['05 포자림. 위험도 88%. 약품은 전부 여기서 나오죠. 숨을 깊게 쉬지 마십시오.'],
           '06': ['06 철종탑. 시간표의 원점입니다. 모든 정차 시각이 저 종에서 시작하죠.'],
           '07': ['07 청람역… 공식 시간표에는 없는 이름입니다. 하차 인원 0. — 저보다 위에서 지운 이름이지요.']
         },
         guild: {
-          crew: ['방주 승무원 4인. 운전·온실·정화·에어락. 차를 지키는 쪽입니다.'],
-          rust: ['〈러스트 독스〉 4인. 정차 때마다 부품을 넘기는 쪽. 흥정이 길면 다음 정차가 늦어집니다.'],
-          dead: ['〈데드 시그널〉 3인. 가짜 표를 만들고 남의 신호를 엿듣죠. — 문을 열기 전에 반드시 확인하십시오.']
+          crew: ['모이라이 4인. 운전·온실·정화·에어락. 차를 지키는 쪽입니다.'],
+          rust: ['〈케르베로스〉 4인. 정차 때마다 부품을 넘기는 쪽. 흥정이 길면 다음 정차가 늦어집니다.'],
+          dead: ['〈카두세우스〉 3인. 가짜 표를 만들고 남의 신호를 엿듣죠. — 문을 열기 전에 반드시 확인하십시오.']
         },
         char: {
           'L0-01': ['…제 도시에입니다. 시간표는 지킵니다. 그게 이 열차가 37년을 버틴 이유죠.'],
           'L0-02': ['온실장. 저 나무들이 숨을 만들어 주지요. 그런데 요즘 잎끝이 조금 이상합니다.'],
           'L0-03': ['정화관. 코어 소리를 제보다 먼저 알아챕니다. 의무실 문이 닫히는 날은 조심하십시오.'],
           'L0-04': ['에어락 경비. 문을 여는 건 제 명령, 닫는 건 저 사람의 판단. 그게 균형이죠.'],
-          'RD-01': ['〈러스트 독스〉 수거대장. 정차마다 저와 교환을 흥정하죠. 흥정 상대는 없어도 셈은 정확합니다.'],
+          'RD-01': ['〈케르베로스〉 수거대장. 정차마다 저와 교환을 흥정하죠. 흥정 상대는 없어도 셈은 정확합니다.'],
           'RD-02': ['방독면 정찰. 안개 속의 소리를 먼저 듣는 사람. 필터 교체 주기를 초 단위로 셉니다.'],
           'RD-03': ['고철 도끼. 말보다 손이 빠르지요. — 차 부품을 뜯기 전에 제가 먼저 막아야 합니다.'],
           'RD-04': ['견습 정비공. 고칠 수 있다는 말을 참 좋아합니다. 바깥까지 고칠 수 있다고 믿는지요.'],
-          'DS-01': ['해커. 방주가 어디서 멈출지 남보다 먼저 압니다. — 그래서 가장 경계하는 인물이죠.'],
+          'DS-01': ['해커. 우로보로스가 어디서 멈출지 남보다 먼저 압니다. — 그래서 가장 경계하는 인물이죠.'],
           'DS-02': ['의수 위조꾼. 가짜 탑승권을 정품보다 잘 만든다고 합니다. 에어락에서 제일 자주 막는 표지요.'],
           'DS-03': ['홀로그램 전령. 소문을 팔러 선로를 따라다닙니다. 보이지 않아도 그 소문이 먼저 닿지요.']
         },
@@ -3787,7 +4446,7 @@ blockquote{font-style:normal}
           3: ['정화 에어락. 바깥과 맞닿은 유일한 문 — 열 때마다 셋을 셉니다.']
         },
         route: {
-          a: ['방주 내부 시작. 아트리움의 맑은 봄이군요. 명단 확인부터 하겠습니다.'],
+          a: ['우로보로스 내부 시작. 아트리움의 맑은 봄이군요. 명단 확인부터 하겠습니다.'],
           b: ['바깥 유랑자 시작. 재터 승강장에서 한 시간… 문이 닫히기 전에 오셔야 합니다.']
         },
         poke: [
@@ -3800,11 +4459,11 @@ blockquote{font-style:normal}
       }
     },
     {
-      key: 'RD-02', code: 'RD—02', role: '방독면 정찰', guild: '〈러스트 독스〉', short: '폐기',
+      key: 'RD-02', code: 'RD—02', role: '방독면 정찰', guild: '〈케르베로스〉', short: '폐기',
       color: '#E87A3E', dim: 'rgba(232,122,62,.16)',
       lines: {
         arrival: [
-          '쉿. …방주가 들어왔어. {user}, 필터 냄새부터 확인해. 지금 공기, 좀 무거워.',
+          '쉿. …우로보로스가 들어왔어. {user}, 필터 냄새부터 확인해. 지금 공기, 좀 무거워.',
           '들려? 바깥 안개가 말하는 소리. …아니야, 경적이었어. {user}, 어서 타.'
         ],
         sec: {
@@ -3826,9 +4485,9 @@ blockquote{font-style:normal}
           '07': ['07 청람역. …들어 본 적 있어. 안개가 닿지 않는 해안. 거긴 필터가 필요 없대. …말만 그래.']
         },
         guild: {
-          crew: ['방주 승무원. 우리가 올라타는 문을 여는 쪽. …문 닫는 건 무섭게 빨라.'],
-          rust: ['러스트 독스. 내 식구들이야. 고철 사이에서 안개 셈하는 사람들. 나쁘지 않아.'],
-          dead: ['데드 시그널. 소리로 이뤄진 사람들. 안개 속에서 가장 믿기 어려운 쪽이지.']
+          crew: ['모이라이. 우리가 올라타는 문을 여는 쪽. …문 닫는 건 무섭게 빨라.'],
+          rust: ['케르베로스. 내 식구들이야. 고철 사이에서 안개 셈하는 사람들. 나쁘지 않아.'],
+          dead: ['카두세우스. 소리로 이뤄진 사람들. 안개 속에서 가장 믿기 어려운 쪽이지.']
         },
         char: {
           'L0-01': ['선장. 저 사람이 문을 열지, 내 식구들은 밖에서 기다려. …오래 기다려 본 적 있어.'],
@@ -3856,7 +4515,7 @@ blockquote{font-style:normal}
           3: ['에어락. 문이 열리면 내가 제일 먼저 안개를 마주해. 늘.']
         },
         route: {
-          a: ['방주 안에서 시작이라… 좋아. 바깥 안개 없이 아침을 맞는 거, 나도 한 번은 해 보고 싶었어.'],
+          a: ['우로보로스 안에서 시작이라… 좋아. 바깥 안개 없이 아침을 맞는 거, 나도 한 번은 해 보고 싶었어.'],
           b: ['재터에서 시작이라니. 나와 같은 길. 방독면부터 챙겨.']
         },
         poke: [
@@ -3869,24 +4528,24 @@ blockquote{font-style:normal}
       }
     },
     {
-      key: 'DS-01', code: 'DS—01', role: '해커', guild: '〈데드 시그널〉', short: '사이버',
+      key: 'DS-01', code: 'DS—01', role: '해커', guild: '〈카두세우스〉', short: '사이버',
       color: '#E45C92', dim: 'rgba(228,92,146,.15)',
       lines: {
         arrival: [
-          '어, 탔네? {user}, 신호 확인 완료. 방주 0호 통신망에 접속했다 — 읽기 전용으로만.',
-          '방주가 어디서 멈출지 궁금해? 그건 내가 아는 게 아니라, 신호가 아는 거야. {user}, 한 줄씩 읽어 줄게.'
+          '어, 탔네? {user}, 신호 확인 완료. 우로보로스 통신망에 접속했다 — 읽기 전용으로만.',
+          '우로보로스가 어디서 멈출지 궁금해? 그건 내가 아는 게 아니라, 신호가 아는 거야. {user}, 한 줄씩 읽어 줄게.'
         ],
         sec: {
           home: ['메인 화면. 배경 글자 세 줄이 전부 신호처럼 보이지? LINE 00, CIRCULAR RAIL, AFTER THE FOG.'],
           brief: ['브리핑 여섯 장. 신호 잡힌 기록이야. 37년 전 것도 섞여 있어 — 출처는 비밀이고.'],
           map: ['노선도. 일곱 역이 전부 순환으로 묶여 있어. …일곱 번째는 신호가 끊기는 데가 있지.'],
           train: ['차내 단면도. 네 칸의 구조는 읽었어. 재밌는 건 맨 끝 칸 — 바깥과 붙어 있거든.'],
-          guilds: ['길드 아카이브. 방주, 폐기, 사이버 — 셋 다 서로를 필요로 하면서 서로를 속이지.'],
+          guilds: ['길드 아카이브. 우로보로스, 폐기, 사이버 — 셋 다 서로를 필요로 하면서 서로를 속이지.'],
           glossary: ['용어 사전. 현장 은어는 암호보다 정직해. 쓰는 사람 마음이 그대로 보이니까.'],
           user: ['{user}의 시작 설정. 뽑기를 잠글 수 있다고? 마음에 들면 고정하고, 나머지만 돌리는 거지. 나도 그런 거 좋아해.']
         },
         zone: {
-          '01': ['01 재터. 위험도 92%, 협곡, 고철 산. 〈러스트 독스〉 거점. 신호는 거의 안 터져.'],
+          '01': ['01 재터. 위험도 92%, 협곡, 고철 산. 〈케르베로스〉 거점. 신호는 거의 안 터져.'],
           '02': ['02 네온구. 내 홈그라운드지. 고장 난 홀로그램 아래에서 뭐든 거래돼 — 진짜든 가짜든.'],
           '03': ['03 백사선. 위험도 64%. 야간 통과 구간. 낮엔 통신도 눈도 같이 타 버려.'],
           '04': ['04 수몰구. 위험도 55% — 가장 낮네. 물이 전부를 씻어서 안개도 좀 약하지.'],
@@ -3895,9 +4554,9 @@ blockquote{font-style:normal}
           '07': ['07 청람역. 하차 인원 0. …그 신호만, 내 안테나에 안 잡혀. 처음 보는 거야.']
         },
         guild: {
-          crew: ['방주 승무원 4인. 규칙으로 굴러가는 사람들. 규칙은 해킹하기 제일 쉬운데, 저 사람들은 예외네.'],
-          rust: ['러스트 독스 4인. 정차 좌표를 나랑 암거래하는 쪽. 고철보다 정보가 비싸더라고.'],
-          dead: ['데드 시그널 3인. 내 식구들. 가짜 표, 의수, 홀로그램 — 전부 정보를 몸으로 만드는 애들이지.']
+          crew: ['모이라이 4인. 규칙으로 굴러가는 사람들. 규칙은 해킹하기 제일 쉬운데, 저 사람들은 예외네.'],
+          rust: ['케르베로스 4인. 정차 좌표를 나랑 암거래하는 쪽. 고철보다 정보가 비싸더라고.'],
+          dead: ['카두세우스 3인. 내 식구들. 가짜 표, 의수, 홀로그램 — 전부 정보를 몸으로 만드는 애들이지.']
         },
         char: {
           'L0-01': ['선장. 시간표를 지키는 사람. 37년을 버틴 이유가 저 한 줄에 다 있어.'],
@@ -3908,7 +4567,7 @@ blockquote{font-style:normal}
           'RD-02': ['방독면 정찰. 안개를 귀로 읽어. 내 안테나가 놓치는 걸 저 사람은 들어.'],
           'RD-03': ['고철 도끼. 말보다 손이 빠르다고? 내 신호로는… 정말 빠르더라.'],
           'RD-04': ['견습 정비공. 고칠 수 있다는 말을 좋아해. …바깥도 고쳐지는 거면 좋겠다, 같은데.'],
-          'DS-01': ['…어, 나네. 신호 해독하고 예측하지. 방주가 어디서 멈추는지 남보다 먼저 아는 게 내 일이야.'],
+          'DS-01': ['…어, 나네. 신호 해독하고 예측하지. 우로보로스가 어디서 멈추는지 남보다 먼저 아는 게 내 일이야.'],
           'DS-02': ['의수 위조꾼. 정품보다 잘 만든다더니 진짜라서 문제지. 에어락에서 늘 쫓기는 중.'],
           'DS-03': ['홀로그램 전령. 어디선가 소문을 실어 나르는 유령. …내가 만든 신호를 받아.']
         },
@@ -3929,7 +4588,7 @@ blockquote{font-style:normal}
           b: ['재터 승강장에서 시작이라니. 한 시간 있으면 문이 닫혀. …그러니 빨리 움직여.']
         },
         poke: [
-          '방주가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.',
+          '우로보로스가 어디서 멈출지? 그건 내가 아는 게 아니라, 신호가 아는 거야.',
           '신호는 전부 기록돼. 지우면 남는 건 흔적이고, 흔적은 다시 신호가 돼.',
           '정원제 표 한 장이 목숨 한 장이라더니. …값이 너무 세잖아.',
           '심심하면 뭐 하나 물어봐. 고철 값도, 다음 정차도, 없는 역도.',
@@ -3940,7 +4599,7 @@ blockquote{font-style:normal}
   ];
 
   const STATION_NAME = { '01': '재터', '02': '네온구', '03': '백사선', '04': '수몰구', '05': '포자림', '06': '철종탑', '07': '청람역' };
-  const GUILD_SHORT = { crew: '방주', rust: '폐기', dead: '사이버' };
+  const GUILD_SHORT = { crew: '모이라이', rust: '케르베로스', dead: '카두세우스' };
   const SEC_NAME = { home: 'HOME', brief: 'BRIEFING · 세계관', map: 'MAP · 노선도', train: 'TRAIN · 차내', guilds: 'GUILDS · 길드', glossary: 'GLOSSARY · 용어', user: 'USER · 시작 설정' };
 
   const companion = $('#companion'), cpCard = $('#cpCard'), cpPill = $('#cpPill');
