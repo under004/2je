@@ -295,13 +295,19 @@ body.is-boarded .bgm{display:flex;}
 }
 
 /* =========================================================
-   04 · HERO — pure black poster (호랑이 × ARK)
-   giant cropped display type · one standee · one sentence · one CTA
+   04 · HERO — pure black poster, typography-first
+   giant cropped display type · orbit hairline ring · one hook · CTAs
    ========================================================= */
 .hero{
   --hp:0;
   position:relative;min-height:100svh;background:var(--black);color:var(--cream);
   overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(72% 56% at 16% 100%, rgba(224,82,47,.13), transparent 62%),
+    linear-gradient(180deg, rgba(6,6,6,0) 44%, rgba(6,6,6,.94) 100%);
 }
 .hero-type{
   position:absolute;left:calc(var(--pad) * -.28);top:calc(var(--top) + 30px);right:0;z-index:0;
@@ -317,76 +323,157 @@ body.is-boarded .bgm{display:flex;}
 .hero-type span:nth-child(2){color:#232323;}
 .hero-type span:nth-child(3){color:#1e1e1e;}
 
-.hero-fig{
-  position:absolute;right:5.5vw;bottom:0;z-index:1;margin:0;
-  height:min(88svh,840px);aspect-ratio:3/4;
+/* orbit hairline ring — the circular rail, drawn as architecture */
+.hero-ring{
+  position:absolute;right:-16vw;top:52%;width:min(78vw,1040px);aspect-ratio:1;z-index:0;
+  transform:translateY(-50%);border-radius:50%;
+  border:1px solid rgba(244,241,234,.085);pointer-events:none;
+  animation:ringSpin 90s linear infinite;
 }
-.hero-fig img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 30%;
-  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 47%,#000 46%,transparent 94%);
-  mask-image:radial-gradient(ellipse 62% 60% at 50% 47%,#000 46%,transparent 94%);
-  filter:brightness(.95) contrast(1.07);
+.hero-ring::before{content:'';position:absolute;inset:10%;border-radius:50%;border:1px dashed rgba(244,241,234,.07);}
+.hero-ring i{
+  position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:var(--verm-on-d);
+  box-shadow:0 0 0 5px rgba(224,82,47,.16),0 0 22px 5px rgba(224,82,47,.55);
 }
+@keyframes ringSpin{from{transform:translateY(-50%) rotate(0deg);}to{transform:translateY(-50%) rotate(360deg);}}
 
 .hero-copy{
-  position:relative;z-index:2;width:100%;max-width:820px;
-  padding:0 var(--pad) clamp(92px,12vh,120px);
+  position:relative;z-index:2;width:100%;max-width:min(1040px,86vw);
+  padding:0 var(--pad) clamp(92px,13vh,128px);
 }
-.hero-kicker{display:block;color:rgba(244,241,234,.55);font-size:11px;margin-bottom:14px;}
+.hero-kicker{display:block;color:rgba(244,241,234,.55);font-size:11px;margin-bottom:20px;}
 .hero-hook{
-  font-weight:800;font-size:clamp(24px,3.05vw,42px);line-height:1.16;letter-spacing:-.035em;
+  font-weight:900;font-size:clamp(34px,4.5vw,68px);line-height:1.1;letter-spacing:-.045em;
   color:var(--cream);word-break:keep-all;transform-origin:left center;
+  text-shadow:0 2px 34px rgba(0,0,0,.6);
 }
 body.is-boarded .hero-hook{animation:hookSettle .82s var(--ease) .36s both;}
 @keyframes hookSettle{0%{transform:scale(1.03);}100%{transform:scale(1);}}
-.hero-cta{display:flex;align-items:center;gap:24px;margin-top:26px;}
+.hero-cta{display:flex;align-items:center;gap:18px 26px;margin-top:clamp(24px,3.4vh,34px);flex-wrap:wrap;}
 .btn-solid{
   display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;
   background:var(--cream);color:var(--ink);font-weight:800;font-size:15px;letter-spacing:-.01em;
 }
 .btn-solid:hover{background:var(--verm-on-d);color:var(--cream);}
-.link-under{font-weight:700;font-size:15px;color:var(--cream);border-bottom:1px solid rgba(244,241,234,.55);padding-bottom:3px;}
+.link-under{font-weight:700;font-size:15px;color:var(--cream);border-bottom:1px solid rgba(244,241,234,.5);padding-bottom:3px;}
 .link-under:hover{border-color:var(--verm-on-d);color:var(--verm-on-d);}
 .hero-foot{
-  position:absolute;right:var(--pad);bottom:26px;z-index:2;
-  display:flex;gap:22px;color:rgba(244,241,234,.4);font-size:10px;
+  position:absolute;left:0;right:0;bottom:24px;z-index:3;
+  display:flex;justify-content:space-between;gap:22px;padding:0 var(--pad);
+  color:rgba(244,241,234,.4);font-size:10px;
 }
 
 /* post-boarding reveal (restrained) */
 body:not(.is-boarded) .hero-type,
-body:not(.is-boarded) .hero-fig,
+body:not(.is-boarded) .hero-ring,
 body:not(.is-boarded) .hero-copy{opacity:0;}
 body.is-boarded .hero-type{animation:heroFade .6s var(--ease) both;}
-body.is-boarded .hero-fig{animation:heroFade .6s var(--ease) .18s both;}
+body.is-boarded .hero-ring{animation:heroFade .9s var(--ease) .16s both;}
 body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 @keyframes heroFade{from{opacity:0;}to{opacity:1;}}
 @keyframes heroRise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 
 /* =========================================================
-   05 · WORLD & TRAIN — archival cream, 3 full-width poster strips
+   05 · WORLD & TRAIN — archival cream
+   full-bleed tower band · full-width Ouroboros train feature · dwell strip
    ========================================================= */
 .world{background:var(--cream);color:var(--ink);}
 .world .sec-head{border-color:var(--hair-l);}
 .world .sec-h{color:var(--ink);}
+.world .sec-head{margin-bottom:clamp(24px,3.4vh,42px);}
 
-.strip{
-  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:clamp(24px,4.2vw,64px);align-items:center;
-  padding:clamp(28px,4.4vh,50px) 0;border-bottom:1px solid var(--hair-l);
+/* ---------------- 01 · TOWER BAND — full-bleed cinematic editorial ---------------- */
+.tower{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;
+  background:#060606;color:var(--cream);
+  min-height:clamp(540px,82vh,780px);
 }
-.strip:last-child{border-bottom:0;padding-bottom:0;}
-.strip--rev .strip-copy{order:2;}
-.strip--rev .strip-fig{order:1;}
-.strip-idx{display:block;font-size:11px;color:var(--verm);margin-bottom:12px;}
+.tower-bg{position:absolute;inset:0;z-index:0;}
+.tower-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;filter:saturate(.92) contrast(1.06) brightness(.8);}
+.tower::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(6,6,6,.9) 0%, rgba(6,6,6,.54) 38%, rgba(6,6,6,.06) 76%, rgba(6,6,6,.34) 100%),
+    linear-gradient(0deg, rgba(6,6,6,.95) 0%, rgba(6,6,6,.36) 32%, rgba(6,6,6,0) 60%),
+    linear-gradient(180deg, rgba(6,6,6,.82) 0%, rgba(6,6,6,.14) 20%, rgba(6,6,6,0) 40%);
+}
+.tower-wm{
+  position:absolute;right:calc(var(--pad) * .2);bottom:-.1em;z-index:1;
+  font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;
+  font-size:clamp(150px,23vw,360px);line-height:.78;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.2);
+  pointer-events:none;user-select:none;white-space:nowrap;
+}
+.tower-grid{position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.tower-grid i{border-left:1px solid rgba(244,241,234,.065);}
+.tower-grid i:last-child{border-right:1px solid rgba(244,241,234,.065);}
+.tower-in{
+  position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
+  padding:clamp(18px,2.4vw,28px) var(--pad) clamp(22px,2.8vw,34px);
+  display:flex;flex-direction:column;justify-content:space-between;gap:44px;
+}
+.tower-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid rgba(244,241,234,.24);
+  font-size:10.5px;color:rgba(244,241,234,.68);
+}
+.tower-stamp{color:var(--cream);letter-spacing:.16em;}
+.tower-copy{max-width:680px;margin-top:auto;padding-bottom:4px;}
+.tower-copy .strip-idx{color:var(--verm-on-d);margin-bottom:14px;}
+.tower-copy h3{
+  font-weight:900;font-size:clamp(36px,5vw,76px);line-height:1.04;letter-spacing:-.05em;
+  margin-bottom:18px;color:var(--cream);word-break:keep-all;text-shadow:0 2px 34px rgba(0,0,0,.55);
+}
+.tower-copy p{
+  font-size:clamp(14.5px,1.14vw,17px);line-height:1.78;
+  color:rgba(244,241,234,.86);max-width:54ch;word-break:keep-all;
+  text-shadow:0 1px 20px rgba(0,0,0,.6);
+}
+.tower-meta{display:flex;flex-wrap:wrap;margin-top:26px;border-top:1px solid rgba(244,241,234,.24);max-width:660px;}
+.tower-meta > div{padding:12px 22px 0 0;margin-right:22px;border-right:1px solid rgba(244,241,234,.18);}
+.tower-meta > div:last-child{border-right:0;margin-right:0;padding-right:0;}
+.tower-meta dt{font-size:9px;color:rgba(244,241,234,.48);letter-spacing:.16em;margin-bottom:4px;}
+.tower-meta dd{font-size:13px;font-weight:700;letter-spacing:-.01em;color:rgba(244,241,234,.94);word-break:keep-all;}
+.tower-foot{display:flex;justify-content:space-between;gap:16px;font-size:9.5px;color:rgba(244,241,234,.4);}
+
+/* ---------------- remaining strips (inside .wrap) ---------------- */
+.world-strips{padding-top:clamp(48px,7vh,88px);}
+.strip-copy .strip-idx{display:block;font-size:11px;color:var(--verm);margin-bottom:12px;}
 .strip-copy h3{font-weight:900;font-size:clamp(24px,2.5vw,38px);line-height:1.12;letter-spacing:-.04em;margin-bottom:14px;word-break:keep-all;}
 .strip-copy p{font-size:clamp(14px,1.12vw,16px);line-height:1.75;color:rgba(14,14,14,.78);max-width:46ch;word-break:keep-all;}
 .strip-fig{margin:0;}
 .strip-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;}
-.strip-fig--wide img{aspect-ratio:21/9;}
 .strip-fig figcaption{margin-top:10px;font-size:10px;color:rgba(14,14,14,.48);}
+
+/* 02 · OUROBOROS — full-width train feature */
+.train-feat{
+  padding-bottom:clamp(34px,5.4vh,60px);border-bottom:1px solid var(--hair-l);
+  margin-bottom:clamp(34px,5.4vh,60px);
+}
+.train-fig{margin:0;}
+.train-fig img{
+  display:block;width:100%;height:auto;aspect-ratio:21/9;
+  object-fit:cover;object-position:50% 44%;
+}
+.train-fig figcaption{margin-top:10px;font-size:10px;color:rgba(14,14,14,.48);}
+.train-grid{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(24px,4.2vw,64px);align-items:start;
+  margin-top:clamp(22px,3.2vh,36px);
+}
+.train-specs{margin-top:22px;border-top:1px solid var(--ink);max-width:460px;}
+.train-specs > div{
+  display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;
+  padding:10px 2px;border-bottom:1px solid var(--hair-l);align-items:baseline;
+}
+.train-specs dt{font-size:9.5px;color:var(--verm);}
+.train-specs dd{font-size:14px;font-weight:600;color:rgba(14,14,14,.82);word-break:keep-all;}
+.train-car{min-width:0;}
 
 /* 4-car flat index (clickable preview) */
 .car-index{margin-top:22px;border-top:1px solid var(--ink);max-width:460px;}
+.train-car .car-index{margin-top:0;max-width:none;}
 .car-row{
   display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;
   padding:11px 2px;border-bottom:1px solid var(--hair-l);color:rgba(14,14,14,.58);
@@ -398,11 +485,12 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .car-row.is-active .mono{color:var(--verm);}
 .car-note{
   margin-top:14px;font-size:14px;line-height:1.7;color:rgba(14,14,14,.7);
-  max-width:46ch;min-height:3.4em;word-break:keep-all;
+  max-width:52ch;min-height:3.4em;word-break:keep-all;
 }
 
 /* car interior preview slot (CAR 01–04) */
 .car-preview{position:relative;margin:16px 0 0;max-width:460px;background:var(--ink);}
+.train-car .car-preview{margin-top:16px;max-width:none;}
 .cp-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0D0D0D;}
 .cp-frame img{width:100%;height:100%;object-fit:cover;display:block;}
 .car-preview figcaption{
@@ -418,16 +506,28 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 }
 .car-preview:hover .cp-file,.car-preview:focus-within .cp-file{opacity:.92;}
 
+/* 03 · DWELL RULE — cream two-column strip */
+.strip{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(24px,4.2vw,64px);align-items:center;
+}
+
 /* =========================================================
-   06 · ROUTE — obsidian circular rail map + one crisp side panel
+   06 · ROUTE — obsidian circular rail map (7 stops)
+   big map · circular station nodes · moving orbit train · poster zone panel
    ========================================================= */
 .route{background:var(--obs);color:var(--cream);}
 .route-grid{
-  display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);
-  gap:clamp(28px,4.2vw,64px);align-items:center;
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.82fr);
+  gap:clamp(28px,3.6vw,56px);align-items:center;
 }
-.map{position:relative;width:100%;max-width:600px;aspect-ratio:1/1;margin:0 auto;--zone:#E0522F;--zone-soft:rgba(224,82,47,.6);}
+.map-col{min-width:0;}
+.map{
+  position:relative;width:100%;max-width:840px;aspect-ratio:1/1;margin:0 auto;
+  --zone:#E0522F;--zone-soft:rgba(224,82,47,.6);
+}
 .map-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.map-center{pointer-events:none;user-select:none;}
 
 /* orbit train — crisp neon-accent pulse (lead bar + trailing lit cars) */
 .map-train{
@@ -438,74 +538,112 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .map-train .tr-nose{fill:var(--cream);}
 .map-train .tr-car{fill:var(--zone);}
 
+/* station node — sleek circular number node + readable name */
 .stn{
-  position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;
-  transform:translate(-50%,-50%);z-index:2;
+  position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;--gap:28px;
+  transform:translate(-50%,-50%);z-index:3;
+  display:flex;align-items:center;justify-content:center;
 }
 .stn-dot{
-  position:absolute;left:50%;top:50%;width:13px;height:13px;
-  transform:translate(-50%,-50%);background:var(--cream);
-  transition:background .18s ease,width .18s ease,height .18s ease;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--obs);border:1.5px solid rgba(244,241,234,.62);color:var(--cream);
+  font-style:normal;font-family:var(--f-m);font-weight:500;font-size:10.5px;letter-spacing:.04em;line-height:1;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,width .2s ease,height .2s ease,box-shadow .2s ease;
 }
 .stn-dot::after{
-  content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;
-  transform:translate(-50%,-50%) scale(1);
-  border:1.5px solid var(--verm-on-d);opacity:0;pointer-events:none;
+  content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;
+  transform:translate(-50%,-50%) scale(1);border:1.5px solid var(--zone);opacity:0;pointer-events:none;
+}
+.stn:hover .stn-dot{border-color:var(--zone);color:var(--zone);width:38px;height:38px;}
+.stn.is-active .stn-dot{
+  background:var(--zone);border-color:var(--zone);color:#060606;font-weight:700;width:38px;height:38px;
+  box-shadow:0 0 0 5px rgba(244,241,234,.08),0 0 26px -4px var(--zone);
 }
 .stn.is-active .stn-dot::after{animation:stnPulse 2.4s var(--ease) infinite;}
 @keyframes stnPulse{
   0%{transform:translate(-50%,-50%) scale(1);opacity:.85;}
-  75%{transform:translate(-50%,-50%) scale(2.7);opacity:0;}
-  100%{transform:translate(-50%,-50%) scale(2.7);opacity:0;}
+  75%{transform:translate(-50%,-50%) scale(2.2);opacity:0;}
+  100%{transform:translate(-50%,-50%) scale(2.2);opacity:0;}
 }
-.stn:hover .stn-dot{background:var(--verm-on-d);}
-.stn.is-active .stn-dot{background:var(--verm-on-d);width:17px;height:17px;}
+.stn--spur .stn-dot{border-style:dashed;}
+.stn--spur.is-active .stn-dot,.stn--spur:hover .stn-dot{border-style:solid;}
+
 .stn-lab{position:absolute;display:flex;align-items:baseline;gap:6px;white-space:nowrap;pointer-events:none;}
-.stn-lab em{font-style:normal;font-family:var(--f-m);font-weight:500;font-size:12px;letter-spacing:.1em;color:rgba(244,241,234,.55);}
-.stn-lab b{font-weight:800;font-size:17px;letter-spacing:-.02em;color:rgba(244,241,234,.84);}
-.stn:hover .stn-lab b,.stn.is-active .stn-lab b{color:var(--cream);}
-.stn:hover .stn-lab em,.stn.is-active .stn-lab em{color:var(--verm-on-d);}
-.stn[data-pos="below"] .stn-lab{left:50%;top:26px;transform:translateX(-50%);}
-.stn[data-pos="right"] .stn-lab{left:25px;top:50%;transform:translateY(-50%);}
-.stn[data-pos="left"] .stn-lab{right:25px;top:50%;transform:translateY(-50%);flex-direction:row-reverse;}
-.map-note{
-  position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);
-  color:rgba(244,241,234,.4);font-size:9.5px;white-space:nowrap;
+.stn-lab b{
+  font-weight:800;font-size:clamp(15px,1.32vw,20px);letter-spacing:-.02em;line-height:1.25;
+  color:rgba(244,241,234,.88);padding-bottom:2px;
+  border-bottom:1px dotted rgba(244,241,234,.34);
+  transition:color .18s ease,border-color .18s ease;
+}
+.stn:hover .stn-lab b{color:var(--cream);border-bottom:1px solid var(--zone);}
+.stn.is-active .stn-lab b{color:var(--zone);border-bottom:1px solid var(--zone);}
+.stn[data-pos="below"] .stn-lab{left:50%;top:calc(50% + var(--gap));transform:translateX(-50%);}
+.stn[data-pos="right"] .stn-lab{left:calc(50% + var(--gap));top:50%;transform:translateY(-50%);}
+.stn[data-pos="left"] .stn-lab{right:calc(50% + var(--gap));top:50%;transform:translateY(-50%);}
+
+.map-hint{
+  margin:8px auto 0;text-align:center;font-size:10.5px;letter-spacing:.08em;
+  color:rgba(244,241,234,.62);
 }
 
+/* ---------------- zone panel — movie-poster zone card + dossier body ---------------- */
 .zone-panel{
-  width:100%;align-self:center;background:#131313;border:1px solid var(--hair-d);
+  width:100%;align-self:center;--zone:#E0522F;
+  background:#131313;border:1px solid var(--hair-d);
   display:flex;flex-direction:column;
 }
-.zp-fig{margin:0;border-bottom:1px solid var(--hair-d);background:#0a0a0a;}
-.zp-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;}
-.zp-body{padding:20px 26px 22px;}
-.zp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
-.zp-id{min-width:0;}
-.zp-code{display:block;font-size:10px;color:var(--verm-on-d);margin-bottom:8px;}
-.zp-name{font-weight:900;font-size:clamp(28px,2.5vw,40px);line-height:1.05;letter-spacing:-.04em;word-break:keep-all;}
-.zp-risk{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;padding-top:1px;}
-.zp-risk .mono{font-size:8.5px;color:rgba(244,241,234,.42);letter-spacing:.16em;white-space:nowrap;}
-.zp-risk b{font-family:var(--f-m);font-weight:700;font-size:20px;line-height:1;letter-spacing:-.02em;color:var(--zone,#E0522F);}
-.zp-risk-bar{display:block;width:74px;height:3px;background:rgba(244,241,234,.16);}
-.zp-risk-bar span{display:block;height:100%;width:var(--risk,0%);background:var(--zone,#E0522F);transition:width .45s var(--ease);}
-.zp-quote{margin-top:12px;padding:10px 14px 11px;border-left:2px solid var(--zone,#E0522F);background:rgba(244,241,234,.045);}
-.zp-quote .mono{display:block;font-size:9px;letter-spacing:.16em;color:rgba(244,241,234,.42);margin-bottom:4px;}
-.zp-quote p{font-family:var(--f-s);font-weight:600;font-size:15px;line-height:1.55;letter-spacing:-.02em;color:rgba(244,241,234,.92);word-break:keep-all;}
-.zp-rows{margin-top:10px;}
-.zp-rows > div{
-  display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;
-  padding:10px 0;border-top:1px solid var(--hair-d);
+.zp-card{position:relative;margin:0;overflow:hidden;background:#0a0a0a;aspect-ratio:4/3;}
+.zp-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  transition:opacity .18s linear;
 }
-.zp-rows dt{font-size:10px;color:rgba(244,241,234,.5);padding-top:4px;}
-.zp-rows dd{font-size:14.5px;line-height:1.68;color:rgba(244,241,234,.88);word-break:keep-all;}
+.zp-card::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(6,6,6,.46) 0%, rgba(6,6,6,0) 28%, rgba(6,6,6,.12) 44%, rgba(6,6,6,.94) 100%),
+    linear-gradient(90deg, rgba(6,6,6,.5) 0%, rgba(6,6,6,0) 46%);
+}
+.zp-num{
+  position:absolute;right:14px;top:2px;z-index:2;pointer-events:none;user-select:none;
+  font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-size:clamp(88px,8.6vw,132px);
+  line-height:.9;letter-spacing:-.05em;color:rgba(244,241,234,.15);
+}
+.zp-over{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 20px 15px;display:flex;flex-direction:column;gap:6px;}
+.zp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.zp-code{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;
+  background:var(--zone);color:#060606;font-family:var(--f-m);font-weight:700;
+  font-size:9.5px;letter-spacing:.1em;line-height:1;white-space:nowrap;
+}
+.zp-en{font-size:9.5px;letter-spacing:.18em;color:rgba(244,241,234,.72);}
+.zp-name{
+  font-weight:900;font-size:clamp(30px,2.9vw,44px);line-height:1.04;letter-spacing:-.045em;
+  color:var(--cream);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.6);
+}
+.zp-lore{font-size:13.5px;line-height:1.55;color:rgba(244,241,234,.84);word-break:keep-all;}
+.zp-risk{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px;}
+.zp-risk .mono{font-size:8.5px;color:rgba(244,241,234,.55);letter-spacing:.16em;}
+.zp-risk b{font-family:var(--f-m);font-weight:700;font-size:18px;line-height:1;color:var(--zone);}
+.zp-risk-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:block;height:3px;background:rgba(244,241,234,.16);}
+.zp-risk-bar span{display:block;height:100%;width:var(--risk,0%);background:var(--zone);transition:width .45s var(--ease);}
+
+.zp-body{padding:20px 22px 22px;}
+.zp-quote{padding:0 0 0 14px;border-left:2px solid var(--zone);}
+.zp-quote .mono{display:block;font-size:9px;letter-spacing:.16em;color:rgba(244,241,234,.45);margin-bottom:6px;}
+.zp-quote p{font-family:var(--f-s);font-weight:600;font-size:16px;line-height:1.55;letter-spacing:-.02em;color:rgba(244,241,234,.94);word-break:keep-all;}
+.zp-rows{margin-top:16px;}
+.zp-rows > div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--hair-d);}
+.zp-rows dt{font-size:10px;color:rgba(244,241,234,.52);padding-top:4px;}
+.zp-rows dd{font-size:14.5px;line-height:1.7;color:rgba(244,241,234,.9);word-break:keep-all;}
+
 .zone-panel.is-swap .zp-body,
-.zone-panel.is-swap .zp-fig{opacity:.35;transition:opacity .12s linear;}
-.zone-panel .zp-body,.zone-panel .zp-fig{transition:opacity .18s linear;}
+.zone-panel.is-swap .zp-card img{opacity:.35;transition:opacity .12s linear;}
+.zone-panel .zp-body{transition:opacity .18s linear;}
 
 /* =========================================================
    07 · CHARACTERS — vermilion editorial band (산킨도쿄 스타일)
-   dashed guild filter line · 0px monochrome cards · ghost numbers
+   dashed guild filter line · ready media slots · 0px monochrome cards
    ========================================================= */
 .roster{background:var(--verm);color:var(--ink);}
 .roster .sec-head{border-color:rgba(14,14,14,.34);}
@@ -556,17 +694,23 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .fbtn:not(.is-active):hover .fbox{border-bottom-color:var(--ink);}
 .fbox.is-pop{animation:fPop .42s var(--ease) both;}
 
-/* guild group banner (shown when filtered) */
-.guild-strip{margin-bottom:24px;}
-.guild-strip figure{position:relative;margin:0;}
-.guild-strip img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 42%;}
-.guild-strip figcaption{
-  position:absolute;left:0;bottom:0;display:flex;align-items:baseline;gap:10px;
-  background:var(--ink);color:var(--cream);padding:10px 16px;font-weight:800;font-size:14px;letter-spacing:-.01em;
+/* ready media slots — 전신 / 가로 / 움짤 (clean placeholder rail per chapter) */
+.gch-slots{
+  display:grid;grid-template-columns:1fr 1.55fr 1fr;
+  margin:0 0 24px;border:1px solid rgba(14,14,14,.42);background:rgba(14,14,14,.045);
 }
-.guild-strip figcaption span{font-family:var(--f-m);font-weight:500;font-size:10px;letter-spacing:.12em;color:var(--verm-on-d);}
+.gslot{
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  min-height:104px;padding:12px 16px 12px;border-left:1px solid rgba(14,14,14,.42);min-width:0;
+}
+.gslot:first-child{border-left:0;}
+.gslot-k{font-size:9.5px;letter-spacing:.14em;color:rgba(14,14,14,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gslot-v{font-family:var(--f-k);font-weight:800;font-size:15px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gslot-v b{font-family:var(--f-m);font-weight:700;font-size:12px;color:var(--cream);background:var(--ink);padding:1px 5px;margin:0 2px;}
+.gslot--wide,.gslot--loop{background-image:repeating-linear-gradient(135deg, rgba(14,14,14,.06) 0 1px, transparent 1px 9px);}
+.gslot--wide .gslot-v,.gslot--loop .gslot-v{font-weight:700;color:rgba(14,14,14,.58);}
 
-/* roster grid (5-col desktop) */
+/* roster grid (5-col desktop default; guild chapters override below) */
 .roster-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px;}
 .rcard{display:flex;flex-direction:column;text-align:left;color:var(--ink);min-width:0;}
 .rcard-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink);}
@@ -688,32 +832,124 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 @keyframes mIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
 /* =========================================================
-   09 · START ROUTES (cream) + footer (black)
+   09 · LIFEPATH — 첫 정차, 세 갈래 출발지 (3-choice selector) + footer
+   obsidian · sharp 0px · per-guild accent glow · paired route brief
    ========================================================= */
-.start{background:var(--cream);color:var(--ink);}
-.start .sec-head{border-color:var(--hair-l);}
-.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;}
-.route-card{display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--cream);}
-.rt-top{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  background:var(--ink);color:var(--cream);padding:10px 16px;font-size:11px;
-}
-.rt-top span:last-child{color:var(--verm-on-d);}
-.rt-body{padding:22px 20px;display:flex;flex-direction:column;flex:1;min-width:0;}
-.rt-place{
-  display:block;margin-bottom:8px;
-  font-family:var(--f-m);font-weight:500;font-size:10px;letter-spacing:.1em;line-height:1.5;
-  color:rgba(14,14,14,.55);text-transform:none;
-}
-.rt-title{font-weight:900;font-size:clamp(22px,2vw,30px);line-height:1.12;letter-spacing:-.04em;margin-bottom:14px;word-break:keep-all;}
-.rt-quote{font-family:var(--f-s);font-weight:600;font-size:19px;line-height:1.5;letter-spacing:-.02em;margin-bottom:8px;word-break:keep-all;}
-.rt-desc{font-size:14px;line-height:1.68;color:rgba(14,14,14,.68);margin-bottom:16px;word-break:keep-all;}
-.rt-rows{margin-top:auto;}
-.rt-rows > div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--hair-l);}
-.rt-rows dt{font-size:10px;color:var(--verm);padding-top:3px;}
-.rt-rows dd{font-size:13.5px;line-height:1.62;font-weight:500;color:rgba(14,14,14,.86);word-break:keep-all;}
-.start-foot{margin-top:24px;display:flex;justify-content:space-between;gap:16px;color:rgba(14,14,14,.48);flex-wrap:wrap;}
+.start{background:var(--black);color:var(--cream);}
+.start .sec-head{border-color:var(--hair-d);}
+.start .sec-no{color:var(--verm-on-d);}
+.start .sec-h{color:var(--cream);}
+.start .sec-lede{color:rgba(244,241,234,.62);}
 
+.lp-shell{--acc:#2AA98A;border:1px solid var(--hair-d);background:#0B0B0B;}
+.lp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+
+.lp-card{
+  --acc:#2AA98A;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  min-height:clamp(340px,33vw,430px);padding:22px 24px 24px;
+  border-left:1px solid var(--hair-d);color:var(--cream);
+  transition:border-color .22s ease,background-color .22s ease,box-shadow .28s ease;
+}
+.lp-card:first-child{border-left:0;}
+.lp-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);opacity:.38;transition:opacity .22s ease;z-index:2;}
+.lp-card::after{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 16%, transparent) 0%, transparent 58%);
+  opacity:0;transition:opacity .25s ease;
+}
+.lp-card:hover{
+  border-color:var(--acc);
+  box-shadow:inset 0 0 0 1px var(--acc), 0 0 48px -14px color-mix(in srgb, var(--acc) 70%, transparent);
+  background:color-mix(in srgb, var(--acc) 4%, #0B0B0B);
+}
+.lp-card:hover::before{opacity:1;}
+.lp-card:hover::after{opacity:.75;}
+.lp-card.is-active{
+  border-color:var(--acc);
+  box-shadow:inset 0 0 0 1px var(--acc), 0 0 64px -16px color-mix(in srgb, var(--acc) 75%, transparent);
+  background:color-mix(in srgb, var(--acc) 6%, #0B0B0B);
+}
+.lp-card.is-active::before{opacity:1;}
+.lp-card.is-active::after{opacity:1;}
+
+.lp-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;margin-bottom:auto;}
+.lp-no{
+  font-family:var(--f-en);font-weight:700;font-size:clamp(36px,3.5vw,54px);line-height:.86;letter-spacing:-.04em;
+  color:rgba(244,241,234,.26);transition:color .22s ease;
+}
+.lp-card:hover .lp-no,.lp-card.is-active .lp-no{color:var(--acc);}
+.lp-en{font-size:10px;letter-spacing:.2em;color:rgba(244,241,234,.55);white-space:nowrap;}
+.lp-name{display:block;margin-top:28px;font-weight:900;font-size:clamp(28px,2.7vw,40px);line-height:1.05;letter-spacing:-.045em;color:var(--cream);word-break:keep-all;}
+.lp-region{display:block;margin-top:9px;font-size:10px;letter-spacing:.12em;color:var(--acc);}
+.lp-hook{
+  display:block;margin-top:14px;font-family:var(--f-s);font-weight:600;
+  font-size:clamp(15px,1.32vw,19px);line-height:1.5;letter-spacing:-.02em;
+  color:rgba(244,241,234,.9);word-break:keep-all;
+}
+.lp-tag{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 10px;
+  border:1px solid rgba(244,241,234,.22);
+  font-weight:700;font-size:12px;letter-spacing:-.01em;line-height:1.2;color:rgba(244,241,234,.84);
+  transition:border-color .22s ease;
+}
+.lp-tag i{display:block;width:6px;height:6px;background:var(--acc);flex:none;}
+.lp-card:hover .lp-tag,.lp-card.is-active .lp-tag{border-color:color-mix(in srgb, var(--acc) 60%, transparent);}
+.lp-go{
+  display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:20px;padding:12px 14px;
+  border:1px solid rgba(244,241,234,.28);
+  font-weight:800;font-size:14px;letter-spacing:-.01em;color:rgba(244,241,234,.86);
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease;
+}
+.lp-go b{font-weight:800;font-size:16px;line-height:1;}
+.lp-card:hover .lp-go{border-color:var(--acc);color:var(--cream);}
+.lp-card.is-active .lp-go{background:var(--acc);border-color:var(--acc);color:#060606;}
+
+/* paired route brief — opens right under the three choices */
+.lp-brief{
+  --acc:#2AA98A;border-top:1px solid var(--acc);
+  padding:24px clamp(20px,2.4vw,34px) 26px;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--acc) 7%, #0B0B0B) 0%, #0B0B0B 72%);
+}
+.lpb-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--hair-d);
+}
+.lpb-k{font-size:10px;letter-spacing:.14em;color:var(--acc);}
+.lpb-streak{font-size:10px;letter-spacing:.14em;color:rgba(244,241,234,.45);}
+.lpb-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:18px clamp(22px,3vw,48px);padding-top:20px;align-items:start;
+}
+.lpb-title{font-weight:900;font-size:clamp(24px,2.5vw,38px);line-height:1.1;letter-spacing:-.04em;color:var(--cream);word-break:keep-all;}
+.lpb-quote{margin-top:12px;font-family:var(--f-s);font-weight:600;font-size:clamp(17px,1.5vw,22px);line-height:1.5;letter-spacing:-.02em;color:rgba(244,241,234,.94);word-break:keep-all;}
+.lpb-desc{margin-top:10px;font-size:14.5px;line-height:1.7;color:rgba(244,241,234,.74);word-break:keep-all;max-width:52ch;}
+.lpb-rows > div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--hair-d);}
+.lpb-rows > div:first-child{border-top:0;padding-top:0;}
+.lpb-rows dt{font-size:10px;color:var(--acc);padding-top:3px;}
+.lpb-rows dd{font-size:14px;line-height:1.66;font-weight:500;color:rgba(244,241,234,.88);word-break:keep-all;}
+.lpb-cta{
+  grid-column:1/-1;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;
+  margin-top:4px;padding-top:18px;border-top:1px solid var(--hair-d);
+}
+.lpb-roster{
+  position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;
+  background:var(--acc);color:#060606;font-weight:800;font-size:15px;letter-spacing:-.01em;
+  transition:background-color .2s ease,color .2s ease;
+}
+.lpb-roster:hover{background:var(--cream);}
+.lpb-roster b{font-weight:800;font-size:17px;line-height:1;}
+.lpb-note{font-size:10px;letter-spacing:.08em;color:rgba(244,241,234,.5);}
+.lp-brief.is-in .lpb-title,
+.lp-brief.is-in .lpb-quote,
+.lp-brief.is-in .lpb-desc{animation:lpFade .42s var(--ease) both;}
+.lp-brief.is-in .lpb-quote{animation-delay:.04s;}
+.lp-brief.is-in .lpb-desc{animation-delay:.08s;}
+@keyframes lpFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+.start-foot{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(244,241,234,.42);}
+
+/* footer */
 .foot{background:var(--black);color:var(--cream);border-top:1px solid var(--hair-d);padding-bottom:52px;}
 .foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px;}
 .foot-brand{display:flex;align-items:baseline;gap:12px;}
@@ -768,20 +1004,17 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
    ========================================================= */
 @media (max-width:1240px){
   .hero-type{font-size:clamp(56px,11.6vw,150px);}
-  .roster-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
 @media (max-width:1040px){
-  .route-grid{grid-template-columns:1fr;gap:32px;}
-  .map{max-width:540px;}
-  .zone-panel{max-width:660px;margin:0 auto;}
-  .routes{grid-template-columns:1fr;}
+  .route-grid{grid-template-columns:1fr;gap:34px;}
+  .map{max-width:660px;}
+  .zone-panel{max-width:680px;margin:0 auto;}
+  .train-grid{grid-template-columns:1fr;gap:22px;}
+  .train-specs{max-width:560px;}
   .strip{grid-template-columns:1fr;gap:20px;}
-  .strip--rev .strip-copy{order:0;}
-  .strip--rev .strip-fig{order:0;}
   .sec-head{grid-template-columns:1fr;gap:14px;}
   .sec-lede{justify-self:start;max-width:520px;padding-bottom:0;}
-  .hero-fig{height:min(72svh,660px);right:2vw;}
-  .hero-copy{max-width:640px;}
+  .hero-copy{max-width:min(860px,86vw);}
 }
 @media (max-width:860px){
   :root{--top:52px;}
@@ -801,21 +1034,50 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .barcode{width:110px;}
   .btn-board{height:46px;padding:0 16px;font-size:15px;}
 
-  /* hero: in-flow column (standee above hook) */
+  /* hero: in-flow column, typography-first */
   .hero{display:flex;flex-direction:column;justify-content:flex-end;}
   .hero-type{top:calc(var(--top) + 18px);left:-6px;font-size:clamp(42px,12.4vw,84px);line-height:.86;}
-  .hero-fig{
-    position:relative;right:auto;bottom:auto;left:auto;
-    margin:auto auto 0;width:min(58vw,240px);height:auto;aspect-ratio:3/4;flex:none;
-  }
-  .hero-fig img{object-position:50% 22%;}
-  .hero-copy{padding:12px var(--pad) 82px;max-width:none;}
-  .hero-kicker{font-size:10px;margin-bottom:10px;}
-  .hero-hook{font-size:clamp(22px,6.2vw,28px);}
-  .hero-cta{margin-top:18px;gap:20px;}
+  .hero-ring{right:-46vw;top:40%;width:min(150vw,720px);}
+  .hero-copy{padding:0 var(--pad) calc(96px + env(safe-area-inset-bottom));max-width:none;}
+  .hero-kicker{font-size:10px;margin-bottom:12px;}
+  .hero-hook{font-size:clamp(28px,8.2vw,40px);}
+  .hero-cta{margin-top:22px;gap:14px 20px;}
   .btn-solid{height:44px;padding:0 18px;font-size:14px;}
   .link-under{font-size:14px;}
   .hero-foot{display:none;}
+
+  /* world — tower band */
+  .tower{min-height:min(86svh,660px);}
+  .tower-in{gap:120px;padding:16px var(--pad) 20px;}
+  .tower-top{font-size:9px;gap:6px 14px;padding-bottom:10px;}
+  .tower-wm{font-size:clamp(120px,38vw,190px);right:-6px;bottom:-.06em;}
+  .tower-copy h3{font-size:clamp(30px,9vw,46px);margin-bottom:14px;}
+  .tower-copy p{font-size:14px;line-height:1.72;}
+  .tower-meta{margin-top:18px;flex-direction:column;}
+  .tower-meta > div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:baseline;width:100%;padding:9px 0;margin:0;border-right:0;border-bottom:1px solid rgba(244,241,234,.16);}
+  .tower-meta > div:last-child{border-bottom:0;}
+  .tower-meta dt{margin-bottom:0;}
+  .tower-foot{font-size:8.5px;}
+
+  .world-strips{padding-top:44px;}
+  .train-fig img{aspect-ratio:16/10;object-position:50% 46%;}
+
+  /* roster slots */
+  .gch-slots{grid-template-columns:1fr 1fr;}
+  .gslot--full{grid-column:1/-1;border-left:0;border-bottom:1px solid rgba(14,14,14,.42);min-height:0;}
+  .gslot--loop{border-left:1px solid rgba(14,14,14,.42);}
+  .gslot{min-height:84px;padding:10px 12px;gap:12px;}
+  .gslot-k{font-size:8.5px;letter-spacing:.08em;}
+
+  /* lifepath */
+  .lp-cards{grid-template-columns:1fr;}
+  .lp-card{min-height:0;border-left:0;border-top:1px solid var(--hair-d);padding:20px 18px 20px;}
+  .lp-card:first-child{border-top:0;}
+  .lp-name{margin-top:20px;font-size:clamp(26px,7.4vw,34px);}
+  .lp-go{margin-top:16px;}
+  .lpb-grid{grid-template-columns:1fr;gap:16px;}
+  .lpb-rows > div{grid-template-columns:42px minmax(0,1fr);}
+  .lpb-roster{width:100%;justify-content:space-between;}
 
   /* modal: stacked full screen */
   .cm{padding:0;align-items:stretch;}
@@ -841,7 +1103,6 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .m-count{font-size:9px;}
 }
 @media (max-width:720px){
-  .roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;}
   .rcard-num{font-size:54px;left:6px;}
   .rcard-role{font-size:16px;}
   .rcard-meta{font-size:12px;}
@@ -853,23 +1114,32 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .fbtn.is-active .fdot{box-shadow:inset 0 0 0 3px var(--cream);}
   .fbox{font-size:12.5px;padding:5px 8px 4px;gap:4px;}
   .fbox b{font-size:10px;}
-  .guild-strip img{aspect-ratio:16/9;}
-  .guild-strip figcaption{font-size:12px;padding:8px 12px;}
   .sec{padding:64px 0;}
-  .stn-lab b{font-size:14px;}
-  .stn-lab em{font-size:10px;}
+
+  /* route map — compact nodes, right-edge labels flip inside the loop */
+  .stn{--gap:24px;}
+  .stn-dot{width:30px;height:30px;font-size:9.5px;}
+  .stn:hover .stn-dot,.stn.is-active .stn-dot{width:34px;height:34px;}
+  .stn-lab b{font-size:13px;}
+  .stn[data-zone="02"] .stn-lab,.stn[data-zone="03"] .stn-lab{left:auto;right:calc(50% + var(--gap));transform:translateY(-50%);}
+  .map-hint{font-size:9.5px;letter-spacing:.04em;}
+
+  .zp-card{aspect-ratio:1/1;}
+  .zp-over{padding:14px 16px 13px;}
   .zp-body{padding:16px 16px 18px;}
-  .zp-rows > div{grid-template-columns:72px minmax(0,1fr);gap:10px;}
+  .zp-rows > div{grid-template-columns:70px minmax(0,1fr);gap:10px;}
   .zp-rows dt{font-size:9.5px;letter-spacing:.05em;}
   .zp-rows dd{font-size:14px;}
-  .zp-quote p{font-size:14px;}
-  .map-note{font-size:8px;}
+  .zp-quote p{font-size:14.5px;}
   .car-preview{max-width:none;}
+  .train-fig figcaption,.strip-fig figcaption{font-size:9px;}
+
   .foot{padding-bottom:76px;}
   .foot-in{padding-top:22px;padding-bottom:22px;}
   .cd-head{padding:20px 20px 14px;}
   .cd-bar,.cd-lead,.cd-list,.cd-foot{padding-left:20px;padding-right:20px;}
   .cd-head h2{font-size:28px;}
+  .start-foot{font-size:9px;}
 }
 @media (max-width:760px){
   /* compact bottom-left BGM strip — never spans the screen over character cards */
@@ -894,7 +1164,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 }
 @media (max-width:420px){
   .tk-title{font-size:42px;}
-  .hero-fig{width:min(56vw,220px);}
+  .hero-hook{font-size:clamp(26px,7.6vw,34px);}
 }
 
 /* =========================================================
@@ -935,8 +1205,9 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   }
   .rcard.is-armed{opacity:1;}
   body:not(.is-boarded) .hero-type,
-  body:not(.is-boarded) .hero-fig,
+  body:not(.is-boarded) .hero-ring,
   body:not(.is-boarded) .hero-copy{opacity:1;}
+  .hero-ring{animation:none !important;transform:translateY(-50%) !important;}
   .cm-panel.is-anim .m-a,
   .cm-panel.is-anim .m-specs > div,
   .cm-panel.is-anim .cm-visual{animation:none;}
@@ -953,52 +1224,68 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 }
 
 /* =========================================================
-   13 · CADUCEUS — real character art 3인
-   자드 힐스 #FF4A1C · 클라인 #8B5CF6 · 제인 힐스 #F01D52
-   hero triptych · accent roster cards · graphic spotlight banners
-   dossier poster mode (cutout + stills preview + banner)
+   13 · CADUCEUS — real character art 3인 + guild chapters
+   자드 힐스 #FF4A1C · 클라인 #8B5CF6 · 제인 힐스 #FF1A6B
+   (hero trio · spotlight banner dump removed — slots only)
    ========================================================= */
 
-/* ---------------- HERO TRIPTYCH ---------------- */
-.hero-trio{
-  position:absolute;right:3.4vw;bottom:0;z-index:1;margin:0;
-  width:min(57vw,860px);height:min(88svh,806px);
-  pointer-events:none;
+/* ---------------- 04 CHARACTERS — 3 guild chapters (4 → 4 → 3) ---------------- */
+.gch{position:relative;margin-top:clamp(30px,4.8vh,56px);}
+.gch[hidden]{display:none;}
+.gch + .gch{border-top:2px solid rgba(14,14,14,.3);padding-top:clamp(30px,4.8vh,56px);}
+.gch-head{
+  display:grid;grid-template-columns:auto minmax(0,auto) minmax(0,1fr) auto;
+  gap:10px 20px;align-items:end;margin-bottom:16px;
+  border-left:8px solid var(--gacc);padding-left:16px;
 }
-.hero-foot{right:auto;left:calc(var(--pad) + 336px);}
-body:not(.is-boarded) .hero-trio{opacity:0;}
-body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
-
-.ht{position:absolute;bottom:0;display:flex;align-items:flex-end;justify-content:center;}
-.ht img{display:block;position:relative;z-index:2;filter:drop-shadow(0 28px 46px rgba(0,0,0,.62));}
-.ht-en{
-  position:absolute;z-index:0;font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-style:italic;
-  letter-spacing:-.055em;line-height:.8;color:var(--acc);opacity:.92;white-space:nowrap;
-  transform:rotate(-8deg);transform-origin:left bottom;pointer-events:none;text-transform:uppercase;
+.gch-no{
+  font-family:var(--f-en,var(--f-m));font-weight:900;font-size:clamp(46px,5vw,76px);line-height:.78;letter-spacing:-.05em;
+  color:var(--gacc);
 }
-.ht-lab{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;
-  display:inline-flex;align-items:center;gap:7px;background:var(--acc);color:#0B0B0B;
-  font-weight:700;font-size:9.5px;letter-spacing:.04em;padding:5px 8px;white-space:nowrap;
-  box-shadow:0 6px 14px rgba(0,0,0,.35);
+.gch-titles{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.gch-kicker{font-family:var(--f-m);font-size:11px;letter-spacing:.12em;color:var(--cream);background:var(--ink);padding:4px 8px;align-self:flex-start;line-height:1.2;}
+.gch-name{font-weight:900;font-size:clamp(30px,3.5vw,52px);line-height:1.02;letter-spacing:-.045em;color:var(--cream);word-break:keep-all;}
+.gch-lede{font-size:13.5px;line-height:1.62;letter-spacing:-.01em;color:rgba(14,14,14,.86);font-weight:600;max-width:46ch;word-break:keep-all;justify-self:end;text-align:right;align-self:end;padding-bottom:4px;}
+.gch-chip{font-family:var(--f-m);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--ink);border:1.5px solid var(--ink);padding:5px 8px;align-self:end;line-height:1;white-space:nowrap;}
+
+.gch--crew{--gacc:#2AA98A;}
+.gch--rust{--gacc:#E08A22;}
+.gch--dead{--gacc:#FF1A6B;}
+
+/* roster grids per guild */
+.roster-grid{display:grid;gap:28px 16px;grid-template-columns:repeat(5,minmax(0,1fr));}
+.roster-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));}
+.roster-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;}
+
+/* poster cards (CADUCEUS — poster-*.webp 2:3) */
+.rcard--poster{--acc:#FF1A6B;}
+.rcard--poster .rcard-media{aspect-ratio:2/3;background:#F4F1EA;overflow:hidden;}
+.rcard--poster .rcard-media img.rcard-poster{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  filter:none;transition:scale .5s var(--spring);
 }
-.ht-lab i{display:block;width:5px;height:5px;background:#0B0B0B;flex:none;}
+.rcard--poster:hover .rcard-media img.rcard-poster,
+.rcard--poster:focus-visible .rcard-media img.rcard-poster{filter:none;scale:1.03;}
+.rcard--poster .rcard-badge{
+  position:absolute;right:8px;top:8px;z-index:4;
+  background:var(--acc);color:#fff;font-family:var(--f-m);font-weight:700;
+  font-size:8px;letter-spacing:.1em;padding:4px 6px;line-height:1;
+}
+.rcard-c{position:absolute;width:13px;height:13px;z-index:4;border:0 solid var(--ink);opacity:.85;}
+.rcard-c.tl{left:5px;top:5px;border-left-width:2px;border-top-width:2px;}
+.rcard-c.tr{right:5px;top:5px;border-right-width:2px;border-top-width:2px;}
+.rcard-c.bl{left:5px;bottom:5px;border-left-width:2px;border-bottom-width:2px;}
+.rcard-c.br{right:5px;bottom:5px;border-right-width:2px;border-bottom-width:2px;}
+.rcard--poster .rcard-cap{position:relative;}
+.rcard--poster .rcard-cap::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc);
+  transform:scaleX(0);transform-origin:left;transition:transform .36s var(--spring);
+}
+.rcard--poster:hover .rcard-cap::after,.rcard--poster:focus-visible .rcard-cap::after{transform:scaleX(1);}
+.rcard--poster .rcard-code{color:var(--acc);}
+.rcard--poster .rcard-role{font-size:20px;}
 
-.ht--kl{left:0;height:80%;}
-.ht--kl img{height:100%;width:auto;}
-.ht--kl .ht-en{bottom:4%;left:4%;font-size:clamp(30px,3.8vw,60px);}
-
-.ht--jad{left:23%;height:100%;z-index:2;}
-.ht--jad img{height:100%;width:auto;}
-.ht--jad .ht-en{bottom:0;left:8%;font-size:clamp(32px,4.2vw,66px);}
-.ht--jad .ht-lab{bottom:40px;}
-
-.ht--jn{right:0;width:47%;z-index:3;}
-.ht--jn img{width:100%;height:auto;}
-.ht--jn .ht-en{bottom:44%;left:-4%;font-size:clamp(26px,3.2vw,50px);}
-.ht--jn .ht-lab{bottom:8px;}
-
-/* ---------------- ROSTER — real Caduceus cards ---------------- */
+/* ---------------- ROSTER — real Caduceus cards (kept for future) ---------------- */
 .rcard--real{position:relative;--acc:#FF4A1C;}
 .rcard--real .rcard-media{
   background:var(--cream);
@@ -1009,10 +1296,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   position:absolute;inset:0;
   background:repeating-linear-gradient(114deg, transparent 0 21px, color-mix(in srgb, var(--acc) 24%, transparent) 21px 25px);
   opacity:.75;
-}
-.rcard--real .rcard-bg::after{
-  content:'';position:absolute;right:-18%;top:-8%;width:70%;height:64%;
-  background:var(--acc);opacity:.15;clip-path:polygon(100% 0,100% 100%,0 100%);
 }
 .rcard--real .rcard-bgname{
   position:absolute;left:-3%;right:-4%;top:5%;z-index:1;
@@ -1028,12 +1311,8 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   filter:drop-shadow(0 10px 18px rgba(0,0,0,.26));
   transition:transform .42s var(--spring), filter .25s ease;
 }
-.rcard--real[data-key="CD-03"] .rcard-cut{
-  width:116%;height:auto;top:auto;bottom:0;
-}
 .rcard--real:hover .rcard-cut,
 .rcard--real:focus-visible .rcard-cut{transform:translateX(-50%) scale(1.035);}
-.rcard--real:hover .rcard-bgname{transform:rotate(-7deg) skewX(-4deg) translateY(-3px);}
 .rcard--real .rcard-num{
   z-index:3;left:6px;bottom:0;
   font-size:clamp(42px,4vw,66px);
@@ -1045,11 +1324,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   font-size:8px;letter-spacing:.1em;padding:4px 6px;line-height:1;
   transition:background-color .3s ease;
 }
-.rcard-c{position:absolute;width:13px;height:13px;z-index:4;border:0 solid var(--ink);opacity:.85;}
-.rcard-c.tl{left:5px;top:5px;border-left-width:2px;border-top-width:2px;}
-.rcard-c.tr{right:5px;top:5px;border-right-width:2px;border-top-width:2px;}
-.rcard-c.bl{left:5px;bottom:5px;border-left-width:2px;border-bottom-width:2px;}
-.rcard-c.br{right:5px;bottom:5px;border-right-width:2px;border-bottom-width:2px;}
 .rcard--real .rcard-cap{position:relative;}
 .rcard--real .rcard-cap::after{
   content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);
@@ -1058,66 +1332,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 .rcard--real:hover .rcard-cap::after,.rcard--real:focus-visible .rcard-cap::after{transform:scaleX(1);}
 .rcard--real .rcard-code{color:var(--acc);}
 .rcard--real .rcard-role{font-size:19px;}
-
-/* ---------------- ROSTER SPOTLIGHT (3 graphic banners) ---------------- */
-.cad-spot{margin:0 0 26px;--acc:#FF4A1C;}
-.spot{position:relative;background:var(--ink);}
-.spot-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
-  padding:10px 14px;border-bottom:1px solid var(--hair-d);
-}
-.spot-k{display:inline-flex;align-items:center;gap:8px;color:rgba(244,241,234,.78);font-size:10px;letter-spacing:.12em;}
-.spot-k i{display:block;width:8px;height:8px;background:var(--acc);flex:none;}
-.spot-tabs{display:flex;gap:4px;flex-wrap:wrap;}
-.spot-tab{
-  position:relative;display:inline-flex;align-items:baseline;gap:7px;
-  padding:7px 12px 6px;border:1px solid rgba(244,241,234,.24);color:rgba(244,241,234,.72);
-  overflow:hidden;
-}
-.spot-tab b{font-weight:800;font-size:13px;letter-spacing:-.01em;}
-.spot-tab .mono{font-size:8.5px;opacity:.62;}
-.spot-tab:hover{color:var(--cream);border-color:rgba(244,241,234,.55);}
-.spot-tab.is-active{background:var(--acc);border-color:var(--acc);color:#0B0B0B;}
-.spot-tab.is-active .mono{opacity:.75;}
-
-.spot-stage{position:relative;aspect-ratio:1280/680;overflow:hidden;background:#0A0A0A;}
-.spot-slide{
-  position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;
-  transform:scale(.985);transition:opacity .42s ease, transform .5s var(--spring);
-}
-.spot-slide img{width:100%;height:100%;object-fit:cover;display:block;}
-.spot-slide.is-active{opacity:1;transform:none;pointer-events:auto;z-index:1;}
-.spot-slide.is-active.from-right{animation:spotR .52s var(--spring) both;}
-.spot-slide.is-active.from-left{animation:spotL .52s var(--spring) both;}
-@keyframes spotR{0%{opacity:0;transform:translateX(22px) scale(.972);}100%{opacity:1;transform:none;}}
-@keyframes spotL{0%{opacity:0;transform:translateX(-22px) scale(.972);}100%{opacity:1;transform:none;}}
-.spot-stage.is-pulse{animation:spotPulse .4s var(--spring) both;}
-@keyframes spotPulse{0%{scale:1}50%{scale:.994}100%{scale:1}}
-.spot-arrow{
-  position:absolute;top:50%;z-index:3;transform:translateY(-50%);
-  width:44px;height:66px;display:flex;align-items:center;justify-content:center;
-  background:rgba(6,6,6,.74);color:var(--cream);font-size:22px;font-weight:700;
-  overflow:hidden;
-}
-.spot-arrow:hover{background:var(--acc);color:#0B0B0B;}
-.spot-prev{left:0;}
-.spot-next{right:0;}
-.spot-hud{display:none;}
-
-.spot-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
-  padding:12px 14px;border-top:3px solid var(--acc);background:var(--ink);color:var(--cream);
-}
-.spot-who{display:flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;min-width:0;}
-.spot-who b{font-weight:900;font-size:20px;letter-spacing:-.03em;line-height:1.1;}
-.spot-who .mono{font-size:9.5px;color:var(--acc);letter-spacing:.14em;}
-.spot-quote{font-family:var(--f-s);font-weight:600;font-size:14px;line-height:1.5;color:rgba(244,241,234,.8);word-break:keep-all;}
-.spot-ctrl{display:flex;align-items:center;gap:10px;margin-left:auto;}
-.spot-idx{font-size:10px;color:rgba(244,241,234,.55);}
-.spot-open{
-  position:relative;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;
-  background:var(--acc);color:#0B0B0B;font-weight:800;font-size:13px;letter-spacing:-.01em;overflow:hidden;
-}
 
 /* ---------------- MODAL — CADUCEUS poster mode ---------------- */
 .cm{--acc:#C93B22;}
@@ -1257,32 +1471,17 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 
 /* ---------------- responsive — caduceus parts ---------------- */
 @media (max-width:1040px){
-  .hero-trio{width:min(60vw,660px);height:min(78svh,660px);right:2vw;}
+  .gch-head{grid-template-columns:auto minmax(0,1fr) auto;}
+  .gch-lede{grid-column:2 / -1;justify-self:start;text-align:left;max-width:60ch;}
 }
 @media (max-width:860px){
-  .hero-trio{
-    position:relative;right:auto;left:auto;bottom:auto;
-    width:100%;height:min(34svh,252px);margin:6px auto 0;
-  }
-  .ht-en{display:none;}
-  .ht--kl{left:2%;height:78%;}
-  .ht--jad{left:24%;height:100%;}
-  .ht--jn{right:2%;width:45%;}
-  .ht-lab{font-size:8px;padding:3px 6px;bottom:0;}
-  .ht--jad .ht-lab{bottom:14px;}
-  .ht--jn .ht-lab{bottom:0;}
+  .gch-head{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;border-left-width:6px;padding-left:12px;}
+  .gch-chip{display:none;}
+  .gch-lede{grid-column:1 / -1;justify-self:start;text-align:left;}
+  .gch-name{font-size:clamp(28px,8.4vw,40px);}
 
-  .spot-head{padding:9px 10px;}
-  .spot-k{font-size:9px;letter-spacing:.08em;}
-  .spot-tabs{gap:3px;width:100%;overflow-x:auto;scrollbar-width:none;}
-  .spot-tabs::-webkit-scrollbar{display:none;}
-  .spot-tab{flex:none;padding:6px 9px 5px;}
-  .spot-tab b{font-size:12px;}
-  .spot-arrow{width:34px;height:54px;font-size:18px;}
-  .spot-foot{padding:10px 12px;gap:8px;}
-  .spot-who b{font-size:17px;}
-  .spot-quote{font-size:12.5px;flex-basis:100%;}
-  .spot-open{height:34px;padding:0 12px;font-size:12px;}
+  .roster-grid,.roster-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;}
+  .roster-grid--3{grid-template-columns:1fr;gap:26px;}
 
   .cm[data-real="1"] .cm-visual #cmImg{height:100%;padding:0 4%;}
   .cmp-bgname{font-size:clamp(58px,15vw,92px);top:9%;}
@@ -1291,7 +1490,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   .cmp-bar{display:none;}
   .cm[data-real="1"] .m-quote{font-size:15.5px;padding:8px 16px 9px 14px;}
   .m-grid2{grid-template-columns:1fr;gap:10px;}
-  .core-test{grid-template-columns:1fr;gap:18px;}
   .m-status{gap:8px 14px;}
   .m-first p{font-size:13px;}
   .m-record dd{font-size:12.5px;}
@@ -1299,14 +1497,15 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 }
 
 /* =========================================================
-   14 · TACTILE — spring bounce, ripple, core pressure test,
-   mobile bottom navigation, safe-area & reduced-motion guards
+   14 · TACTILE — spring bounce, ripple, mobile bottom navigation,
+   safe-area & reduced-motion guards
+   (정화 코어 압력 체험 위젯 제거 — 참고작의 홀드 게이지 연출을 따르지 않는다)
    ========================================================= */
 :root{--spring:cubic-bezier(.34,1.56,.64,1);}
 
 /* ---------- spring press on every control ---------- */
-.rcard,.fbtn,.spot-tab,.spot-arrow,.spot-open,.mbtn,.cm-close,.cm-still-back,.m-still,.stn,.btn-solid,
-.car-row,.secret-btn,.bgm-btn,.bgm-sw,.menu-btn,.cd-q,.cd-close,.link-under,.bnav a,.ct-hold{
+.rcard,.fbtn,.lp-card,.lpb-roster,.mbtn,.cm-close,.cm-still-back,.m-still,.stn,.btn-solid,
+.car-row,.secret-btn,.bgm-btn,.bgm-sw,.menu-btn,.cd-q,.cd-close,.link-under,.bnav a{
   transition:scale .4s var(--spring), background-color .22s ease, color .22s ease, border-color .22s ease, opacity .22s ease;
   will-change:scale;
 }
@@ -1322,57 +1521,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 }
 .rip.is-go{animation:ripFlash .52s ease-out both;}
 @keyframes ripFlash{0%{opacity:.9}100%{opacity:0}}
-
-/* ---------- CORE PRESSURE TEST (02 WORLD) ---------- */
-.core-test{
-  position:relative;overflow:hidden;margin-top:clamp(30px,5vh,56px);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,3.6vw,56px);align-items:center;
-  padding:clamp(22px,3.4vh,36px) clamp(18px,3vw,38px);
-  background:var(--ink);color:var(--cream);
-}
-.core-test::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(112deg, transparent 0 30px, rgba(244,241,234,.045) 30px 33px);
-}
-.ct-copy,.ct-console{position:relative;z-index:1;}
-.ct-kicker{display:inline-flex;align-items:center;gap:8px;font-size:10px;color:var(--verm-on-d);margin-bottom:12px;letter-spacing:.12em;}
-.ct-kicker::before{content:'';display:block;width:8px;height:8px;background:var(--verm-on-d);}
-.ct-copy h3{font-weight:900;font-size:clamp(24px,2.7vw,40px);line-height:1.12;letter-spacing:-.04em;color:var(--cream);margin-bottom:12px;word-break:keep-all;}
-.ct-desc{font-size:14.5px;line-height:1.7;color:rgba(244,241,234,.66);max-width:44ch;word-break:keep-all;}
-
-.ct-console{display:flex;flex-direction:column;gap:10px;}
-.ct-top{display:flex;align-items:baseline;gap:10px;}
-.ct-top > .mono{font-size:10px;color:rgba(244,241,234,.55);letter-spacing:.14em;}
-.ct-read{margin-left:auto;display:inline-flex;align-items:baseline;gap:2px;color:var(--cream);font-family:var(--f-en);font-weight:700;}
-.ct-read b{font-size:clamp(44px,4.4vw,64px);line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
-.ct-read i{font-style:normal;font-size:18px;color:var(--verm-on-d);font-weight:700;}
-.ct-state{font-size:9px;letter-spacing:.12em;color:rgba(244,241,234,.52);align-self:center;}
-.ct-console.is-charging .ct-state{color:var(--verm-on-d);}
-.ct-console.is-done .ct-state{color:#0B0B0B;background:var(--cream);padding:3px 7px;letter-spacing:.06em;}
-
-.ct-screen{position:relative;height:96px;border:1px solid rgba(244,241,234,.2);background:#0A0A0A;overflow:hidden;}
-.ct-wave{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.ct-grid{fill:none;stroke:rgba(244,241,234,.07);stroke-width:1;}
-.ct-wave-base{fill:none;stroke:rgba(244,241,234,.18);stroke-width:1;stroke-dasharray:3 6;}
-.ct-wave-line{fill:none;stroke:var(--verm-on-d);stroke-width:2.2;vector-effect:non-scaling-stroke;transition:stroke .25s ease;}
-.ct-screen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(6,6,6,.72),transparent 12%,transparent 88%,rgba(6,6,6,.72));}
-.ct-console.is-done .ct-wave-line{stroke:var(--cream);}
-.ct-bar{height:10px;background:rgba(244,241,234,.12);}
-.ct-bar i{display:block;height:100%;width:0;background:var(--verm-on-d);transition:background-color .25s ease;}
-.ct-console.is-done .ct-bar i{background:var(--cream);}
-
-.ct-hold{
-  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  width:100%;height:54px;padding:0 16px;background:var(--cream);color:var(--ink);text-align:left;
-  overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;
-}
-.ct-hold-t{font-weight:900;font-size:16px;letter-spacing:-.02em;}
-.ct-hold-s{font-size:9px;letter-spacing:.14em;color:rgba(14,14,14,.55);}
-.ct-hold.is-hold{background:var(--verm);color:var(--cream);}
-.ct-hold.is-hold .ct-hold-s{color:rgba(244,241,234,.72);}
-.ct-hold.is-done{background:var(--cream);color:var(--ink);}
-.ct-console.is-burst .ct-screen{animation:ctBurst .5s var(--spring) both;}
-@keyframes ctBurst{0%{scale:1.04}55%{scale:1.02}100%{scale:1}}
 
 /* ---------- MOBILE BOTTOM NAV (≤760px) ---------- */
 .bnav{display:none;}
@@ -1413,28 +1561,17 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   .hero-copy{padding-bottom:calc(112px + env(safe-area-inset-bottom));}
   /* enough tail room so the last card never hides behind nav */
   #start{padding-bottom:56px;}
-  .core-test{grid-template-columns:1fr;gap:18px;}
-  .ct-screen{height:84px;}
-  .ct-hold{height:50px;}
-  .ct-hold-t{font-size:15px;}
-}
-@media (max-width:420px){
-  .ct-hold-s{display:none;}
-  .ct-state{font-size:8px;}
 }
 
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce){
-  .is-sprung,.is-pop,.is-pop svg,.bnav a.is-pop,.bnav a.is-pop svg,.ct-console.is-burst .ct-screen,
-  .spot-slide.is-active.from-right,.spot-slide.is-active.from-left,.spot-stage.is-pulse,
-  .cm-visual.is-shot #cmImg{animation:none !important;}
+  .is-sprung,.is-pop,.is-pop svg,.bnav a.is-pop,.bnav a.is-pop svg,
+  .cm-visual.is-shot #cmImg,.lp-brief.is-in .lpb-title,.lp-brief.is-in .lpb-quote,.lp-brief.is-in .lpb-desc{animation:none !important;}
   .is-down{scale:1 !important;}
   .rip.is-go{animation:none !important;opacity:0 !important;}
   .cm-panel.is-anim.dir-next .m-a,.cm-panel.is-anim.dir-prev .m-a,
   .cm-panel.is-anim.dir-next .m-specs > div,.cm-panel.is-anim.dir-prev .m-specs > div{animation:none !important;}
-  .rcard--real .rcard-cut,.rcard--real .rcard-bgname{transition:none !important;}
-  .spot-slide{transition:none !important;}
-  body:not(.is-boarded) .hero-trio{opacity:1;}
+  .rcard--poster .rcard-poster,.rcard--real .rcard-cut,.rcard--real .rcard-bgname{transition:none !important;}
 }
 
 </style>
@@ -1508,7 +1645,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 <main id="main">
 
   <!-- =========================================================
-       01 · HERO — pure black poster
+       01 · HERO — pure black, typography-first
        ========================================================= -->
   <section id="home" class="hero" aria-label="홈">
     <div class="hero-type" aria-hidden="true">
@@ -1516,36 +1653,21 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
       <span>LINE 00 —</span>
       <span>THE FOG</span>
     </div>
-    <figure class="hero-trio" id="heroTrio" aria-label="〈카두세우스〉 3인 — 클라인, 자드 힐스, 제인 힐스">
-      <div class="ht ht--kl" style="--acc:#8B5CF6">
-        <span class="ht-en" aria-hidden="true">KLEIN</span>
-        <img src="./images/caduceus/klein-cut.webp" alt="클라인 — 카두세우스 의무관" width="826" height="1200">
-        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—02 · 클라인</span>
-      </div>
-      <div class="ht ht--jad" style="--acc:#FF4A1C">
-        <span class="ht-en" aria-hidden="true">JAD HILLS</span>
-        <img src="./images/caduceus/jad-hills-cut.webp" alt="자드 힐스 — 카두세우스 행동대장" width="740" height="1200">
-        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—01 · 자드 힐스</span>
-      </div>
-      <div class="ht ht--jn" style="--acc:#F01D52">
-        <span class="ht-en" aria-hidden="true">JANE HILLS</span>
-        <img src="./images/caduceus/jane-hills-cut.webp" alt="제인 힐스 — 카두세우스 정찰 · 교란" width="1225" height="848">
-        <span class="ht-lab mono"><i aria-hidden="true"></i>CD—03 · 제인 힐스</span>
-      </div>
-    </figure>
+    <div class="hero-ring" aria-hidden="true"><i></i></div>
     <div class="hero-copy">
       <span class="hero-kicker mono">LINE 00 · OUROBOROS · 순환 철로 대륙 아카이브</span>
-      <p class="hero-hook">37년 뒤에도, 이 열차는 정시에 출발한다.</p>
+      <p class="hero-hook">종착역 없는 순환선.<br>내릴 곳은 네가 정해.</p>
       <div class="hero-cta">
         <a class="btn-solid" href="#roster">인물 보기 <span aria-hidden="true">→</span></a>
         <a class="link-under" href="#world">세계관</a>
+        <a class="link-under" href="#start">출발지 고르기</a>
       </div>
     </div>
-    <div class="hero-foot mono" aria-hidden="true"><span>37Y AFTER THE FOG</span><span>SCROLL ↓</span></div>
+    <div class="hero-foot mono" aria-hidden="true"><span>37Y AFTER THE FOG · LINE 00</span><span>SCROLL ↓</span></div>
   </section>
 
   <!-- =========================================================
-       02 · WORLD & TRAIN — archival cream, 3 poster strips
+       02 · WORLD & TRAIN — archival cream
        ========================================================= -->
   <section id="world" class="world sec" aria-labelledby="worldTitle">
     <div class="wrap">
@@ -1554,145 +1676,152 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         <h2 id="worldTitle" class="sec-h">대륙은 안개에 잠겼고,<br>강철 뱀 한 마리만 제 시간을 지킨다.</h2>
         <p class="sec-lede">바깥은 독성 안개, 안은 맑은 봄. 그 사이를 오가는 것은 이 열차뿐이다.</p>
       </header>
+    </div>
 
-      <article class="strip">
-        <div class="strip-copy">
+    <!-- 01 · 대기 정화탑이 무너진 날 — full-bleed cinematic editorial band -->
+    <article class="tower" aria-labelledby="towerTitle">
+      <div class="tower-bg" aria-hidden="true"><img src="./images/zone-01.png" alt="" width="1344" height="756"></div>
+      <span class="tower-wm" aria-hidden="true">37Y</span>
+      <div class="tower-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tower-in">
+        <div class="tower-top mono">
+          <span>FIG. 01 — ARCHIVE 00</span>
+          <span class="tower-stamp">YEAR 00 — COLLAPSE OF THE TOWER</span>
+          <span>01 재터 외곽 · ASH-01</span>
+        </div>
+        <div class="tower-copy">
           <span class="strip-idx mono">01 / 37년 전 그날</span>
-          <h3>대기 정화 탑이 무너진 날</h3>
+          <h3 id="towerTitle">대기 정화 탑이 무너진 날</h3>
           <p>하늘을 정화하던 대기 정화 탑이 폭발하자, 독성 안개 ‘그레이 아웃’이 대지를 덮었다. 숨 쉴 수 있는 땅은 몇 시간 만에 사라졌고, 살아남은 사람들은 하나둘 닫힌 도시로 흩어졌다.</p>
+          <dl class="tower-meta">
+            <div><dt class="mono">LOCATION</dt><dd>01 재터 외곽 · 협곡</dd></div>
+            <div><dt class="mono">EVENT</dt><dd>대기 정화 탑 폭발</dd></div>
+            <div><dt class="mono">AFTERMATH</dt><dd>독성 안개 ‘그레이 아웃’</dd></div>
+          </dl>
         </div>
-        <figure class="strip-fig">
-          <img src="./images/zone-01.png" alt="독성 안개와 고철 산이 쌓인 01 재터 협곡">
-          <figcaption class="mono">FIG. 01 — 01 재터 외곽 · 그레이 아웃</figcaption>
-        </figure>
-      </article>
+        <div class="tower-foot mono" aria-hidden="true"><span>ARCHIVE 00 · COLLAPSE OF THE TOWER</span><span>FIG. 01</span></div>
+      </div>
+    </article>
 
-      <article class="strip strip--rev">
-        <div class="strip-copy">
-          <span class="strip-idx mono">02 / 살아 있는 강철 뱀</span>
-          <h3>순환 열차 〈우로보로스〉</h3>
-          <p>1~2년에 한 바퀴, 대륙 철로를 시계 방향으로 도는 거대한 순환 열차. 내부는 네 칸으로 나뉜다.</p>
-          <div class="car-index" role="tablist" aria-label="열차 내부 4칸">
-            <button class="car-row is-active" type="button" role="tab" aria-selected="true" data-car="0"><span class="mono">CAR 01</span><b>기관실 · 지휘부</b></button>
-            <button class="car-row" type="button" role="tab" aria-selected="false" data-car="1"><span class="mono">CAR 02</span><b>온실 구역 · 아트리움</b></button>
-            <button class="car-row" type="button" role="tab" aria-selected="false" data-car="2"><span class="mono">CAR 03</span><b>주거 · 상점 칸</b></button>
-            <button class="car-row" type="button" role="tab" aria-selected="false" data-car="3"><span class="mono">CAR 04</span><b>정화 에어락 · 승강장</b></button>
-          </div>
-          <figure class="car-preview" id="carPreview">
-            <div class="cp-frame"><img id="cpImg" src="./images/guild-l0-group.png" alt="CAR 01 기관실 · 지휘부 내부 도면" width="960" height="540"></div>
-            <figcaption class="mono"><span id="cpCap">CAR 01 · ENGINE &amp; BRIDGE</span><span class="cp-file" id="cpFile">./images/car-01-engine.png</span></figcaption>
-          </figure>
-          <p class="car-note" id="carNote" aria-live="polite">정화 코어와 순환 노선을 통제하는 머리 칸. 좌석 대신 계기판과 노선도가 벽을 채우고, 코어가 숨 쉬는 낮은 소리가 바닥을 타고 흐른다.</p>
-        </div>
-        <figure class="strip-fig strip-fig--wide">
-          <img src="./images/guild-l0-group.png" alt="우로보로스와 모이라이 승무원 4인">
+    <div class="wrap world-strips">
+
+      <!-- 02 · 순환 열차 우로보로스 — full-width feature -->
+      <article class="train-feat" aria-labelledby="trainTitle">
+        <figure class="train-fig">
+          <img src="./images/guild-l0-group.png" alt="우로보로스와 모이라이 승무원 4인" width="1493" height="640">
           <figcaption class="mono">FIG. 02 — 우로보로스 · 모이라이 승무원</figcaption>
         </figure>
+        <div class="train-grid">
+          <div class="strip-copy">
+            <span class="strip-idx mono">02 / 살아 있는 강철 뱀</span>
+            <h3 id="trainTitle">순환 열차 〈우로보로스〉</h3>
+            <p>1~2년에 한 바퀴, 대륙 철로를 시계 방향으로 도는 거대한 순환 열차. 내부는 네 칸으로 나뉜다.</p>
+            <dl class="train-specs">
+              <div><dt class="mono">LOOP</dt><dd>1~2년에 한 바퀴 · 시계 방향</dd></div>
+              <div><dt class="mono">CARS</dt><dd>기관실 / 온실 / 주거·상점 / 에어락</dd></div>
+              <div><dt class="mono">SEATS</dt><dd>정원제 — 역마다 정원만 탑승</dd></div>
+              <div><dt class="mono">DWELL</dt><dd>정차 48시간 — 정비 · 교대 · 거래</dd></div>
+            </dl>
+          </div>
+          <div class="train-car">
+            <div class="car-index" role="tablist" aria-label="열차 내부 4칸">
+              <button class="car-row is-active" type="button" role="tab" aria-selected="true" data-car="0"><span class="mono">CAR 01</span><b>기관실 · 지휘부</b></button>
+              <button class="car-row" type="button" role="tab" aria-selected="false" data-car="1"><span class="mono">CAR 02</span><b>온실 구역 · 아트리움</b></button>
+              <button class="car-row" type="button" role="tab" aria-selected="false" data-car="2"><span class="mono">CAR 03</span><b>주거 · 상점 칸</b></button>
+              <button class="car-row" type="button" role="tab" aria-selected="false" data-car="3"><span class="mono">CAR 04</span><b>정화 에어락 · 승강장</b></button>
+            </div>
+            <figure class="car-preview" id="carPreview">
+              <div class="cp-frame"><img id="cpImg" src="./images/guild-l0-group.png" alt="CAR 01 기관실 · 지휘부 내부 도면" width="960" height="540"></div>
+              <figcaption class="mono"><span id="cpCap">CAR 01 · ENGINE &amp; BRIDGE</span><span class="cp-file" id="cpFile">./images/car-01-engine.png</span></figcaption>
+            </figure>
+            <p class="car-note" id="carNote" aria-live="polite">정화 코어와 순환 노선을 통제하는 머리 칸. 좌석 대신 계기판과 노선도가 벽을 채우고, 코어가 숨 쉬는 낮은 소리가 바닥을 타고 흐른다.</p>
+          </div>
+        </div>
       </article>
 
-      <article class="strip">
+      <!-- 03 · 정차 48시간 규칙 -->
+      <article class="strip strip--dwell">
         <div class="strip-copy">
           <span class="strip-idx mono">03 / 정차 48시간 규칙</span>
           <h3>역에 닿은 뒤 48시간</h3>
           <p>정차는 곧 정비·교대·만남이 허락된 유일한 시간이다. 정원제와 가짜 탑승권은 매 정차마다 사건을 만든다. 48시간이 지나면 문은 다시 닫히고, 다음 역까지 바깥이다.</p>
         </div>
         <figure class="strip-fig">
-          <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역">
+          <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역" loading="lazy">
           <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 남단 지선</figcaption>
         </figure>
       </article>
 
-      <!-- 정화 코어 압력 체험 — 길게 누르면 0 → 100% -->
-      <aside class="core-test" id="coreTest" aria-labelledby="coreTitle">
-        <div class="ct-copy">
-          <span class="ct-kicker mono">CORE PRESSURE TEST · 정화 코어 압력 체험</span>
-          <h3 id="coreTitle">길게 눌러, 정화 코어를 100%까지 올려라.</h3>
-          <p class="ct-desc">누르고 있는 동안 압력이 차오르고, 손을 떼면 천천히 식는다. 100%에 닿는 순간 — 탑승 허가가 떨어진다.</p>
-        </div>
-        <div class="ct-console" id="ctConsole" style="--p:0">
-          <div class="ct-top">
-            <span class="mono">PRESSURE</span>
-            <span class="ct-read"><b id="ctPct">0</b><i>%</i></span>
-            <span class="ct-state mono" id="ctState" role="status" aria-live="polite">STANDBY</span>
-          </div>
-          <div class="ct-screen">
-            <svg class="ct-wave" viewBox="0 0 560 96" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ct-grid" d="M0 24 H560 M0 48 H560 M0 72 H560"/>
-              <path class="ct-wave-base" d="M0 48 H560"/>
-              <path class="ct-wave-line" id="ctWave" d="M0 48 H560"/>
-            </svg>
-            <span class="ct-scan" aria-hidden="true"></span>
-          </div>
-          <div class="ct-bar" aria-hidden="true"><i id="ctFill"></i></div>
-          <button class="ct-hold" id="ctHold" type="button" aria-pressed="false">
-            <span class="ct-hold-t" id="ctHoldT">길게 눌러 정화 시작</span>
-            <span class="ct-hold-s mono">HOLD TO CHARGE</span>
-          </button>
-        </div>
-      </aside>
     </div>
   </section>
 
   <!-- =========================================================
-       03 · ROUTE — obsidian circular rail map
+       03 · ROUTE — obsidian circular rail map (7 stops)
        ========================================================= -->
   <section id="route" class="route on-dark sec" aria-labelledby="routeTitle">
     <div class="wrap">
       <header class="sec-head">
-        <span class="sec-no mono">03 — ROUTE · 10 STOPS</span>
-        <h2 id="routeTitle" class="sec-h">순환 철로, 열 정차역</h2>
-        <p class="sec-lede">한 바퀴에 1~2년, 시계 방향으로만 돈다. 역을 누르면 그 구역의 기록이 열린다. 07 제로 하버 역은 공식 시간표 밖, 남단 지선.</p>
+        <span class="sec-no mono">03 — ROUTE · 7 STOPS</span>
+        <h2 id="routeTitle" class="sec-h">순환 철로, 일곱 정차역</h2>
+        <p class="sec-lede">한 바퀴에 1~2년, 시계 방향으로만 돈다. 01~06은 본선 순환역, 07 제로 하버 역은 공식 시간표 밖 남단 지선.</p>
       </header>
       <div class="route-grid">
-        <div class="map" id="map" role="group" aria-label="순환 철로 노선도">
-          <svg class="map-svg" viewBox="0 0 600 600" aria-hidden="true">
-            <ellipse cx="300" cy="290" rx="236" ry="190" fill="none" stroke="#F4F1EA" stroke-opacity=".34" stroke-width="2.5"/>
-            <ellipse cx="300" cy="290" rx="206" ry="162" fill="none" stroke="#F4F1EA" stroke-opacity=".14" stroke-width="1" stroke-dasharray="3 7"/>
-            <g stroke="#F4F1EA" stroke-opacity=".09" stroke-width="1" stroke-dasharray="2 9">
-              <line x1="300" y1="290" x2="300" y2="100"/><line x1="300" y1="290" x2="64" y2="290"/>
-              <line x1="300" y1="290" x2="536" y2="290"/><line x1="300" y1="290" x2="300" y2="480"/>
-            </g>
-            <g id="mapTicks" stroke="#F4F1EA" stroke-opacity=".22" stroke-width="1"></g>
-            <g id="mapArrows" fill="#F4F1EA" fill-opacity=".62"></g>
-            <g id="mapTrain" class="map-train" fill="none">
-              <rect data-off="0" x="-8" y="-4" width="16" height="8" class="tr-lead"/>
-              <rect data-off="0" x="5.2" y="-4" width="2.8" height="8" class="tr-nose"/>
-              <rect data-off="14" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".95"/>
-              <rect data-off="22.5" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".72"/>
-              <rect data-off="31" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".5"/>
-              <rect data-off="39.5" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".3"/>
-            </g>
-            <line x1="300" y1="480" x2="300" y2="548" stroke="#F4F1EA" stroke-opacity=".32" stroke-width="1.5" stroke-dasharray="4 6"/>
-            <rect x="292" y="282" width="16" height="16" fill="none" stroke="#F4F1EA" stroke-opacity=".55" stroke-width="1.5"/>
-            <path d="M300 274V282M300 298V306M284 290H292M308 290H316" stroke="#F4F1EA" stroke-opacity=".55" stroke-width="1.5"/>
-          </svg>
-          <button class="stn" type="button" style="--x:50%;--y:16.67%" data-zone="01" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>01</em><b>재터</b></span></button>
-          <button class="stn" type="button" style="--x:77.81%;--y:25.94%" data-zone="02" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>02</em><b>네온구</b></span></button>
-          <button class="stn" type="button" style="--x:89.33%;--y:48.33%" data-zone="03" data-pos="left" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>03</em><b>백사선</b></span></button>
-          <button class="stn" type="button" style="--x:77.81%;--y:70.72%" data-zone="04" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>04</em><b>수몰구</b></span></button>
-          <button class="stn" type="button" style="--x:50%;--y:80%" data-zone="05" data-pos="right" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>05</em><b>포자림</b></span></button>
-          <button class="stn" type="button" style="--x:50%;--y:48.33%" data-zone="06" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>06</em><b>철종탑</b></span></button>
-          <button class="stn" type="button" style="--x:50%;--y:91.33%" data-zone="07" data-pos="right" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>07</em><b>제로 하버 역</b></span></button>
-          <button class="stn" type="button" style="--x:22.19%;--y:70.72%" data-zone="08" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>08</em><b>녹슨 댐</b></span></button>
-          <button class="stn" type="button" style="--x:10.67%;--y:48.33%" data-zone="09" data-pos="right" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>09</em><b>유성항</b></span></button>
-          <button class="stn" type="button" style="--x:22.19%;--y:25.94%" data-zone="10" data-pos="below" aria-pressed="false"><i class="stn-dot" aria-hidden="true"></i><span class="stn-lab"><em>10</em><b>백야원</b></span></button>
-          <span class="map-note mono">CLOCKWISE · 10 STOPS · 1–2 YR / LOOP</span>
+        <div class="map-col">
+          <div class="map" id="map" role="group" aria-label="순환 철로 노선도 — 일곱 정차역">
+            <svg class="map-svg" viewBox="0 0 600 600" aria-hidden="true">
+              <ellipse cx="300" cy="290" rx="236" ry="190" fill="none" stroke="#F4F1EA" stroke-opacity=".34" stroke-width="2.5"/>
+              <ellipse cx="300" cy="290" rx="206" ry="162" fill="none" stroke="#F4F1EA" stroke-opacity=".14" stroke-width="1" stroke-dasharray="3 7"/>
+              <g stroke="#F4F1EA" stroke-opacity=".09" stroke-width="1" stroke-dasharray="2 9">
+                <line x1="300" y1="290" x2="300" y2="100"/><line x1="300" y1="290" x2="64" y2="290"/>
+                <line x1="300" y1="290" x2="536" y2="290"/><line x1="300" y1="290" x2="300" y2="480"/>
+              </g>
+              <g id="mapTicks" stroke="#F4F1EA" stroke-opacity=".2" stroke-width="1"></g>
+              <g id="mapArrows" fill="#F4F1EA" fill-opacity=".62"></g>
+              <g id="mapTrain" class="map-train" fill="none">
+                <rect data-off="0" x="-8" y="-4" width="16" height="8" class="tr-lead"/>
+                <rect data-off="0" x="5.2" y="-4" width="2.8" height="8" class="tr-nose"/>
+                <rect data-off="14" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".95"/>
+                <rect data-off="22.5" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".72"/>
+                <rect data-off="31" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".5"/>
+                <rect data-off="39.5" x="-3.4" y="-2.8" width="6.8" height="5.6" class="tr-car" opacity=".3"/>
+              </g>
+              <line x1="300" y1="480" x2="300" y2="548" stroke="#F4F1EA" stroke-opacity=".32" stroke-width="1.5" stroke-dasharray="4 6"/>
+              <circle cx="300" cy="290" r="74" fill="none" stroke="#F4F1EA" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 7"/>
+              <g class="map-center" fill="#F4F1EA">
+                <text x="300" y="278" text-anchor="middle" font-family="'Space Grotesk','Inter',sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill-opacity=".62">OUROBOROS</text>
+                <text x="300" y="298" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" letter-spacing="3" fill-opacity=".42">LINE 00 · CLOCKWISE</text>
+                <text x="300" y="313" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" letter-spacing="2.6" fill-opacity=".42">1–2 YR / LOOP</text>
+              </g>
+            </svg>
+            <button class="stn" type="button" style="--x:50%;--y:16.67%" data-zone="01" data-pos="below" aria-pressed="true" aria-label="01 재터 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">01</i><span class="stn-lab"><b>재터</b></span></button>
+            <button class="stn" type="button" style="--x:84.06%;--y:32.5%" data-zone="02" data-pos="right" aria-pressed="false" aria-label="02 네온구 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">02</i><span class="stn-lab"><b>네온구</b></span></button>
+            <button class="stn" type="button" style="--x:84.06%;--y:64.17%" data-zone="03" data-pos="right" aria-pressed="false" aria-label="03 백사선 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">03</i><span class="stn-lab"><b>백사선</b></span></button>
+            <button class="stn" type="button" style="--x:50%;--y:80%" data-zone="04" data-pos="left" aria-pressed="false" aria-label="04 수몰구 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">04</i><span class="stn-lab"><b>수몰구</b></span></button>
+            <button class="stn" type="button" style="--x:15.94%;--y:64.17%" data-zone="05" data-pos="right" aria-pressed="false" aria-label="05 포자림 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">05</i><span class="stn-lab"><b>포자림</b></span></button>
+            <button class="stn" type="button" style="--x:15.94%;--y:32.5%" data-zone="06" data-pos="right" aria-pressed="false" aria-label="06 철종탑 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">06</i><span class="stn-lab"><b>철종탑</b></span></button>
+            <button class="stn stn--spur" type="button" style="--x:50%;--y:91.33%" data-zone="07" data-pos="right" aria-pressed="false" aria-label="07 제로 하버 역 — 구역 기록 보기"><i class="stn-dot" aria-hidden="true">07</i><span class="stn-lab"><b>제로 하버 역</b></span></button>
+          </div>
+          <p class="map-hint mono">노선 위 역을 클릭하면 구역 기록이 열립니다 ↓</p>
         </div>
 
         <article class="zone-panel" id="zonePanel" aria-live="polite">
-          <figure class="zp-fig"><img id="zpImg" src="./images/zone-01.png" alt="01 재터 구역 배경" width="1344" height="756"></figure>
-          <div class="zp-body">
-            <div class="zp-top">
-              <div class="zp-id">
-                <span class="zp-code mono" id="zpCode">STATION 01 / 10 · ASH-01 · 북부</span>
-                <h3 class="zp-name" id="zpName">재터</h3>
+          <figure class="zp-card">
+            <img id="zpImg" src="./images/zone-01.png" alt="01 재터 구역 배경" width="1344" height="756">
+            <span class="zp-num" id="zpNum" aria-hidden="true">01</span>
+            <div class="zp-over">
+              <div class="zp-head">
+                <span class="zp-code mono" id="zpCode">ASH-01 · 북부</span>
+                <span class="zp-en mono" id="zpEn">ASH CANYON</span>
               </div>
+              <h3 class="zp-name" id="zpName">재터</h3>
+              <p class="zp-lore" id="zpLore">고철 산과 협곡. 필터 하나가 목숨값인 땅.</p>
               <div class="zp-risk">
-                <span class="mono">위험도 · RISK</span>
-                <b id="zpRisk">82%</b>
-                <span class="zp-risk-bar" aria-hidden="true"><span id="zpRiskBar"></span></span>
+                <span class="mono">위험도 · RISK</span><b id="zpRisk">82%</b>
               </div>
             </div>
+            <span class="zp-risk-bar" aria-hidden="true"><span id="zpRiskBar"></span></span>
+          </figure>
+          <div class="zp-body">
             <blockquote class="zp-quote">
               <span class="mono">한 줄 현장 기록</span>
               <p id="zpQuote"></p>
@@ -1709,14 +1838,14 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   </section>
 
   <!-- =========================================================
-       04 · CHARACTERS — vermilion band, 산킨도쿄 roster
+       04 · CHARACTERS — vermilion band, 4 → 4 → 3 chapters
        ========================================================= -->
   <section id="roster" class="roster sec" aria-labelledby="rosterTitle">
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-no mono">04 — CHARACTERS · 11 SLOTS</span>
         <h2 id="rosterTitle" class="sec-h">열한 명, 세 갈래 길드</h2>
-        <p class="sec-lede">카드를 누르면 인물 도시에가 열린다. 〈카두세우스〉 세 사람은 실제 일러스트 확정 — 나머지 여덟은 가칭 슬롯.</p>
+        <p class="sec-lede">기차 안의 〈모이라이〉 4인, 폐기 구역의 〈케르베로스〉 4인, 네온구의 〈카두세우스〉 3인. 카드를 누르면 인물 도시에가 열린다.</p>
       </header>
 
       <div class="filters" id="filters" role="tablist" aria-label="길드별 인물 필터">
@@ -1729,72 +1858,79 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         </div>
       </div>
 
-      <div class="cad-spot" id="cadSpot" aria-label="〈카두세우스〉 스포트라이트" hidden></div>
+      <!-- 01 · 모이라이 — 기차 내부 · 4인 -->
+      <article class="gch gch--crew" data-guild="crew" id="guild-crew" aria-labelledby="gchCrewTitle">
+        <header class="gch-head">
+          <span class="gch-no mono" aria-hidden="true">01</span>
+          <div class="gch-titles">
+            <span class="gch-kicker mono">MOIRAI · 기차 내부 · 4인</span>
+            <h3 class="gch-name" id="gchCrewTitle">모이라이</h3>
+          </div>
+          <p class="gch-lede">우로보로스의 승무원. 노선과 정차, 온실과 정화 코어, 에어락까지 — 열차가 굴러가는 모든 것을 맡는다.</p>
+          <span class="gch-chip mono">4 FILES · CREW</span>
+        </header>
+        <div class="gch-slots" aria-label="캐릭터 이미지 슬롯">
+          <div class="gslot gslot--full"><span class="gslot-k mono">전신 · FULL BODY</span><span class="gslot-v mono">아래 카드 <b>4</b>컷</span></div>
+          <div class="gslot gslot--wide"><span class="gslot-k mono">가로 · LANDSCAPE 21:9</span><span class="gslot-v mono">준비 중</span></div>
+          <div class="gslot gslot--loop"><span class="gslot-k mono">움짤 · LOOP GIF</span><span class="gslot-v mono">예정</span></div>
+        </div>
+        <div class="roster-grid roster-grid--4" data-grid="crew" aria-label="모이라이 4인"></div>
+      </article>
 
-      <div class="guild-strip" id="guildStrip" hidden>
-        <figure>
-          <img id="gsImg" src="./images/guild-l0-group.png" alt="" width="1493" height="640">
-          <figcaption><span id="gsEn">MOIRAI</span><b id="gsName">모이라이</b></figcaption>
-        </figure>
-      </div>
+      <!-- 02 · 케르베로스 — 폐기 구역 · 4인 -->
+      <article class="gch gch--rust" data-guild="rust" id="guild-rust" aria-labelledby="gchRustTitle">
+        <header class="gch-head">
+          <span class="gch-no mono" aria-hidden="true">02</span>
+          <div class="gch-titles">
+            <span class="gch-kicker mono">CERBERUS · 폐기 구역 · 4인</span>
+            <h3 class="gch-name" id="gchRustTitle">케르베로스</h3>
+          </div>
+          <p class="gch-lede">01 재터의 고철 산과 협곡을 오가는 수거대. 부품과 생존자를 열차에 넘기고 물과 약품을 받아 온다.</p>
+          <span class="gch-chip mono">4 FILES · SCAVENGER</span>
+        </header>
+        <div class="gch-slots" aria-label="캐릭터 이미지 슬롯">
+          <div class="gslot gslot--full"><span class="gslot-k mono">전신 · FULL BODY</span><span class="gslot-v mono">아래 카드 <b>4</b>컷</span></div>
+          <div class="gslot gslot--wide"><span class="gslot-k mono">가로 · LANDSCAPE 21:9</span><span class="gslot-v mono">준비 중</span></div>
+          <div class="gslot gslot--loop"><span class="gslot-k mono">움짤 · LOOP GIF</span><span class="gslot-v mono">예정</span></div>
+        </div>
+        <div class="roster-grid roster-grid--4" data-grid="rust" aria-label="케르베로스 4인"></div>
+      </article>
 
-      <div class="roster-grid" id="rosterGrid" aria-label="인물 11인"></div>
+      <!-- 03 · 카두세우스 — 네온구 · 3인 (CONFIRMED) -->
+      <article class="gch gch--dead" data-guild="dead" id="guild-dead" aria-labelledby="gchDeadTitle">
+        <header class="gch-head">
+          <span class="gch-no mono" aria-hidden="true">03</span>
+          <div class="gch-titles">
+            <span class="gch-kicker mono">CADUCEUS · 네온구 · 3인 · CONFIRMED</span>
+            <h3 class="gch-name" id="gchDeadTitle">카두세우스</h3>
+          </div>
+          <p class="gch-lede">02 네온구에서 약과 정보, 신호를 다루는 세 사람. 실제 일러스트로 확정된 3인.</p>
+          <span class="gch-chip mono">3 FILES · CONFIRMED</span>
+        </header>
+        <div class="gch-slots" aria-label="캐릭터 이미지 슬롯">
+          <div class="gslot gslot--full"><span class="gslot-k mono">전신 · FULL BODY</span><span class="gslot-v mono">아래 카드 <b>3</b>컷 · 포스터 확정</span></div>
+          <div class="gslot gslot--wide"><span class="gslot-k mono">가로 · LANDSCAPE 21:9</span><span class="gslot-v mono">준비 중</span></div>
+          <div class="gslot gslot--loop"><span class="gslot-k mono">움짤 · LOOP GIF</span><span class="gslot-v mono">예정</span></div>
+        </div>
+        <div class="roster-grid roster-grid--3" data-grid="dead" aria-label="카두세우스 3인"></div>
+      </article>
     </div>
   </section>
 
   <!-- =========================================================
-       05 · START — three routes
+       05 · LIFEPATH — 첫 정차, 세 갈래 출발지 (3-choice selector)
        ========================================================= -->
   <section id="start" class="start sec" aria-labelledby="startTitle">
     <div class="wrap">
       <header class="sec-head">
-        <span class="sec-no mono">05 — START</span>
-        <h2 id="startTitle" class="sec-h">첫 정차, 세 갈래 출발</h2>
-        <p class="sec-lede">{user}가 어느 문으로 열차에 오르느냐에 따라, 첫 사건이 달라진다.</p>
+        <span class="sec-no mono">05 — LIFEPATH · 첫 정차</span>
+        <h2 id="startTitle" class="sec-h">첫 정차, 세 갈래 출발지</h2>
+        <p class="sec-lede">어느 문으로 열차에 오를지 하나를 고르면, 그 길의 시작 방식이 열리고 — 그 길드의 인물들로 이어진다.</p>
       </header>
 
-      <div class="routes">
-        <article class="route-card">
-          <div class="rt-top mono"><span>ROUTE A</span><span>01</span></div>
-          <div class="rt-body">
-            <span class="rt-place mono">우로보로스 · 02 온실 구역(아트리움)</span>
-            <h3 class="rt-title">모이라이 임시 승선</h3>
-            <blockquote class="rt-quote">“정화 코어 출력 이상 — 경보.”</blockquote>
-            <p class="rt-desc">아트리움의 유리 천장으로 봄빛이 떨어지기 직전, 열차가 한 번 크게 흔들린다.</p>
-            <dl class="rt-rows">
-              <div><dt class="mono">장소</dt><dd>우로보로스 · 02 온실 구역(아트리움)</dd></div>
-              <div><dt class="mono">목표</dt><dd>정화 코어 이상 경보의 원인을 찾아라. 온실의 봄을 즐기기도 전에, 열차는 이미 흔들리고 있다.</dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="route-card">
-          <div class="rt-top mono"><span>ROUTE B</span><span>02</span></div>
-          <div class="rt-body">
-            <span class="rt-place mono">01 재터 승강장 · 필터 잔량 12%</span>
-            <h3 class="rt-title">01 재터, 마지막 정차</h3>
-            <blockquote class="rt-quote">“한 시간 뒤면 그 문이 닫혀.”</blockquote>
-            <p class="rt-desc">방독면 필터 잔량 12%. 1년 반 만에 온 열차의 문이 다시 열린다.</p>
-            <dl class="rt-rows">
-              <div><dt class="mono">장소</dt><dd>01 재터 승강장 · 독성 안개 · 방독면 필터 잔량 12%</dd></div>
-              <div><dt class="mono">목표</dt><dd>문이 닫히기까지 한 시간. 필터를 구하고, 진짜든 가짜든 탑승권을 손에 넣어라.</dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="route-card">
-          <div class="rt-top mono"><span>ROUTE C</span><span>03</span></div>
-          <div class="rt-body">
-            <span class="rt-place mono">04 정화 에어락 · 검표 통과 직전</span>
-            <h3 class="rt-title">밀항 · 위조 승선권</h3>
-            <blockquote class="rt-quote">“들키면 다음 역도 없다.”</blockquote>
-            <p class="rt-desc">에어락 검표 통과 직전, 귀에 꽂힌 낡은 신호가 울린다.</p>
-            <dl class="rt-rows">
-              <div><dt class="mono">장소</dt><dd>04 정화 에어락 · 검표 통과 직전</dd></div>
-              <div><dt class="mono">목표</dt><dd>검표를 통과하라. 〈카두세우스〉의 신호가 가리키는 다음 역까지, 들키지 않고 버텨야 한다.</dd></div>
-            </dl>
-          </div>
-        </article>
+      <div class="lp-shell" id="lpShell" style="--acc:#2AA98A">
+        <div class="lp-cards" id="lpCards" role="tablist" aria-label="출발 경로 선택"></div>
+        <article class="lp-brief" id="lpBrief" aria-live="polite"></article>
       </div>
 
       <div class="start-foot mono">
@@ -1808,7 +1944,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><b>OUROBOROS</b><span class="mono">LINE 00 · CIRCULAR RAIL ARCHIVE</span></div>
-    <p class="foot-note mono">가칭 · 초안 v6 — 모든 명칭과 설정은 변경될 수 있습니다</p>
+    <p class="foot-note mono">가칭 · 초안 — 모든 명칭과 설정은 변경될 수 있습니다</p>
     <span class="foot-copy mono">© 2026 2JE · DRAFT</span>
   </div>
 </footer>
@@ -1960,7 +2096,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
       </div>
 
       <figure class="m-banner m-a" id="cmBannerWrap" style="--d:6.1" hidden>
-        <img id="cmBanner" src="" alt="" width="1280" height="680">
+        <img id="cmBanner" alt="" width="1280" height="680">
         <figcaption class="mono"><span>GRAPHIC FILE — 1280×680</span><span id="cmBannerCap"></span></figcaption>
       </figure>
 
@@ -1989,72 +2125,6 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
 (() => {
   const enc = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace(/\s{2,}/g, ' ').trim());
   const CREAM = '#F4F1EA';
-
-  /* ---- zone banner fallback posters (08–10 · no PNG asset yet) ---- */
-  function zonePoster(num, code, en, kr, accent, motif) {
-    return enc(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756">` +
-      `<rect width="1344" height="756" fill="#0B0B0B"/>` +
-      `<rect x="26" y="26" width="1292" height="704" fill="none" stroke="${CREAM}" stroke-opacity=".16"/>` +
-      `<g font-family="'JetBrains Mono',ui-monospace,monospace" fill="${CREAM}" fill-opacity=".55" font-size="15" letter-spacing="3">` +
-        `<text x="56" y="74">STATION ${num} · ${code}</text>` +
-        `<text x="1288" y="74" text-anchor="end">OUROBOROS · LINE 00</text>` +
-        `<text x="56" y="712" fill-opacity=".4">구역 배너 슬롯 · zone-${num}.png 교체 예정</text>` +
-      `</g>` +
-      `<text x="48" y="670" font-family="'Inter','Pretendard',sans-serif" font-weight="900" font-size="230" letter-spacing="-10" fill="none" stroke="${accent}" stroke-opacity=".85">${num}</text>` +
-      `<text x="392" y="616" font-family="'Pretendard','Noto Sans KR',sans-serif" font-weight="900" font-size="68" letter-spacing="-3" fill="${CREAM}">${kr}</text>` +
-      `<text x="396" y="660" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="15" letter-spacing="4" fill="${accent}">${en}</text>` +
-      motif +
-      `</svg>`
-    );
-  }
-
-  const ZONE_POSTER = {
-    '08': zonePoster('08', 'DAM-08', 'RUST DAM', '녹슨 댐', '#C97A3B',
-      `<g fill="none" stroke="${CREAM}" stroke-opacity=".72">` +
-        `<line x1="392" y1="486" x2="1288" y2="486" stroke-opacity=".28" stroke-dasharray="10 10"/>` +
-        `<path d="M436 236 L1262 236 L1204 486 L494 486 Z" stroke-opacity=".72"/>` +
-        `<path d="M560 236 L590 486 M700 236 L716 486 M840 236 L840 486 M980 236 L964 486 M1120 236 L1088 486" stroke-opacity=".22"/>` +
-        `<path d="M814 236 L900 236 L880 372 L836 372 Z" fill="#0B0B0B" stroke="#C97A3B" stroke-width="3"/>` +
-        `<rect x="960" y="392" width="176" height="94" stroke="#C97A3B" stroke-width="2.5"/>` +
-        `<path d="M960 392 L1136 486 M1136 392 L960 486" stroke="#C97A3B" stroke-opacity=".5"/>` +
-        `<circle cx="620" cy="330" r="34" stroke-opacity=".45"/><circle cx="620" cy="330" r="12" stroke="#C97A3B" stroke-width="2.5"/>` +
-        `<path d="M700 150 L1180 150 M700 168 L1040 168" stroke-opacity=".2"/>` +
-      `</g>`),
-    '09': zonePoster('09', 'METEOR-09', 'METEOR BASIN', '유성항', '#9B8CFF',
-      `<g fill="none" stroke="${CREAM}" stroke-opacity=".7">` +
-        `<ellipse cx="880" cy="436" rx="390" ry="74" stroke-opacity=".6"/>` +
-        `<ellipse cx="880" cy="436" rx="280" ry="50" stroke-opacity=".32"/>` +
-        `<ellipse cx="880" cy="436" rx="164" ry="28" stroke-opacity=".2"/>` +
-        `<g transform="rotate(36 690 268)">` +
-          `<rect x="628" y="252" width="124" height="32" stroke="#9B8CFF" stroke-width="2.5"/>` +
-          `<rect x="568" y="244" width="52" height="48" stroke-opacity=".6"/>` +
-          `<rect x="760" y="244" width="52" height="48" stroke-opacity=".6"/>` +
-          `<line x1="692" y1="284" x2="692" y2="344" stroke="#9B8CFF" stroke-width="2.5"/>` +
-        `</g>` +
-        `<path d="M478 120 L584 204" stroke="#9B8CFF" stroke-dasharray="4 9" stroke-width="2"/>` +
-        `<circle cx="560" cy="400" r="5" fill="#9B8CFF" stroke="none"/>` +
-        `<circle cx="1010" cy="392" r="6" fill="#9B8CFF" stroke="none"/>` +
-        `<circle cx="1150" cy="412" r="4" fill="${CREAM}" stroke="none" fill-opacity=".7"/>` +
-        `<circle cx="760" cy="408" r="3.5" fill="${CREAM}" stroke="none" fill-opacity=".6"/>` +
-        `<path d="M420 436 L500 436 M1180 436 L1290 436" stroke-opacity=".25"/>` +
-      `</g>`),
-    '10': zonePoster('10', 'SNOW-10', 'WHITE NIGHT MOOR', '백야원', '#CFE6FF',
-      `<g fill="none" stroke="${CREAM}" stroke-opacity=".72">` +
-        `<path d="M426 486 L560 250 L648 356 L764 152 L888 352 L992 226 L1246 486" stroke-opacity=".72" stroke-width="2"/>` +
-        `<path d="M524 314 L560 250 L596 304 L578 292 L560 306 L544 292 Z" fill="#CFE6FF" fill-opacity=".22" stroke="#CFE6FF" stroke-width="2"/>` +
-        `<path d="M724 232 L764 152 L806 220 L784 206 L764 222 L744 204 Z" fill="#CFE6FF" fill-opacity=".22" stroke="#CFE6FF" stroke-width="2"/>` +
-        `<path d="M956 276 L992 226 L1030 288 L1008 272 L990 286 L972 270 Z" fill="#CFE6FF" fill-opacity=".22" stroke="#CFE6FF" stroke-width="2"/>` +
-        `<path d="M420 486 L1272 486" stroke-opacity=".32"/>` +
-        `<path d="M470 520 L1150 520 M560 548 L990 548" stroke-opacity=".16" stroke-dasharray="3 11"/>` +
-        `<circle cx="520" cy="150" r="3" fill="${CREAM}" stroke="none" fill-opacity=".7"/>` +
-        `<circle cx="620" cy="196" r="2.5" fill="${CREAM}" stroke="none" fill-opacity=".55"/>` +
-        `<circle cx="880" cy="128" r="3" fill="${CREAM}" stroke="none" fill-opacity=".65"/>` +
-        `<circle cx="1080" cy="176" r="2.5" fill="${CREAM}" stroke="none" fill-opacity=".55"/>` +
-        `<circle cx="1180" cy="120" r="3" fill="${CREAM}" stroke="none" fill-opacity=".7"/>` +
-        `<circle cx="690" cy="112" r="2" fill="#CFE6FF" stroke="none"/>` +
-      `</g>`)
-  };
 
   /* ---- CAR 01–04 interior preview slots (schematic editorial line-art · replaceable) ---- */
   function carPoster(num, en, kr, motif) {
@@ -2141,12 +2211,22 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         'CD-02': './images/caduceus/klein-cut.webp',
         'CD-03': './images/caduceus/jane-hills-cut.webp'
       },
+      /* 도시에 모달(세로 패널) 전용 누끼 — 제인은 세로 마스터(vertical/03) 컷을 쓴다 */
+      modalCut: {
+        'CD-03': './images/caduceus/jane-hills-portrait-cut.webp'
+      },
       banner: {
         'CD-01': './images/caduceus/banner-jad-hills.webp',
         'CD-02': './images/caduceus/banner-klein.webp',
         'CD-03': './images/caduceus/banner-jane-hills.webp'
       },
-      zone: id => ZONE_POSTER[id] || `./images/zone-${id}.png`,
+      /* 세로 포스터 세트 — 히어로 3인 패널 · 카두세우스 로스터 카드 · 크랙 세로 카드 */
+      poster: {
+        'CD-01': './images/caduceus/poster-jad-hills.webp',
+        'CD-02': './images/caduceus/poster-klein.webp',
+        'CD-03': './images/caduceus/poster-jane-hills.webp'
+      },
+      zone: id => `./images/zone-${id}.png`,
       group: {
         crew: './images/guild-l0-group.png',
         rust: './images/guild-rd-group.png',
@@ -2160,71 +2240,81 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
       }
     },
 
-    /* 히어로 3인 트립티크 — 클라인(왼) · 자드 힐스(중앙) · 제인 힐스(오른) */
-    HERO_TRIO: [
-      { key: 'CD-02', name: '클라인', en: 'KLEIN', role: '의무관', accent: '#8B5CF6', cut: './images/caduceus/klein-cut.webp', cls: 'ht--kl' },
-      { key: 'CD-01', name: '자드 힐스', en: 'JAD HILLS', role: '행동대장', accent: '#FF4A1C', cut: './images/caduceus/jad-hills-cut.webp', cls: 'ht--jad' },
-      { key: 'CD-03', name: '제인 힐스', en: 'JANE HILLS', role: '정찰 · 교란', accent: '#F01D52', cut: './images/caduceus/jane-hills-cut.webp', cls: 'ht--jn' }
-    ],
-
     GUILD_META: {
       crew: { name: '모이라이', en: 'MOIRAI', short: '모이라이', desc: '우로보로스 승무원', count: 4 },
       rust: { name: '〈케르베로스〉', en: 'CERBERUS', short: '케르베로스', desc: '01 재터 수거대', count: 4 },
       dead: { name: '〈카두세우스〉', en: 'CADUCEUS', short: '카두세우스', desc: '02 네온구', count: 3 }
     },
 
-    /* 10 stops — 01~05·08~10 on the oval loop (clockwise), 06 center hub, 07 southern spur */
+    /* 7 stops — 01~06 on the oval loop (clockwise), 07 southern spur */
     STATIONS: [
-      { id: '01', name: '재터', code: 'ASH-01', en: '', region: '북부', accent: '#E0A24A', danger: 82,
+      { id: '01', name: '재터', code: 'ASH-01', en: 'ASH CANYON', region: '북부', accent: '#E0A24A', danger: 82,
+        note: '고철 산과 협곡. 필터 하나가 목숨값인 땅.',
         form: '구세계 공장과 고철 산이 쌓인 협곡. 안개가 짙어 방독면 없이는 반나절도 버티기 어렵다.',
         items: ['유품(무기)', '방독면 필터', '철로 부품'],
         link: '〈케르베로스〉 4인 거점. 우로보로스가 정차할 때마다 부품과 생존자를 넘기고 맑은 물과 약품을 받는다.',
         quote: '“방독면 필터 하나가 목숨값이다. 협곡에 들어갈 때는 두 개를 챈다.”' },
-      { id: '02', name: '네온구', code: 'NEON-04', en: '', region: '북동', accent: '#FF5C9E', danger: 71,
+      { id: '02', name: '네온구', code: 'NEON-04', en: 'NEON BLOCK', region: '북동', accent: '#FF5C9E', danger: 71,
+        note: '무너진 마천루 지하, 꺼지지 않는 홀로그램 시장.',
         form: '무너진 마천루 지하, 고장 난 홀로그램이 번쩍이는 사이버 슬럼. 지하 싱크홀을 따라 시장이 이어진다.',
         items: ['기계 의수', '홀로그램', '해킹칩'],
         link: '〈카두세우스〉 3인이 선로를 따라 나타나는 곳. 정보와 가짜 표가 가장 싸게 거래된다.',
         quote: '“홀로그램이 꺼진 자리에는 늘 누군가의 가짜 이름이 남아 있다.”' },
-      { id: '03', name: '백사선', code: 'WHITE-07', en: '', region: '동부', accent: '#EAF2FF', danger: 78,
+      { id: '03', name: '백사선', code: 'WHITE-07', en: 'WHITE DUNE', region: '동부', accent: '#EAF2FF', danger: 78,
+        note: '폭발의 열로 굳어 버린 하얀 유리 평원.',
         form: '대폭발의 열기에 모래가 유리처럼 굳어 버린 끝없는 하얀 평원. 낮에는 빛이 눈을 태워 열차는 밤에만 통과한다.',
         items: ['유리 파편', '소금', '투명 광물'],
         link: '길드 없음 — 정차 시간이 가장 짧은 구간. 밤 통과 중에는 문조차 열지 않는다.',
         quote: '“해가 지면 모래가 유리로 빛난다. 그 빛을 본 사람은 아직 아무도 없다.”' },
-      { id: '04', name: '수몰구', code: 'FLOOD-05', en: '', region: '동남', accent: '#4FC9D9', danger: 64,
+      { id: '04', name: '수몰구', code: 'FLOOD-05', en: 'FLOOD DISTRICT', region: '동남', accent: '#4FC9D9', danger: 64,
+        note: '1~3층이 물에 잠긴 도시, 옥상 사이 현수교.',
         form: '댐이 터져 1~3층이 물에 잠긴 도시. 옥상끼리 현수교로 이어져 있고, 배가 골목을 대신한다.',
         items: ['맑은 식수', '정수 장치', '수중 부품'],
         link: '바깥에서 가장 귀한 깨끗한 물이 나는 산지. 우로보로스의 식수도 여기서 채운다.',
         quote: '“물에 잠긴 2층 창문으로 잡화점 불빛이 아직 켜져 있다.”' },
-      { id: '05', name: '포자림', code: 'SPORE-03', en: '', region: '남부', accent: '#5BD98A', danger: 86,
+      { id: '05', name: '포자림', code: 'SPORE-03', en: 'SPORE FOREST', region: '남부', accent: '#5BD98A', danger: 86,
+        note: '안개를 먹고 자란 형광 균사체의 숲.',
         form: '독성 안개를 먹고 자란 형광 균사체 숲. 거대 버섯과 식물이 고층 빌딩을 감싸고, 밤에는 숲 전체가 빛난다.',
         items: ['해독제', '약품 원료', '환각 포자'],
         link: '약품 거래는 전부 여기서 시작된다. 길드는 없지만, 채집꾼들이 역 주변에 진을 친다.',
         quote: '“숲이 숨을 쉬는 밤, 방독면을 벗은 순례자가 한 명 죽고 한 명 살아 돌아왔다.”' },
-      { id: '06', name: '철종탑', code: 'BELL-02', en: '', region: '중부', accent: '#D9B25C', danger: 18,
+      { id: '06', name: '철종탑', code: 'BELL-02', en: 'IRON BELL TOWER', region: '중부', accent: '#D9B25C', danger: 18,
+        note: '모든 시간표가 시작되는 종탑과 송신탑.',
         form: '하늘 높이 뻗은 송신탑들과 멈춰 버린 거대한 시계와 종. 열차의 시간표는 이 탑에서 시작된다.',
         items: ['장거리 무전 중계', '표준시', '신호'],
         link: '유일한 장거리 무전 중계소. 모든 정차 시각은 철종탑의 시계를 기준으로 맞춘다.',
         quote: '“종이 세 번 울리면 열차가 온다. 종이 네 번 울리면, 오지 않는다.”' },
       { id: '07', name: '제로 하버 역', code: 'HARBOR-00', en: 'ZERO HARBOR', region: '남단 지선 · 시간표 외', accent: '#C93B22', danger: 0,
+        note: '시간표에 지워진 마지막 항구. 하차 인원 0.',
         form: '안개가 닿지 않는다고 알려진 남단의 마지막 해안. 아무도 실물을 본 적이 없다.',
         items: ['실존 여부 미상', '최대 미스터리'],
         link: '공식 시간표에는 없다. 본선에서 갈라진 한 가닥의 지선 끝 — 있다는 말만 돈다.',
-        quote: '“마지막 정차 명부에는 분명히 적혀 있다 — 하차 인원 0.”' },
-      { id: '08', name: '녹슨 댐', code: 'DAM-08', en: 'RUST DAM', region: '남서', accent: '#C97A3B', danger: 68,
-        form: '거대한 무너진 수문 유적. 평소엔 잠겨 있다가 정해진 계절에만 철로가 드러나는 건기 통과 구간.',
-        items: ['구세계 발전 터빈', '중장비 부품'],
-        link: '〈케르베로스〉가 건기마다 터빈을 뜯어 가는 구간. 물이 차오르기 전에 나오지 못하면 다음 바퀴까지 갇힌다.',
-        quote: '“수문이 열리는 계절은 한 해에 딱 두 주. 나머지 열한 달, 이 역은 지도 위에 없다.”' },
-      { id: '09', name: '유성항', code: 'METEOR-09', en: 'METEOR BASIN', region: '서부', accent: '#9B8CFF', danger: 74,
-        form: '폭발 당시 떨어진 인공위성 잔해가 비스듬히 박힌 분지. 밤마다 고철이 희미하게 빛나는 코어 희귀 합금 산지.',
-        items: ['코어 희귀 합금', '위성 잔해', '발광 고철'],
-        link: '〈카두세우스〉와 〈케르베로스〉가 합금 채굴권을 두고 매 정차마다 신경전을 벌인다. 밤에만 들어갈 수 있다.',
-        quote: '“밤이 되면 분지 바닥의 고철이 별자리처럼 파랗게 빛난다.”' },
-      { id: '10', name: '백야원', code: 'SNOW-10', en: 'WHITE NIGHT MOOR', region: '북서', accent: '#CFE6FF', danger: 52,
-        form: '독성 안개가 눈처럼 얼어붙은 설산 역. 공기 위험도는 낮지만 영하 30°C 동사 구간이라 난방·방한복이 생명이다.',
-        items: ['얼어붙은 안개 결정', '고산 약초', '방한 장비'],
-        link: '길드 없음 — 정차 시간이 짧고, 난방 연료를 내려 주는 대가로 열차의 숯을 싣는다.',
-        quote: '“영하 30도. 말하면 김이 얼고, 숨을 쉬면 속눈썹이 언다.”' }
+        quote: '“마지막 정차 명부에는 분명히 적혀 있다 — 하차 인원 0.”' }
+    ],
+
+    /* Lifepath — 첫 정차, 세 갈래 출발지 (3 guild-based starts) */
+    LIFEPATHS: [
+      { id: 'crew', guild: 'crew', no: '01', en: 'MOIRAI', name: '모이라이', accent: '#2AA98A',
+        region: '기차 내부 · 정규 승선', tag: '정규 승선 · 운영진 루트',
+        hook: '“정화 코어 출력 이상 — 경보.”',
+        route: 'ROUTE A', title: '모이라이 임시 승선', place: '우로보로스 · 02 온실 구역(아트리움)',
+        desc: '아트리움의 유리 천장으로 봄빛이 떨어지기 직전, 열차가 한 번 크게 흔들린다.',
+        goal: '정화 코어 이상 경보의 원인을 찾아라. 온실의 봄을 즐기기도 전에, 열차는 이미 흔들리고 있다.',
+        roster: '모이라이 4인 보기', chapter: '01 모이라이 · 4인' },
+      { id: 'rust', guild: 'rust', no: '02', en: 'CERBERUS', name: '케르베로스', accent: '#E08A22',
+        region: '01 재터 · 폐기 구역', tag: '외부 생존자 · 거래 루트',
+        hook: '“한 시간 뒤면 그 문이 닫혀.”',
+        route: 'ROUTE B', title: '01 재터, 마지막 정차', place: '01 재터 승강장 · 방독면 필터 잔량 12%',
+        desc: '방독면 필터 잔량 12%. 1년 반 만에 온 열차의 문이 다시 열린다.',
+        goal: '문이 닫히기까지 한 시간. 필터를 구하고, 진짜든 가짜든 탑승권을 손에 넣어라.',
+        roster: '케르베로스 4인 보기', chapter: '02 케르베로스 · 4인' },
+      { id: 'dead', guild: 'dead', no: '03', en: 'CADUCEUS', name: '카두세우스', accent: '#FF1A6B',
+        region: '02 네온구 · 밀항 · 암시장', tag: '밀항 · 암시장 · 유일한 의사 루트',
+        hook: '“들키면 다음 역도 없다.”',
+        route: 'ROUTE C', title: '밀항 · 위조 승선권', place: '04 정화 에어락 · 검표 통과 직전',
+        desc: '에어락 검표 통과 직전, 귀에 꽂힌 낡은 신호가 울린다.',
+        goal: '검표를 통과하라. 〈카두세우스〉의 신호가 가리키는 다음 역까지, 들키지 않고 버텨야 한다.',
+        roster: '카두세우스 3인 보기', chapter: '03 카두세우스 · 3인' }
     ],
 
     /* CAR 01–04 interior slots — clicking a car updates description + preview art.
@@ -2284,7 +2374,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         record: [['과거', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다.'], ['현재', '구역 내 유일한 의사. 값은 열차가 떠난 뒤에 받는다.'], ['목표', '필터가 끊기는 마지막 날에도 수술대 불이 켜져 있게.']],
         tags: ['과묵', '정밀', '냉정'], hashtags: ['#카두세우스', '#닥터클라인'], species: '인간' },
       { key: 'CD-03', code: 'CD—03', guild: 'dead', role: '정찰 · 교란', name: '제인 힐스', en: 'JANE HILLS',
-        sub: '정찰 · 교란', accent: '#F01D52', real: true, metaNote: ' · 설정 일부 확정 중',
+        sub: '정찰 · 교란', accent: '#FF1A6B', real: true, metaNote: ' · 설정 일부 확정 중',
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
         specs: [['소속', '카두세우스 · 가족(동생)'], ['관계', '자드 힐스의 여동생'], ['인상', '붉은 크롭 재킷 · 하트 동공'], ['특징', '오빠가 사고 치기 전에 먼저 판 흔들어 놓는 쪽']],
         status: [{ k: '교란도', v: 92, txt: '92%' }, { k: '기동력', v: 89, txt: '89%' }],
@@ -2292,7 +2382,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         rel: '오빠 자드와 닮아도 다른 길을 걷는다. 평소에는 티격태격해도 위험 앞에서는 누구보다 먼저 등을 맞댄다.',
         appearance: '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.',
         personality: ['빠름', '능글', '호기심', '장난', '경계'],
-        firstDay: '“너가 새로 온 {user}? 축하해 — 오늘 내가 제일 먼저 발견했어.”',
+        firstDay: '“너가 새로 온 신입? 축하해 — 오늘 내가 제일 먼저 발견했어.”',
         record: [['과거', '오빠를 따라다니며 재터의 폐철로에서 눈을 키웠다.'], ['현재', '카두세우스의 정찰·교란 담당. 먼저 훑고, 먼저 판을 흔든다.'], ['목표', '오빠가 또 무모하게 굴기 전에 한 수 앞서 움직이는 것.']],
         tags: ['빠름', '능글', '호기심'], hashtags: ['#카두세우스', '#제인힐스'], species: '인간' },
 
@@ -2533,15 +2623,15 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   }, { passive: true });
 
   /* ---------------------------------------------------------
-     ROUTE — circular rail map (ticks + arrows + 10 stations)
+     ROUTE — circular rail map (ticks + arrows + 7 stations)
      --------------------------------------------------------- */
   const ticksG = $('#mapTicks'), arrowsG = $('#mapArrows');
   if (ticksG) {
     const cx = 300, cy = 290, rx = 236, ry = 190;
     let th = '';
-    for (let k = 0; k < 36; k++) {
-      if (k % 3 !== 0) continue;
-      const a = k * Math.PI / 18;
+    for (let k = 0; k < 24; k++) {
+      if (k % 2 === 0) continue;
+      const a = k * Math.PI / 12;
       const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
       let nx = Math.cos(a) / rx, ny = Math.sin(a) / ry;
       const nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
@@ -2549,7 +2639,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
     }
     ticksG.innerHTML = th;
     let ar = '';
-    [32, 152, 272].forEach(deg => {
+    [0, 120, 240].forEach(deg => {
       const a = deg * Math.PI / 180;
       const px = cx + rx * Math.cos(a), py = cy + ry * Math.sin(a);
       let tx = -rx * Math.sin(a), ty = ry * Math.cos(a);
@@ -2565,6 +2655,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   const stnBtns = $$('.stn');
   const zpImg = $('#zpImg'), zpCode = $('#zpCode'), zpName = $('#zpName'), zpForm = $('#zpForm'), zpItems = $('#zpItems'), zpLink = $('#zpLink'), zonePanel = $('#zonePanel');
   const zpQuote = $('#zpQuote'), zpRisk = $('#zpRisk'), zpRiskBar = $('#zpRiskBar');
+  const zpNum = $('#zpNum'), zpEn = $('#zpEn'), zpLore = $('#zpLore');
   const mapEl = $('#map'), trainEl = $('#mapTrain');
   const hexA = (hex, a) => {
     const h = String(hex || '').replace('#', '');
@@ -2588,7 +2679,10 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
       zonePanel.style.setProperty('--zone', accent);
       zpImg.src = L.ART.zone(id);
       zpImg.alt = `${id} ${st.name} 구역 배경`;
-      zpCode.textContent = `STATION ${id} / 10 · ${st.code}${st.en ? ` · ${st.en}` : ''} · ${st.region}`;
+      if (zpNum) zpNum.textContent = id;
+      zpCode.textContent = `${st.code} · ${st.region}`;
+      if (zpEn) zpEn.textContent = st.en || '';
+      if (zpLore) zpLore.textContent = st.note || '';
       zpName.textContent = st.name;
       zpForm.textContent = st.form;
       zpItems.textContent = st.items.join(' · ');
@@ -2689,9 +2783,9 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   /* ---------------------------------------------------------
      ROSTER — cards, guild filter, stagger entrance
      --------------------------------------------------------- */
-  const grid = $('#rosterGrid'), filterBtns = $$('.fbtn');
-  const guildStrip = $('#guildStrip'), gsImg = $('#gsImg'), gsEn = $('#gsEn'), gsName = $('#gsName');
-  const cadSpot = $('#cadSpot');
+  const rosterSection = $('#roster'), filterBtns = $$('.fbtn');
+  const chapters = $$('.gch[data-guild]');
+  const grids = $$('.roster-grid[data-grid]');
   const cards = [];
 
   /* ---------- accent tween (smooth cross-fade between signature colors) ---------- */
@@ -2728,16 +2822,14 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
     b.dataset.key = c.key;
     b.dataset.guild = c.guild;
     const dispName = c.name || c.role;
-    b.setAttribute('aria-label', `${pad2(i + 1)} ${dispName} — 도시에 열기`);
+    const num = c.code.split('—')[1] || pad2(i + 1);
+    b.setAttribute('aria-label', `${num} ${dispName} — 도시에 열기`);
     if (c.real) {
-      b.className = 'rcard rcard--real is-armed';
+      b.className = 'rcard rcard--poster is-armed';
       b.style.setProperty('--acc', c.accent);
       b.innerHTML =
         `<span class="rcard-media">` +
-          `<span class="rcard-bg" aria-hidden="true"></span>` +
-          `<span class="rcard-bgname" aria-hidden="true">${c.en.replace(' ', '<br>')}</span>` +
-          `<img class="rcard-cut" src="${L.ART.cut[c.key]}" alt="${c.name} 일러스트" width="${c.key === 'CD-03' ? 1225 : 760}" height="${c.key === 'CD-03' ? 848 : 1200}" loading="lazy">` +
-          `<span class="rcard-num" aria-hidden="true">${pad2(i + 1)}</span>` +
+          `<img class="rcard-poster" src="${L.ART.poster[c.key]}" alt="${c.name} 포스터 — ${c.role}" width="800" height="1200" loading="lazy">` +
           `<span class="rcard-badge mono">CONFIRMED</span>` +
           `<span class="rcard-c tl" aria-hidden="true"></span><span class="rcard-c tr" aria-hidden="true"></span><span class="rcard-c bl" aria-hidden="true"></span><span class="rcard-c br" aria-hidden="true"></span>` +
         `</span>` +
@@ -2760,89 +2852,77 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         `<span class="rcard-meta">${c.tags.join(' · ')}</span>`;
     }
     b.addEventListener('click', () => openModal(i));
-    grid.appendChild(b);
+    const host = document.querySelector(`.roster-grid[data-grid="${c.guild}"]`);
+    (host || grids[0]).appendChild(b);
     cards.push(b);
   });
 
   /* ---------------------------------------------------------
-     CADUCEUS SPOTLIGHT — 3 graphic banners, ←/→ slide + accent cross-fade
+     LIFEPATH — 첫 정차, 세 갈래 출발지 (3-choice selector + route brief)
      --------------------------------------------------------- */
-  const SPOT_KEYS = ['CD-01', 'CD-02', 'CD-03'];
-  let spotIdx = 0;
-  function showSpot(i, dir) {
-    if (!cadSpot) return;
-    const n = SPOT_KEYS.length;
-    const prev = spotIdx;
-    spotIdx = ((i % n) + n) % n;
-    const c = L.CHARS.find(x => x.key === SPOT_KEYS[spotIdx]);
-    if (!c) return;
-    tweenAccent(cadSpot, c.accent, dir ? 420 : 0);
-    $$('.spot-slide', cadSpot).forEach((sl, k) => {
-      const on = k === spotIdx;
-      sl.classList.toggle('is-active', on);
-      sl.classList.toggle('from-left', on && !!dir && dir < 0);
-      sl.classList.toggle('from-right', on && !!dir && dir > 0);
+  const lpShell = $('#lpShell'), lpCards = $('#lpCards'), lpBrief = $('#lpBrief');
+  let lpCur = 0;
+  function renderLp(i, dir) {
+    if (!lpShell || !lpCards || !lpBrief) return;
+    const n = L.LIFEPATHS.length;
+    lpCur = ((i % n) + n) % n;
+    const p = L.LIFEPATHS[lpCur];
+    tweenAccent(lpShell, p.accent, dir ? 300 : 0);
+    $$('.lp-card', lpCards).forEach((c, k) => {
+      const on = k === lpCur;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', String(on));
     });
-    $$('.spot-tab', cadSpot).forEach((t, k) => {
-      t.classList.toggle('is-active', k === spotIdx);
-      t.setAttribute('aria-selected', String(k === spotIdx));
-    });
-    const code = $('#spotCode', cadSpot), role = $('#spotRole', cadSpot), name = $('#spotName', cadSpot),
-      en = $('#spotEn', cadSpot), quote = $('#spotQuote', cadSpot), idx = $('#spotIdx', cadSpot), open = $('#spotOpen', cadSpot);
-    if (code) code.textContent = c.code;
-    if (role) role.textContent = c.role;
-    if (name) name.textContent = c.name;
-    if (en) en.textContent = c.en;
-    if (quote) quote.textContent = c.line;
-    if (idx) idx.textContent = `${pad2(spotIdx + 1)} / ${pad2(n)}`;
-    if (open) open.dataset.key = c.key;
-    if (prev !== spotIdx) {
-      const stage = $('#spotStage', cadSpot);
-      if (stage) { stage.classList.remove('is-pulse'); void stage.offsetWidth; stage.classList.add('is-pulse'); }
-    }
-  }
-  if (cadSpot) {
-    const members = SPOT_KEYS.map(k => L.CHARS.find(c => c.key === k)).filter(Boolean);
-    cadSpot.style.setProperty('--acc', members[0].accent);
-    cadSpot.innerHTML =
-      `<div class="spot" id="spot">` +
-        `<div class="spot-head">` +
-          `<span class="spot-k mono"><i aria-hidden="true"></i>SPOTLIGHT // CADUCEUS — CONFIRMED FILES</span>` +
-          `<div class="spot-tabs" role="tablist" aria-label="카두세우스 멤버 선택">` +
-            members.map((c, i) => `<button class="spot-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${c.accent}"><b>${c.name}</b><span class="mono">${c.code}</span></button>`).join('') +
-          `</div>` +
+    lpBrief.style.setProperty('--acc', p.accent);
+    lpBrief.innerHTML =
+      `<div class="lpb-head">` +
+        `<span class="lpb-k mono">START ROUTE BRIEF — ${p.route} · ${p.en}</span>` +
+        `<span class="lpb-streak mono">PATH ${p.no} / ${pad2(n)} · ${p.chapter}</span>` +
+      `</div>` +
+      `<div class="lpb-grid">` +
+        `<div class="lpb-main">` +
+          `<h3 class="lpb-title">${p.title}</h3>` +
+          `<blockquote class="lpb-quote">${p.hook}</blockquote>` +
+          `<p class="lpb-desc">${p.desc}</p>` +
         `</div>` +
-        `<div class="spot-stage" id="spotStage">` +
-          members.map((c, i) => `<figure class="spot-slide${i === 0 ? ' is-active' : ''}" data-i="${i}"><img src="${L.ART.banner[c.key]}" alt="${c.name} 그래픽 배너" width="1280" height="680" loading="lazy"></figure>`).join('') +
-          `<button class="spot-arrow spot-prev" type="button" aria-label="이전 멤버">←</button>` +
-          `<button class="spot-arrow spot-next" type="button" aria-label="다음 멤버">→</button>` +
-          `<div class="spot-hud" aria-hidden="true"><span class="mono" id="spotCode">CD—01</span><b id="spotRole">행동대장</b></div>` +
-        `</div>` +
-        `<div class="spot-foot">` +
-          `<div class="spot-who"><b id="spotName">자드 힐스</b><span class="mono" id="spotEn">JAD HILLS</span><span class="spot-quote" id="spotQuote"></span></div>` +
-          `<div class="spot-ctrl">` +
-            `<span class="mono spot-idx" id="spotIdx">01 / 03</span>` +
-            `<button class="spot-open" type="button" id="spotOpen">도시에 열기 <span aria-hidden="true">→</span></button>` +
-          `</div>` +
+        `<dl class="lpb-rows">` +
+          `<div><dt class="mono">장소</dt><dd>${p.place}</dd></div>` +
+          `<div><dt class="mono">목표</dt><dd>${p.goal}</dd></div>` +
+        `</dl>` +
+        `<div class="lpb-cta">` +
+          `<button class="lpb-roster" type="button" id="lpRoster" data-guild="${p.guild}">${p.roster} <b aria-hidden="true">→</b></button>` +
+          `<span class="lpb-note mono">인물란의 ${p.chapter} 챕터로 이동합니다</span>` +
         `</div>` +
       `</div>`;
-    $$('.spot-tab', cadSpot).forEach(t => t.addEventListener('click', () => {
-      const k = Number(t.dataset.i);
-      showSpot(k, k > spotIdx ? 1 : -1);
+    const go = $('#lpRoster', lpBrief);
+    if (go) go.addEventListener('click', () => { applyFilter(p.guild, true); });
+    lpBrief.classList.remove('is-in');
+    void lpBrief.offsetWidth;
+    if (!reduceMotion() && dir) lpBrief.classList.add('is-in');
+  }
+  if (lpShell && lpCards) {
+    lpCards.innerHTML = L.LIFEPATHS.map((p, i) =>
+      `<button class="lp-card${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-path="${p.id}" data-i="${i}" style="--acc:${p.accent}">` +
+        `<span class="lp-top"><span class="lp-no mono">${p.no}</span><span class="lp-en mono">${p.en}</span></span>` +
+        `<span class="lp-name">${p.name}</span>` +
+        `<span class="lp-region mono">${p.region}</span>` +
+        `<span class="lp-hook">${p.hook}</span>` +
+        `<span class="lp-tag"><i aria-hidden="true"></i>${p.tag}</span>` +
+        `<span class="lp-go">이 루트로 시작 <b aria-hidden="true">→</b></span>` +
+      `</button>`
+    ).join('');
+    $$('.lp-card', lpCards).forEach(c => c.addEventListener('click', () => {
+      const k = Number(c.dataset.i);
+      if (k === lpCur) { applyFilter(L.LIFEPATHS[k].guild, true); return; }
+      renderLp(k, 1);
     }));
-    $('.spot-prev', cadSpot).addEventListener('click', () => showSpot(spotIdx - 1, -1));
-    $('.spot-next', cadSpot).addEventListener('click', () => showSpot(spotIdx + 1, 1));
-    $('#spotOpen', cadSpot).addEventListener('click', () => {
-      const idx = L.CHARS.findIndex(c => c.key === SPOT_KEYS[spotIdx]);
-      if (idx >= 0) openModal(idx);
-    });
-    showSpot(0, 0);
+    renderLp(0, 0);
   }
 
   let filter = 'all', rosterShown = false;
   function stagger(list) {
     list.forEach(el => el.classList.remove('is-in'));
-    void grid.offsetWidth;
+    void rosterSection.offsetWidth;
     if (reduceMotion()) { list.forEach(el => el.classList.remove('is-armed')); return; }
     list.forEach((el, i) => {
       el.style.setProperty('--i', String(i));
@@ -2852,6 +2932,11 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         if (ev.animationName === 'rIn') { el.classList.remove('is-in'); el.removeEventListener('animationend', onEnd); }
       });
     });
+  }
+  function scrollToEl(el, offset) {
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
   function applyFilter(f, animate) {
     filter = f;
@@ -2870,25 +2955,20 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
         pill.addEventListener('animationend', () => pill.classList.remove('is-pop'), { once: true });
       }
     }
+    // 3 guild chapters: 전체 → all three stacked (4 → 4 → 3); a guild → only that chapter
+    chapters.forEach(ch => { ch.hidden = !(f === 'all' || ch.dataset.guild === f); });
     const visible = cards.filter(c => f === 'all' || c.dataset.guild === f);
     cards.forEach(c => {
-      const on = f === 'all' || c.dataset.guild === f;
-      c.hidden = !on;
+      c.hidden = !(f === 'all' || c.dataset.guild === f);
       c.classList.remove('is-in');
     });
-    if (f === 'crew' || f === 'rust') {
-      const gm = L.GUILD_META[f];
-      gsImg.src = L.ART.group[f];
-      gsImg.alt = `${gm.name} 단체 컷`;
-      gsEn.textContent = gm.en;
-      gsName.textContent = gm.name;
-      guildStrip.hidden = false;
-    } else {
-      guildStrip.hidden = true;
-    }
-    if (cadSpot) cadSpot.hidden = !(f === 'all' || f === 'dead');
     if (animate !== false) {
       rosterShown = true;
+      if (f === 'all') {
+        scrollToEl(rosterSection, 70);
+      } else {
+        scrollToEl(document.getElementById('guild-' + f), 76);
+      }
       stagger(visible);
     }
   }
@@ -2896,6 +2976,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   applyFilter('all', false);
 
   if ('IntersectionObserver' in window) {
+    const firstGrid = grids[0];
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting && !rosterShown) {
@@ -2904,8 +2985,8 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
           io.disconnect();
         }
       });
-    }, { threshold: 0.12 });
-    io.observe(grid);
+    }, { threshold: 0.05 });
+    io.observe(firstGrid || rosterSection);
   } else {
     cards.forEach(c => c.classList.remove('is-armed'));
   }
@@ -2946,7 +3027,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
     if (cmVisual) cmVisual.classList.add('has-media');
   }
 
-  function currentImgSrc(c) { return c.real ? L.ART.cut[c.key] : L.ART.full[c.key]; }
+  function currentImgSrc(c) { return c.real ? ((L.ART.modalCut && L.ART.modalCut[c.key]) || L.ART.cut[c.key]) : L.ART.full[c.key]; }
 
   function resetStill() {
     activeStill = -1;
@@ -3273,7 +3354,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
      TACTILE — spring press + ripple/flash highlight on every control
      --------------------------------------------------------- */
   (function tactile() {
-    const SEL = '.rcard, .fbtn, .spot-tab, .spot-arrow, .spot-open, .mbtn, .cm-close, .cm-still-back, .m-still, .stn, .btn-solid, .car-row, .ct-hold, .secret-btn, .bgm-btn, .bgm-sw, .menu-btn, .cd-q, .cd-close, .link-under, .bnav a';
+    const SEL = '.rcard, .fbtn, .lp-card, .lpb-roster, .mbtn, .cm-close, .cm-still-back, .m-still, .stn, .btn-solid, .car-row, .secret-btn, .bgm-btn, .bgm-sw, .menu-btn, .cd-q, .cd-close, .link-under, .bnav a';
     let lastEl = null;
     document.addEventListener('pointerdown', e => {
       const el = e.target.closest && e.target.closest(SEL);
@@ -3281,7 +3362,7 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
       lastEl = el;
       el.classList.remove('is-sprung');
       el.classList.add('is-down');
-      if (el.matches('.rcard, .btn-solid, .spot-open, .spot-arrow, .mbtn, .stn, .m-still, .ct-hold, .spot-tab, .fbtn, .bnav a')) {
+      if (el.matches('.rcard, .btn-solid, .lpb-roster, .mbtn, .stn, .m-still, .fbtn, .bnav a')) {
         const r = el.getBoundingClientRect();
         let rip = el.querySelector(':scope > .rip');
         if (!rip) { rip = document.createElement('span'); rip.className = 'rip'; rip.setAttribute('aria-hidden', 'true'); el.appendChild(rip); }
@@ -3313,130 +3394,18 @@ body.is-boarded .hero-trio{animation:heroFade .6s var(--ease) .18s both;}
   })();
 
   /* ---------------------------------------------------------
-     CORE PRESSURE TEST — hold to charge 0 → 100 % (정화 코어 압력 체험)
-     --------------------------------------------------------- */
-  let coreApi = null;
-  (function coreTest() {
-    const el = $('#coreTest'), hold = $('#ctHold'), pct = $('#ctPct'), fill = $('#ctFill'),
-      wave = $('#ctWave'), state = $('#ctState'), con = $('#ctConsole'), holdT = $('#ctHoldT');
-    if (!el || !hold || !wave) return;
-    let pressure = 0, charging = false, done = false, raf = 0, lastT = 0, phase = 0;
-    const W = 560, H = 96, MID = 48, N = 56;
-
-    function wavePath(t, p) {
-      const amp = done ? 30 : 1.5 + p * 0.30;
-      const speed = 0.0026 + p * 0.006;
-      let d = '';
-      for (let i = 0; i <= N; i++) {
-        const u = i / N;
-        const x = u * W;
-        const env = Math.sin(u * Math.PI);
-        const k = Math.sin(i * (0.28 + p * 0.34) + t * speed);
-        const k2 = Math.sin(i * 0.12 - t * speed * 0.7) * 0.4;
-        const y = MID - (k + k2) * amp * (0.25 + 0.75 * env) * (0.4 + 0.6 * env);
-        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + Math.max(4, Math.min(H - 4, y)).toFixed(1);
-      }
-      return d;
-    }
-    function paint() {
-      con.style.setProperty('--p', String((pressure / 100).toFixed(3)));
-      pct.textContent = String(Math.round(pressure));
-      fill.style.width = pressure.toFixed(1) + '%';
-      wave.setAttribute('d', wavePath(phase, pressure));
-      con.classList.toggle('is-charging', charging && !done);
-      con.classList.toggle('is-done', done);
-    }
-    function tick(now) {
-      raf = 0;
-      if (!lastT) lastT = now;
-      const dt = Math.min(64, now - lastT);
-      lastT = now;
-      if (!reduceMotion()) phase += dt;
-      if (done) { paint(); return; }
-      if (charging) {
-        pressure += dt * (100 / 1900);
-        if (pressure >= 100) {
-          pressure = 100; done = true; charging = false;
-          state.textContent = '정화 완료 · 탑승 허가';
-          holdT.textContent = '정화 완료 · 탑승 허가';
-          const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'CLEARED · TAP TO RESET';
-          hold.classList.remove('is-hold');
-          hold.classList.remove('is-done'); void hold.offsetWidth; hold.classList.add('is-done', 'is-sprung');
-          hold.setAttribute('aria-pressed', 'false');
-          con.classList.remove('is-charging');
-          con.classList.remove('is-burst'); void con.offsetWidth; con.classList.add('is-burst');
-          document.dispatchEvent(new CustomEvent('l00:core', { detail: { done: true } }));
-          paint();
-          return;
-        }
-      } else {
-        pressure -= dt * (100 / 2600);
-        if (pressure <= 0) {
-          pressure = 0;
-          state.textContent = 'STANDBY';
-          con.classList.remove('is-charging');
-          paint();
-          return;
-        }
-        state.textContent = '압력 방출 중';
-      }
-      paint();
-      raf = requestAnimationFrame(tick);
-    }
-    function kick() { lastT = 0; if (!raf) raf = requestAnimationFrame(tick); }
-    function start() {
-      if (done) {
-        done = false; pressure = 0;
-        hold.classList.remove('is-done');
-        con.classList.remove('is-done', 'is-burst');
-        holdT.textContent = '길게 눌러 정화 시작';
-        const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'HOLD TO CHARGE';
-      }
-      charging = true;
-      hold.classList.add('is-hold');
-      hold.setAttribute('aria-pressed', 'true');
-      state.textContent = '충전 중 · CHARGING';
-      kick();
-    }
-    function stop() {
-      if (!charging) return;
-      charging = false;
-      hold.classList.remove('is-hold');
-      hold.setAttribute('aria-pressed', 'false');
-      if (!done) { state.textContent = '압력 방출 중 · VENTING'; kick(); }
-    }
-    hold.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      start();
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, stop));
-    hold.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
-    hold.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
-    hold.addEventListener('contextmenu', e => e.preventDefault());
-    hold.style.touchAction = 'none';
-    paint();
-
-    coreApi = {
-      start, stop,
-      state: () => ({ pressure: Math.round(pressure), done, charging, label: state.textContent, text: holdT.textContent }),
-      reset: () => { done = false; charging = false; pressure = 0; phase = 0; hold.classList.remove('is-done', 'is-hold'); con.classList.remove('is-done', 'is-burst', 'is-charging'); holdT.textContent = '길게 눌러 정화 시작'; const hs = hold.querySelector('.ct-hold-s'); if (hs) hs.textContent = 'HOLD TO CHARGE'; state.textContent = 'STANDBY'; paint(); }
-    };
-  })();
-
-  /* ---------------------------------------------------------
      QA HOOK
      --------------------------------------------------------- */
   window.__L00__ = {
     state: () => ({
       boarded, gateDone: gate.classList.contains('is-done'), modalOpen: !modal.hidden,
       modalKey: L.CHARS[curChar].key, filter, zone: curZone, drawerOpen: cdOpen, bgm: BGM.state(),
-      spot: spotIdx, still: activeStill, accent: modal.style.getPropertyValue('--acc').trim(),
-      modalReal: modal.dataset.real, core: coreApi ? coreApi.state() : null
+      lp: lpCur, still: activeStill, accent: modal.style.getPropertyValue('--acc').trim(),
+      modalReal: modal.dataset.real
     }),
     board, openModal, closeModal, applyFilter, selectZone, openCd, closeCd, stepModal,
-    showSpot: (i, d) => showSpot(i, d || 0),
+    selectLp: (i, d) => { renderLp(i, d == null ? 0 : d); return lpCur; },
     previewStill: k => { const b = modal.querySelector(`.m-still[data-k="${k}"]`); if (b) previewStill(b); return activeStill; },
-    core: coreApi
   };
 })();
 
