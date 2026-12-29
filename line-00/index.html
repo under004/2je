@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060606">
-<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.7 · 로컬 프리뷰)</title>
-<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.6 (로컬 프리뷰).">
+<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.8 · 로컬 프리뷰)</title>
+<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.8 (로컬 프리뷰).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -410,6 +410,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .tower-grid{position:absolute;inset:0;z-index:1;pointer-events:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
 .tower-grid i{border-left:1px solid rgba(244,241,234,.065);}
 .tower-grid i:last-child{border-right:1px solid rgba(244,241,234,.065);}
+.tower-fall{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none;}
 .tower-in{
   position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;
   padding:clamp(18px,2.4vw,28px) var(--pad) clamp(22px,2.8vw,34px);
@@ -447,6 +448,14 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .strip-fig{margin:0;}
 .strip-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;}
 .strip-fig figcaption{margin-top:10px;font-size:10px;color:rgba(14,14,14,.48);}
+/* 03 탑승 규칙 — 세 가지 길 */
+.strip--board .board-q{color:var(--ink);font-weight:800;}
+.board-list{margin-top:24px;border-top:1px solid var(--hair-l);max-width:52ch;}
+.board-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--hair-l);align-items:start;}
+.board-list .bl-no{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--verm);padding-top:5px;}
+.bl-body{min-width:0;}
+.bl-body b{display:block;font-weight:900;font-size:16.5px;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin-bottom:3px;word-break:keep-all;}
+.bl-body span{display:block;font-size:14px;line-height:1.66;color:rgba(14,14,14,.74);word-break:keep-all;}
 
 /* 02 · OUROBOROS — full-bleed cinematic train band (new train art behind editorial copy) */
 .train-band{
@@ -483,13 +492,14 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   gap:clamp(28px,4.4vw,72px);align-items:end;
 }
 .tb-copy{min-width:0;}
+.tb-side{min-width:0;display:flex;justify-content:flex-end;}
 .tb-copy .strip-idx{display:block;font-size:11px;color:var(--train-acc);margin-bottom:14px;}
 .tb-copy h3{
   font-weight:900;font-size:clamp(42px,5.6vw,92px);line-height:.98;letter-spacing:-.05em;
   color:var(--cream);margin-bottom:18px;word-break:keep-all;text-shadow:0 2px 34px rgba(0,0,0,.55);
 }
 .tb-copy p{font-size:clamp(14.5px,1.14vw,17px);line-height:1.74;color:rgba(244,241,234,.86);max-width:46ch;word-break:keep-all;text-shadow:0 1px 18px rgba(0,0,0,.55);}
-.train-band .train-specs{border-top-color:rgba(244,241,234,.4);max-width:560px;margin-top:26px;}
+.train-band .train-specs{border-top-color:rgba(244,241,234,.4);max-width:none;width:100%;margin-top:0;}
 .train-band .train-specs > div{border-bottom-color:var(--hair-d);padding:11px 2px;}
 .train-band .train-specs dt{color:var(--train-acc);}
 .train-band .train-specs dd{color:rgba(244,241,234,.92);}
@@ -1213,6 +1223,8 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .zp-spot-panel{grid-template-columns:minmax(170px,230px) minmax(0,1fr);}
   .train-grid{grid-template-columns:1fr;gap:22px;}
   .train-specs{max-width:560px;}
+  .tb-main{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;}
+  .tb-side{justify-content:flex-start;}
   .strip{grid-template-columns:1fr;gap:20px;}
   .sec-head{grid-template-columns:1fr;gap:14px;}
   .sec-lede{justify-self:start;max-width:520px;padding-bottom:0;}
@@ -1276,7 +1288,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .tb-main{grid-template-columns:1fr;gap:26px;align-items:start;}
   .tb-copy h3{font-size:clamp(32px,9vw,50px);margin-bottom:14px;}
   .tb-copy p{font-size:14px;line-height:1.7;}
-  .train-band .train-specs{margin-top:18px;}
+  .train-band .train-specs{margin-top:0;}
   .tb-car{padding:4px 14px 14px;}
   .tb-foot{font-size:8.5px;}
 
@@ -1879,7 +1891,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 /* ---------------- 02 열차: blueprint shell ---------------- */
 .tr-bp{margin-top:6px;min-width:0;}
 .tr-chips{display:none;}
-.tr-bp-scroll{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;background:#0A1016;border:1px solid rgba(244,241,234,.16);
+.tr-bp-scroll{position:relative;width:100%;overflow-x:auto;overflow-y:hidden;background:#0A1016;box-shadow:inset 0 0 0 1px rgba(244,241,234,.16);
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(224,139,60,.55) rgba(255,255,255,.04);}
 .tr-bp-scroll::-webkit-scrollbar{height:6px;}
 .tr-bp-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.04);}
@@ -1903,7 +1915,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   transition:scale .26s cubic-bezier(.22,1,.36,1),opacity .26s ease;}
 .l00-train-svg .car.is-dim{opacity:.42;}
 .l00-train-svg .car.is-dim:hover{opacity:.84;}
-.l00-train-svg .car.is-sel{scale:1.07;}
+.l00-train-svg .car.is-sel{scale:1;}
 .l00-train-svg .car:hover .hoverbox{stroke-opacity:.34;}
 .l00-train-svg .car:focus-visible .hoverbox{stroke-opacity:.74;}
 .l00-train-svg .car:active{scale:.97;opacity:1;transition-duration:80ms;}
@@ -2144,7 +2156,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   .tr-vt:first-child{border-left:0;}
   .tr-vt.is-active{background:var(--train-acc);color:#060606;}
   .tr-vt:active{transform:scale(.95);}
-  .tr-bp[data-view="overview"] .tr-bp-scroll{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);width:calc(100% + var(--pad) * 2);border-left:0;border-right:0;overflow-x:hidden;}
+  .tr-bp[data-view="overview"] .tr-bp-scroll{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);width:calc(100% + var(--pad) * 2);box-shadow:none;overflow-x:hidden;}
   .tr-bp[data-view="overview"] .tr-bp-frame{min-width:0;width:100%;}
   .tr-bp[data-view="overview"] .l00-train-svg .car.is-dim{opacity:1;}
   .tr-bp[data-view="overview"] .l00-train-svg .car.is-sel{scale:1;}
@@ -2462,8 +2474,8 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     <div class="wrap">
       <header class="sec-head" data-kt-off>
         <span class="sec-no mono">02 — WORLD &amp; TRAIN</span>
-        <h2 id="worldTitle" class="sec-h l00-sweep">대륙은 안개에 잠겼고,<br>강철 뱀 한 마리만 제 시간을 지킨다.</h2>
-        <p class="sec-lede">바깥은 <strong class="hl">독성 안개</strong>, 안은 맑은 봄. 이 둘 사이를 오가는 것은 〈우로보로스〉 한 대뿐이죠.</p>
+        <h2 id="worldTitle" class="sec-h l00-sweep">세상이 숨을 멈춘 날,<br>강철 뱀은 제 꼬리를 물었다.</h2>
+        <p class="sec-lede">바깥은 <strong class="hl">목숨을 앗아 가는 지대</strong>, 안은 숨 쉴 수 있는 <strong class="hl">안전 가옥</strong>. 그 경계를 가르는 것은 〈우로보로스〉 한 대뿐입니다.</p>
       </header>
     </div>
 
@@ -2472,6 +2484,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       <div class="tower-bg" aria-hidden="true"><img src="./images/zone-01.png" alt="" width="1344" height="756"></div>
       <span class="tower-wm kt-num is-standalone" aria-hidden="true">37Y</span>
       <div class="tower-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <canvas class="tower-fall" id="towerFall" aria-hidden="true"></canvas>
       <div class="tower-in">
         <div class="tower-top mono">
           <span>FIG. 01 — ARCHIVE 00</span>
@@ -2507,11 +2520,13 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
             <span class="strip-idx mono kt-kick">02 / 살아 있는 강철 뱀</span>
             <h3 id="trainTitle" class="kt-head">순환 열차 〈우로보로스〉</h3>
             <p class="kt-lede">대륙 철로를 시계 방향으로 한 바퀴 도는 데 꼭 <strong class="hl">6개월</strong>. 8량 8칸에 <strong class="hl">정원 약 100명</strong>을 태우는 거대한 방주 열차입니다. 승무원과 기술자, 승객까지 — 바깥의 안개를 견디지 못한 사람들이 이 열차 위에서 한 바퀴를 함께 버팁니다. 기상과 선로 사정에 따라 늦어지기도 하죠.</p>
+          </div>
+          <div class="tb-side">
             <dl class="train-specs">
-              <div><dt class="mono">LOOP</dt><dd>정규 순환 6개월 — 한 구역에 약 1달, 그중 정차 48시간</dd></div>
+              <div><dt class="mono">LOOP</dt><dd>정규 순환 6개월 — 한 구역에 약 1달, 그중 정차 2일</dd></div>
               <div><dt class="mono">CARS</dt><dd>8량 — 지휘 기관실 / 관제실 / 정화 코어 / 온실 / 다이닝 / 주거 / 의무·연구 / 격납고·에어락</dd></div>
               <div><dt class="mono">CAPACITY</dt><dd>최대 수용 약 100명 — 주요 인물 〈모이라이〉 4인 · 일반 승무원·기술자·승객 다수</dd></div>
-              <div><dt class="mono">DWELL</dt><dd>정차 48시간 — 정비 · 교대 · 거래가 허락된 유일한 시간</dd></div>
+              <div><dt class="mono">DWELL</dt><dd>정차 2일 — 정비 · 교대 · 거래가 허락된 유일한 시간</dd></div>
             </dl>
           </div>
         </div>
@@ -4385,16 +4400,21 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 
     <div class="wrap world-strips">
 
-      <!-- 03 · 정차 48시간 규칙 -->
-      <article class="strip strip--dwell">
+      <!-- 03 · 탑승 규칙 — 〈우로보로스〉에 오르는 세 가지 길 -->
+      <article class="strip strip--board">
         <div class="strip-copy">
-          <span class="strip-idx mono">03 / 정차 48시간 규칙</span>
-          <h3>역에 닿은 뒤 48시간</h3>
-          <p>역에 닿으면 문이 열리고 <strong class="hl">정차 48시간</strong>이 시작됩니다. 정비와 교대, 거래와 재회가 허락된 유일한 시간이죠. 시간이 끝나면 문은 다시 잠기고, 다음 역까지는 바깥의 안개뿐입니다. 그래서 매 정차마다 정원제와 가짜 탑승권, 밀항과 거래가 한꺼번에 몰려듭니다.</p>
+          <span class="strip-idx mono">03 / 탑승 규칙 · BOARDING</span>
+          <h3>〈우로보로스〉에 오르는 세 가지 길</h3>
+          <p>각 구역에는 〈우로보로스〉가 닿는 <strong class="hl">승강장</strong>이 하나씩 있습니다. 정차는 단 <strong class="hl">2일</strong> — 이 짧은 시간 안에 문을 통과해야만 바깥의 안개를 벗어날 수 있죠. 정해진 자리는 없고, 문 앞에 선 사람에게 열차가 묻는 건 딱 하나입니다. <b class="board-q">무엇을 내놓을 수 있는가.</b></p>
+          <ol class="board-list">
+            <li><span class="bl-no mono" aria-hidden="true">01</span><div class="bl-body"><b>탑승권(티켓)</b><span>정규 승선권을 쥐거나, 암시장에서 위조 티켓을 구해 통과합니다.</span></div></li>
+            <li><span class="bl-no mono" aria-hidden="true">02</span><div class="bl-body"><b>필요한 자원</b><span>고장 난 부품, 방독면 필터, 맑은 물자 같은 열차에 필요한 대가를 칩니다.</span></div></li>
+            <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>자신의 쓸모</b><span>기술, 의술, 수거 능력, 정보. 열차가 굴러가는 데 꼭 필요한 사람임을 증명해 보입니다.</span></div></li>
+          </ol>
         </div>
         <figure class="strip-fig">
           <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역" loading="lazy">
-          <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 남단 지선</figcaption>
+          <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 정차 2일</figcaption>
         </figure>
       </article>
 
@@ -6833,7 +6853,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     const hit = car.querySelector('.hit');
     const hx = hit ? +hit.getAttribute('x') : 0, hw = hit ? +hit.getAttribute('width') : 316;
     let x1, y1, w, h, dx = 0, special = false;
-    if (i === 0) { x1 = 21; y1 = 50; w = 550; h = 586; special = true; }                 /* 지휘 기관실 — 540px 광폭 */
+    if (i === 0) { x1 = 22; y1 = 96; w = 570; h = 592; special = true; }                 /* 지휘 기관실 — 기관차 전체(28~586 · 119~676)를 감싸는 광폭 브래킷 */
     else if (i === 3) { x1 = hx + 2; y1 = 60; w = hw - 4; h = 576; special = true; }     /* 유리 온실 — 아치 돔 상단(y 60) 포함 */
     else { x1 = TR_SEL_TPL.x; y1 = TR_SEL_TPL.y; w = TR_SEL_TPL.w; h = TR_SEL_TPL.h; dx = (hx + 2) - TR_SEL_TPL.x; }
     const rx = trSelG.querySelector('.sel-glow'), rm = trSelG.querySelector('.sel-main');
@@ -7851,6 +7871,208 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       swEls.forEach(el => swIO.observe(el));
     }
   }
+
+  /* ---------------------------------------------------------
+     TOWER FALL — 01 / 대기 정화 탑이 무너진 날 (v7.8)
+     · 잿빛 콘크리트 파편 · 미세한 재 · 아주 드문 희미한 앰버 불씨가 위에서 아래로 우르르르
+     · 화면에 들어올 때 첫 붕괴 캐스케이드(약 1.6s) 뒤 은은한 잔재 낙하로 전환
+     · 화면을 완전히 벗어나면 정지·리셋 → 다시 들어올 때 재재생
+     · prefers-reduced-motion: reduce → 애니메이션 없이 정적 잿빛 텍스처만
+     --------------------------------------------------------- */
+  (function towerFall() {
+    const host = $('.tower'), cv = $('#towerFall');
+    if (!host || !cv || !cv.getContext) return;
+    const g2 = cv.getContext('2d');
+    if (!g2) return;
+
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const pick = arr => arr[(Math.random() * arr.length) | 0];
+    const DEBRIS_COL = ['rgba(236,232,221,', 'rgba(206,202,192,', 'rgba(170,167,158,', 'rgba(132,130,124,'];
+    const ASH_COL = ['rgba(232,228,218,', 'rgba(200,197,188,', 'rgba(162,160,152,'];
+    const EMBER = '224,139,60';                     /* #E08B3C */
+    const TAU = Math.PI * 2;
+
+    let W = 0, H = 0, DPR = 1, small = false;
+    let raf = 0, running = false, inView = false, t0 = 0, lastNow = 0, cascades = 0;
+    let parts = [], queue = [], nextAsh = 0, nextDebris = 0, nextEmber = 0;
+
+    function sizeCanvas() {
+      const r = host.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      small = W < 760;
+      DPR = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+      cv.width = Math.max(1, Math.round(W * DPR));
+      cv.height = Math.max(1, Math.round(H * DPR));
+      g2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    const shear = x => (x / W - 0.5);               /* -0.5 .. 0.5 — 가운데에서 바깥으로 살짝 퍼짐 */
+
+    function mkDebris(burst, x) {
+      const px = x == null ? rnd(-0.02, 1.02) * W : x;
+      const heavy = Math.random() < (burst ? 0.4 : 0.14);
+      const sz = heavy ? rnd(6.5, 19) : rnd(2.4, 6.4);
+      const streak = burst && !heavy && Math.random() < 0.28;      /* 빠르게 쏟아지는 파편 — 낙하 방향으로 길게 그은 자국 */
+      const sy = (burst && Math.random() < 0.36) ? rnd(0.02, 0.22) * H : rnd(-0.12, -0.01) * H;
+      return {
+        k: 1, x: px, y: sy,
+        vx: rnd(-24, 18) + shear(px) * 36, vy: (burst ? rnd(70, 210) : rnd(30, 110)) + (heavy ? rnd(30, 110) : 0),
+        w: sz * rnd(0.8, 1.7), h: sz * rnd(0.5, 1.05), len: rnd(9, 22), th: rnd(1.3, 2.6), streak,
+        rot: rnd(0, TAU), vr: rnd(-2.6, 2.6),
+        col: pick(DEBRIS_COL), a: rnd(0.28, 0.62) * (heavy ? 1 : 0.86) * (streak ? 0.72 : 1),
+        g: rnd(640, 940), term: rnd(460, 700), sway: rnd(4, 18), ph: rnd(0, TAU), t: 0
+      };
+    }
+    function mkAsh(x) {
+      const px = x == null ? rnd(0, W) : x;
+      return {
+        k: 0, x: px, y: rnd(-0.1, 0) * H, vx: rnd(-14, 10) + shear(px) * 16, vy: rnd(14, 52),
+        r: rnd(0.8, 2.2), col: pick(ASH_COL), a: rnd(0.14, 0.4),
+        g: rnd(36, 88), term: rnd(46, 104), sway: rnd(10, 32), ph: rnd(0, TAU), t: 0
+      };
+    }
+    function mkEmber(x) {
+      const px = x == null ? rnd(0.06, 0.94) * W : x;
+      return {
+        k: 2, x: px, y: rnd(-0.06, 0) * H, vx: rnd(-16, 10) + shear(px) * 14, vy: rnd(24, 66),
+        r: rnd(1.1, 2.2), a: rnd(0.26, 0.52),
+        g: rnd(44, 92), term: rnd(74, 140), sway: rnd(16, 44), ph: rnd(0, TAU), t: 0
+      };
+    }
+    const cap = () => (small ? 110 : 240);
+
+    function startCascade() {
+      if (reduceMotion()) return;
+      cascades++;
+      running = true;
+      t0 = performance.now(); lastNow = t0;
+      parts = []; queue = [];
+      const D = small ? 78 : 168, A = small ? 52 : 104, E = small ? 5 : 10, span = 1550;
+      for (let i = 0; i < D; i++) queue.push({ t: Math.pow(Math.random(), 1.35) * span, mk: () => mkDebris(true) });
+      for (let i = 0; i < A; i++) queue.push({ t: Math.pow(Math.random(), 1.1) * (span + 200), mk: () => mkAsh() });
+      for (let i = 0; i < E; i++) queue.push({ t: rnd(120, span), mk: () => mkEmber() });
+      queue.sort((a, b) => a.t - b.t);
+      nextAsh = 0; nextDebris = 0; nextEmber = 0;
+      g2.clearRect(0, 0, W, H);
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function stopReset() {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; parts = []; queue = [];
+      g2.clearRect(0, 0, W, H);
+    }
+
+    function frame(now) {
+      if (!running) return;
+      let dt = (now - lastNow) / 1000; lastNow = now;
+      if (dt > 0.05) dt = 0.05;
+      const age = now - t0;
+
+      /* 예약된 첫 붕괴 캐스케이드 spawn (약 1.6초) */
+      while (queue.length && queue[0].t <= age) {
+        const q = queue.shift();
+        if (parts.length < cap()) parts.push(q.mk());
+      }
+      /* 캐스케이드 이후 — 은은한 잔재 낙하 */
+      if (age > 1350 && parts.length < cap()) {
+        nextAsh -= dt; nextDebris -= dt; nextEmber -= dt;
+        if (nextAsh <= 0) { parts.push(mkAsh()); nextAsh = rnd(0.1, 0.34); }
+        if (nextDebris <= 0) { parts.push(mkDebris(false)); nextDebris = rnd(0.7, 1.9); }
+        if (nextEmber <= 0) { parts.push(mkEmber()); nextEmber = rnd(2.2, 4.6); }
+      }
+
+      g2.clearRect(0, 0, W, H);
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.t += dt;
+        p.vy += p.g * dt; if (p.vy > p.term) p.vy = p.term;
+        p.x += (p.vx + Math.sin(p.t * 1.7 + p.ph) * p.sway * 0.5) * dt;
+        p.y += p.vy * dt;
+        let a = p.a;
+        const yn = p.y / H;
+        if (yn > 0.66) a *= Math.max(0, 1 - (yn - 0.66) / 0.32);      /* 바닥 쪽에서 자연스럽게 페이드 아웃 */
+        if (p.y > H * 0.98 || a <= 0.004) { parts.splice(i, 1); continue; }
+
+        if (p.k === 0) {                                                /* 미세한 재 */
+          g2.fillStyle = p.col + a.toFixed(3) + ')';
+          g2.fillRect(p.x, p.y, p.r * 1.5, p.r);
+        } else if (p.k === 1) {                                         /* 잿빛 콘크리트 파편 — 느린 회전 / 낙하 자국 */
+          g2.save(); g2.translate(p.x, p.y);
+          if (p.streak) {
+            g2.rotate(Math.atan2(p.vy, p.vx));
+            g2.fillStyle = p.col + a.toFixed(3) + ')';
+            g2.fillRect(-p.len / 2, -p.th / 2, p.len, p.th);
+          } else {
+            p.rot += p.vr * dt;
+            g2.rotate(p.rot);
+            g2.fillStyle = p.col + a.toFixed(3) + ')';
+            g2.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          g2.restore();
+        } else {                                                        /* 아주 드문 앰버 불씨 */
+          g2.fillStyle = 'rgba(' + EMBER + ',' + (a * 0.16).toFixed(3) + ')';
+          g2.beginPath(); g2.arc(p.x, p.y, p.r * 3.2, 0, TAU); g2.fill();
+          g2.fillStyle = 'rgba(' + EMBER + ',' + a.toFixed(3) + ')';
+          g2.beginPath(); g2.arc(p.x, p.y, p.r, 0, TAU); g2.fill();
+        }
+      }
+      if (running) raf = requestAnimationFrame(frame);
+    }
+
+    function drawStatic() {                                             /* reduced-motion: 정적 잿빛 텍스처만 */
+      g2.clearRect(0, 0, W, H);
+      let seed = 0x9E3779B1;
+      const rr = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+      const n = Math.min(240, Math.round((W * H) / 5200));
+      for (let i = 0; i < n; i++) {
+        const x = rr() * W, y = rr() * H, sz = 0.7 + rr() * 1.7;
+        g2.fillStyle = 'rgba(206,203,195,' + (0.03 + rr() * 0.075).toFixed(3) + ')';
+        g2.fillRect(x, y, sz, sz * (0.6 + rr() * 0.8));
+      }
+      for (let i = 0; i < Math.round(n * 0.07); i++) {
+        const x = rr() * W, y = rr() * H, sz = 2.4 + rr() * 3.4;
+        g2.save(); g2.translate(x, y); g2.rotate(rr() * TAU);
+        g2.fillStyle = 'rgba(196,193,185,' + (0.07 + rr() * 0.07).toFixed(3) + ')';
+        g2.fillRect(-sz / 2, -sz / 3, sz, sz * 0.66);
+        g2.restore();
+      }
+    }
+
+    sizeCanvas();
+    if (reduceMotion()) {
+      drawStatic();
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting && en.intersectionRatio >= 0.18) {
+            if (!running) { inView = true; startCascade(); }
+          } else if (!en.isIntersecting) {
+            inView = false; stopReset();                              /* 화면 밖 → 리셋 (다시 들어오면 재재생) */
+          }
+        });
+      }, { threshold: [0, 0.06, 0.18, 0.4, 0.7] });
+      io.observe(host);
+    } else {
+      inView = true; startCascade();
+    }
+
+    let rzT = 0;
+    const onResize = () => {
+      clearTimeout(rzT);
+      rzT = setTimeout(() => { sizeCanvas(); if (reduceMotion()) drawStatic(); }, 140);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(host);
+
+    window.__L00_TOWERFALL__ = {
+      state: () => ({ running, cascades, parts: parts.length, queued: queue.length, inView, W, H, reduce: reduceMotion() }),
+      restart: () => { if (inView) startCascade(); return running; }
+    };
+  })();
 
   /* ---------------------------------------------------------
      TACTILE — spring press + ripple/flash highlight on every control
