@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060606">
-<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.4 · 로컬 프리뷰)</title>
-<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.4 (로컬 프리뷰).">
+<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.5 · 로컬 프리뷰)</title>
+<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.5 (로컬 프리뷰).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1962,6 +1962,112 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
   .l00-train-svg #tv5-steam > *{animation:none !important;}
   .l00-train-svg .car,.l00-train-svg #tv5-selection,.iso-pin .pin-tag,.iso-pin .ret-in{transition:none !important;}
 }
+/* =========================================================
+   16 · v7.5 — MOBILE-ONLY UX (≤768px)
+   03 노선도: 구역 아이소 지도 한눈에 + 숫자 핀 + 2열 목록 + 크게 보기 라이트박스
+   02 열차: 전체 8량 ↔ 칸 확대 토글 · 03 노선도 대륙 아틀라스 크게 보기
+   (desktop >768px: 새 컨트롤은 모두 display:none 이고, 레이아웃/스타일 우회는 아래 미디어쿼리 안에만 있다)
+   ========================================================= */
+.tr-viewtoggle,.iso-nums,.iso-focus,.iso-list,.iso-zoom-btn,.atlas-zoom-btn{display:none;}
+
+/* — fullscreen lightbox ('크게 보기' zoom viewer · mobile controls 로만 열림) — */
+html.lb-lock,html.lb-lock body{overflow:hidden;}
+.l00-lb{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;background:#050607;color:#F4F1EA;}
+.l00-lb-bar{position:relative;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px;background:#080A0B;border-bottom:1px solid rgba(244,241,234,.16);}
+.l00-lb-info{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.l00-lb-info .mono{font-size:9px;letter-spacing:.16em;color:rgba(224,139,60,.95);}
+.l00-lb-info b{font-weight:900;font-size:15.5px;line-height:1.2;letter-spacing:-.02em;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.l00-lb-close{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#F4F1EA;color:#0E0E0E;
+  font-size:22px;font-weight:700;line-height:1;transition:transform .14s var(--ease);}
+.l00-lb-close:active{transform:scale(.9);}
+.l00-lb-stage{position:relative;flex:1 1 auto;min-height:0;overflow:auto;display:flex;background:#050607;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;
+  scrollbar-width:thin;scrollbar-color:rgba(244,241,234,.3) transparent;}
+.l00-lb-content{position:relative;flex:none;margin:auto;line-height:0;background:#0A1517;}
+.l00-lb-content.is-iso{aspect-ratio:16/9;}
+.l00-lb-content.is-iso img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.l00-lb-content.is-atlas{aspect-ratio:16/9;background:#061316;overflow:hidden;}
+.l00-lb-content.is-atlas .atlas-svg,.l00-lb-content.is-atlas .atlas-svg *{pointer-events:none !important;}
+.l00-lb-ctrl{flex:none;display:flex;align-items:center;justify-content:center;padding:8px 12px 0;background:#080A0B;border-top:1px solid rgba(244,241,234,.16);}
+.l00-lb-ctrl button{height:40px;min-width:54px;padding:0 14px;border:1px solid rgba(244,241,234,.32);background:#0E1114;color:#F4F1EA;
+  font-weight:800;font-size:16px;line-height:1;transition:transform .14s var(--ease),background-color .16s ease,color .16s ease;}
+.l00-lb-ctrl button + button{border-left:0;}
+.l00-lb-ctrl button:active{background:#F4F1EA;color:#0E0E0E;transform:scale(.94);}
+.l00-lb-zoom{min-width:66px;display:flex;align-items:center;justify-content:center;height:40px;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.08em;color:rgba(244,241,234,.74);}
+.l00-lb-hint{flex:none;margin:0;padding:6px 12px calc(10px + env(safe-area-inset-bottom));background:#080A0B;text-align:center;font-size:8.5px;letter-spacing:.06em;color:rgba(244,241,234,.42);line-height:1.5;}
+
+@media (max-width:768px){
+  /* ---------- 1) 03 노선도 — 구역 아이소메트릭 지도 (한눈에 전체 지형 + 숫자 핀 + 2열 버튼 + 크게 보기) ---------- */
+  .iso-scroll{overflow-x:hidden;}
+  .iso-frame{min-width:0;width:100%;}
+  .iso-swipe{display:none !important;}
+  #isoPins{display:none !important;}
+  .iso-nums{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;}
+  .iso-num-btn{
+    position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(6,6,6,.93);border:1.5px solid rgba(244,241,234,.74);color:#F4F1EA;
+    font-family:var(--f-m);font-weight:700;font-size:12.5px;line-height:1;letter-spacing:0;
+    pointer-events:auto;cursor:pointer;box-shadow:0 2px 7px rgba(0,0,0,.55);
+    transition:transform .16s var(--ease),background-color .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .iso-num-btn::after{content:'';position:absolute;inset:-4px;}
+  .iso-num-btn.is-guild{border-color:var(--pin);color:var(--pin);}
+  .iso-num-btn.is-active{background:var(--pin,#F4F1EA);border-color:var(--pin,#F4F1EA);color:#060606;transform:scale(1.08);}
+  .iso-num-btn:active{transform:scale(.9);transition-duration:70ms;}
+  .iso-num-btn:focus-visible{outline:2px solid #F4F1EA;outline-offset:2px;}
+  .iso-focus{
+    display:block;position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:3;pointer-events:none;
+    border:1.5px solid var(--pin,#F4F1EA);background:rgba(6,6,6,.2);box-shadow:0 0 0 3px rgba(6,6,6,.36);
+    transition:left .22s var(--ease),top .22s var(--ease),border-color .18s ease;
+  }
+  .iso-focus[hidden]{display:none !important;}
+  .iso-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#070B0D;border-top:1px solid var(--hair-d);}
+  .iso-list-btn{
+    display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;background:transparent;
+    border-bottom:1px solid var(--hair-d);border-left:1px solid var(--hair-d);
+    color:rgba(244,241,234,.86);font-weight:800;font-size:13px;letter-spacing:-.02em;line-height:1.32;text-align:left;word-break:keep-all;
+    transition:background-color .18s ease,color .18s ease;
+  }
+  .iso-list-btn:nth-child(2n+1){border-left:0;}
+  .iso-list-btn i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    font-style:normal;font-family:var(--f-m);font-weight:700;font-size:11.5px;line-height:1;
+    border:1px solid rgba(244,241,234,.4);color:#F4F1EA;}
+  .iso-list-btn.is-guild i{border-color:var(--pin);color:var(--pin);}
+  .iso-list-btn.is-active{background:var(--pin,#F4F1EA);color:#060606;}
+  .iso-list-btn.is-active i{border-color:#060606;color:#060606;}
+  .iso-list-btn:active{transition-duration:70ms;filter:brightness(.86);}
+  .iso-zoom-btn,.atlas-zoom-btn{
+    display:inline-flex;position:absolute;top:6px;right:6px;z-index:6;align-items:center;gap:4px;height:28px;padding:0 9px;
+    background:rgba(6,6,6,.92);border:1px solid rgba(244,241,234,.66);color:#F4F1EA;
+    font-weight:800;font-size:11.5px;letter-spacing:-.01em;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.5);
+    transition:transform .16s var(--ease),background-color .18s ease,color .18s ease;
+  }
+  .iso-zoom-btn svg,.atlas-zoom-btn svg{width:11px;height:11px;display:block;flex:none;}
+  .iso-zoom-btn:active,.atlas-zoom-btn:active{transform:scale(.92);background:#F4F1EA;color:#060606;transition-duration:70ms;}
+
+  /* ---------- 2) 02 열차 — 전체 8량(기본) ↔ 칸 확대 토글 ---------- */
+  .tr-viewtoggle{display:inline-flex;margin:0 0 8px;border:1px solid rgba(244,241,234,.24);background:#0E1114;}
+  .tr-vt{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;
+    border-left:1px solid rgba(244,241,234,.16);background:transparent;color:rgba(244,241,234,.62);
+    font-weight:800;font-size:12px;letter-spacing:-.01em;line-height:1;transition:background-color .2s ease,color .2s ease;}
+  .tr-vt:first-child{border-left:0;}
+  .tr-vt.is-active{background:var(--train-acc);color:#060606;}
+  .tr-vt:active{transform:scale(.95);}
+  .tr-bp[data-view="overview"] .tr-bp-scroll{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);width:calc(100% + var(--pad) * 2);border-left:0;border-right:0;overflow-x:hidden;}
+  .tr-bp[data-view="overview"] .tr-bp-frame{min-width:0;width:100%;}
+  .tr-bp[data-view="overview"] .l00-train-svg .car.is-dim{opacity:1;}
+  .tr-bp[data-view="overview"] .l00-train-svg .car.is-sel{scale:1;}
+  .tr-bp[data-view="overview"] .l00-train-svg .code.sel{fill:#93A7BA;}
+  .tr-bp[data-view="overview"] .l00-train-svg .kname.sel{fill:#E9F0F6;}
+  .tr-bp[data-view="overview"] .l00-train-svg .foot.sel{fill:rgba(170,196,220,.46);letter-spacing:2.2px;}
+  .tr-bp[data-view="overview"] #tv5-selection{opacity:0;}
+  .tr-bp[data-view="overview"] .tr-chip.is-active{background:#0E1114;border-color:rgba(244,241,234,.22);color:rgba(244,241,234,.72);}
+  .tr-bp[data-view="overview"] .tr-chip.is-active i{color:rgba(224,139,60,.92);}
+  #tv5-selection{transition:opacity .18s ease,transform .34s cubic-bezier(.22,1,.36,1);}
+}
+
 </style>
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
@@ -2134,7 +2240,11 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
             </dl>
           </div>
         </div>
-        <div class="tr-bp" id="trainBp">
+        <div class="tr-bp" id="trainBp" data-view="overview">
+          <div class="tr-viewtoggle" id="trViewToggle" role="group" aria-label="열차 도면 보기 방식">
+            <button class="tr-vt is-active" type="button" data-view="overview" aria-pressed="true">전체 8량</button>
+            <button class="tr-vt" type="button" data-view="zoom" aria-pressed="false">칸 확대</button>
+          </div>
           <div class="tr-chips" id="trChips" role="tablist" aria-label="차량 빠른 선택 CAR 01~08">
               <button class="tr-chip is-active" type="button" role="tab" aria-selected="true" data-car="0"><i>01</i><b>지휘 기관실</b></button>
               <button class="tr-chip" type="button" role="tab" aria-selected="false" data-car="1"><i>02</i><b>관제실</b></button>
@@ -4346,6 +4456,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 <text x="1452" y="1049" class="mo" font-size="9" fill="#87948F" letter-spacing="1.1">1 LOOP = 6 MO · CLOCKWISE · 48H STOP</text>
 </g>
 </svg>
+        <button class="atlas-zoom-btn" id="atlasZoomBtn" type="button" aria-label="대륙 지도 크게 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5V1h4M11 7v4H7M1 1l4 4M11 11L7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>크게 보기</button>
       </div>
     </div>
 
@@ -4420,6 +4531,9 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
             <div class="iso-frame" id="isoFrame">
               <img id="zpSpotImg" alt="" width="1344" height="756" hidden>
               <svg class="iso-pins" id="isoPins" viewBox="0 0 1344 756" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="세부 구역 핀" hidden></svg>
+              <div class="iso-nums" id="isoNums" role="group" aria-label="세부 구역 숫자 핀"></div>
+              <span class="iso-focus" id="isoFocus" aria-hidden="true" hidden></span>
+              <button class="iso-zoom-btn" id="isoZoomBtn" type="button" aria-label="구역 지도 크게 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5V1h4M11 7v4H7M1 1l4 4M11 11L7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>크게 보기</button>
               <span class="zp-spot-ph" id="zpSpotPh">
                 <i class="mono" id="zpSpotPhCode">01 — A</i>
                 <b id="zpSpotPhName">고철 협곡</b>
@@ -4427,6 +4541,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
               </span>
             </div>
           </div>
+          <div class="iso-list" id="isoList" role="group" aria-label="세부 구역 빠른 선택"></div>
           <span class="iso-swipe mono" aria-hidden="true">← 좌우로 밀어 지도 보기 →</span>
           <figcaption class="iso-cap" id="isoCap" aria-live="polite">
             <i class="mono" id="isoCapNo">01 · A</i>
@@ -4734,6 +4849,26 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       </footer>
     </div>
   </div>
+</div>
+
+<!-- =========================================================
+     v7.5 LIGHTBOX — '크게 보기' fullscreen zoom viewer (zone iso map · continent atlas)
+     ========================================================= -->
+<div class="l00-lb" id="l00Lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="l00-lb-bar">
+    <div class="l00-lb-info"><span class="mono" id="lbKicker">ZONE MAP</span><b id="lbTitle">지도 크게 보기</b></div>
+    <button class="l00-lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+  </div>
+  <div class="l00-lb-stage" id="lbStage" tabindex="-1">
+    <div class="l00-lb-content" id="lbContent"></div>
+  </div>
+  <div class="l00-lb-ctrl">
+    <button id="lbZoomOut" type="button" aria-label="축소">−</button>
+    <span class="l00-lb-zoom" id="lbZoomLabel" aria-live="polite">100%</span>
+    <button id="lbZoomIn" type="button" aria-label="확대">＋</button>
+    <button id="lbZoomReset" type="button" aria-label="맞춤 크기로">맞춤</button>
+  </div>
+  <p class="l00-lb-hint mono" id="lbHint">＋/− 또는 두 번 탭으로 확대 · 드래그로 이동 · 배경을 누르면 닫힘</p>
 </div>
 
 <script>
@@ -5724,6 +5859,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
      ISO ZONE MAPS — 7대 구역 아이소메트릭 베이스 + SVG 클릭 핀 (스팟 탭 A–D 양방향 연동)
      --------------------------------------------------------- */
   const isoRow = $('#zpSpotSlot'), isoPins = $('#isoPins'), isoCap = $('#isoCap'), isoCapNo = $('#isoCapNo'), isoCapName = $('#isoCapName'), isoCapDesc = $('#isoCapDesc');
+  const isoNums = $('#isoNums'), isoList = $('#isoList'), isoFocus = $('#isoFocus'), isoZoomBtn = $('#isoZoomBtn'), isoFrameBox = $('#isoFrame'), isoScrollBox = $('#isoScroll');
   let isoPinCur = -1;
   const isoEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const isoZoneData = id => (L.ISO_PINS && L.ISO_PINS[id]) || null;
@@ -5743,7 +5879,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     isoPinCur = -1;
     const zd = isoZoneData(id);
     const isoSc = $('#isoScroll'); if (isoSc) isoSc.scrollLeft = 0;
-    if (!zd) { isoPins.innerHTML = ''; isoPins.setAttribute('hidden', ''); if (isoCap) isoCap.hidden = true; return; }
+    if (!zd) { isoPins.innerHTML = ''; isoPins.setAttribute('hidden', ''); if (isoNums) isoNums.innerHTML = ''; if (isoList) isoList.innerHTML = ''; if (isoFocus) isoFocus.hidden = true; if (isoZoomBtn) isoZoomBtn.hidden = true; if (isoCap) isoCap.hidden = true; return; }
     let h = '';
     zd.pins.forEach((p, i) => {
       const st = p.acc ? ` style="--pin:${p.acc}"` : '';
@@ -5770,6 +5906,47 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     });
     isoPins.innerHTML = h;
     isoPins.removeAttribute('hidden');
+    /* v7.5 mobile — 숫자 핀 + 2열 버튼 목록 (같은 핀 데이터 · setIsoPin 이 양쪽 동기화) */
+    const stNow = stById(id);
+    const acc = (stNow && stNow.accent) || '#F4F1EA';
+    const pinStyle = p => `--pin:${p.acc || acc}`;
+    if (isoNums) isoNums.innerHTML = zd.pins.map((p, i) =>
+      `<button class="iso-num-btn${p.acc ? ' is-guild' : ''}" type="button" data-pin="${i}" style="${pinStyle(p)}" aria-pressed="false" aria-label="${isoEsc(p.n + ' ' + p.label)} — 세부 구역 보기">${p.n}</button>`).join('');
+    if (isoList) isoList.innerHTML = zd.pins.map((p, i) =>
+      `<button class="iso-list-btn${p.acc ? ' is-guild' : ''}" type="button" data-pin="${i}" style="${pinStyle(p)}" aria-pressed="false"><i aria-hidden="true">${p.n}</i><span>${isoEsc(p.label)}</span></button>`).join('');
+    if (isoFocus) isoFocus.hidden = true;
+    if (isoZoomBtn) isoZoomBtn.hidden = !(stNow && stNow.isoImg);
+    layoutIsoNumPins();
+  }
+  /* 모바일 숫자 핀 배치 — 앵커(1344×756) 위치를 %로 놓고, 좁은 화면에서 겹치면 최소 38px 중심 간격까지 살짝 밀어낸다 */
+  function layoutIsoNumPins() {
+    if (!isoNums || !isoList || !isoFrameBox) return;
+    const zd = isoZoneData(curZone); const btns = $$('.iso-num-btn', isoNums);
+    if (!zd || !btns.length) return;
+    const W = isoFrameBox.clientWidth, H = isoFrameBox.clientHeight;
+    if (!W || !H) return;
+    const pts = zd.pins.map(p => ({ x: p.ax / 1344 * W, y: p.ay / 756 * H }));
+    const MIN = 38, EDGE = 19;
+    for (let it = 0; it < 40; it++) {
+      let moved = false;
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        let dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        let d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        const push = (MIN - d) / 2, ux = dx / d, uy = dy / d;
+        pts[i].x -= ux * push; pts[i].y -= uy * push;
+        pts[j].x += ux * push; pts[j].y += uy * push;
+        moved = true;
+      }
+      for (const q of pts) { q.x = Math.min(Math.max(q.x, EDGE), W - EDGE); q.y = Math.min(Math.max(q.y, EDGE), H - EDGE); }
+      if (!moved) break;
+    }
+    btns.forEach((b, i) => { b.style.left = (pts[i].x / W * 100).toFixed(3) + '%'; b.style.top = (pts[i].y / H * 100).toFixed(3) + '%'; });
+    if (isoFocus && isoPinCur >= 0 && pts[isoPinCur]) {
+      isoFocus.style.left = (pts[isoPinCur].x / W * 100).toFixed(3) + '%';
+      isoFocus.style.top = (pts[isoPinCur].y / H * 100).toFixed(3) + '%';
+    }
   }
   function setIsoPin(idx) {
     const zd = isoZoneData(curZone); if (!zd || !isoPins) return;
@@ -5777,6 +5954,10 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     isoPinCur = idx;
     $$('.iso-pin', isoPins).forEach(g => { const on = Number(g.dataset.pin) === idx; g.classList.toggle('is-active', on); g.setAttribute('aria-pressed', String(on)); });
     const st = stById(curZone);
+    if (isoNums) $$('.iso-num-btn', isoNums).forEach((b, k) => { const on = k === idx; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    if (isoList) $$('.iso-list-btn', isoList).forEach((b, k) => { const on = k === idx; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    if (isoFocus) { isoFocus.hidden = false; isoFocus.style.setProperty('--pin', p.acc || (st && st.accent) || '#F4F1EA'); }
+    layoutIsoNumPins();
     const sp = ((st && st.spots) || []).find(s => s.code === p.spot);
     if (isoCapNo) isoCapNo.textContent = `${curZone} · ${p.spot || pad2(p.n)}`;
     if (isoCapName) isoCapName.textContent = p.label;
@@ -5812,6 +5993,118 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       isoPinActivate(Number(g.dataset.pin));
     });
   }
+  /* v7.5 mobile — 숫자 핀 · 2열 목록 (탭 → 같은 isoPinActivate, 강조는 setIsoPin 이 양쪽 동기화) */
+  const isoMobileTap = e => {
+    const b = e.target.closest ? e.target.closest('button[data-pin]') : null;
+    if (b) isoPinActivate(Number(b.dataset.pin));
+  };
+  if (isoNums) isoNums.addEventListener('click', isoMobileTap);
+  if (isoList) isoList.addEventListener('click', isoMobileTap);
+  if (isoFrameBox && 'ResizeObserver' in window) new ResizeObserver(() => layoutIsoNumPins()).observe(isoFrameBox);
+  if (isoZoomBtn) isoZoomBtn.addEventListener('click', () => LB.openIso());
+  const atlasZoomBtn = $('#atlasZoomBtn');
+  if (atlasZoomBtn) atlasZoomBtn.addEventListener('click', () => LB.openAtlas());
+
+  /* ---------------------------------------------------------
+     v7.5 LIGHTBOX — '크게 보기' fullscreen zoom viewer (zone iso map / continent atlas)
+     · × / 배경 탭 / Esc 닫기 · ＋/− · 두 번 탭 · 드래그 스크롤(overflow auto)
+     --------------------------------------------------------- */
+  const LB = (() => {
+    const lb = $('#l00Lightbox'), stage = $('#lbStage'), content = $('#lbContent'), closeB = $('#lbClose');
+    const bIn = $('#lbZoomIn'), bOut = $('#lbZoomOut'), bReset = $('#lbZoomReset'), zLab = $('#lbZoomLabel');
+    const kEl = $('#lbKicker'), tEl = $('#lbTitle');
+    if (!lb || !stage || !content) return { openIso() {}, openAtlas() {}, close() {}, state: () => ({ open: false }) };
+    const LEVELS = [1, 1.5, 2.2, 3.2, 4.4];
+    let zIdx = 0, isOpen = false, lastFocus = null, kind = '';
+    function setZoom(next, ax, ay) {
+      next = Math.max(0, Math.min(LEVELS.length - 1, next));
+      const sRect = stage.getBoundingClientRect(), cRect = content.getBoundingClientRect();
+      const gx = ax == null ? sRect.left + stage.clientWidth / 2 : ax;
+      const gy = ay == null ? sRect.top + stage.clientHeight / 2 : ay;
+      const fx = cRect.width ? (gx - cRect.left) / cRect.width : 0.5;
+      const fy = cRect.height ? (gy - cRect.top) / cRect.height : 0.5;
+      zIdx = next;
+      const z = LEVELS[zIdx];
+      content.style.width = (z * 100) + '%';
+      if (zLab) zLab.textContent = Math.round(z * 100) + '%';
+      const nRect = content.getBoundingClientRect();
+      stage.scrollLeft += (nRect.left + fx * nRect.width) - gx;
+      stage.scrollTop += (nRect.top + fy * nRect.height) - gy;
+    }
+    function show() {
+      lastFocus = document.activeElement;
+      isOpen = true; lb.hidden = false;
+      document.documentElement.classList.add('lb-lock');
+      zIdx = 0; content.style.width = '100%';
+      if (zLab) zLab.textContent = '100%';
+      stage.scrollLeft = 0; stage.scrollTop = 0;
+      if (closeB) closeB.focus({ preventScroll: true });
+    }
+    function close() {
+      if (!isOpen) return;
+      isOpen = false; lb.hidden = true;
+      document.documentElement.classList.remove('lb-lock');
+      content.innerHTML = '';
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function openIso() {
+      const st = stById(curZone); if (!st || !st.isoImg) return;
+      kind = 'iso';
+      if (kEl) kEl.textContent = `ZONE MAP · ${st.code}`;
+      if (tEl) tEl.textContent = `${st.id} ${st.name} — 아이소메트릭 지도`;
+      content.className = 'l00-lb-content is-iso';
+      content.innerHTML = `<img src="${st.isoImg}" alt="${st.name} 아이소메트릭 지도" width="1344" height="756" draggable="false">`;
+      show();
+    }
+    function openAtlas() {
+      if (!atlasSvg) return;
+      kind = 'atlas';
+      if (kEl) kEl.textContent = 'CONTINENT ATLAS · 1920 × 1080';
+      if (tEl) tEl.textContent = '우로보로스 대륙 아틀라스 — 순환 철로';
+      const c = atlasSvg.cloneNode(true);
+      c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('[tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
+      c.querySelectorAll('[role]').forEach(el => el.removeAttribute('role'));
+      content.className = 'l00-lb-content is-atlas';
+      content.innerHTML = '';
+      const im = document.createElement('img'); im.className = 'atlas-base'; im.src = './images/map/ouroboros-map-base.png'; im.alt = ''; im.width = 1920; im.height = 1080; im.draggable = false;
+      content.appendChild(im); content.appendChild(c);
+      show();
+    }
+    if (closeB) closeB.addEventListener('click', close);
+    if (bIn) bIn.addEventListener('click', () => setZoom(zIdx + 1));
+    if (bOut) bOut.addEventListener('click', () => setZoom(zIdx - 1));
+    if (bReset) bReset.addEventListener('click', () => setZoom(0));
+    stage.addEventListener('click', e => { if (e.target === stage) close(); });
+    document.addEventListener('keydown', e => { if (isOpen && e.key === 'Escape') close(); });
+    /* 두 번 탭 (touch) / 더블클릭 — 탭한 지점 기준 확대 ↔ 원래 크기 */
+    let lastTap = 0, lx = 0, ly = 0, downX = 0, downY = 0, dragged = false;
+    content.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; dragged = false; });
+    content.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - downX, e.clientY - downY) > 9) dragged = true; });
+    content.addEventListener('pointerup', e => {
+      if (dragged) return;
+      const now = Date.now();
+      if (now - lastTap < 320 && Math.abs(e.clientX - lx) < 32 && Math.abs(e.clientY - ly) < 32) {
+        setZoom(zIdx === 0 ? 2 : 0, e.clientX, e.clientY);
+        lastTap = 0;
+      } else { lastTap = now; lx = e.clientX; ly = e.clientY; }
+    });
+    /* 데스크톱 트랙패드 핀치/ctrl+휠 확대 */
+    stage.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZoom(zIdx + (e.deltaY < 0 ? 1 : -1), e.clientX, e.clientY); } }, { passive: false });
+    return {
+      openIso, openAtlas, close,
+      zoom: d => setZoom(zIdx + d),
+      state: () => {
+        const im = content.querySelector('img');
+        return { open: isOpen, kind, zoom: zLab ? zLab.textContent : '', title: tEl ? tEl.textContent : '',
+          contentW: Math.round(content.getBoundingClientRect().width), contentH: Math.round(content.getBoundingClientRect().height),
+          stageW: stage.clientWidth, stageH: stage.clientHeight, scrollW: stage.scrollWidth, scrollH: stage.scrollHeight,
+          scrollLeft: Math.round(stage.scrollLeft), scrollTop: Math.round(stage.scrollTop), scrollable: stage.scrollWidth > stage.clientWidth + 2,
+          imgComplete: im ? im.complete : null, imgNatural: im ? [im.naturalWidth, im.naturalHeight] : null,
+          svgClone: !!content.querySelector('svg.atlas-svg'), htmlLocked: document.documentElement.classList.contains('lb-lock') };
+      }
+    };
+  })();
 
   function highlightZone(id) {
     atlasHits.forEach(el => {
@@ -6156,6 +6449,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
      · 주행 기어: 동륜 회전 ↔ 커플링 로드 크랭크(핀 고정) · 크로스헤드/메인 로드 수평 왕복 · 차체 진동 · 침목 흐름 · 스팀
      --------------------------------------------------------- */
   const trSvg = $('#l00TrainSvg'), trScroll = $('#trScroll'), trDetail = $('#trDetail'), trChips = $('#trChips');
+  const trainBp = $('#trainBp'), trViewToggle = $('#trViewToggle'), trViewBtns = trViewToggle ? $$('.tr-vt', trViewToggle) : [];
   const trdNo = $('#trdNo'), trdName = $('#trdName'), trdEn = $('#trdEn'), trdRole = $('#trdRole'), trdSpec = $('#trdSpec'), trdMood = $('#trdMood');
   const trCars = trSvg ? $$('.car', trSvg) : [], trChipsBtns = trChips ? $$('.tr-chip', trChips) : [];
   const trSelG = trSvg ? trSvg.querySelector('#tv5-selection') : null;
@@ -6186,10 +6480,31 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     trSelG.style.transform = `translate(${dx}px, 0px)`;
   }
 
-  function selectCar(i) {
+  /* v7.5 mobile — 전체 8량(기본) ↔ 칸 확대 토글 · 전체 보기에서 아무 칸/칩이나 눌러도 자동으로 칸 확대로 전환 */
+  function scrollTrainToCar(i) {
+    if (!trScroll || trScroll.scrollWidth <= trScroll.clientWidth + 4) return;
+    const hit = trCars[i] && trCars[i].querySelector('.hit'); if (!hit) return;
+    const hx = +hit.getAttribute('x'), hw = +hit.getAttribute('width');
+    const target = ((hx + hw / 2) / 2880) * trScroll.scrollWidth - trScroll.clientWidth / 2;
+    trScroll.scrollTo({ left: Math.max(0, target), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
+  function setTrainView(v) {
+    if (!trainBp) return;
+    trainBp.dataset.view = v;
+    trViewBtns.forEach(b => { const on = b.dataset.view === v; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    if (v === 'overview' && trScroll) trScroll.scrollLeft = 0;
+  }
+  trViewBtns.forEach(b => b.addEventListener('click', () => {
+    setTrainView(b.dataset.view);
+    if (b.dataset.view === 'zoom' && trCur >= 0) scrollTrainToCar(trCur);
+  }));
+
+  function selectCar(i, userTap) {
     const cars = L.CARS || [];
     const car = cars[i];
     if (!car || !trSvg) return;
+    const wasOverview = !!userTap && !!trainBp && trainBp.dataset.view === 'overview';
+    if (wasOverview) setTrainView('zoom');
     const changed = trCur !== i;
     trCur = i;
     trCars.forEach((g, k) => { const on = k === i; g.classList.toggle('is-sel', on); g.classList.toggle('is-dim', !on); g.setAttribute('aria-pressed', String(on)); });
@@ -6214,14 +6529,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
       clearTimeout(trCardTimer);
       trCardTimer = setTimeout(applyCard, 90);
     } else { applyCard(); }
-    if (changed && trScroll && trScroll.scrollWidth > trScroll.clientWidth + 4) {
-      const hit = trCars[i].querySelector('.hit');
-      if (hit) {
-        const hx = +hit.getAttribute('x'), hw = +hit.getAttribute('width');
-        const target = ((hx + hw / 2) / 2880) * trScroll.scrollWidth - trScroll.clientWidth / 2;
-        trScroll.scrollTo({ left: Math.max(0, target), behavior: reduceMotion() ? 'auto' : 'smooth' });
-      }
-    }
+    if ((changed || wasOverview) && trainBp && trainBp.dataset.view !== 'overview') scrollTrainToCar(i);
     if (changed && trChips && trChips.scrollWidth > trChips.clientWidth + 4) {
       const b = trChipsBtns[i];
       if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
@@ -6231,14 +6539,14 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     g.setAttribute('role', 'button');
     g.setAttribute('tabindex', '0');
     g.setAttribute('aria-label', `CAR ${pad2(i + 1)} ${(L.CARS[i] || {}).name || ''} — 상세 보기`);
-    g.addEventListener('click', () => selectCar(i));
+    g.addEventListener('click', () => selectCar(i, true));
     g.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      selectCar(i);
+      selectCar(i, true);
     });
   });
-  trChipsBtns.forEach((b, i) => b.addEventListener('click', () => selectCar(i)));
+  trChipsBtns.forEach((b, i) => b.addEventListener('click', () => selectCar(i, true)));
   if (trSvg) selectCar(0);
 
   /* ---- 주행 기어 (rAF · 1루프) : 동륜 회전 · 커플링 로드 크랭크 · 크로스헤드/메인 로드 · 진동 · 침목 흐름 ---- */
@@ -7117,7 +7425,13 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
     atlas: () => ({ hits: atlasHits.length, chips: atlasChips.length, active: atlasSvg ? Array.from(new Set($$('.atlas-hit.is-active', atlasSvg).map(e => e.dataset.zone))) : [], spot: ($('#zpSpotName') || {}).textContent || '' }),
     openGuild, closeGuild, guildState: () => ({ open: !!gm && !gm.hidden, guild: gmCur, cards: gmBody ? gmBody.querySelectorAll('.gm-card').length : 0 }),
     previewStill: k => { const b = modal.querySelector(`.m-still[data-k="${k}"]`); if (b) previewStill(b); return activeStill; },
-    selectCar, train: () => ({ car: trCur, name: (trdName || {}).textContent || '', selected: trSvg ? $$('.car.is-sel', trSvg).map(g => g.dataset.car) : [], dim: trSvg ? $$('.car.is-dim', trSvg).length : 0, gear: window.__L00_TRAIN_GEAR__ ? window.__L00_TRAIN_GEAR__.state() : null }),
+    selectCar, setTrainView, trainView: () => (trainBp ? trainBp.dataset.view : ''), trainScroll: () => ({ left: Math.round(trScroll ? trScroll.scrollLeft : 0), scrollW: trScroll ? trScroll.scrollWidth : 0, clientW: trScroll ? trScroll.clientWidth : 0 }),
+    train: () => ({ car: trCur, name: (trdName || {}).textContent || '', selected: trSvg ? $$('.car.is-sel', trSvg).map(g => g.dataset.car) : [], dim: trSvg ? $$('.car.is-dim', trSvg).length : 0, gear: window.__L00_TRAIN_GEAR__ ? window.__L00_TRAIN_GEAR__.state() : null }),
+    isoMobile: () => ({ nums: isoNums ? $$('.iso-num-btn', isoNums).length : 0, list: isoList ? $$('.iso-list-btn', isoList).length : 0,
+      activeNum: isoNums ? $$('.iso-num-btn.is-active', isoNums).map(b => b.dataset.pin) : [], activeList: isoList ? $$('.iso-list-btn.is-active', isoList).map(b => b.dataset.pin) : [],
+      guildNum: isoNums ? $$('.iso-num-btn.is-guild', isoNums).map(b => b.textContent.trim() + ':' + b.style.getPropertyValue('--pin')) : [],
+      focusHidden: isoFocus ? isoFocus.hidden : null, focusPos: isoFocus && !isoFocus.hidden ? [isoFocus.style.left, isoFocus.style.top] : null }),
+    lightbox: () => LB.state(), openIsoLb: () => LB.openIso(), openAtlasLb: () => LB.openAtlas(), closeLb: () => LB.close(), lbZoom: d => LB.zoom(d),
     iso: () => ({ zone: curZone, spot: curSpot, pin: isoPinCur, pins: isoPins ? isoPins.querySelectorAll('.iso-pin').length : 0, activePin: isoPins ? Array.from(isoPins.querySelectorAll('.iso-pin.is-active')).map(g => g.dataset.n) : [], cap: (isoCapName || {}).textContent || '', capDesc: (isoCapDesc || {}).textContent || '', img: (zpSpotImg || {}).getAttribute ? zpSpotImg.getAttribute('src') : '' }),
     gearPose: time => (window.__L00_TRAIN_GEAR__ ? window.__L00_TRAIN_GEAR__.pose(time) : null),
   };
