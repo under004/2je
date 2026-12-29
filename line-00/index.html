@@ -2291,9 +2291,8 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 .cg-zone-name{font-weight:900;font-size:clamp(18px,1.9vw,26px);line-height:1.05;letter-spacing:-.035em;color:var(--cream);word-break:keep-all;}
 .cg-zone-trait{font-size:12.5px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:rgba(244,241,234,.74);word-break:keep-all;}
 
-/* 3 · 얼굴 줄 — 4열 (카두세우스는 3열) · 얼굴 → 이름 → 길드 마크 */
+/* 3 · 얼굴 줄 — 세 길드 모두 4열(모바일 2열) 동일 그리드 · 얼굴 → 이름 → 길드 마크 */
 .cg-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,18px);margin-top:12px;}
-.cg[data-guild="dead"] .cg-faces{grid-template-columns:repeat(3,minmax(0,1fr));}
 .cg-face{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;}
 .cg-face-img{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--hair-d);background:#0D0D0F;transition:border-color .22s ease;}
 .cg-face--real .cg-face-img{background:radial-gradient(120% 92% at 60% 18%,color-mix(in srgb,var(--cacc) 36%,#080808) 0%,#080808 76%);}
@@ -2346,7 +2345,6 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   .cg-zone-name{font-size:19px;}
   .cg-zone-trait{font-size:11px;}
   .cg-faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-  .cg[data-guild="dead"] .cg-faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
   .cg-face--slot .cg-face-img{padding:8px 9px;}
   .cg-slot-code{font-size:8px;letter-spacing:.1em;}
   .cg-slot-num{font-size:46px;right:6px;}
@@ -2359,7 +2357,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 
 <style id="v79-style">
 /* =========================================================
-   LINE 00 v7.9 — 04 스티키 길드 바 · 컴팩트 포트레이트 카드 · THEMIS 도시에 · ● REC SCENE
+   LINE 00 v7.9 — 04 스티키 길드 바 · 포트레이트 카드 · 도시에 모달 · ● REC SCENE
    · 03 아이소 플로팅 설명 창 · 02 CAR 01–08 인테리어 프레임 · ALL CAST 슬림 리본
    ========================================================= */
 
@@ -2388,41 +2386,100 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 .gbar-btn.is-active .gbar-region{color:var(--cream);}
 .gbar-btn.is-active .gbar-mark{opacity:1;}
 
-/* ---------- 04 · 인원 — 컴팩트 세로 포트레이트 카드 ---------- */
+/* ---------- 04 · 인원 — 밝은 그래픽 포스터 세로 카드 (3길드 공통 4열 / 모바일 2열 · 동일 크기) ---------- */
 .lp-cast{--acc:#E08B3C;padding:clamp(16px,2vw,28px) clamp(16px,2.2vw,32px) clamp(20px,2.2vw,30px);border-top:1px solid var(--hair-d);background:#0B0B0B;}
 .lp-cast.is-target{animation:lpbHit 1.9s cubic-bezier(.22,1,.36,1) both;}
 .pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:14px;}
 .pc-k{font-size:10px;letter-spacing:.14em;color:var(--acc);}
 .pc-hint{font-size:9.5px;letter-spacing:.08em;color:rgba(244,241,234,.45);}
-.pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);}
-.pc-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);align-items:stretch;}
 .pc-card{--cacc:var(--acc,#E08B3C);display:flex;flex-direction:column;min-width:0;text-align:left;color:var(--cream);cursor:pointer;}
 button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
-.pc-frame{position:relative;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;background:#0C0B0E;border:1px solid rgba(244,241,234,.14);transition:border-color .22s ease;}
+/* 길드 컬러 팔레트 — 밝은 화이트/파스텔 틴트 + 포인트 컬러 */
+.pc-card[data-guild="crew"],.cg[data-guild="crew"]{--p-bg1:#FFFDF7;--p-bg2:#FBF0DA;--p-ink:#E09128;--p-ink2:#F2B44B;--p-deep:#9A5210;--p-soft:#FCE3B8;}
+.pc-card[data-guild="rust"],.cg[data-guild="rust"]{--p-bg1:#F7FFFC;--p-bg2:#E0F7EE;--p-ink:#1BB38E;--p-ink2:#4CE0B8;--p-deep:#0E7259;--p-soft:#BFF1E0;}
+.pc-card[data-guild="dead"],.cg[data-guild="dead"]{--p-bg1:#FFF7FA;--p-bg2:#FCE3EC;--p-ink:#E8195A;--p-ink2:#FF5C8D;--p-deep:#98113A;--p-soft:#FFD0DF;}
+.pc-frame{position:relative;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;background:linear-gradient(165deg,var(--p-bg1,#FFFDF7) 0%,var(--p-bg2,#FBF0DA) 100%);border:1px solid rgba(14,14,16,.22);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;isolation:isolate;}
+.pc-card:hover .pc-frame,.pc-card:focus-visible .pc-frame{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(0,0,0,.7);}
+/* 배경 레이어 1 — 미세 도트 + 테크 그리드 (z0) */
 .pc-frame::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(92% 66% at 50% 0%, color-mix(in srgb,var(--cacc) 34%,transparent) 0%, transparent 68%),
-    linear-gradient(180deg, color-mix(in srgb,var(--cacc) 10%,#0C0B0E) 0%, #0B0A0C 62%, #08080A 100%);}
-.pc-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:32%;z-index:2;pointer-events:none;background:linear-gradient(180deg, rgba(6,6,7,0) 0%, rgba(6,6,7,.7) 100%);}
-.pc-art{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1);}
+    radial-gradient(rgba(14,14,20,.2) 0.75px, transparent 0.95px) 0 0/9px 9px,
+    linear-gradient(90deg, rgba(14,14,20,.05) 0 1px, transparent 1px) 0 0/46px 46px,
+    linear-gradient(rgba(14,14,20,.05) 0 1px, transparent 1px) 0 0/46px 46px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 52%, rgba(0,0,0,.8) 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 52%, rgba(0,0,0,.8) 100%);}
+/* 배경 레이어 5 — 하단 소프트 베일 (z3) */
+.pc-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;z-index:3;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,0) 0%, color-mix(in srgb,var(--p-soft) 62%, transparent) 100%);}
+/* 배경 레이어 2 — 사선 컬러 스플래시 SVG (z0) */
+.pc-shard{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;}
+/* 배경 레이어 3 — 초대형 영문 타이포 워터마크 (z0) */
+.pc-typo{position:absolute;left:-5%;top:12%;z-index:0;pointer-events:none;font-family:'Inter','Space Grotesk',sans-serif;font-weight:900;font-size:clamp(56px,7vw,100px);line-height:.82;letter-spacing:-.055em;color:var(--p-ink2);opacity:.95;white-space:nowrap;text-transform:uppercase;}
+.pc-typo--low{top:auto;left:auto;right:-9%;bottom:11%;font-size:clamp(30px,3.7vw,52px);color:transparent;-webkit-text-stroke:1.4px var(--p-ink);opacity:.6;}
+/* 배경 레이어 4 — 길드 마크 대형 워터마크 (z0) */
+.pc-wm{position:absolute;right:-13%;top:15%;z-index:0;width:72%;aspect-ratio:1;pointer-events:none;opacity:.2;}
+.pc-wm img{width:100%;height:100%;object-fit:contain;display:block;}
+/* 코너 등록 마크 + 얇은 인너 헤어라인 (z3) */
+.pc-corners{position:absolute;inset:6px;z-index:3;pointer-events:none;border:1px solid rgba(14,14,16,.15);
+  --pc-c:rgba(14,14,16,.8);
+  background:
+    linear-gradient(var(--pc-c),var(--pc-c)) left top/16px 2px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) left top/2px 16px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) right top/16px 2px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) right top/2px 16px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) left bottom/16px 2px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) left bottom/2px 16px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) right bottom/16px 2px no-repeat,
+    linear-gradient(var(--pc-c),var(--pc-c)) right bottom/2px 16px no-repeat;}
+/* + 크로스헤어 도트 (z2) */
+.pc-cross{position:absolute;z-index:2;width:10px;height:10px;pointer-events:none;opacity:.62;}
+.pc-cross::before,.pc-cross::after{content:'';position:absolute;background:var(--p-ink);}
+.pc-cross::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%);}
+.pc-cross::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%);}
+.pc-cross--a{right:10%;top:31%;}
+.pc-cross--b{left:7%;top:57%;}
+.pc-cross--c{right:17%;bottom:28%;}
+/* 에디토리얼 코드 스탬프 · 세로 바코드 (z4) */
+.pc-stamp{position:absolute;z-index:4;pointer-events:none;font-family:var(--f-m);font-weight:700;font-size:7.5px;letter-spacing:.14em;color:rgba(14,14,16,.6);text-transform:uppercase;}
+.pc-stamp--top{right:10px;top:10px;padding:2px 5px 1px;background:rgba(255,255,255,.82);color:rgba(14,14,16,.72);}
+.pc-vcode{position:absolute;right:7px;top:36px;z-index:4;pointer-events:none;writing-mode:vertical-rl;font-family:var(--f-m);font-weight:700;font-size:7.5px;letter-spacing:.12em;color:var(--p-deep);text-transform:uppercase;}
+.pc-barcode{position:absolute;right:9px;bottom:36px;z-index:4;width:9px;height:44px;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(180deg, #0E0E10 0 1.5px, transparent 1.5px 3.5px, #0E0E10 3.5px 6px, transparent 6px 8px);}
+/* 캐릭터 누끼 — 2~3px 화이트 다이컷 스티커 아웃라인 + 깊이 그림자 (z2) */
+.pc-art{position:absolute;left:0;right:0;bottom:0;top:auto;z-index:2;width:100%;height:97%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.22,1,.36,1);
+  filter:
+    drop-shadow(1.7px 0 0 rgba(255,255,255,.96)) drop-shadow(-1.7px 0 0 rgba(255,255,255,.96))
+    drop-shadow(0 1.7px 0 rgba(255,255,255,.96)) drop-shadow(0 -1.7px 0 rgba(255,255,255,.96))
+    drop-shadow(1.2px 1.2px 0 rgba(255,255,255,.96)) drop-shadow(-1.2px -1.2px 0 rgba(255,255,255,.96))
+    drop-shadow(1.2px -1.2px 0 rgba(255,255,255,.96)) drop-shadow(-1.2px 1.2px 0 rgba(255,255,255,.96))
+    drop-shadow(0 10px 14px rgba(12,10,20,.3));}
 .pc-card:hover .pc-art,.pc-card:focus-visible .pc-art{transform:scale(1.035);}
-.pc-card:hover .pc-frame,.pc-card:focus-visible .pc-frame{border-color:var(--cacc);}
-.pc-badge{position:absolute;left:10px;top:10px;z-index:4;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#070708;border:1px solid rgba(244,241,234,.18);}
-.pc-badge img{width:23px;height:23px;object-fit:contain;display:block;}
-.pc-badge--code{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.08em;color:rgba(244,241,234,.72);}
-.pc-num{position:absolute;left:10px;bottom:0;z-index:3;pointer-events:none;font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:clamp(50px,4.9vw,84px);line-height:.86;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);}
-.pc-cap{display:flex;flex-direction:column;gap:2px;padding:10px 12px 11px;background:#070708;border:1px solid rgba(244,241,234,.14);border-top:0;transition:border-color .22s ease;}
-.pc-card:hover .pc-cap{border-color:rgba(244,241,234,.14);border-bottom-color:var(--cacc);}
-.pc-en{font-size:9px;letter-spacing:.16em;color:rgba(244,241,234,.52);}
-.pc-name{font-weight:900;font-size:clamp(19px,1.75vw,24px);line-height:1.12;letter-spacing:-.03em;color:var(--cream);}
-.pc-role{margin-top:9px;font-weight:800;font-size:clamp(12.5px,1.05vw,14.5px);letter-spacing:-.02em;color:rgba(244,241,234,.9);line-height:1.3;word-break:keep-all;}
+.pc-badge{position:absolute;left:10px;top:10px;z-index:4;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border:1px solid rgba(14,14,16,.22);box-shadow:0 4px 10px rgba(0,0,0,.14);}
+.pc-badge img{width:21px;height:21px;object-fit:contain;display:block;}
+.pc-badge--code{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.08em;color:var(--p-deep,rgba(244,241,234,.72));}
+.pc-num{position:absolute;left:2px;bottom:-6px;z-index:1;pointer-events:none;font-family:'Space Grotesk','Inter',sans-serif;font-weight:900;font-size:clamp(58px,5.4vw,90px);line-height:.82;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.6px var(--p-deep);opacity:.5;}
+/* 하단 캡션 — 고대비 블랙 타이포 바 (영문 코드 + 한글 이름 + 역할 1줄) */
+.pc-cap{display:flex;flex-direction:column;gap:2px;padding:9px 12px 11px;background:#0D0D0F;border:1px solid rgba(244,241,234,.14);border-top:0;transition:border-color .22s ease;}
+.pc-en{font-family:var(--f-m);font-weight:700;font-size:9px;letter-spacing:.14em;color:var(--p-ink2,var(--cacc));}
+.pc-name{font-weight:900;font-size:clamp(19px,1.75vw,24px);line-height:1.12;letter-spacing:-.03em;color:#F7F5F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-role{margin-top:5px;padding-top:6px;border-top:1px solid rgba(244,241,234,.14);font-weight:700;font-size:clamp(11.5px,.98vw,13px);letter-spacing:-.01em;color:rgba(244,241,234,.78);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-card--real .pc-cap{border-color:rgba(14,14,16,.2);}
+.pc-card--real:hover .pc-cap,.pc-card--real:focus-visible .pc-cap{box-shadow:inset 0 -3px 0 0 var(--cacc);}
+/* 빈 슬롯 — 절제된 다크 + 살짝 길드 색 틴트 */
 .pc-card--slot{cursor:default;}
+.pc-card--slot .pc-frame{background:#0C0B0E;border-color:rgba(244,241,234,.14);}
 .pc-card--slot .pc-frame::before{background:
     repeating-linear-gradient(118deg, color-mix(in srgb,var(--cacc) 9%,transparent) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, color-mix(in srgb,var(--cacc) 7%,#0C0B0E) 0%, #0A0A0C 70%);}
-.pc-card--slot .pc-cap{background:#08080A;}
+    linear-gradient(180deg, color-mix(in srgb,var(--cacc) 7%,#0C0B0E) 0%, #0A0A0C 70%);-webkit-mask-image:none;mask-image:none;}
+.pc-card--slot .pc-frame::after{display:none;}
+.pc-card--slot:hover .pc-frame{transform:none;box-shadow:none;}
+.pc-card--slot .pc-cap{background:#08080A;border-color:rgba(244,241,234,.14);}
+.pc-card--slot .pc-en{color:rgba(244,241,234,.52);}
 .pc-card--slot .pc-name{color:rgba(244,241,234,.3);}
-.pc-card--slot .pc-num{-webkit-text-stroke:1.5px rgba(255,255,255,.3);}
+.pc-card--slot .pc-role{border-top-color:rgba(244,241,234,.1);color:rgba(244,241,234,.4);}
+.pc-card--slot .pc-badge{background:#070708;border-color:rgba(244,241,234,.18);box-shadow:none;}
+.pc-card--slot .pc-badge--code{color:rgba(244,241,234,.72);}
+.pc-card--slot .pc-num{z-index:3;left:10px;bottom:0;font-size:clamp(50px,4.9vw,84px);-webkit-text-stroke:1.5px rgba(255,255,255,.3);opacity:1;}
 .pc-slot-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;}
 .pc-slot-tag b{font-weight:800;font-size:12px;letter-spacing:.02em;color:rgba(244,241,234,.4);}
 .pc-slot-tag i{font-style:normal;font-family:var(--f-m);font-size:8.5px;letter-spacing:.18em;color:rgba(244,241,234,.28);}
@@ -2430,7 +2487,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 /* ---------- 04 · 브리핑 거점 표시에 길드 마크 PNG ---------- */
 .lpb-spot-tag .lpb-spot-mark{position:static;inset:auto;width:18px;height:18px;object-fit:contain;display:block;flex:none;filter:none;}
 
-/* ---------- THEMIS 도시에 모달 (레지스트리 + ● REC · SCENE) ---------- */
+/* ---------- 도시에 모달 (도시에 시트 + ● REC · SCENE) ---------- */
 .cm{--acc:#E08B3C;padding:20px;align-items:center;justify-content:center;}
 .cm-scrim{background:rgba(5,5,5,.86);}
 .cm-panel{position:relative;display:block;width:min(800px,100%);height:min(920px,calc(100svh - 40px));background:#0C0C0E;color:var(--cream);overflow:hidden;border:1px solid rgba(244,241,234,.14);}
@@ -2440,15 +2497,24 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .cm-close{position:absolute;top:0;right:0;z-index:8;width:46px;height:46px;background:#F5F3EE;color:#0E0E0E;font-size:18px;display:flex;align-items:center;justify-content:center;}
 .cm-close:hover{background:var(--acc);color:#0E0E0E;}
 
-/* 1 · 상단 16:9 아트 배너 슬롯 */
-.th-art{position:relative;margin:0;aspect-ratio:16/9;width:100%;overflow:hidden;background:linear-gradient(135deg,#0B0B0D 0%,#13110F 46%,#26201A 80%,#4A4034 100%);}
+/* 1 · 상단 16:9 아트 배너 슬롯 — wideArt 없으면 다크 에디토리얼 플레이스홀더 (세로 누끼 금지) */
+.th-art{position:relative;margin:0;aspect-ratio:16/9;width:100%;overflow:hidden;background:#0A0A0D;isolation:isolate;}
 .th-art-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(80% 120% at 12% 0%, color-mix(in srgb,var(--acc) 36%,transparent) 0%, transparent 62%),
-  radial-gradient(70% 100% at 92% 108%, rgba(245,243,238,.32) 0%, transparent 60%);}
-.th-art-cut{position:absolute;right:5%;bottom:-26%;z-index:1;height:142%;width:auto;max-width:none;object-fit:contain;opacity:.34;filter:grayscale(.25) contrast(1.04);pointer-events:none;user-select:none;}
+  radial-gradient(rgba(244,241,234,.1) 1px, transparent 1.25px) 0 0/15px 15px,
+  radial-gradient(56% 120% at 79% 50%, color-mix(in srgb,var(--acc) 36%,transparent) 0%, transparent 66%),
+  linear-gradient(135deg,#0D0D11 0%,#121117 48%,#08080A 100%);}
+.th-art-bg::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc) 0%,color-mix(in srgb,var(--acc) 45%,transparent) 46%,transparent 100%);}
+.th-art-bg::after{content:'';position:absolute;left:18px;right:18px;bottom:40px;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 72%,transparent) 0%,rgba(244,241,234,.16) 34%,transparent 100%);}
+.th-art.has-wide .th-art-bg::after{display:none;}
+.th-ph{position:absolute;inset:0;z-index:1;display:block;pointer-events:none;}
+.th-art.has-wide .th-ph{display:none;}
+.th-ph-mark{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:30%;max-width:240px;aspect-ratio:1;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--acc) 52%,transparent));}
+.th-ph-txt{position:absolute;left:22px;top:50%;transform:translateY(-44%);display:flex;flex-direction:column;gap:6px;max-width:56%;}
+.th-ph-k{font-family:var(--f-m);font-weight:700;font-size:9.5px;letter-spacing:.22em;color:var(--acc);}
+.th-ph-name{font-family:'Inter','Space Grotesk','Pretendard',sans-serif;font-weight:900;font-size:clamp(48px,8vw,82px);line-height:.86;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.5);text-transform:uppercase;white-space:nowrap;}
+.th-ph-code{font-family:var(--f-m);font-size:9px;letter-spacing:.18em;color:rgba(244,241,234,.55);}
 .th-art-wide{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;display:none;}
 .th-art.has-wide .th-art-wide{display:block;}
-.th-art.has-wide .th-art-cut{display:none;}
 .th-art-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 62px 12px 18px;}
 .th-brand{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.2em;color:rgba(244,241,234,.9);}
 .th-file{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.16em;color:rgba(244,241,234,.72);}
@@ -2483,7 +2549,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .th-foot{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:11px;border-top:1px solid rgba(14,14,14,.22);font-family:var(--f-m);font-size:8px;letter-spacing:.14em;color:rgba(14,14,14,.55);}
 .th-foot .th-band{flex:1;height:12px;background:repeating-linear-gradient(90deg,#0E0E0E 0 1.5px,transparent 1.5px 4px,#0E0E0E 4px 5px,transparent 5px 8px);opacity:.85;}
 
-/* 3 · ● REC · SCENE 개인 영상 / 명장면 슬롯 */
+/* 3 · ● REC · SCENE 개인 영상 / 명장면 슬롯 — 영상 없으면 다크 시네마틱 스탠바이 (세로 누끼 금지) */
 .th-scene{background:#0A0A0C;color:#F4F1EA;padding:16px 30px 18px;border-top:1px solid rgba(244,241,234,.14);}
 .th-scene-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
 .th-rec{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.14em;color:#F4F1EA;}
@@ -2492,12 +2558,33 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .th-scene-bar .th-sk{font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.56);}
 .th-scene-bar .th-sn{margin-left:auto;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.45);}
 .th-scene-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#070708;border:1px solid rgba(244,241,234,.16);}
-.th-scene-frame img,.th-scene-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;}
+.th-scene-frame img,.th-scene-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
+.th-scene-frame.is-standby{background:
+  radial-gradient(rgba(244,241,234,.09) 1px, transparent 1.2px) 0 0/14px 14px,
+  radial-gradient(70% 100% at 50% 50%, rgba(244,241,234,.05) 0%, transparent 70%),
+  linear-gradient(180deg,#0B0B0F 0%,#070708 100%);}
+.th-scene-frame.is-standby::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(#F4F1EA,#F4F1EA) 10px 10px/14px 1.5px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) 10px 10px/1.5px 14px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) calc(100% - 10px) 10px/14px 1.5px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) calc(100% - 10px) 10px/1.5px 14px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) 10px calc(100% - 10px)/14px 1.5px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) 10px calc(100% - 10px)/1.5px 14px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) calc(100% - 10px) calc(100% - 10px)/14px 1.5px no-repeat,
+    linear-gradient(#F4F1EA,#F4F1EA) calc(100% - 10px) calc(100% - 10px)/1.5px 14px no-repeat;}
+.th-scene-frame.is-standby .th-scene-veil{display:none;}
+.th-scene-frame.is-standby .th-scene-expand{display:none;}
+.th-standby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;pointer-events:none;}
+.th-sb-nosig{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:clamp(26px,4.2vw,46px);line-height:1;letter-spacing:.3em;padding-left:.3em;color:transparent;-webkit-text-stroke:1.2px rgba(244,241,234,.34);}
+.th-sb-kick{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.18em;color:rgba(244,241,234,.74);}
+.th-sb-kick b{color:#F01D52;font-weight:700;animation:thRecPulse 1.6s ease-in-out infinite;}
+.th-sb-time{position:absolute;left:18px;bottom:13px;font-family:var(--f-m);font-size:9px;letter-spacing:.18em;color:rgba(244,241,234,.45);}
 .th-scene-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,7,.3) 0%,rgba(6,6,7,0) 34%,rgba(6,6,7,.52) 100%);}
-.th-scene-rec{position:absolute;right:10px;top:9px;display:inline-flex;align-items:center;gap:5px;padding:4px 7px 3px;background:rgba(6,6,7,.72);font-family:var(--f-m);font-weight:700;font-size:9px;letter-spacing:.14em;color:#F4F1EA;}
+.th-scene-rec{position:absolute;right:10px;top:9px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 7px 3px;background:rgba(6,6,7,.72);font-family:var(--f-m);font-weight:700;font-size:9px;letter-spacing:.14em;color:#F4F1EA;}
 .th-scene-rec i{width:6px;height:6px;border-radius:50%;background:#F01D52;animation:thRecPulse 1.6s ease-in-out infinite;}
-.th-scene-idx{position:absolute;left:10px;top:8px;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.12em;color:rgba(244,241,234,.9);text-shadow:0 1px 4px rgba(0,0,0,.8);}
-.th-scene-expand{position:absolute;right:10px;bottom:10px;padding:7px 10px 6px;background:rgba(6,6,7,.84);border:1px solid rgba(244,241,234,.34);font-family:var(--f-k);font-weight:800;font-size:11.5px;letter-spacing:-.01em;color:#F4F1EA;line-height:1;transition:background-color .18s ease,color .18s ease;}
+.th-scene-idx{position:absolute;left:10px;top:8px;z-index:2;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.12em;color:rgba(244,241,234,.9);text-shadow:0 1px 4px rgba(0,0,0,.8);}
+.th-scene-expand{position:absolute;right:10px;bottom:10px;z-index:2;padding:7px 10px 6px;background:rgba(6,6,7,.84);border:1px solid rgba(244,241,234,.34);font-family:var(--f-k);font-weight:800;font-size:11.5px;letter-spacing:-.01em;color:#F4F1EA;line-height:1;transition:background-color .18s ease,color .18s ease;}
 .th-scene-expand:hover{background:#F4F1EA;color:#0E0E0E;}
 .th-scene-cap{margin-top:10px;}
 .th-scene-cap b{display:block;font-weight:900;font-size:17px;letter-spacing:-.02em;color:#F4F1EA;}
@@ -2511,27 +2598,27 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .scz{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:rgba(4,4,5,.96);}
 .scz[hidden]{display:none;}
 .scz-frame{position:relative;width:min(1120px,100%);aspect-ratio:16/9;overflow:hidden;background:#070708;border:1px solid rgba(244,241,234,.2);}
-.scz-frame img,.scz-frame video{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;}
+.scz-frame img,.scz-frame video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
 .scz-close{position:fixed;top:12px;right:12px;z-index:2;width:46px;height:46px;background:#F4F1EA;color:#0E0E0E;font-size:20px;display:flex;align-items:center;justify-content:center;}
 .scz-cap{width:min(1120px,100%);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#F4F1EA;}
 .scz-cap b{font-weight:900;font-size:16px;}
 .scz-cap span{font-size:12.5px;color:rgba(244,241,234,.7);}
 
-/* ---------- 03 · 구역 아이소 지도 플로팅 설명 창 ---------- */
-.iso-pop{position:absolute;left:14px;bottom:14px;z-index:7;width:min(350px,calc(100% - 28px));display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px;background:rgba(8,10,12,.93);border:1px solid rgba(244,241,234,.22);border-left:3px solid var(--pin,#F4F1EA);color:#F4F1EA;box-shadow:0 14px 34px rgba(0,0,0,.55);}
+/* ---------- 03 · 구역 아이소 지도 플로팅 설명 창 — 슬림 반투명 글래스 ---------- */
+.iso-pop{position:absolute;left:12px;bottom:12px;z-index:7;width:max-content;max-width:min(296px,calc(100% - 24px));display:flex;flex-direction:column;gap:4px;padding:7px 9px 8px 11px;background:rgba(10,12,16,.56);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(255,255,255,.18);border-left:2px solid var(--pin,#F4F1EA);color:#F4F1EA;box-shadow:0 10px 26px rgba(0,0,0,.3);}
 .iso-pop[hidden]{display:none;}
 .iso-pop.is-in{animation:isoPopIn .26s cubic-bezier(.22,1,.36,1) both;}
-@keyframes isoPopIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-.iso-pop-head{display:flex;align-items:center;gap:8px;min-width:0;}
-.iso-pop-n{font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--pin,#F4F1EA);flex:none;}
-.iso-pop-name{font-weight:900;font-size:15px;letter-spacing:-.02em;line-height:1.25;color:#F4F1EA;word-break:keep-all;}
-.iso-pop-mark{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;background:#060606;border:1px solid color-mix(in srgb,var(--pin,#F4F1EA) 55%,transparent);}
+@keyframes isoPopIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.iso-pop-head{display:flex;align-items:center;gap:6px;min-width:0;}
+.iso-pop-n{font-family:var(--f-m);font-weight:700;font-size:9.5px;letter-spacing:.08em;color:var(--pin,#F4F1EA);flex:none;}
+.iso-pop-name{font-weight:900;font-size:12.5px;letter-spacing:-.02em;line-height:1.25;color:#F4F1EA;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.iso-pop-mark{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;background:rgba(6,8,10,.45);border:1px solid color-mix(in srgb,var(--pin,#F4F1EA) 55%,transparent);}
 .iso-pop-mark[hidden]{display:none;}
-.iso-pop .iso-pop-mark img{position:static;inset:auto;width:22px;height:22px;object-fit:contain;display:block;opacity:1;}
-.iso-pop-close{flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1px solid rgba(244,241,234,.3);color:rgba(244,241,234,.8);font-size:15px;line-height:1;transition:background-color .16s ease,color .16s ease;}
-.iso-pop-mark:not([hidden]) + .iso-pop-close{margin-left:2px;}
+.iso-pop .iso-pop-mark img{position:static;inset:auto;width:14px;height:14px;object-fit:contain;display:block;opacity:1;}
+.iso-pop-close{flex:none;width:20px;height:20px;display:flex;align-items:center;justify-content:center;margin-left:auto;background:transparent;border:1px solid rgba(244,241,234,.28);color:rgba(244,241,234,.78);font-size:13px;line-height:1;transition:background-color .16s ease,color .16s ease;}
+.iso-pop-mark:not([hidden]) + .iso-pop-close{margin-left:0;}
 .iso-pop-close:hover{background:#F4F1EA;color:#0E0E0E;}
-.iso-pop-desc{margin:0;font-size:12.5px;line-height:1.56;color:rgba(244,241,234,.84);word-break:keep-all;}
+.iso-pop-desc{margin:0;font-size:10.5px;line-height:1.45;color:rgba(244,241,234,.82);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 
 /* ---------- 02 · CAR 01–08 인테리어 시네마틱 프레임 ---------- */
 .tr-detail{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(14px,2vw,26px);padding:14px 14px 16px;align-items:start;}
@@ -2549,19 +2636,19 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .trd-info{min-width:0;padding-right:4px;}
 .tr-detail .trd-head{padding-top:4px;}
 
-/* ---------- 05 · ALL CAST 슬림 리본 ---------- */
+/* ---------- 05 · ALL CAST 슬림 리본 (3길드 공통 4열/모바일 2열 · 동일 3:4 얼굴 박스) ---------- */
 .cast{--ct-h:58px;margin-top:0;padding-top:0;border-top:0;}
 .cast-head{margin-bottom:14px;}
 .cast-guilds{gap:clamp(18px,2.2vw,26px);}
 .cg-zone{margin-top:6px;}
 .cg-faces{margin-top:8px;gap:8px;}
-.cg-face{display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;min-height:122px;text-align:left;padding:8px 12px 8px 8px;background:#0C0C0E;border:1px solid var(--hair-d);transition:border-color .22s ease,background-color .22s ease;}
+.cg-face{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0;min-height:106px;text-align:left;padding:8px 12px 8px 8px;background:#0C0C0E;border:1px solid var(--hair-d);transition:border-color .22s ease,background-color .22s ease;}
 .cg-face:hover{border-color:var(--cacc,var(--gacc));background:#0F0F12;}
-.cg-face-img{flex:none;display:block;width:92px;height:116px;aspect-ratio:auto;overflow:hidden;border:1px solid var(--hair-d);background:#0D0D0F;transition:none;}
-.cg-face--real .cg-face-img{background:radial-gradient(120% 92% at 60% 18%,color-mix(in srgb,var(--cacc) 36%,#080808) 0%,#080808 76%);}
-.cg-face--real .cg-face-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;transition:transform .5s var(--ease);}
+.cg-face-img{flex:none;display:block;width:76px;height:auto;aspect-ratio:3/4;overflow:hidden;border:1.5px solid #F4F1EA;background:#0D0D0F;transition:none;box-shadow:0 6px 14px rgba(0,0,0,.45);}
+.cg-face--real .cg-face-img{background:linear-gradient(165deg,var(--p-bg1,#FFFDF7) 0%,var(--p-bg2,#FBF0DA) 100%);}
+.cg-face--real .cg-face-img img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;transition:transform .5s var(--ease);filter:drop-shadow(1.2px 0 0 rgba(255,255,255,.95)) drop-shadow(-1.2px 0 0 rgba(255,255,255,.95)) drop-shadow(0 1.2px 0 rgba(255,255,255,.95)) drop-shadow(0 -1.2px 0 rgba(255,255,255,.95)) drop-shadow(0 4px 7px rgba(10,8,16,.32));}
 .cg-face--real:hover .cg-face-img img{transform:scale(1.06);}
-.cg-face--slot .cg-face-img{display:flex;align-items:center;justify-content:center;padding:0;background-color:color-mix(in srgb,var(--gacc) 7%,#0C0C0E);background-image:repeating-linear-gradient(118deg,color-mix(in srgb,var(--gacc) 10%,transparent) 0 1px,transparent 1px 9px);}
+.cg-face--slot .cg-face-img{display:flex;align-items:center;justify-content:center;padding:0;border-color:var(--hair-d);box-shadow:none;background-color:color-mix(in srgb,var(--gacc) 7%,#0C0C0E);background-image:repeating-linear-gradient(118deg,color-mix(in srgb,var(--gacc) 10%,transparent) 0 1px,transparent 1px 9px);}
 .cg-slot-code{position:static;font-size:8px;letter-spacing:.04em;color:var(--gacc);line-height:1;}
 .cg-face-txt{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .cg-face .cg-face-name{margin:0;text-align:left;font-weight:900;font-size:21px;line-height:1.15;letter-spacing:-.025em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -2585,20 +2672,23 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   .lp-tab-r{font-family:var(--f-m);font-size:8.5px;letter-spacing:.05em;color:var(--acc);white-space:nowrap;}
   .lp-tab b{font-size:12.5px;}
   .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;}
-  .pc-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-  .pc-badge{width:28px;height:28px;left:7px;top:7px;}
-  .pc-badge img{width:19px;height:19px;}
-  .pc-num{font-size:44px;left:6px;}
-  .pc-cap{padding:8px 9px 9px;}
+  .pc-badge{width:24px;height:24px;left:7px;top:7px;}
+  .pc-badge img{width:17px;height:17px;}
+  .pc-num{font-size:46px;left:0;bottom:-4px;}
+  .pc-typo{font-size:clamp(44px,12.6vw,70px);top:14%;}
+  .pc-typo--low{font-size:clamp(22px,6.4vw,34px);bottom:13%;}
+  .pc-stamp{font-size:6.5px;letter-spacing:.1em;}
+  .pc-stamp--top{right:8px;top:9px;}
+  .pc-vcode{font-size:6.5px;right:5px;top:30px;}
+  .pc-barcode{right:7px;bottom:30px;width:7px;height:32px;}
+  .pc-cross{width:8px;height:8px;}
+  .pc-cross--a{right:9%;top:33%;}
+  .pc-cross--b{left:6%;top:58%;}
+  .pc-cross--c{display:none;}
+  .pc-cap{padding:8px 9px 10px;}
   .pc-en{font-size:8px;letter-spacing:.1em;}
   .pc-name{font-size:17px;}
-  .pc-role{font-size:12px;margin-top:7px;}
-  .pc-grid--3 .pc-en{font-size:7px;letter-spacing:.04em;}
-  .pc-grid--3 .pc-name{font-size:14px;}
-  .pc-grid--3 .pc-role{font-size:10px;}
-  .pc-grid--3 .pc-num{font-size:30px;left:4px;}
-  .pc-grid--3 .pc-badge{width:22px;height:22px;left:5px;top:5px;}
-  .pc-grid--3 .pc-badge img{width:15px;height:15px;}
+  .pc-role{font-size:11px;margin-top:4px;padding-top:5px;}
   .lp-cast{padding:14px 14px 20px;}
   .pc-hint{display:none;}
 
@@ -2608,6 +2698,12 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   .th-art-top{padding:10px 56px 8px 14px;}
   .th-brand{font-size:8.5px;letter-spacing:.12em;}
   .th-file{font-size:8.5px;}
+  .th-art-bg::after{left:14px;right:14px;bottom:34px;}
+  .th-ph-txt{left:14px;gap:4px;max-width:54%;}
+  .th-ph-k{font-size:8px;letter-spacing:.14em;}
+  .th-ph-name{font-size:clamp(30px,9.6vw,44px);}
+  .th-ph-code{font-size:7.5px;letter-spacing:.1em;}
+  .th-ph-mark{right:5%;width:30%;}
   .th-art-code{left:14px;bottom:10px;font-size:8px;}
   .th-art-sign{right:12px;bottom:10px;padding:5px 7px 5px 6px;gap:6px;}
   .th-art-sign img{width:26px;height:26px;}
@@ -2633,14 +2729,18 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   .th-nav{padding:10px 16px 14px;}
   .th-nav .mbtn{padding:8px 8px;font-size:11.5px;}
 
-  .iso-pop{left:8px;right:8px;bottom:8px;width:auto;padding:8px 10px 9px;gap:4px;}
-  .iso-pop-head{gap:6px;}
-  .iso-pop-n{font-size:10px;}
-  .iso-pop-name{font-size:13px;}
-  .iso-pop-desc{font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .iso-pop-mark{width:24px;height:24px;}
-  .iso-pop .iso-pop-mark img{width:18px;height:18px;}
-  .iso-pop-close{width:24px;height:24px;font-size:14px;}
+  .iso-pop{left:6px;bottom:6px;width:auto;max-width:min(228px,calc(100% - 12px));padding:5px 6px 6px 8px;gap:2px;border-left-width:2px;box-shadow:0 6px 16px rgba(0,0,0,.3);}
+  .iso-pop-head{gap:5px;}
+  .iso-pop-n{font-size:8.5px;}
+  .iso-pop-name{font-size:11px;}
+  .iso-pop-desc{font-size:9.5px;line-height:1.4;-webkit-line-clamp:1;}
+  .iso-pop-mark{width:17px;height:17px;}
+  .iso-pop .iso-pop-mark img{width:12px;height:12px;}
+  .iso-pop-close{width:17px;height:17px;font-size:12px;}
+  .iso-cap{padding:7px 12px 8px;gap:4px 8px;font-size:11px;line-height:1.4;align-items:center;}
+  .iso-cap i{font-size:8px;}
+  .iso-cap b{font-size:12.5px;}
+  .iso-cap span{display:none;}
 
   .tr-detail{padding:12px 12px 14px;}
   .trd-cap{font-size:8.5px;}
@@ -2649,23 +2749,66 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   .cg-guild-mark{width:30px;height:30px;}
   .cg-zone-trait{font-size:10px;}
   .cg-faces{gap:6px;}
-  .cg[data-guild="dead"] .cg-faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
   .cg-face{flex-direction:row;padding:5px 7px 5px 5px;gap:8px;min-height:0;}
-  .cg-face-img{width:50px;height:64px;}
+  .cg-face-img{width:52px;height:auto;aspect-ratio:3/4;}
   .cg-face .cg-face-name{font-size:14px;}
   .cg-face--slot .cg-face-name{font-size:11.5px;}
   .cg-face .cg-face-mark{height:14px;}
-  .cg[data-guild="dead"] .cg-face{flex-direction:column;align-items:flex-start;gap:5px;padding:5px;}
-  .cg[data-guild="dead"] .cg-face-img{width:100%;height:54px;}
-  .cg[data-guild="dead"] .cg-face-txt{flex-direction:row;align-items:center;gap:6px;width:100%;}
-  .cg[data-guild="dead"] .cg-face-name{font-size:12.5px;}
-  .cg[data-guild="dead"] .cg-face-mark{height:13px;}
 }
 @media (prefers-reduced-motion: reduce){
   .th-rec i,.th-scene-rec i{animation:none !important;}
   .iso-pop.is-in{animation:none !important;}
   .cm-panel.is-anim .cm-scroll{animation:none !important;}
   .trd-img{transition:none !important;}
+}
+
+/* =========================================================
+   v7.9-fix — 모션·타이포 마감 (스크롤 리빌 · 마이크로 인터랙션 · 도시에 스태거)
+   ========================================================= */
+/* 스크롤 리빌 — 화면 밖으로 나가면 다시 armed → 재진입 시 재생 */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .72s var(--ease),transform .72s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--rvd,0) * 70ms);}
+.rv.is-in{opacity:1;transform:none;}
+li.rv{transform:translateY(12px);}
+/* 섹션 헤더 디테일 — 좌하단 컬러 헤어라인 + 우상단 + 등록 마크 */
+.sec-head{position:relative;}
+.sec-head::before{content:'+';position:absolute;right:0;top:0;font-family:var(--f-m);font-weight:500;font-size:12px;line-height:1;color:rgba(244,241,234,.34);pointer-events:none;}
+.sec-head::after{content:'';position:absolute;left:0;bottom:-1px;width:46px;height:2px;background:var(--verm-on-d,#E08B3C);opacity:.9;pointer-events:none;}
+.world .sec-head::before{color:rgba(14,14,14,.3);}
+.world .sec-head::after{background:var(--verm);}
+/* 마이크로 인터랙션 — 호버/눌림 */
+.pc-card--real:active .pc-frame{transform:translateY(-1px) scale(.985);transition-duration:.08s;}
+.cg-face--real{cursor:pointer;}
+.cg-face--real:active{transform:scale(.985);}
+.cg-face{transition:border-color .22s ease,background-color .22s ease,transform .16s var(--ease);}
+.flow-step:active{transform:scale(.995);}
+.atlas-chip:active{transform:scale(.97);}
+.lp-card:active{transform:scale(.995);}
+.gbar-btn:active{background:rgba(244,241,234,.1);}
+.lp-tab:active{background:rgba(244,241,234,.08);}
+.rv-arrow{display:none;}
+/* 도시에 모달 — 미세 등장 스태거 (modal-in) */
+.cm-panel.is-anim .th-badges{animation:thRise .46s cubic-bezier(.22,1,.36,1) both;animation-delay:.04s;}
+.cm-panel.is-anim .th-title-row{animation:thRise .54s cubic-bezier(.22,1,.36,1) both;animation-delay:.09s;}
+.cm-panel.is-anim .th-specs{animation:thRise .54s cubic-bezier(.22,1,.36,1) both;animation-delay:.14s;}
+.cm-panel.is-anim .th-grid2 .th-block{animation:thRise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.18s;}
+.cm-panel.is-anim .th-grid2 .th-block:nth-child(2){animation-delay:.235s;}
+.cm-panel.is-anim .th-grid2 .th-block:nth-child(3){animation-delay:.29s;}
+.cm-panel.is-anim .th-grid2 .th-block:nth-child(4){animation-delay:.345s;}
+.cm-panel.is-anim .th-foot{animation:thRise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.36s;}
+.cm-panel.is-anim .th-scene{animation:thRise .56s cubic-bezier(.22,1,.36,1) both;animation-delay:.2s;}
+.cm-panel.is-anim .th-nav{animation:thRise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.26s;}
+@keyframes thRise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+/* 도시에 정보판 — 길드 컬러 포인트 라인 · 가독성 */
+.th-block{padding-left:11px;border-left:2px solid color-mix(in srgb,var(--acc) 58%,transparent);}
+.th-specs dd{font-size:14px;}
+.th-block p{font-size:13.4px;line-height:1.7;}
+.th-lab{margin-bottom:6px;}
+@media (max-width:860px){
+  .th-block{padding-left:9px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1 !important;transform:none !important;transition:none !important;}
+  .cm-panel.is-anim .th-badges,.cm-panel.is-anim .th-title-row,.cm-panel.is-anim .th-specs,.cm-panel.is-anim .th-grid2 .th-block,.cm-panel.is-anim .th-foot,.cm-panel.is-anim .th-scene,.cm-panel.is-anim .th-nav{animation:none !important;}
 }
 </style>
 
@@ -4734,11 +4877,11 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       <article class="strip strip--board">
         <div class="strip-copy">
           <span class="strip-idx mono">03 / 탑승 규칙 · BOARDING</span>
-          <h3>〈우로보로스〉에 오르는 세 가지 길</h3>
+          <h3 class="l00-sweep">〈우로보로스〉에 오르는 세 가지 길</h3>
           <p>각 구역에는 〈우로보로스〉가 닿는 <strong class="hl">승강장</strong>이 하나씩 있습니다. 정차는 단 <strong class="hl">2일</strong> — 이 짧은 시간 안에 문을 통과해야만 바깥의 안개를 벗어날 수 있죠. 정해진 자리는 없고, 문 앞에 선 사람에게 열차가 묻는 건 딱 하나입니다. <b class="board-q">무엇을 내놓을 수 있는가.</b></p>
           <ol class="board-list">
             <li><span class="bl-no mono" aria-hidden="true">01</span><div class="bl-body"><b>탑승권(티켓)</b><span>정규 승선권을 쥐거나, 암시장에서 위조 티켓을 구해 통과합니다.</span></div></li>
-            <li><span class="bl-no mono" aria-hidden="true">02</span><div class="bl-body"><b>필요한 자원</b><span>고장 난 부품, 방독면 필터, 맑은 물자 같은 열차에 필요한 대가를 칩니다.</span></div></li>
+            <li><span class="bl-no mono" aria-hidden="true">02</span><div class="bl-body"><b>필요한 자원</b><span>고장 난 부품, 방독면 필터, 맑은 물 같은 열차에 필요한 대가를 칩니다.</span></div></li>
             <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>자신의 쓸모</b><span>기술, 의술, 수거 능력, 정보. 열차가 굴러가는 데 꼭 필요한 사람임을 증명해 보입니다.</span></div></li>
           </ol>
         </div>
@@ -5200,7 +5343,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       <header class="sec-head" data-kt-off>
         <span class="sec-no mono">04 — LIFEPATH · 첫 정차</span>
         <h2 id="startTitle" class="sec-h l00-sweep">첫 정차, 세 갈래 출발지</h2>
-        <p class="sec-lede">시작 — 세 갈래 출발지 중 하나를 고르면, 같은 자리에 그 길드의 브리핑과 인원 카드가 바로 열립니다. 스티키 길드 바에서 길드를 바꾸면 스크롤 없이 브리핑과 인원이 즉시 교체되고, 인물 카드를 누르면 상세 도시에(THEMIS)가 열립니다.</p>
+        <p class="sec-lede">시작 — 세 갈래 출발지 중 하나를 고르면, 같은 자리에 그 길드의 브리핑과 인원 카드가 바로 열립니다. 스티키 길드 바에서 길드를 바꾸면 스크롤 없이 브리핑과 인원이 즉시 교체되고, 인물 카드를 누르면 상세 도시에가 열립니다.</p>
       </header>
 
       <!-- STEP 01 → 02 → 03 · 출발지(지역 + 길드) → 브리핑 + 인원 카드 → 전체 얼굴 요약 -->
@@ -5233,7 +5376,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       <header class="sec-head" data-kt-off>
         <span class="sec-no mono">05 — ALL CAST · 11 FACES</span>
         <h2 id="rosterTitle" class="sec-h l00-sweep">열한 명, 한눈에</h2>
-        <p class="sec-lede">요약 — 세 갈래 길드 11인의 얼굴만 빠르게 훑는 슬림 스트립입니다. 길드 브리핑과 인원 카드는 04 첫 정차에서 열고, 얼굴을 누르면 상세 도시에(THEMIS)가 열립니다.</p>
+        <p class="sec-lede">요약 — 세 갈래 길드 11인의 얼굴만 빠르게 훑는 슬림 스트립입니다. 길드 브리핑과 인원 카드는 04 첫 정차에서 열고, 얼굴을 누르면 상세 도시에가 열립니다.</p>
       </header>
 
       <!-- ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (슬림 요약 스트립 · JS 가 #castGuilds 에 렌더) -->
@@ -5351,7 +5494,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 </div>
 
 <!-- =========================================================
-     CHARACTER DOSSIER MODAL — v7.9 THEMIS 레지스트리 도시에 + ● REC · SCENE 영상 슬롯
+     CHARACTER DOSSIER MODAL — v7.9 도시에 패널 + ● REC · SCENE 영상 슬롯
      상단 16:9 아트 배너 → 오프화이트 레지스트리 정보판 → ● REC · SCENE → PREV/NEXT
      ========================================================= -->
 <div class="cm" id="charModal" hidden>
@@ -5361,16 +5504,23 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     <div class="cm-scroll" id="cmScroll">
       <figure class="th-art" id="thArt">
         <span class="th-art-bg" aria-hidden="true"></span>
-        <img class="th-art-cut" id="thArtCut" src="" alt="" aria-hidden="true">
+        <span class="th-ph" id="thPh" aria-hidden="true">
+          <img class="th-ph-mark" id="thPhMark" src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024">
+          <span class="th-ph-txt">
+            <span class="th-ph-k mono">WIDE ART · 추후 등록</span>
+            <b class="th-ph-name" id="thPhName">WIN</b>
+            <span class="th-ph-code mono" id="thPhCode">L0—01 · 16:9 WIDE SLOT</span>
+          </span>
+        </span>
         <img class="th-art-wide" id="thArtWide" alt="">
         <div class="th-art-top">
-          <span class="th-brand" id="thBrand">THEMIS — AWAKENED REGISTRY</span>
+          <span class="th-brand" id="thBrand">OUROBOROS — PASSENGER DOSSIER</span>
           <span class="th-file" id="thFile">FILE 01 / 06</span>
         </div>
         <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
         <span class="th-art-sign">
           <img id="thSignMark" src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024">
-          <span>SIGN<b id="thSignName">MOIRAI</b></span>
+          <span>MARK<b id="thSignName">MOIRAI</b></span>
         </span>
       </figure>
 
@@ -5389,7 +5539,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
         <dl class="th-specs" id="cmSpecs"></dl>
         <div class="th-grid2" id="cmBlocks"></div>
         <div class="th-foot">
-          <span>THEMIS / LINE 00 REGISTRY</span>
+          <span>OUROBOROS / LINE 00 · PASSENGER ARCHIVE</span>
           <span class="th-band" aria-hidden="true"></span>
           <span id="cmFileCode">L0-01 · WIN</span>
         </div>
@@ -5655,7 +5805,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     /* Lifepath — 첫 정차, 세 갈래 출발지 (3 guild-based starts) */
     LIFEPATHS: [
       { id: 'crew', guild: 'crew', no: '01', en: 'MOIRAI', name: '모이라이', accent: '#E08B3C', count: 4,
-        guildRole: '승무원 길드', route: 'ROUTE A', title: '모이라이 임시 승선', chapter: '01 모이라이 · 4인',
+        guildRole: '승무원 길드', route: 'ROUTE A', title: '모이라이 임시 승선', chapter: '모이라이 · 4인',
         region: '〈우로보로스〉 열차 내부 · 정규 승선', regionBig: '〈우로보로스〉 열차', regionTag: '승무원 · 열차 내부', regionTab: '우로보로스',
         tag: '승무원 · 시간표 · 정규 승선',
         keywords: ['승무원', '시간표', '정규 승선', '정원제'],
@@ -5670,8 +5820,8 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
         goal: '정화 코어 이상 경보의 원인을 찾아라. 신입 승무원으로서 첫 정차 2일을 버텨 내는 것이 당신의 첫 임무다.',
         roster: '이 길드 인원 카드 보기' },
       { id: 'rust', guild: 'rust', no: '02', en: 'CERBERUS', name: '케르베로스', accent: '#2AA98A', count: 4,
-        guildRole: '수거대 길드', route: 'ROUTE B', title: '01 재터, 마지막 정차', chapter: '02 케르베로스 · 4인',
-        region: '01 재터 · 폐기 구역', regionBig: '01 재터', regionTag: '수거대 · 폐기 구역', regionTab: '01 재터',
+        guildRole: '수거대 길드', route: 'ROUTE B', title: '01 재터, 마지막 정차', chapter: '케르베로스 · 4인',
+        region: '01 재터 · 폐기 구역', regionBig: '재터', regionTag: '수거대 · 폐기 구역', regionTab: '재터',
         tag: '수거대 · 흥정 · 고철 협곡',
         keywords: ['수거대', '흥정', '고철', '생존자'],
         baseName: '01 재터 · ASH-01', baseDetail: '〈케르베로스〉 요새 기지 · 성벽 안 격납고',
@@ -5685,8 +5835,8 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
         goal: '필터를 구하고, 진짜든 가짜든 탑승권을 손에 넣어라. 열차가 떠나면 다음 정차는 6개월 뒤다.',
         roster: '이 길드 인원 카드 보기' },
       { id: 'dead', guild: 'dead', no: '03', en: 'CADUCEUS', name: '카두세우스', accent: '#F01D52', count: 3,
-        guildRole: '의무 · 암시장 길드', route: 'ROUTE C', title: '밀항 · 위조 승선권', chapter: '03 카두세우스 · 3인',
-        region: '02 네온구 · 밀항 · 암시장', regionBig: '02 네온구 · 네온시티', regionTag: '의무 · 암시장', regionTab: '02 네온구',
+        guildRole: '의무 · 암시장 길드', route: 'ROUTE C', title: '밀항 · 위조 승선권', chapter: '카두세우스 · 3인',
+        region: '02 네온구 · 밀항 · 암시장', regionBig: '네온시티', regionTag: '의무 · 암시장', regionTab: '네온시티',
         tag: '의사 · 해커 · 위조 승선권',
         keywords: ['의사', '해커', '위조 승선권', '암시장'],
         baseName: '02 네온구 · NEON-04', baseDetail: '〈카두세우스〉 아지트 · 지하 신호망',
@@ -6535,7 +6685,10 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     const W = isoFrameBox.clientWidth, H = isoFrameBox.clientHeight;
     if (!W || !H) return;
     const s = ISO_ZOOM, pt = isoNumPts[isoZoomIdx];
-    let tx = W / 2 - s * pt.x, ty = H / 2 - s * pt.y;
+    /* 플로팅 설명 창(좌하단)과 겹치지 않게 — 핀이 프레임 중앙·반대편(상단/우측)에 오도록 초점을 옮긴다 */
+    const narrow = window.matchMedia ? window.matchMedia('(max-width:768px)').matches : W <= 768;
+    const fx = narrow ? 0.64 : 0.56, fy = narrow ? 0.32 : 0.4;
+    let tx = W * fx - s * pt.x, ty = H * fy - s * pt.y;
     tx = Math.min(0, Math.max(W - s * W, tx));
     ty = Math.min(0, Math.max(H - s * H, ty));
     isoCam.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s})`;
@@ -7345,16 +7498,32 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     for (let n = 1; n <= g.count; n++) if (!used.has(n)) slots.push({ num: n, code: `${g.prefix}—${pad2(n)}` });
     return { g, members, slots };
   }
+  /* 포스터 배경 사선 스플래시 — 캐릭터별 3가지 변주 */
+  const PC_SHARDS = [
+    '<polygon points="0,72 146,0 214,0 0,162" fill="var(--p-ink2)" opacity=".58"/><polygon points="206,0 242,0 104,420 66,420" fill="var(--p-ink)" opacity=".3"/><polygon points="300,210 300,300 214,420 300,420" fill="var(--p-ink2)" opacity=".42"/>',
+    '<polygon points="0,0 92,0 0,268" fill="var(--p-ink2)" opacity=".5"/><polygon points="128,0 176,0 76,420 34,420" fill="var(--p-ink)" opacity=".28"/><polygon points="300,118 300,318 200,420 300,420" fill="var(--p-ink2)" opacity=".45"/>',
+    '<polygon points="0,158 60,112 0,420" fill="var(--p-ink)" opacity=".3"/><polygon points="72,0 178,0 132,420 34,420" fill="var(--p-ink2)" opacity=".42"/><polygon points="300,88 300,206 232,420 300,420" fill="var(--p-ink)" opacity=".28"/>'
+  ];
   function lpCardHTML(o, n, g) {
-    const c = o.c;
-    return `<button class="pc-card" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 도시에 열기">` +
+    const c = o.c, shard = PC_SHARDS[(o.i || n) % PC_SHARDS.length];
+    return `<button class="pc-card pc-card--real" type="button" data-open-char="${o.i}" data-guild="${c.guild}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 도시에 열기">` +
         `<span class="pc-frame">` +
-          `<img class="pc-art" src="${L.ART.cut[c.key]}" alt="${c.name} 누끼 일러스트" loading="lazy">` +
-          `<span class="pc-badge"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span>` +
+          `<svg class="pc-shard" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">${shard}</svg>` +
+          `<span class="pc-typo" aria-hidden="true">${c.en}</span>` +
+          `<span class="pc-typo pc-typo--low" aria-hidden="true">${g.en}</span>` +
+          `<span class="pc-wm" aria-hidden="true"><img src="${g.mark}" alt="" width="1024" height="1024" loading="lazy"></span>` +
           `<span class="pc-num" aria-hidden="true">${pad2(n)}</span>` +
+          `<span class="pc-cross pc-cross--a" aria-hidden="true"></span>` +
+          `<span class="pc-cross pc-cross--b" aria-hidden="true"></span>` +
+          `<span class="pc-cross pc-cross--c" aria-hidden="true"></span>` +
+          `<img class="pc-art" src="${L.ART.cut[c.key]}" alt="${c.name} 누끼 일러스트" loading="lazy">` +
+          `<span class="pc-corners" aria-hidden="true"></span>` +
+          `<span class="pc-badge"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span>` +
+          `<span class="pc-stamp pc-stamp--top" aria-hidden="true">OUROBOROS // ARCHIVE</span>` +
+          `<span class="pc-vcode" aria-hidden="true">${c.code} · ${g.en}</span>` +
+          `<span class="pc-barcode" aria-hidden="true"></span>` +
         `</span>` +
-        `<span class="pc-cap"><span class="pc-en mono">${c.en} · ${c.code}</span><strong class="pc-name">${c.name}</strong></span>` +
-        `<span class="pc-role">${c.tagline}</span>` +
+        `<span class="pc-cap"><span class="pc-en mono">${c.en} · ${c.code}</span><strong class="pc-name">${c.name}</strong><span class="pc-role">${c.tagline}</span></span>` +
       `</button>`;
   }
   function lpSlotHTML(s, n, g) {
@@ -7364,8 +7533,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
           `<span class="pc-badge pc-badge--code">${g.prefix}</span>` +
           `<span class="pc-num" aria-hidden="true">${pad2(n)}</span>` +
         `</span>` +
-        `<span class="pc-cap"><span class="pc-en mono">${s.code}</span><strong class="pc-name">—</strong></span>` +
-        `<span class="pc-role">추후 공개</span>` +
+        `<span class="pc-cap"><span class="pc-en mono">${s.code}</span><strong class="pc-name">—</strong><span class="pc-role">추후 공개</span></span>` +
       `</div>`;
   }
   function renderLpCast(p) {
@@ -7377,9 +7545,9 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     slots.forEach(s => { k++; cards.push(lpSlotHTML(s, k, g)); });
     lpCast.style.setProperty('--acc', p.accent);
     lpCast.innerHTML =
-      `<div class="pc-head"><span class="pc-k mono">STEP 02 · 인원 — ${p.no} ${p.regionBig} · ${g.short} ${g.count}인</span>` +
+      `<div class="pc-head"><span class="pc-k mono">STEP 02 · 인원 — ${p.regionBig} · ${g.short} ${g.count}인</span>` +
       `<span class="pc-hint mono">${members.length} / ${g.count} 공개 · 카드를 누르면 상세 도시에가 열립니다</span></div>` +
-      `<div class="pc-grid${g.count <= 3 ? ' pc-grid--3' : ''}">${cards.join('')}</div>`;
+      `<div class="pc-grid">${cards.join('')}</div>`;
   }
   function renderLp(i, dir) {
     if (!lpShell || !lpCards || !lpBrief) return;
@@ -7409,7 +7577,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     lpBrief.style.setProperty('--acc', p.accent);
     lpBrief.innerHTML =
       `<div class="lpb-head">` +
-        `<span class="lpb-k mono">STEP 02 · 길드 브리핑 — ${p.no} · ${p.en} · ${p.route}</span>` +
+        `<span class="lpb-k mono">STEP 02 · 길드 브리핑 — ${p.en} · ${p.route}</span>` +
         `<span class="lpb-streak mono">PATH ${p.no} / ${pad2(n)} · ${p.chapter}</span>` +
       `</div>` +
       `<div class="lpb-grid">` +
@@ -7425,7 +7593,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
           `<div class="lpb-ghead">` +
             `<img class="lpb-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024">` +
             `<div class="lpb-gtitles">` +
-              `<span class="lpb-gk mono">${p.no} · ${p.en} · ${p.regionBig} · ${p.guildRole}</span>` +
+              `<span class="lpb-gk mono">${p.en} · ${p.regionBig} · ${p.guildRole}</span>` +
               `<h3 class="lpb-gname">${p.name}</h3>` +
             `</div>` +
             `<span class="lpb-gtag mono">${p.count} FILES</span>` +
@@ -7717,7 +7885,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   }
 
   /* ---------------------------------------------------------
-     CHARACTER DOSSIER MODAL — v7.9 THEMIS 레지스트리 + ● REC · SCENE
+     CHARACTER DOSSIER MODAL — v7.9 도시에 패널 + ● REC · SCENE
      --------------------------------------------------------- */
   const modal = $('#charModal'), panel = $('.cm-panel', modal);
   let curChar = 0, lastFocus = null;
@@ -7734,13 +7902,14 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
     modal.dataset.key = c.key;
     modal.dataset.guild = c.guild;
 
-    /* 1 · 상단 16:9 아트 배너 슬롯 (가로 아트가 생기면 c.wideArt 또는 #thArtWide.src 에 경로만 넣으면 표시) */
+    /* 1 · 상단 16:9 아트 배너 슬롯 — wideArt 가 없으면 세로 누끼 대신 다크 에디토리얼 플레이스홀더 (c.wideArt 경로만 넣으면 자동 표시) */
     const thArt = $('#thArt');
     thArt.classList.toggle('has-wide', !!c.wideArt);
     const wide = $('#thArtWide');
     if (c.wideArt) { wide.src = c.wideArt; wide.alt = `${c.name} 와이드 아트`; } else wide.removeAttribute('src');
-    const cut = $('#thArtCut');
-    cut.src = art; cut.alt = '';
+    $('#thPhMark').src = g.mark;
+    $('#thPhName').textContent = c.en;
+    $('#thPhCode').textContent = `${c.code} · 16:9 WIDE SLOT`;
     $('#thFile').textContent = `FILE ${pad2(curChar + 1)} / ${pad2(n)}`;
     $('#thArtCode').textContent = `${c.code} · ${g.en}`;
     $('#thSignMark').src = g.mark;
@@ -7760,10 +7929,11 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       `<div class="th-block"><span class="th-lab">${k}</span><p>${v}</p></div>`).join('');
     $('#cmFileCode').textContent = `${c.code} · ${c.en}`;
 
-    /* 3 · ● REC · SCENE — data-video-src 에 MP4 경로가 있으면 자동 재생 비디오, 없으면 스틸 */
+    /* 3 · ● REC · SCENE — data-video-src 에 MP4 경로가 있으면 자동 재생 비디오 · 16:9 스틸이 있으면 스틸 · 없으면 다크 시네마틱 스탠바이 (세로 누끼 금지) */
     const sc = c.scene || {};
     const frame = $('#thSceneFrame');
     frame.dataset.videoSrc = sc.video || '';
+    frame.classList.toggle('is-standby', !sc.video && !sc.still);
     const host = $('#thSceneMedia');
     host.innerHTML = '';
     if (sc.video) {
@@ -7771,11 +7941,17 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       v.src = sc.video; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
       v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
       host.appendChild(v);
-    } else {
+    } else if (sc.still) {
       const im = document.createElement('img');
-      im.src = sc.still || art;
+      im.src = sc.still;
       im.alt = `${c.name} 장면 스틸`;
       host.appendChild(im);
+    } else {
+      host.innerHTML = `<div class="th-standby" aria-hidden="true">` +
+        `<span class="th-sb-nosig">NO SIGNAL</span>` +
+        `<span class="th-sb-kick"><b>●</b> REC STANDBY · 영상 추후 등록</span>` +
+        `<span class="th-sb-time mono">${c.code} · 00:00:00:00</span>` +
+      `</div>`;
     }
     $('#thSceneNo').textContent = `SCENE ${pad2(curChar + 1)} / ${pad2(n)}`;
     $('#thSceneIdx').textContent = pad2(curChar + 1);
@@ -7818,6 +7994,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   function openSceneZoom() {
     if (!scz) return;
     const c = L.CHARS[curChar], sc = c.scene || {};
+    if (!sc.video && !sc.still) return;   /* 영상/스틸이 없는 스탠바이 상태에서는 크게 보기 없음 */
     sczFrame.innerHTML = '';
     if (sc.video) {
       const v = document.createElement('video');
@@ -7826,7 +8003,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       sczFrame.appendChild(v);
     } else {
       const im = document.createElement('img');
-      im.src = sc.still || L.ART.cut[c.key];
+      im.src = sc.still;
       im.alt = `${c.name} 장면 크게 보기`;
       sczFrame.appendChild(im);
     }
@@ -8041,6 +8218,28 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
       swEls.forEach(el => swIO.observe(el));
     }
   }
+
+  /* ---------------------------------------------------------
+     v7.9-fix — SCROLL REVEAL (03 탑승 규칙 · 03 구역 패널 · 04 브리핑/인원 · 05 ALL CAST)
+     · 화면에 들어오면 .is-in, 완전히 나가면 다시 armed → 위아래로 오가도 재생
+     · prefers-reduced-motion: 클래스 없이 정적 표시
+     --------------------------------------------------------- */
+  (function scrollReveal() {
+    if (reduceMotion() || !('IntersectionObserver' in window)) return;
+    const els = $$('.strip--board .strip-copy, .strip--board .strip-fig, .strip--board .board-list li, .zone-panel, #lpShell .lp-cards, #lpBrief, #lpCast, #castGuilds .cg');
+    let bi = 0;
+    els.forEach(el => {
+      el.classList.add('rv');
+      if (el.matches('.strip--board .board-list li')) el.style.setProperty('--rvd', String(bi++));
+    });
+    const rio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { if (en.intersectionRatio >= 0.1) en.target.classList.add('is-in'); }
+        else en.target.classList.remove('is-in');
+      });
+    }, { threshold: [0, 0.1, 0.25] });
+    els.forEach(el => rio.observe(el));
+  })();
 
   /* ---------------------------------------------------------
      TOWER FALL — 01 / 대기 정화 탑이 무너진 날 (v7.8)
