@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="CADUCEUS — LINE 00 guild mark">
+<title>CADUCEUS — LINE 00 guild mark</title>
+<desc>LINE 00 guild 03 CADUCEUS emblem</desc>
+<g shape-rendering="geometricPrecision">
+<g transform="translate(512,512)">
+<circle r="448" fill="none" stroke="#F4F1EA" stroke-width="8" />
+<polygon points="24,-356 220,-366 322,-270 60,-312" fill="#F4F1EA"/>
+<polygon points="36,-314 230,-322 390,-166 68,-272" fill="#F4F1EA"/>
+<polygon points="40,-274 232,-268 394,-60 66,-238" fill="#F4F1EA"/>
+<polygon points="40,-238 212,-220 340,30 62,-206" fill="#F4F1EA"/>
+<polygon points="-24,-356 -220,-366 -322,-270 -60,-312" fill="#F4F1EA"/>
+<polygon points="-36,-314 -230,-322 -390,-166 -68,-272" fill="#F4F1EA"/>
+<polygon points="-40,-274 -232,-268 -394,-60 -66,-238" fill="#F4F1EA"/>
+<polygon points="-40,-238 -212,-220 -340,30 -62,-206" fill="#F4F1EA"/>
+<rect x="-11" y="-364" width="22" height="632" fill="#F4F1EA"/>
+<path d="M 0 266 L 146 222 L 146 108 L 0 46 L -146 -16 L -146 -104 L 0 -156 L 146 -212 L 146 -262 L 72 -292" fill="none" stroke="#F01D52" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/>
+<polygon points="27.52,-310.03 83.27,-319.8 60.73,-264.2" fill="#F01D52"/>
+<path d="M 0 266 L -146 222 L -146 108 L 0 46 L 146 -16 L 146 -104 L 0 -156 L -146 -212 L -146 -262 L -72 -292" fill="none" stroke="#F01D52" stroke-width="30" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt"/>
+<polygon points="-27.52,-310.03 -60.73,-264.2 -83.27,-319.8" fill="#F01D52"/>
+<polygon points="0,29 17,46 0,63 -17,46" fill="#F4F1EA"/>
+<polygon points="0,-173 17,-156 0,-139 -17,-156" fill="#F4F1EA"/>
+<polygon points="0,-428 22,-396 0,-364 -22,-396" fill="#F01D52"/>
+<rect x="-64" y="264" width="128" height="18" fill="#F4F1EA"/>
+<polygon points="-217,392 -122,392 -88,368 -54,392 -28,392 -4,312 24,432 48,392 56,392 90,368 124,392 217,392" fill="none" stroke="#F01D52" stroke-width="10" stroke-linejoin="miter"/>
+</g>
+</g>
+</svg>
