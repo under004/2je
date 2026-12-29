@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060606">
-<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.8 · 로컬 프리뷰)</title>
-<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.8 (로컬 프리뷰).">
+<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브 (가칭 · 초안 v7.9 · 로컬 프리뷰)</title>
+<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 에디토리얼 아카이브 v7.9 (로컬 프리뷰).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -2356,6 +2356,319 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 }
 
 </style>
+
+<style id="v79-style">
+/* =========================================================
+   LINE 00 v7.9 — 04 스티키 길드 바 · 컴팩트 포트레이트 카드 · THEMIS 도시에 · ● REC SCENE
+   · 03 아이소 플로팅 설명 창 · 02 CAR 01–08 인테리어 프레임 · ALL CAST 슬림 리본
+   ========================================================= */
+
+/* ---------- 04 · 출발 지역명 강조 카드 ---------- */
+.lp-card{min-height:clamp(230px,20vw,272px);}
+.lp-region-big{display:block;margin-top:18px;font-weight:900;font-size:clamp(24px,2.3vw,36px);line-height:1.06;letter-spacing:-.045em;color:var(--cream);word-break:keep-all;}
+.lp-guild-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-top:9px;}
+.lp-guild-row .lp-name{margin-top:0;font-weight:900;font-size:clamp(19px,1.7vw,25px);line-height:1.1;letter-spacing:-.035em;color:var(--acc);}
+.lp-guild-row .lp-en{font-size:9.5px;letter-spacing:.2em;color:rgba(244,241,234,.5);}
+.lp-card .lp-tag{margin-top:13px;border-color:color-mix(in srgb,var(--acc) 46%,transparent);color:rgba(244,241,234,.9);}
+
+/* ---------- 04 · 스티키 길드 전환 바 (topbar 바로 아래 고정) ---------- */
+.gbar{position:sticky;top:var(--top);z-index:46;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0B0B0B;border-top:1px solid var(--hair-d);border-bottom:1px solid var(--hair-d);box-shadow:0 12px 28px rgba(0,0,0,.4);}
+.gbar-btn{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:11px 15px 10px;border-left:1px solid var(--hair-d);text-align:left;color:rgba(244,241,234,.62);transition:background-color .2s ease,color .2s ease;}
+.gbar-btn:first-child{border-left:0;}
+.gbar-mark{width:28px;height:28px;object-fit:contain;display:block;flex:none;opacity:.62;transition:opacity .2s ease;}
+.gbar-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.gbar-region{font-weight:900;font-size:clamp(13.5px,1.12vw,16px);line-height:1.15;letter-spacing:-.03em;color:rgba(244,241,234,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;}
+.gbar-sub{display:flex;align-items:baseline;gap:7px;min-width:0;}
+.gbar-sub b{font-weight:800;font-size:12px;letter-spacing:-.02em;color:var(--acc);white-space:nowrap;}
+.gbar-sub i{font-style:normal;font-weight:600;font-size:10.5px;letter-spacing:-.01em;color:rgba(244,241,234,.46);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gbar-btn:hover{background:rgba(244,241,234,.04);}
+.gbar-btn:hover .gbar-mark{opacity:1;}
+.gbar-btn.is-active{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 16%,transparent) 0%,rgba(11,11,11,0) 100%);}
+.gbar-btn.is-active::after{content:'';position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--acc);}
+.gbar-btn.is-active .gbar-region{color:var(--cream);}
+.gbar-btn.is-active .gbar-mark{opacity:1;}
+
+/* ---------- 04 · 인원 — 컴팩트 세로 포트레이트 카드 ---------- */
+.lp-cast{--acc:#E08B3C;padding:clamp(16px,2vw,28px) clamp(16px,2.2vw,32px) clamp(20px,2.2vw,30px);border-top:1px solid var(--hair-d);background:#0B0B0B;}
+.lp-cast.is-target{animation:lpbHit 1.9s cubic-bezier(.22,1,.36,1) both;}
+.pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-bottom:14px;}
+.pc-k{font-size:10px;letter-spacing:.14em;color:var(--acc);}
+.pc-hint{font-size:9.5px;letter-spacing:.08em;color:rgba(244,241,234,.45);}
+.pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);}
+.pc-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.pc-card{--cacc:var(--acc,#E08B3C);display:flex;flex-direction:column;min-width:0;text-align:left;color:var(--cream);cursor:pointer;}
+button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
+.pc-frame{position:relative;display:block;width:100%;aspect-ratio:3/4.2;overflow:hidden;background:#0C0B0E;border:1px solid rgba(244,241,234,.14);transition:border-color .22s ease;}
+.pc-frame::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(92% 66% at 50% 0%, color-mix(in srgb,var(--cacc) 34%,transparent) 0%, transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb,var(--cacc) 10%,#0C0B0E) 0%, #0B0A0C 62%, #08080A 100%);}
+.pc-frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:32%;z-index:2;pointer-events:none;background:linear-gradient(180deg, rgba(6,6,7,0) 0%, rgba(6,6,7,.7) 100%);}
+.pc-art{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1);}
+.pc-card:hover .pc-art,.pc-card:focus-visible .pc-art{transform:scale(1.035);}
+.pc-card:hover .pc-frame,.pc-card:focus-visible .pc-frame{border-color:var(--cacc);}
+.pc-badge{position:absolute;left:10px;top:10px;z-index:4;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#070708;border:1px solid rgba(244,241,234,.18);}
+.pc-badge img{width:23px;height:23px;object-fit:contain;display:block;}
+.pc-badge--code{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.08em;color:rgba(244,241,234,.72);}
+.pc-num{position:absolute;left:10px;bottom:0;z-index:3;pointer-events:none;font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:clamp(50px,4.9vw,84px);line-height:.86;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85);}
+.pc-cap{display:flex;flex-direction:column;gap:2px;padding:10px 12px 11px;background:#070708;border:1px solid rgba(244,241,234,.14);border-top:0;transition:border-color .22s ease;}
+.pc-card:hover .pc-cap{border-color:rgba(244,241,234,.14);border-bottom-color:var(--cacc);}
+.pc-en{font-size:9px;letter-spacing:.16em;color:rgba(244,241,234,.52);}
+.pc-name{font-weight:900;font-size:clamp(19px,1.75vw,24px);line-height:1.12;letter-spacing:-.03em;color:var(--cream);}
+.pc-role{margin-top:9px;font-weight:800;font-size:clamp(12.5px,1.05vw,14.5px);letter-spacing:-.02em;color:rgba(244,241,234,.9);line-height:1.3;word-break:keep-all;}
+.pc-card--slot{cursor:default;}
+.pc-card--slot .pc-frame::before{background:
+    repeating-linear-gradient(118deg, color-mix(in srgb,var(--cacc) 9%,transparent) 0 1px, transparent 1px 10px),
+    linear-gradient(180deg, color-mix(in srgb,var(--cacc) 7%,#0C0B0E) 0%, #0A0A0C 70%);}
+.pc-card--slot .pc-cap{background:#08080A;}
+.pc-card--slot .pc-name{color:rgba(244,241,234,.3);}
+.pc-card--slot .pc-num{-webkit-text-stroke:1.5px rgba(255,255,255,.3);}
+.pc-slot-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;}
+.pc-slot-tag b{font-weight:800;font-size:12px;letter-spacing:.02em;color:rgba(244,241,234,.4);}
+.pc-slot-tag i{font-style:normal;font-family:var(--f-m);font-size:8.5px;letter-spacing:.18em;color:rgba(244,241,234,.28);}
+
+/* ---------- 04 · 브리핑 거점 표시에 길드 마크 PNG ---------- */
+.lpb-spot-tag .lpb-spot-mark{position:static;inset:auto;width:18px;height:18px;object-fit:contain;display:block;flex:none;filter:none;}
+
+/* ---------- THEMIS 도시에 모달 (레지스트리 + ● REC · SCENE) ---------- */
+.cm{--acc:#E08B3C;padding:20px;align-items:center;justify-content:center;}
+.cm-scrim{background:rgba(5,5,5,.86);}
+.cm-panel{position:relative;display:block;width:min(800px,100%);height:min(920px,calc(100svh - 40px));background:#0C0C0E;color:var(--cream);overflow:hidden;border:1px solid rgba(244,241,234,.14);}
+.cm-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(244,241,234,.28) transparent;}
+.cm-panel.is-anim .cm-scroll{animation:thIn .3s cubic-bezier(.22,1,.36,1) both;}
+@keyframes thIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.cm-close{position:absolute;top:0;right:0;z-index:8;width:46px;height:46px;background:#F5F3EE;color:#0E0E0E;font-size:18px;display:flex;align-items:center;justify-content:center;}
+.cm-close:hover{background:var(--acc);color:#0E0E0E;}
+
+/* 1 · 상단 16:9 아트 배너 슬롯 */
+.th-art{position:relative;margin:0;aspect-ratio:16/9;width:100%;overflow:hidden;background:linear-gradient(135deg,#0B0B0D 0%,#13110F 46%,#26201A 80%,#4A4034 100%);}
+.th-art-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(80% 120% at 12% 0%, color-mix(in srgb,var(--acc) 36%,transparent) 0%, transparent 62%),
+  radial-gradient(70% 100% at 92% 108%, rgba(245,243,238,.32) 0%, transparent 60%);}
+.th-art-cut{position:absolute;right:5%;bottom:-26%;z-index:1;height:142%;width:auto;max-width:none;object-fit:contain;opacity:.34;filter:grayscale(.25) contrast(1.04);pointer-events:none;user-select:none;}
+.th-art-wide{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;display:none;}
+.th-art.has-wide .th-art-wide{display:block;}
+.th-art.has-wide .th-art-cut{display:none;}
+.th-art-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 62px 12px 18px;}
+.th-brand{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.2em;color:rgba(244,241,234,.9);}
+.th-file{font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.16em;color:rgba(244,241,234,.72);}
+.th-art-code{position:absolute;left:18px;bottom:14px;z-index:3;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.66);}
+.th-art-sign{position:absolute;right:16px;bottom:14px;z-index:3;display:flex;align-items:center;gap:9px;padding:7px 10px 7px 8px;background:#F5F3EE;color:#0E0E0E;border:1px solid rgba(14,14,14,.2);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.th-art-sign img{width:34px;height:34px;object-fit:contain;display:block;}
+.th-art-sign span{display:flex;flex-direction:column;gap:1px;font-family:var(--f-m);font-weight:700;font-size:8px;letter-spacing:.14em;color:rgba(14,14,14,.62);line-height:1.25;}
+.th-art-sign span b{font-family:var(--f-k);font-weight:900;font-size:12px;letter-spacing:-.01em;color:#0E0E0E;}
+
+/* 2 · 크림 레지스트리 정보판 */
+.th-paper{position:relative;background:#F5F3EE;color:#0E0E0E;padding:22px 30px 20px;}
+.th-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.th-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 9px 4px;border:1.5px solid rgba(14,14,14,.78);font-family:var(--f-m);font-weight:700;font-size:9.5px;letter-spacing:.14em;line-height:1.1;color:#0E0E0E;background:transparent;}
+.th-badge--dark{background:#0E0E0E;border-color:#0E0E0E;color:#F5F3EE;}
+.th-title-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px 26px;align-items:end;}
+.th-big{margin:0;font-family:'Inter','Space Grotesk','Pretendard',sans-serif;font-weight:900;font-size:clamp(46px,5.6vw,80px);line-height:.86;letter-spacing:-.045em;color:#0E0E0E;text-transform:uppercase;}
+.th-kr{display:flex;align-items:baseline;gap:10px;margin-top:8px;flex-wrap:wrap;}
+.th-kr b{font-weight:900;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.03em;color:#0E0E0E;}
+.th-kr span{font-family:var(--f-m);font-weight:500;font-size:10px;letter-spacing:.12em;color:rgba(14,14,14,.55);}
+.th-quote{margin:0;padding-left:14px;border-left:3px solid var(--acc);font-family:var(--f-s);font-weight:600;font-size:clamp(14px,1.2vw,16.5px);line-height:1.55;letter-spacing:-.02em;color:#0E0E0E;word-break:keep-all;}
+.th-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 0;border-top:2px solid #0E0E0E;border-bottom:1px solid rgba(14,14,14,.22);}
+.th-specs > div{padding:9px 12px 10px 0;min-width:0;}
+.th-specs > div + div{padding-left:12px;border-left:1px solid rgba(14,14,14,.16);}
+.th-specs dt{display:flex;align-items:center;gap:5px;font-family:var(--f-m);font-weight:700;font-size:8.5px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;}
+.th-specs dt i{display:inline-block;width:5px;height:5px;background:var(--acc);flex:none;}
+.th-specs dd{margin:5px 0 0;font-weight:800;font-size:13.5px;line-height:1.35;letter-spacing:-.02em;color:#0E0E0E;word-break:keep-all;}
+.th-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:18px;}
+.th-block{min-width:0;}
+.th-lab{display:flex;align-items:center;gap:5px;font-family:var(--f-m);font-weight:700;font-size:8.5px;letter-spacing:.15em;color:var(--acc);margin-bottom:5px;}
+.th-lab::before{content:'';display:inline-block;width:5px;height:5px;background:var(--acc);flex:none;}
+.th-block p{margin:0;font-size:13px;line-height:1.66;font-weight:500;color:rgba(14,14,14,.86);word-break:keep-all;}
+.th-foot{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:11px;border-top:1px solid rgba(14,14,14,.22);font-family:var(--f-m);font-size:8px;letter-spacing:.14em;color:rgba(14,14,14,.55);}
+.th-foot .th-band{flex:1;height:12px;background:repeating-linear-gradient(90deg,#0E0E0E 0 1.5px,transparent 1.5px 4px,#0E0E0E 4px 5px,transparent 5px 8px);opacity:.85;}
+
+/* 3 · ● REC · SCENE 개인 영상 / 명장면 슬롯 */
+.th-scene{background:#0A0A0C;color:#F4F1EA;padding:16px 30px 18px;border-top:1px solid rgba(244,241,234,.14);}
+.th-scene-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.th-rec{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-weight:700;font-size:10px;letter-spacing:.14em;color:#F4F1EA;}
+.th-rec i{width:8px;height:8px;border-radius:50%;background:#F01D52;box-shadow:0 0 10px rgba(240,29,82,.8);animation:thRecPulse 1.6s ease-in-out infinite;}
+@keyframes thRecPulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.th-scene-bar .th-sk{font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.56);}
+.th-scene-bar .th-sn{margin-left:auto;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.45);}
+.th-scene-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#070708;border:1px solid rgba(244,241,234,.16);}
+.th-scene-frame img,.th-scene-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;}
+.th-scene-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,7,.3) 0%,rgba(6,6,7,0) 34%,rgba(6,6,7,.52) 100%);}
+.th-scene-rec{position:absolute;right:10px;top:9px;display:inline-flex;align-items:center;gap:5px;padding:4px 7px 3px;background:rgba(6,6,7,.72);font-family:var(--f-m);font-weight:700;font-size:9px;letter-spacing:.14em;color:#F4F1EA;}
+.th-scene-rec i{width:6px;height:6px;border-radius:50%;background:#F01D52;animation:thRecPulse 1.6s ease-in-out infinite;}
+.th-scene-idx{position:absolute;left:10px;top:8px;font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.12em;color:rgba(244,241,234,.9);text-shadow:0 1px 4px rgba(0,0,0,.8);}
+.th-scene-expand{position:absolute;right:10px;bottom:10px;padding:7px 10px 6px;background:rgba(6,6,7,.84);border:1px solid rgba(244,241,234,.34);font-family:var(--f-k);font-weight:800;font-size:11.5px;letter-spacing:-.01em;color:#F4F1EA;line-height:1;transition:background-color .18s ease,color .18s ease;}
+.th-scene-expand:hover{background:#F4F1EA;color:#0E0E0E;}
+.th-scene-cap{margin-top:10px;}
+.th-scene-cap b{display:block;font-weight:900;font-size:17px;letter-spacing:-.02em;color:#F4F1EA;}
+.th-scene-cap p{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:rgba(244,241,234,.72);word-break:keep-all;}
+.th-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 30px 16px;background:#0A0A0C;border-top:1px solid rgba(244,241,234,.12);color:#F4F1EA;}
+.th-nav .mbtn{border:1px solid rgba(244,241,234,.34);padding:9px 12px;font-size:12.5px;font-weight:800;color:rgba(244,241,234,.86);}
+.th-nav .mbtn:hover{background:#F4F1EA;color:#0E0E0E;}
+.th-nav .m-count{font-family:var(--f-m);font-size:10px;color:rgba(244,241,234,.5);}
+
+/* SCENE 크게 보기 */
+.scz{position:fixed;inset:0;z-index:260;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;background:rgba(4,4,5,.96);}
+.scz[hidden]{display:none;}
+.scz-frame{position:relative;width:min(1120px,100%);aspect-ratio:16/9;overflow:hidden;background:#070708;border:1px solid rgba(244,241,234,.2);}
+.scz-frame img,.scz-frame video{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;}
+.scz-close{position:fixed;top:12px;right:12px;z-index:2;width:46px;height:46px;background:#F4F1EA;color:#0E0E0E;font-size:20px;display:flex;align-items:center;justify-content:center;}
+.scz-cap{width:min(1120px,100%);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#F4F1EA;}
+.scz-cap b{font-weight:900;font-size:16px;}
+.scz-cap span{font-size:12.5px;color:rgba(244,241,234,.7);}
+
+/* ---------- 03 · 구역 아이소 지도 플로팅 설명 창 ---------- */
+.iso-pop{position:absolute;left:14px;bottom:14px;z-index:7;width:min(350px,calc(100% - 28px));display:flex;flex-direction:column;gap:6px;padding:12px 14px 12px;background:rgba(8,10,12,.93);border:1px solid rgba(244,241,234,.22);border-left:3px solid var(--pin,#F4F1EA);color:#F4F1EA;box-shadow:0 14px 34px rgba(0,0,0,.55);}
+.iso-pop[hidden]{display:none;}
+.iso-pop.is-in{animation:isoPopIn .26s cubic-bezier(.22,1,.36,1) both;}
+@keyframes isoPopIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.iso-pop-head{display:flex;align-items:center;gap:8px;min-width:0;}
+.iso-pop-n{font-family:var(--f-m);font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--pin,#F4F1EA);flex:none;}
+.iso-pop-name{font-weight:900;font-size:15px;letter-spacing:-.02em;line-height:1.25;color:#F4F1EA;word-break:keep-all;}
+.iso-pop-mark{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;background:#060606;border:1px solid color-mix(in srgb,var(--pin,#F4F1EA) 55%,transparent);}
+.iso-pop-mark[hidden]{display:none;}
+.iso-pop .iso-pop-mark img{position:static;inset:auto;width:22px;height:22px;object-fit:contain;display:block;opacity:1;}
+.iso-pop-close{flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-left:auto;border:1px solid rgba(244,241,234,.3);color:rgba(244,241,234,.8);font-size:15px;line-height:1;transition:background-color .16s ease,color .16s ease;}
+.iso-pop-mark:not([hidden]) + .iso-pop-close{margin-left:2px;}
+.iso-pop-close:hover{background:#F4F1EA;color:#0E0E0E;}
+.iso-pop-desc{margin:0;font-size:12.5px;line-height:1.56;color:rgba(244,241,234,.84);word-break:keep-all;}
+
+/* ---------- 02 · CAR 01–08 인테리어 시네마틱 프레임 ---------- */
+.tr-detail{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(14px,2vw,26px);padding:14px 14px 16px;align-items:start;}
+.trd-media{margin:0;min-width:0;}
+.trd-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#060809;border:1px solid rgba(224,139,60,.5);}
+.trd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.025);transition:opacity .55s ease,transform 1.3s cubic-bezier(.22,1,.36,1);pointer-events:none;}
+.trd-img.is-on{opacity:1;transform:scale(1);}
+.trd-vig{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(112% 98% at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,0,0,.52) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 72%, rgba(0,0,0,.52) 100%);
+  box-shadow:inset 0 0 44px 8px rgba(0,0,0,.42);}
+.trd-tag{position:absolute;left:12px;top:11px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:5px 8px 4px;background:rgba(6,8,9,.68);border-left:2px solid #E08B3C;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:rgba(244,241,234,.86);line-height:1;}
+.trd-tag i{width:5px;height:5px;background:#E08B3C;display:block;}
+.trd-cap{position:absolute;left:12px;right:12px;bottom:9px;z-index:2;display:flex;justify-content:space-between;gap:12px;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:rgba(244,241,234,.76);line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.9);}
+.trd-info{min-width:0;padding-right:4px;}
+.tr-detail .trd-head{padding-top:4px;}
+
+/* ---------- 05 · ALL CAST 슬림 리본 ---------- */
+.cast{--ct-h:58px;margin-top:0;padding-top:0;border-top:0;}
+.cast-head{margin-bottom:14px;}
+.cast-guilds{gap:clamp(18px,2.2vw,26px);}
+.cg-zone{margin-top:6px;}
+.cg-faces{margin-top:8px;gap:8px;}
+.cg-face{display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;min-height:122px;text-align:left;padding:8px 12px 8px 8px;background:#0C0C0E;border:1px solid var(--hair-d);transition:border-color .22s ease,background-color .22s ease;}
+.cg-face:hover{border-color:var(--cacc,var(--gacc));background:#0F0F12;}
+.cg-face-img{flex:none;display:block;width:92px;height:116px;aspect-ratio:auto;overflow:hidden;border:1px solid var(--hair-d);background:#0D0D0F;transition:none;}
+.cg-face--real .cg-face-img{background:radial-gradient(120% 92% at 60% 18%,color-mix(in srgb,var(--cacc) 36%,#080808) 0%,#080808 76%);}
+.cg-face--real .cg-face-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;transition:transform .5s var(--ease);}
+.cg-face--real:hover .cg-face-img img{transform:scale(1.06);}
+.cg-face--slot .cg-face-img{display:flex;align-items:center;justify-content:center;padding:0;background-color:color-mix(in srgb,var(--gacc) 7%,#0C0C0E);background-image:repeating-linear-gradient(118deg,color-mix(in srgb,var(--gacc) 10%,transparent) 0 1px,transparent 1px 9px);}
+.cg-slot-code{position:static;font-size:8px;letter-spacing:.04em;color:var(--gacc);line-height:1;}
+.cg-face-txt{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.cg-face .cg-face-name{margin:0;text-align:left;font-weight:900;font-size:21px;line-height:1.15;letter-spacing:-.025em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cg-face--slot .cg-face-name{color:rgba(244,241,234,.42);font-weight:700;font-size:15px;}
+.cg-face .cg-face-mark{margin:0;height:20px;opacity:.8;justify-content:flex-start;}
+.cg-face .cg-face-mark img{height:100%;width:auto;}
+
+/* ---------- v7.9 responsive ---------- */
+@media (max-width:1040px){
+  .tr-detail{grid-template-columns:minmax(0,1fr);gap:14px;}
+}
+@media (max-width:860px){
+  .lp-region-big{font-size:clamp(23px,6.8vw,31px);margin-top:14px;}
+  .lp-guild-row .lp-name{font-size:clamp(18px,5.2vw,22px);}
+  .gbar-btn{padding:8px 8px 7px;gap:7px;}
+  .gbar-mark{width:19px;height:19px;}
+  .gbar-region{font-size:11.5px;white-space:normal;line-height:1.16;}
+  .gbar-sub b{font-size:10.5px;}
+  .gbar-sub i{display:none;}
+  .lp-tab{flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;}
+  .lp-tab-r{font-family:var(--f-m);font-size:8.5px;letter-spacing:.05em;color:var(--acc);white-space:nowrap;}
+  .lp-tab b{font-size:12.5px;}
+  .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;}
+  .pc-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .pc-badge{width:28px;height:28px;left:7px;top:7px;}
+  .pc-badge img{width:19px;height:19px;}
+  .pc-num{font-size:44px;left:6px;}
+  .pc-cap{padding:8px 9px 9px;}
+  .pc-en{font-size:8px;letter-spacing:.1em;}
+  .pc-name{font-size:17px;}
+  .pc-role{font-size:12px;margin-top:7px;}
+  .pc-grid--3 .pc-en{font-size:7px;letter-spacing:.04em;}
+  .pc-grid--3 .pc-name{font-size:14px;}
+  .pc-grid--3 .pc-role{font-size:10px;}
+  .pc-grid--3 .pc-num{font-size:30px;left:4px;}
+  .pc-grid--3 .pc-badge{width:22px;height:22px;left:5px;top:5px;}
+  .pc-grid--3 .pc-badge img{width:15px;height:15px;}
+  .lp-cast{padding:14px 14px 20px;}
+  .pc-hint{display:none;}
+
+  .cm{padding:0;align-items:stretch;}
+  .cm-panel{width:100%;height:100svh;max-height:none;border:0;}
+  .cm-close{width:44px;height:44px;}
+  .th-art-top{padding:10px 56px 8px 14px;}
+  .th-brand{font-size:8.5px;letter-spacing:.12em;}
+  .th-file{font-size:8.5px;}
+  .th-art-code{left:14px;bottom:10px;font-size:8px;}
+  .th-art-sign{right:12px;bottom:10px;padding:5px 7px 5px 6px;gap:6px;}
+  .th-art-sign img{width:26px;height:26px;}
+  .th-art-sign span{font-size:7px;}
+  .th-art-sign span b{font-size:10px;}
+  .th-paper{padding:16px 16px 16px;}
+  .th-big{font-size:clamp(38px,12vw,52px);}
+  .th-title-row{grid-template-columns:1fr;gap:12px;}
+  .th-specs{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;}
+  .th-specs > div{padding:8px 8px 9px 0;}
+  .th-specs > div + div{padding-left:0;border-left:0;}
+  .th-specs > div:nth-child(2n){padding-left:10px;border-left:1px solid rgba(14,14,14,.16);}
+  .th-specs > div:nth-child(n+3){border-top:1px solid rgba(14,14,14,.14);}
+  .th-specs dd{font-size:12.5px;}
+  .th-grid2{grid-template-columns:1fr;gap:12px;margin-top:14px;}
+  .th-block p{font-size:12.5px;}
+  .th-foot{margin-top:16px;font-size:7px;letter-spacing:.08em;}
+  .th-scene{padding:13px 16px 15px;}
+  .th-scene-bar{gap:8px;}
+  .th-scene-bar .th-sk{font-size:8px;letter-spacing:.08em;}
+  .th-scene-cap b{font-size:15px;}
+  .th-scene-cap p{font-size:11.5px;}
+  .th-nav{padding:10px 16px 14px;}
+  .th-nav .mbtn{padding:8px 8px;font-size:11.5px;}
+
+  .iso-pop{left:8px;right:8px;bottom:8px;width:auto;padding:8px 10px 9px;gap:4px;}
+  .iso-pop-head{gap:6px;}
+  .iso-pop-n{font-size:10px;}
+  .iso-pop-name{font-size:13px;}
+  .iso-pop-desc{font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .iso-pop-mark{width:24px;height:24px;}
+  .iso-pop .iso-pop-mark img{width:18px;height:18px;}
+  .iso-pop-close{width:24px;height:24px;font-size:14px;}
+
+  .tr-detail{padding:12px 12px 14px;}
+  .trd-cap{font-size:8.5px;}
+
+  .cast{--ct-h:52px;}
+  .cg-guild-mark{width:30px;height:30px;}
+  .cg-zone-trait{font-size:10px;}
+  .cg-faces{gap:6px;}
+  .cg[data-guild="dead"] .cg-faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .cg-face{flex-direction:row;padding:5px 7px 5px 5px;gap:8px;min-height:0;}
+  .cg-face-img{width:50px;height:64px;}
+  .cg-face .cg-face-name{font-size:14px;}
+  .cg-face--slot .cg-face-name{font-size:11.5px;}
+  .cg-face .cg-face-mark{height:14px;}
+  .cg[data-guild="dead"] .cg-face{flex-direction:column;align-items:flex-start;gap:5px;padding:5px;}
+  .cg[data-guild="dead"] .cg-face-img{width:100%;height:54px;}
+  .cg[data-guild="dead"] .cg-face-txt{flex-direction:row;align-items:center;gap:6px;width:100%;}
+  .cg[data-guild="dead"] .cg-face-name{font-size:12.5px;}
+  .cg[data-guild="dead"] .cg-face-mark{height:13px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .th-rec i,.th-scene-rec i{animation:none !important;}
+  .iso-pop.is-in{animation:none !important;}
+  .cm-panel.is-anim .cm-scroll{animation:none !important;}
+  .trd-img{transition:none !important;}
+}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -4382,16 +4695,33 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
             </div>
           </div>
           <div class="tr-detail" id="trDetail" aria-live="polite">
-            <div class="trd-head">
-              <span class="trd-no mono" id="trdNo">CAR 01</span>
-              <h4 class="trd-name" id="trdName">지휘 기관실</h4>
-              <span class="trd-en mono" id="trdEn">COMMAND ENGINE</span>
+            <figure class="trd-media" id="trdMedia">
+              <div class="trd-frame">
+                <img class="trd-img is-on" data-car="0" src="./images/cars/car-01.webp" alt="CAR 01 지휘 기관실 내부" width="1344" height="756">
+                <img class="trd-img" data-car="1" src="./images/cars/car-02.webp" alt="CAR 02 〈모이라이〉 관제실 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="2" src="./images/cars/car-03.webp" alt="CAR 03 정화 코어 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="3" src="./images/cars/car-04.webp" alt="CAR 04 유리 온실 아트리움 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="4" src="./images/cars/car-05.webp" alt="CAR 05 다이닝 &amp; 라운지 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="5" src="./images/cars/car-06.webp" alt="CAR 06 주거 스위트 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="6" src="./images/cars/car-07.webp" alt="CAR 07 의무실 · 연구실 내부" width="1344" height="756" loading="lazy">
+                <img class="trd-img" data-car="7" src="./images/cars/car-08.webp" alt="CAR 08 격납고 · 에어락 내부" width="1344" height="756" loading="lazy">
+                <span class="trd-vig" aria-hidden="true"></span>
+                <span class="trd-tag mono"><i aria-hidden="true"></i><span id="trdTagTxt">CAR 01 · INTERIOR ARCHIVE</span></span>
+                <figcaption class="trd-cap mono"><span id="trdCapNo">CAR 01 / 08</span><span id="trdCapEn">COMMAND ENGINE · STEAM × CYBER</span></figcaption>
+              </div>
+            </figure>
+            <div class="trd-info">
+              <div class="trd-head">
+                <span class="trd-no mono" id="trdNo">CAR 01</span>
+                <h4 class="trd-name" id="trdName">지휘 기관실</h4>
+                <span class="trd-en mono" id="trdEn">COMMAND ENGINE</span>
+              </div>
+              <dl class="trd-rows">
+                <div><dt class="mono">역할 ROLE</dt><dd id="trdRole"></dd></div>
+                <div><dt class="mono">수용 · 특징</dt><dd id="trdSpec"></dd></div>
+                <div><dt class="mono">한 줄 분위기</dt><dd class="trd-mood" id="trdMood"></dd></div>
+              </dl>
             </div>
-            <dl class="trd-rows">
-              <div><dt class="mono">역할 ROLE</dt><dd id="trdRole"></dd></div>
-              <div><dt class="mono">수용 · 특징</dt><dd id="trdSpec"></dd></div>
-              <div><dt class="mono">한 줄 분위기</dt><dd class="trd-mood" id="trdMood"></dd></div>
-            </dl>
           </div>
         </div>
         <div class="tb-foot mono" aria-hidden="true"><span>ARCHIVE 02 · OUROBOROS</span><span>FIG. 02</span></div>
@@ -4429,7 +4759,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       <header class="sec-head" data-kt-off>
         <span class="sec-no mono">03 — ROUTE · CONTINENT ATLAS · 7 STOPS</span>
         <h2 id="routeTitle" class="sec-h l00-sweep">순환 철로, 일곱 정차역</h2>
-        <p class="sec-lede">정규 순환 <strong class="hl">6개월</strong> — 한 구역에 약 1달, 그중 <strong class="hl">정차 48시간</strong>. 기상과 선로 이상이 없으면 시계 방향으로만 돕니다. 01~06은 본선 순환역이고, 07 제로 하버 역은 해저 철교가 끊겨 봉인된 남단 지선이에요.</p>
+        <p class="sec-lede">정규 순환 <strong class="hl">6개월</strong> — 한 구역에 약 1달, 그중 <strong class="hl">정차 2일</strong>. 기상과 선로 이상이 없으면 시계 방향으로만 돕니다. 01~06은 본선 순환역이고, 07 제로 하버 역은 해저 철교가 끊겨 봉인된 남단 지선이에요.</p>
       </header>
     </div>
 
@@ -4662,7 +4992,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 <text x="286" y="131" class="mo" font-size="10.2" letter-spacing="1.5" fill="#87948F">CLOCKWISE LOOP · 6 MO / CYCLE</text>
 <path d="M 60 144 H 640" stroke="rgba(244,241,234,0.22)" stroke-width="1"/>
 <path d="M 60 144 H 132" stroke="#48D6B0" stroke-width="2"/>
-<text x="60" y="165" class="sa" font-size="12" fill="#B4C1BD">그레이 아웃 37년 — 독성 안개가 삼킨 대륙, 열차 안만 맑은 공기. 정규 순환 6개월 · 정차 48시간 · 7대 구역</text>
+<text x="60" y="165" class="sa" font-size="12" fill="#B4C1BD">그레이 아웃 37년 — 독성 안개가 삼킨 대륙, 열차 안만 맑은 공기. 정규 순환 6개월 · 정차 2일 · 7대 구역</text>
 </g>
 <g id="layer-index">
 <rect x="1228" y="26" width="520" height="124" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
@@ -4740,7 +5070,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 <text x="390" y="1011" class="sa" font-size="10.4" fill="#87948F">04 → 07 해저 철교 붕괴 · 진입 불가</text></g>
 <g><circle cx="356" cy="1026" r="9" fill="#061316" stroke="#48D6B0" stroke-width="2"/><circle cx="356" cy="1026" r="13.5" fill="none" stroke="#48D6B0" stroke-width="1" opacity="0.7"/><text x="356" y="1029.2" class="mo" font-size="8.5" font-weight="700" fill="#F4F1EA" text-anchor="middle">01</text>
 <text x="390" y="1030" class="sa" font-size="12.5" fill="#F4F1EA" letter-spacing="0.2">역 노드 01–07</text>
-<text x="390" y="1045" class="sa" font-size="10.4" fill="#87948F">정차 48시간 · 정원제 승하차</text></g>
+<text x="390" y="1045" class="sa" font-size="10.4" fill="#87948F">정차 2일 · 정원제 승하차</text></g>
 </g>
 <g id="layer-sequence">
 <rect x="1436" y="970" width="440" height="86" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
@@ -4836,6 +5166,15 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
                   <em class="mono">ISO MAP SLOT · 세부 지도 자리</em>
                 </span>
               </div>
+              <div class="iso-pop" id="isoPop" role="status" aria-live="polite" hidden>
+                <div class="iso-pop-head">
+                  <span class="iso-pop-n mono" id="isoPopN">01</span>
+                  <b class="iso-pop-name" id="isoPopName">주거 타운</b>
+                  <span class="iso-pop-mark" id="isoPopMark" hidden><img alt="" src=""></span>
+                  <button class="iso-pop-close" id="isoPopClose" type="button" aria-label="설명 닫기">×</button>
+                </div>
+                <p class="iso-pop-desc" id="isoPopDesc"></p>
+              </div>
               <button class="iso-reset-btn" id="isoResetBtn" type="button" aria-label="지도 전체 보기로 돌아가기"><span aria-hidden="true">↺</span> 전체 보기</button>
               <button class="iso-zoom-btn" id="isoZoomBtn" type="button" aria-label="구역 지도 크게 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5V1h4M11 7v4H7M1 1l4 4M11 11L7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>크게 보기</button>
             </div>
@@ -4853,29 +5192,30 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   </section>
 
   <!-- =========================================================
-       04 · LIFEPATH — 첫 정차, 세 갈래 출발지
-       3개 길드 선택 카드(시작) → 거점 브리핑(길드 · 빛나는 아이소 이미지 + 길드·지역·시작 시점)
-       05 등장인물(캐릭터)로 이어지는 STEP 01 → 02 → 03 흐름은 #flowRail 이 안내한다
+       04 · LIFEPATH — 첫 정차, 세 갈래 출발지 (v7.9)
+       상단 3카드(출발 지역명 + 길드) → 스티키 길드 바 → 같은 자리에서 브리핑 + 인원 카드 교체
        ========================================================= -->
   <section id="start" class="start sec" aria-labelledby="startTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
         <span class="sec-no mono">04 — LIFEPATH · 첫 정차</span>
         <h2 id="startTitle" class="sec-h l00-sweep">첫 정차, 세 갈래 출발지</h2>
-        <p class="sec-lede">시작 — 세 갈래 출발지 중 하나를 고르면, 그 길드의 정체와 출발 거점(브리핑)이 아래에 펼쳐집니다. 그 길드의 11인은 05 등장인물에서 대형 카드로 이어지고, 인물을 누르면 상세 도시에가 열립니다.</p>
+        <p class="sec-lede">시작 — 세 갈래 출발지 중 하나를 고르면, 같은 자리에 그 길드의 브리핑과 인원 카드가 바로 열립니다. 스티키 길드 바에서 길드를 바꾸면 스크롤 없이 브리핑과 인원이 즉시 교체되고, 인물 카드를 누르면 상세 도시에(THEMIS)가 열립니다.</p>
       </header>
 
-      <!-- STEP 01 → 02 → 03 · 시작(출발지 고르기) → 길드(브리핑) → 캐릭터(05 등장인물) -->
-      <nav class="flow-rail" id="flowRail" aria-label="진행 순서 — 시작 · 길드 · 캐릭터">
-        <button class="flow-step is-now" type="button" data-flow="cards"><span class="flow-no mono">STEP 01</span><b>시작</b><span class="flow-sub">세 갈래 출발지 고르기</span></button>
-        <button class="flow-step" type="button" data-flow="brief"><span class="flow-no mono">STEP 02</span><b>길드</b><span class="flow-sub">정체 · 출발 거점 브리핑</span></button>
-        <a class="flow-step flow-step--next" href="#roster" data-flow="roster"><span class="flow-no mono">STEP 03</span><b>캐릭터</b><span class="flow-sub">11인 대형 카드 · 전체 얼굴 ↓</span></a>
+      <!-- STEP 01 → 02 → 03 · 출발지(지역 + 길드) → 브리핑 + 인원 카드 → 전체 얼굴 요약 -->
+      <nav class="flow-rail" id="flowRail" aria-label="진행 순서 — 출발지 · 길드 · 전체 얼굴">
+        <button class="flow-step is-now" type="button" data-flow="cards"><span class="flow-no mono">STEP 01</span><b>출발지</b><span class="flow-sub">세 갈래 출발지 고르기</span></button>
+        <button class="flow-step" type="button" data-flow="brief"><span class="flow-no mono">STEP 02</span><b>길드</b><span class="flow-sub">브리핑 · 인원 카드</span></button>
+        <a class="flow-step flow-step--next" href="#roster" data-flow="roster"><span class="flow-no mono">STEP 03</span><b>전체 얼굴</b><span class="flow-sub">ALL CAST · 11 요약 ↓</span></a>
       </nav>
 
       <div class="lp-tabs" id="lpTabs" role="tablist" aria-label="출발지 길드 3탭"></div>
       <div class="lp-shell" id="lpShell" style="--acc:#E08B3C">
         <div class="lp-cards" id="lpCards" role="tablist" aria-label="출발 길드 선택"></div>
+        <nav class="gbar" id="guildBar" role="tablist" aria-label="길드 전환 (스티키)"></nav>
         <article class="lp-brief" id="lpBrief" aria-live="polite"></article>
+        <section class="lp-cast" id="lpCast" aria-live="polite" aria-label="이 길드의 인원 카드"></section>
       </div>
 
       <div class="start-foot mono">
@@ -4886,76 +5226,17 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   </section>
 
   <!-- =========================================================
-       05 · CHARACTERS — STEP 03 · 캐릭터
-       길드별 1열 대형 .gm-card (모이라이 4 · 케르베로스 4 · 카두세우스 3 = 11명, 딱 한 번씩)
-       + ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (3단 가로 와이드)
+       05 · ALL CAST — 11 FACES (v7.9 슬림 요약 스트립 · 긴 1열 카드 벽 제거)
        ========================================================= -->
   <section id="roster" class="roster sec" aria-labelledby="rosterTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">05 — CHARACTERS · 11 FILES</span>
-        <h2 id="rosterTitle" class="sec-h l00-sweep">열한 명, 세 갈래 길드</h2>
-        <p class="sec-lede">캐릭터 — 04에서 길드 브리핑을 읽었다면 이제 11인이 차례입니다. 길드별 1열 대형 카드에서 인물을 누르면 상세 도시에가 열리고, 맨 아래 ‘전체 얼굴 한눈에’에서 길드·구역별 얼굴만 빠르게 훑을 수 있습니다.</p>
+        <span class="sec-no mono">05 — ALL CAST · 11 FACES</span>
+        <h2 id="rosterTitle" class="sec-h l00-sweep">열한 명, 한눈에</h2>
+        <p class="sec-lede">요약 — 세 갈래 길드 11인의 얼굴만 빠르게 훑는 슬림 스트립입니다. 길드 브리핑과 인원 카드는 04 첫 정차에서 열고, 얼굴을 누르면 상세 도시에(THEMIS)가 열립니다.</p>
       </header>
 
-      <div class="gallery-bar mono" aria-hidden="true">
-        <span class="gb-step"><b>STEP 03</b> 캐릭터</span>
-        <span>ALL FILES · 전체 11인</span>
-        <span>01 모이라이 4 · 02 케르베로스 4 · 03 카두세우스 3</span>
-      </div>
-
-      <!-- 01 · 모이라이 — 기차 내부 · 4인 -->
-      <article class="gch gch--crew" data-guild="crew" id="guild-crew" aria-labelledby="gchCrewTitle">
-        <header class="gch-head kt-block">
-          <div class="gch-id">
-            <span class="gch-no mono kt-num" aria-hidden="true">01</span>
-            <span class="gch-mark" aria-hidden="true"><img src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024" loading="lazy"></span>
-          </div>
-          <div class="gch-titles">
-            <span class="gch-kicker mono kt-kick">MOIRAI · CREW · 4인</span>
-            <h3 class="gch-name kt-head" id="gchCrewTitle">모이라이</h3>
-          </div>
-          <p class="gch-tag kt-lede">승무원 · 〈우로보로스〉 열차 내부</p>
-          <a class="gch-back mono" href="#lpBrief" data-guild-brief="crew"><span aria-hidden="true">↑</span> 04 길드 브리핑 보기</a>
-        </header>
-        <div class="gm-list" data-grid="crew" aria-label="모이라이 4인"></div>
-      </article>
-
-      <!-- 02 · 케르베로스 — 폐기 구역 · 4인 -->
-      <article class="gch gch--rust" data-guild="rust" id="guild-rust" aria-labelledby="gchRustTitle">
-        <header class="gch-head kt-block">
-          <div class="gch-id">
-            <span class="gch-no mono kt-num" aria-hidden="true">02</span>
-            <span class="gch-mark" aria-hidden="true"><img src="./images/guilds/mark-cerberus.png" alt="" width="1024" height="1024" loading="lazy"></span>
-          </div>
-          <div class="gch-titles">
-            <span class="gch-kicker mono kt-kick">CERBERUS · SCAVENGER · 4인</span>
-            <h3 class="gch-name kt-head" id="gchRustTitle">케르베로스</h3>
-          </div>
-          <p class="gch-tag kt-lede">수거대 · 01 재터 폐기 구역</p>
-          <a class="gch-back mono" href="#lpBrief" data-guild-brief="rust"><span aria-hidden="true">↑</span> 04 길드 브리핑 보기</a>
-        </header>
-        <div class="gm-list" data-grid="rust" aria-label="케르베로스 4인"></div>
-      </article>
-
-      <!-- 03 · 카두세우스 — 네온구 · 3인 (CONFIRMED) -->
-      <article class="gch gch--dead" data-guild="dead" id="guild-dead" aria-labelledby="gchDeadTitle">
-        <header class="gch-head kt-block">
-          <div class="gch-id">
-            <span class="gch-no mono kt-num" aria-hidden="true">03</span>
-            <span class="gch-mark" aria-hidden="true"><img src="./images/guilds/mark-caduceus.png" alt="" width="1024" height="1024" loading="lazy"></span>
-          </div>
-          <div class="gch-titles">
-            <span class="gch-kicker mono kt-kick">CADUCEUS · MEDICAL · 3인 · CONFIRMED</span>
-            <h3 class="gch-name kt-head" id="gchDeadTitle">카두세우스</h3>
-          </div>
-          <p class="gch-tag kt-lede">의무 · 암시장 · 02 네온구</p>
-          <a class="gch-back mono" href="#lpBrief" data-guild-brief="dead"><span aria-hidden="true">↑</span> 04 길드 브리핑 보기</a>
-        </header>
-        <div class="gm-list" data-grid="dead" aria-label="카두세우스 3인"></div>
-      </article>
-
-      <!-- ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (길드별 3단 · JS 가 #castGuilds 에 렌더) -->
+      <!-- ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (슬림 요약 스트립 · JS 가 #castGuilds 에 렌더) -->
       <section class="cast" id="cast" aria-labelledby="castTitle">
         <header class="cast-head">
           <div class="cast-titles">
@@ -5070,90 +5351,85 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 </div>
 
 <!-- =========================================================
-     CHARACTER DOSSIER MODAL — 산킨도쿄 split layout (+ 카두세우스 그래픽 포스터 모드)
+     CHARACTER DOSSIER MODAL — v7.9 THEMIS 레지스트리 도시에 + ● REC · SCENE 영상 슬롯
+     상단 16:9 아트 배너 → 오프화이트 레지스트리 정보판 → ● REC · SCENE → PREV/NEXT
      ========================================================= -->
 <div class="cm" id="charModal" hidden>
   <div class="cm-scrim" id="cmScrim"></div>
-  <div class="cm-panel" id="cmPanel" role="dialog" aria-modal="true" aria-labelledby="cmRole">
+  <div class="cm-panel" id="cmPanel" role="dialog" aria-modal="true" aria-labelledby="cmBigName">
     <button class="cm-close" id="cmClose" type="button" aria-label="도시에 닫기">✕</button>
-    <figure class="cm-visual" id="cmVisual">
-      <div class="cm-poster" id="cmPoster" aria-hidden="true">
-        <span class="cmp-stripes"></span>
-        <span class="cmp-ring"></span>
-        <span class="cmp-bgname" id="cmBgName"></span>
-        <span class="cmp-code mono" id="cmPosterCode"></span>
-        <span class="cmp-bar"></span>
-        <span class="cmp-c tl"></span><span class="cmp-c tr"></span><span class="cmp-c bl"></span><span class="cmp-c br"></span>
-      </div>
-      <img id="cmImg" src="./images/member-full-l0-01.png" alt="">
-      <div class="cm-bgmedia" id="cmBgMedia" aria-hidden="true" hidden></div>
-      <div class="cm-bgscrim" aria-hidden="true"></div>
-      <div class="cm-stillcap" id="cmStillCap" hidden><span class="mono" id="cmStillCapTxt">STILL 01</span><button class="cm-still-back mono" id="cmStillBack" type="button">← 포스터로</button></div>
-    </figure>
-    <div class="cm-paper" id="cmPaper">
-      <div class="cm-head m-a" style="--d:1">
-        <span class="m-meta mono" id="cmMeta">01 / 11 · MOIRAI · 가칭</span>
-        <h2 id="cmRole">선장</h2>
-        <span class="m-sub" id="cmSub">L0—01 · 지휘 · 기관사</span>
-      </div>
-      <blockquote class="m-quote m-a" id="cmQuote" style="--d:2"><span id="cmQuoteTxt">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</span></blockquote>
-      <div class="m-chips m-a" id="cmChips" style="--d:2.4" hidden></div>
-      <hr class="m-rule m-a" style="--d:3">
-      <dl class="m-specs" id="cmSpecs">
-        <div style="--d:4;--r:0"><dt class="mono"><i aria-hidden="true"></i>ROLE</dt><dd id="cmRoleVal">지휘 · 기관사</dd></div>
-        <div style="--d:4;--r:1"><dt class="mono"><i aria-hidden="true"></i>GUILD</dt><dd id="cmGuildVal">모이라이 · 4인</dd></div>
-        <div style="--d:4;--r:2"><dt class="mono"><i aria-hidden="true"></i>PROFILE</dt><dd id="cmProfileVal" class="is-slot">미확정 — 나이 · 키 슬롯</dd></div>
-        <div style="--d:4;--r:3"><dt class="mono"><i aria-hidden="true"></i>ZONE</dt><dd id="cmZoneVal">기관실 · CAR 01</dd></div>
-      </dl>
-      <div class="m-status" id="cmStatus" hidden></div>
-      <div class="m-bio m-a" style="--d:5.4">
-        <p id="cmDesc"></p>
-        <p class="m-rel" id="cmRel"></p>
-        <p class="m-key mono" id="cmKeys"></p>
-      </div>
-
-      <!-- 카두세우스 전용 — APPEARANCE / PERSONALITY / FIRST DAY / RECORD -->
-      <div class="m-extra m-a" id="cmExtra" style="--d:5.8" hidden>
-        <div class="m-grid2">
-          <div>
-            <span class="m-lab mono">APPEARANCE</span>
-            <p class="m-app" id="cmAppearance"></p>
-          </div>
-          <div>
-            <span class="m-lab mono">PERSONALITY</span>
-            <div class="m-traitchips" id="cmTraits"></div>
-          </div>
+    <div class="cm-scroll" id="cmScroll">
+      <figure class="th-art" id="thArt">
+        <span class="th-art-bg" aria-hidden="true"></span>
+        <img class="th-art-cut" id="thArtCut" src="" alt="" aria-hidden="true">
+        <img class="th-art-wide" id="thArtWide" alt="">
+        <div class="th-art-top">
+          <span class="th-brand" id="thBrand">THEMIS — AWAKENED REGISTRY</span>
+          <span class="th-file" id="thFile">FILE 01 / 06</span>
         </div>
-        <blockquote class="m-first" id="cmFirst">
-          <span class="m-lab mono">FIRST DAY · {user}에게</span>
-          <p id="cmFirstTxt"></p>
-        </blockquote>
-        <dl class="m-record" id="cmRecord"></dl>
-      </div>
-
-      <figure class="m-banner m-a" id="cmBannerWrap" style="--d:6.1" hidden>
-        <img id="cmBanner" alt="" width="1280" height="680">
-        <figcaption class="mono"><span>GRAPHIC FILE — 1280×680</span><span id="cmBannerCap"></span></figcaption>
+        <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
+        <span class="th-art-sign">
+          <img id="thSignMark" src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024">
+          <span>SIGN<b id="thSignName">MOIRAI</b></span>
+        </span>
       </figure>
 
-      <div class="m-pass m-a" style="--d:6.6" aria-label="ID PASS">
-        <div class="mp-l"><span class="mono">ID / PASS</span><b id="cmPassCode">L0—01</b></div>
-        <div class="mp-m"><span class="mono" id="cmPassGuild">MOIRAI · OUROBOROS</span><b id="cmPassRole">선장</b></div>
-        <div class="mp-barcode" aria-hidden="true"></div>
+      <div class="th-paper">
+        <div class="th-badges">
+          <span class="th-badge th-badge--dark" id="thBadgeGuild">MOIRAI</span>
+          <span class="th-badge" id="thBadgeRole">CREW · 승무원</span>
+        </div>
+        <div class="th-title-row">
+          <div class="th-names">
+            <h2 class="th-big" id="cmBigName">WIN</h2>
+            <div class="th-kr"><b id="cmKrName">윈</b><span id="cmRoman">L0—01 · 모이라이를 물려받은 기차 선장</span></div>
+          </div>
+          <blockquote class="th-quote" id="cmQuote"><span id="cmQuoteTxt">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</span></blockquote>
+        </div>
+        <dl class="th-specs" id="cmSpecs"></dl>
+        <div class="th-grid2" id="cmBlocks"></div>
+        <div class="th-foot">
+          <span>THEMIS / LINE 00 REGISTRY</span>
+          <span class="th-band" aria-hidden="true"></span>
+          <span id="cmFileCode">L0-01 · WIN</span>
+        </div>
       </div>
-      <div class="m-stills-wrap m-a" style="--d:7.8">
-        <span class="m-stills-k mono" id="cmStillsK">STILLS 01 / 02 / 03</span>
-        <div class="m-stills" id="cmStills" aria-label="장면 컷 3종"></div>
-      </div>
-      <footer class="m-nav m-a" style="--d:9">
-        <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">홀로그램 전령</b></button>
-        <span class="m-count mono" id="cmCount">01 / 11</span>
-        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">온실장</b> · NEXT <span aria-hidden="true">→</span></button>
+
+      <!-- 3 · ● REC · SCENE — 개인 영상 / 명장면 슬롯 (data-video-src 에 MP4 경로만 넣으면 자동 재생) -->
+      <section class="th-scene" id="thScene" aria-label="개인 영상 · 명장면">
+        <div class="th-scene-bar">
+          <span class="th-rec"><i aria-hidden="true"></i>REC</span>
+          <span class="th-sk">● SCENE · 개인 영상 / 명장면</span>
+          <span class="th-sn" id="thSceneNo">SCENE 01 / 06</span>
+        </div>
+        <div class="th-scene-frame" id="thSceneFrame" data-video-src="">
+          <div class="th-scene-media" id="thSceneMedia"></div>
+          <span class="th-scene-veil" aria-hidden="true"></span>
+          <span class="th-scene-idx" id="thSceneIdx" aria-hidden="true">01</span>
+          <span class="th-scene-rec"><i aria-hidden="true"></i>REC</span>
+          <button class="th-scene-expand" id="thSceneExpand" type="button">눌러서 크게 ↗</button>
+        </div>
+        <div class="th-scene-cap">
+          <b id="thSceneName">윈</b>
+          <p id="thSceneDesc"></p>
+        </div>
+      </section>
+
+      <footer class="th-nav">
+        <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
+        <span class="m-count" id="cmCount">01 / 06</span>
+        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">라이오스</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
   </div>
 </div>
 
+<!-- SCENE 크게 보기 — 눌러서 크게 ↗ -->
+<div class="scz" id="sceneZoom" role="dialog" aria-modal="true" aria-label="장면 크게 보기" hidden>
+  <button class="scz-close" id="sczClose" type="button" aria-label="닫기">✕</button>
+  <div class="scz-frame" id="sczFrame"></div>
+  <div class="scz-cap"><b id="sczName">윈</b><span id="sczDesc"></span></div>
+</div>
 <!-- =========================================================
      v7.5 LIGHTBOX — '크게 보기' fullscreen zoom viewer (zone iso map · continent atlas)
      ========================================================= -->
@@ -5260,49 +5536,25 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
 
   window.L00 = {
     ART: {
-      hero: './images/hero-standee.png',
-      /* 〈카두세우스〉 3인 — 실제 캐릭터 일러스트(누끼) · 그래픽 배너 */
+      /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0) */
       cut: {
-        'CD-01': './images/caduceus/jad-hills-cut.webp',
-        'CD-02': './images/caduceus/klein-cut.webp',
-        'CD-03': './images/caduceus/jane-hills-cut.webp'
+        'L0-01': './images/cast/win.webp',
+        'RD-01': './images/cast/raios.webp',
+        'RD-02': './images/cast/ein.webp',
+        'CD-01': './images/cast/jad.webp',
+        'CD-02': './images/cast/klein.webp',
+        'CD-03': './images/cast/jane.webp'
       },
-      /* 도시에 모달(세로 패널) 전용 누끼 — 제인은 세로 마스터(vertical/03) 컷을 쓴다 */
-      modalCut: {
-        'CD-03': './images/caduceus/jane-hills-portrait-cut.webp'
-      },
-      banner: {
-        'CD-01': './images/caduceus/banner-jad-hills.webp',
-        'CD-02': './images/caduceus/banner-klein.webp',
-        'CD-03': './images/caduceus/banner-jane-hills.webp'
-      },
-      /* 세로 포스터 세트 — 히어로 3인 패널 · 카두세우스 로스터 카드 · 크랙 세로 카드 */
-      poster: {
-        'CD-01': './images/caduceus/poster-jad-hills.webp',
-        'CD-02': './images/caduceus/poster-klein.webp',
-        'CD-03': './images/caduceus/poster-jane-hills.webp'
-      },
-      zone: id => `./images/zone-${id}.png`,
-      group: {
-        crew: './images/guild-l0-group.png',
-        rust: './images/guild-rd-group.png',
-        dead: './images/caduceus/caduceus-trio.webp'
-      },
-      full: {
-        'L0-01': './images/member-full-l0-01.png', 'L0-02': './images/member-full-l0-02.png',
-        'L0-03': './images/member-full-l0-03.png', 'L0-04': './images/member-full-l0-04.png',
-        'RD-01': './images/member-full-rd-01.png', 'RD-02': './images/member-full-rd-02.png',
-        'RD-03': './images/member-full-rd-03.png', 'RD-04': './images/member-full-rd-04.png'
-      }
+      zone: id => `./images/zone-${id}.png`
     },
 
     GUILD_META: {
-      crew: { no: '01', name: '모이라이', en: 'MOIRAI', short: '모이라이', desc: '우로보로스 승무원', count: 4, accent: '#E08B3C', chip: 'CREW · 기차 내부', mark: './images/guilds/mark-moirai.png',
+      crew: { no: '01', name: '모이라이', en: 'MOIRAI', short: '모이라이', desc: '우로보로스 승무원', count: 4, accent: '#E08B3C', chip: 'CREW · 기차 내부', roleBadge: 'CREW · 승무원', prefix: 'L0', mark: './images/guilds/mark-moirai.png',
         lede: '〈우로보로스〉의 승무원 길드. 노선과 정차, 유리 온실과 정화 코어, 에어락 문까지 — 열차가 굴러가는 모든 일을 맡는다.' },
-      rust: { no: '02', name: '〈케르베로스〉', en: 'CERBERUS', short: '케르베로스', desc: '01 재터 수거대', count: 4, accent: '#2AA98A', chip: 'SCAVENGER · 폐기 구역', mark: './images/guilds/mark-cerberus.png',
-        lede: '01 재터의 고철 산과 협곡을 오가는 수거대. 부품과 생존자를 열차에 넘기고, 맑은 물과 약품을 받아 온다.' },
-      dead: { no: '03', name: '〈카두세우스〉', en: 'CADUCEUS', short: '카두세우스', desc: '02 네온구', count: 3, accent: '#F01D52', chip: 'CONFIRMED · 네온구', mark: './images/guilds/mark-caduceus.png',
-        lede: '02 네온구에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사와 행동대장, 정찰 담당 — 실제 일러스트로 확정된 3인.' }
+      rust: { no: '02', name: '〈케르베로스〉', en: 'CERBERUS', short: '케르베로스', desc: '01 재터 수거대', count: 4, accent: '#2AA98A', chip: 'SCAVENGER · 폐기 구역', roleBadge: 'SCAVENGER · 수거대', prefix: 'RD', mark: './images/guilds/mark-cerberus.png',
+        lede: '01 재터의 고철 산과 골짜기를 오가는 수거대. 부품과 생존자를 열차에 넘기고, 맑은 물과 약품을 받아 온다.' },
+      dead: { no: '03', name: '〈카두세우스〉', en: 'CADUCEUS', short: '카두세우스', desc: '02 네온구', count: 3, accent: '#F01D52', chip: 'CONFIRMED · 네온구', roleBadge: 'MEDICAL · 의무', prefix: 'CD', mark: './images/guilds/mark-caduceus.png',
+        lede: '02 네온구에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사와 행동대장, 정찰 담당.' }
     },
     /* 성별 — 확정된 3인만 기재, 나머지 임시(가칭) 캐릭터는 미정으로 솔직하게 표기 */
     GENDER: { 'CD-01': '남', 'CD-02': '남', 'CD-03': '여' },
@@ -5311,7 +5563,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     /* 7 stops — 01~06 main loop (atlas clockwise track), 07 sealed southern spur (해저 철교 붕괴 · 봉인)
        spots: 세부 구역(하위 스팟 4곳) — name / desc(한 줄 설명) / risk(위험도) / role(역할 메모) / img(스팟 전용 세부 지도 슬롯)
        isoImg: 구역 아이소메트릭 세부 지도 슬롯(예: './images/map/iso-02.png') — 비워 두면 'ISO MAP SLOT' 플레이스홀더가 보인다
-       확정 수치: 정규 순환 6개월 (구역당 약 1달 · 정차 48시간), 기상·선로 이상 시 지연 가능
+       확정 수치: 정규 순환 6개월 (구역당 약 1달 · 정차 2일), 기상·선로 이상 시 지연 가능
        확정 설정: 04→07 해저 철교는 현재 기술로 수중 구간 복구 불가 → 열차 진입 불가, 복구할 기술·인원을 찾아 6개월마다 대륙을 순환 */
     STATIONS: [
       { id: '01', name: '재터', code: 'ASH-01', en: 'ASH CANYON', region: '북부', accent: '#E0A24A', danger: 82, isoImg: './images/iso/ash-iso-base.png',
@@ -5324,7 +5576,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
           { code: 'A', name: '고철 협곡', desc: '무너진 공장과 고철 산이 좁은 골짜기를 이룬다. 〈케르베로스〉 수거대가 정차할 때마다 가장 먼저 내려가는 구간.', risk: '82%', role: '수거 루트', img: '' },
           { code: 'B', name: '케르베로스 거점', desc: '〈케르베로스〉 4인의 임시 기지. 부품과 생존자를 열차에 넘기고, 맑은 물과 약품을 받아 가는 곳.', risk: '58%', role: '길드 거점 · 거래', img: '' },
           { code: 'C', name: '폐공장 굴뚝', desc: '굴뚝에 걸린 검은 잿구름에서 독한 잿비가 내린다. 방독면 필터가 가장 빨리 닳는 곳이라, 수거대도 이 길은 최대한 피한다.', risk: '91%', role: '위험 지대 · 유품', img: '' },
-          { code: 'D', name: '검문 승강장', desc: '열차 문이 열리는 유일한 통로. <strong class="hl">정차 48시간</strong>이 끝나면 다시 잠긴다.', risk: '46%', role: '승하차 · 검문', img: '' }
+          { code: 'D', name: '검문 승강장', desc: '열차 문이 열리는 유일한 통로. <strong class="hl">정차 2일</strong>이 끝나면 다시 잠긴다.', risk: '46%', role: '승하차 · 검문', img: '' }
         ] },
       { id: '02', name: '네온구', code: 'NEON-04', en: 'NEON BLOCK', region: '북동', accent: '#FF5C9E', danger: 71, isoImg: './images/iso/neon-iso-base.png',
         note: '무너진 마천루 한가운데 뚫린 싱크홀, 그 지하에 <strong class="hl">꺼지지 않는 홀로그램 시장</strong>이 이어진다.',
@@ -5404,7 +5656,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     LIFEPATHS: [
       { id: 'crew', guild: 'crew', no: '01', en: 'MOIRAI', name: '모이라이', accent: '#E08B3C', count: 4,
         guildRole: '승무원 길드', route: 'ROUTE A', title: '모이라이 임시 승선', chapter: '01 모이라이 · 4인',
-        region: '〈우로보로스〉 열차 내부 · 정규 승선',
+        region: '〈우로보로스〉 열차 내부 · 정규 승선', regionBig: '〈우로보로스〉 열차', regionTag: '승무원 · 열차 내부', regionTab: '우로보로스',
         tag: '승무원 · 시간표 · 정규 승선',
         keywords: ['승무원', '시간표', '정규 승선', '정원제'],
         baseName: '〈우로보로스〉 열차 내부', baseDetail: 'CAR 02 · 〈모이라이〉 관제 라운지',
@@ -5412,14 +5664,14 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         spot: { x: 345, y: 492 }, spotLabel: '〈모이라이〉 관제 라운지', labelStyle: '--dx:26px;--dy:-54px',
         station: '01',
         identity: '〈우로보로스〉의 승무원 길드. 무너지기 전 대기 정화 탑을 세웠던 <strong class="hl">대기업의 유산</strong>을 이어받아, 37년째 이 열차를 굴리고 있다. 노선과 정차, 정화 코어와 유리 온실, 에어락 문까지 — 열차 안에서 숨 쉬는 모든 일이 이들의 손을 거친다.',
-        regionTraits: '정화 코어가 갈아 낸 맑은 공기와 유리 온실의 초록이 있는, 대륙에서 유일하게 <strong class="hl">숨을 편히 쉴 수 있는 곳</strong>. 대신 8량 8칸의 좁은 생활 — 캡슐 객실, 48시간 정차마다 돌아오는 정비와 교대, 그리고 한 칸의 이상이 곧 전원의 숨을 끊는다는 압박이 함께 산다.',
+        regionTraits: '정화 코어가 갈아 낸 맑은 공기와 유리 온실의 초록이 있는, 대륙에서 유일하게 <strong class="hl">숨을 편히 쉴 수 있는 곳</strong>. 대신 8량 8칸의 좁은 생활 — 캡슐 객실, 2일 정차마다 돌아오는 정비와 교대, 그리고 한 칸의 이상이 곧 전원의 숨을 끊는다는 압박이 함께 산다.',
         hook: '“정화 코어 출력 이상 — 경보.”',
         desc: '아트리움의 유리 천장으로 봄빛이 떨어지기 직전, 열차가 크게 한 번 흔들린다. 온실의 봄을 즐기기도 전에, 6개월짜리 한 바퀴가 어긋나기 시작했다.',
-        goal: '정화 코어 이상 경보의 원인을 찾아라. 신입 승무원으로서 첫 정차 48시간을 버텨 내는 것이 당신의 첫 임무다.',
-        roster: '이 길드 주요 인물 보기' },
+        goal: '정화 코어 이상 경보의 원인을 찾아라. 신입 승무원으로서 첫 정차 2일을 버텨 내는 것이 당신의 첫 임무다.',
+        roster: '이 길드 인원 카드 보기' },
       { id: 'rust', guild: 'rust', no: '02', en: 'CERBERUS', name: '케르베로스', accent: '#2AA98A', count: 4,
         guildRole: '수거대 길드', route: 'ROUTE B', title: '01 재터, 마지막 정차', chapter: '02 케르베로스 · 4인',
-        region: '01 재터 · 폐기 구역',
+        region: '01 재터 · 폐기 구역', regionBig: '01 재터', regionTag: '수거대 · 폐기 구역', regionTab: '01 재터',
         tag: '수거대 · 흥정 · 고철 협곡',
         keywords: ['수거대', '흥정', '고철', '생존자'],
         baseName: '01 재터 · ASH-01', baseDetail: '〈케르베로스〉 요새 기지 · 성벽 안 격납고',
@@ -5427,14 +5679,14 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         spot: { x: 1110, y: 355 }, spotLabel: '〈케르베로스〉 요새 기지', labelStyle: '--dx:calc(-100% - 26px);--dy:-50%',
         station: '01',
         identity: '01 재터의 폐기 구역을 오가는 수거대 길드. 무너진 공장과 고철 협곡에 들어가 열차 부품과 쓸 만한 유품을 건져 오고, 그 대가로 맑은 물과 약품을 받아 온다. 밖에서 살아남은 생존자를 열차로 넘기는 일도 이들의 몫이다.',
-        regionTraits: '고철 산과 무너진 공장이 협곡을 이루고, 독성 안개 ‘그레이 아웃’이 가장 짙게 깔린 땅. <strong class="hl">방독면 필터 하나가 목숨값</strong>이고, 필터가 떨어지면 반나절도 버티지 못한다. 성벽과 감시 망루 4기로 둘러싸인 요새 기지 안에서 먹고 자고 고치며, <strong class="hl">정차 48시간</strong> 안에 거래를 끝내고 돌아와야 한다.',
+        regionTraits: '고철 산과 무너진 공장이 협곡을 이루고, 독성 안개 ‘그레이 아웃’이 가장 짙게 깔린 땅. <strong class="hl">방독면 필터 하나가 목숨값</strong>이고, 필터가 떨어지면 반나절도 버티지 못한다. 성벽과 감시 망루 4기로 둘러싸인 요새 기지 안에서 먹고 자고 고치며, <strong class="hl">정차 2일</strong> 안에 거래를 끝내고 돌아와야 한다.',
         hook: '“한 시간 뒤면 그 문이 닫혀.”',
         desc: '방독면 필터 잔량 12%. 6개월 만에 돌아온 〈우로보로스〉의 문이 천천히 열린다. 문이 닫히기까지 남은 시간은 한 시간뿐이다.',
         goal: '필터를 구하고, 진짜든 가짜든 탑승권을 손에 넣어라. 열차가 떠나면 다음 정차는 6개월 뒤다.',
-        roster: '이 길드 주요 인물 보기' },
+        roster: '이 길드 인원 카드 보기' },
       { id: 'dead', guild: 'dead', no: '03', en: 'CADUCEUS', name: '카두세우스', accent: '#F01D52', count: 3,
         guildRole: '의무 · 암시장 길드', route: 'ROUTE C', title: '밀항 · 위조 승선권', chapter: '03 카두세우스 · 3인',
-        region: '02 네온구 · 밀항 · 암시장',
+        region: '02 네온구 · 밀항 · 암시장', regionBig: '02 네온구 · 네온시티', regionTag: '의무 · 암시장', regionTab: '02 네온구',
         tag: '의사 · 해커 · 위조 승선권',
         keywords: ['의사', '해커', '위조 승선권', '암시장'],
         baseName: '02 네온구 · NEON-04', baseDetail: '〈카두세우스〉 아지트 · 지하 신호망',
@@ -5446,7 +5698,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         hook: '“들키면 다음 역도 없다.”',
         desc: '에어락 검표 통과 직전, 귀에 꽂힌 낡은 신호가 울린다. 〈카두세우스〉가 끼워 넣은 위조 승선권 한 장이 손안에서 얇게 떨린다.',
         goal: '검표를 통과하라. 〈카두세우스〉의 신호가 가리키는 다음 역까지, 들키지 않고 버텨야 한다.',
-        roster: '이 길드 주요 인물 보기' }
+        roster: '이 길드 인원 카드 보기' }
     ],
 
     /* CAR 01–04 interior slots — clicking a car updates description + preview art.
@@ -5471,7 +5723,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       { no: 'CAR 05', en: 'DINING & LOUNGE', name: '다이닝 & 라운지',
         role: '식당 · 바 · 교류',
         spec: '아치 창 4개와 펜던트 조명, 백바 선반, 바 카운터와 스툴 3개, 부스 테이블 2개. 승객과 승무원이 한 상에 앉는 유일한 식당이다.',
-        mood: '“48시간 정차의 마지막 밤은 늘 여기서 해가 뜬다.”' },
+        mood: '“2일 정차의 마지막 밤은 늘 여기서 해가 뜬다.”' },
       { no: 'CAR 06', en: 'RESIDENCE SUITE', name: '주거 스위트',
         role: '거주 · 공용 라운지',
         spec: '정원 약 100명을 감당하는 2층 캡슐 객실 4×2. 메자닌 난간과 사다리 아래로 공용 라운지가 펼쳐진다.',
@@ -5482,7 +5734,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         mood: '“해저 철교를 다시 잇는 날을 위해, 이 칸의 모니터는 6개월마다 같은 기록을 다시 계산한다.”' },
       { no: 'CAR 08', en: 'HANGAR & AIRLOCK', name: '격납고 · 에어락',
         role: '격납 · 승하차',
-        spec: '6륜 탐사 로버와 천장 레일 크레인, 원형 에어락 도어, 48시간 정차 때 내려지는 전개 램프. 바깥의 안개와 사람을 마주하는 유일한 문이다.',
+        spec: '6륜 탐사 로버와 천장 레일 크레인, 원형 에어락 도어, 2일 정차 때 내려지는 전개 램프. 바깥의 안개와 사람을 마주하는 유일한 문이다.',
         mood: '“역에 멈추면 이 램프만이 내려간다. 바깥의 안개와 사람을 마주하는 유일한 문.”' }
     ],
 
@@ -5555,6 +5807,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         "ty": 180,
         "tw": 244,
         "acc": "#2AA98A",
+        "mark": "./images/guilds/mark-cerberus.png",
         "desc": "성벽·감시 망루 4기·검문 게이트·격납고 2동. 〈케르베로스〉 4인의 본거지."
       },
       {
@@ -5629,6 +5882,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
         "ty": 470,
         "tw": 222,
         "acc": "#F01D52",
+        "mark": "./images/guilds/mark-caduceus.png",
         "desc": "〈카두세우스〉 3인의 은신 아지트. 약과 정보, 위조 신호가 이 골목 지하에서 오간다."
       },
       {
@@ -5878,118 +6132,87 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
-    /* 도시에 왼쪽 패널 배경 루프 미디어(선택) — 비워 두면 지금처럼 정지 일러스트만 보인다.
-       나중에 움짤/영상을 주면 경로만 넣으면 된다: './images/char-l0-01-loop.mp4' (.mp4/.webm 영상, .webp/.gif 이미지)
-       불투명도는 BG_MEDIA_OPACITY(0.45~0.55) + 아래쪽 어두운 그라데이션 스크림이 함께 깔린다. */
-    BG_MEDIA: {
-      'CD-01': '', 'CD-02': '', 'CD-03': '',
-      'L0-01': '', 'L0-02': '', 'L0-03': '', 'L0-04': '',
-      'RD-01': '', 'RD-02': '', 'RD-03': '', 'RD-04': ''
-    },
-    BG_MEDIA_OPACITY: 0.5,
-
     CHARS: [
-      /* ========== 〈카두세우스〉 CADUCEUS — 실제 일러스트 확정 3인 ========== */
-      { key: 'CD-01', code: 'CD—01', guild: 'dead', role: '행동대장', name: '자드 힐스', en: 'JAD HILLS',
-        sub: '행동대장 · 돌격 돌파', accent: '#FF4A1C', real: true,
-        line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
-        specs: [['소속', '카두세우스 · 행동대장'], ['관계', '제인 힐스의 오빠'], ['주무기', '돌격 돌파 · 근접 화기'], ['특징', '정차 시한 0초에 가장 먼저 뛰쳐나감']],
-        status: [{ k: '위험도', v: 88, txt: '88%' }, { k: '돌파력', v: 96, txt: '96%' }],
-        desc: '문이 열리는 순간 <strong class="hl">가장 먼저 승강장으로 뛰어내리는</strong> 사람. 생각은 발이 먼저 내디딘 뒤에 따라온다. 정차 시한이 걸린 자리는 늘 그가 제일 앞에서 열었고, 그래서 카두세우스의 현장은 언제나 그가 먼저 걷는다.',
-        rel: '여동생 제인과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아보는 쪽.',
-        appearance: '흐트러진 금발, 붉은 눈, 주황빛 보머 재킷 아래 검은 터틀넥. 찢어진 데님과 낡은 부츠.',
-        personality: ['돌격', '직진', '의리', '무모', '화끈'],
-        firstDay: '“신입? 좋아. 내 뒤에 붙어. 뒤처지면 못 기다려 줘.”',
-        record: [['과거', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다.'], ['현재', '카두세우스 행동대장. 정차 때마다 가장 먼저 승강장으로 내린다.'], ['목표', '제인을 바깥 정차에 혼자 남기지 않는 것.']],
-        tags: ['돌격', '직진', '의리'], hashtags: ['#카두세우스', '#행동대장'], species: '인간' },
-      { key: 'CD-02', code: 'CD—02', guild: 'dead', role: '의무관', name: '클라인', en: 'KLEIN',
-        sub: '의무관 · 구역 내 유일한 의사', accent: '#8B5CF6', real: true,
-        line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
-        specs: [['소속', '카두세우스 · 의무관'], ['지위', '구역 내 유일한 의사'], ['호칭', '클라인 / 닥터 클라인'], ['특징', '피 묻은 장갑 벗기 전엔 누구 말도 안 들음']],
-        status: [{ k: '의무 권한', v: 100, txt: 'MAX' }, { k: '위험도', v: 64, txt: '64%' }],
-        desc: '마취약과 메스를 같이 쥘 수 있는 <strong class="hl">구역 유일의 의사</strong>. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않고, 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다. 대가는 정직하게 받는다 — 살린 목숨의 주인이 직접 갚는 방식으로.',
-        rel: '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.',
-        appearance: '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥, 찢어진 데님과 검은 부츠.',
-        personality: ['과묵', '정밀', '냉정', '옅은 유머', '원칙'],
-        firstDay: '“거기 앉아. 어디가 아픈지부터 말해. …피는 안 나오네, 다행이야.”',
-        record: [['과거', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다.'], ['현재', '구역 내 유일한 의사. 값은 열차가 떠난 뒤에 받는다.'], ['목표', '필터가 끊기는 마지막 날에도 수술대 불이 켜져 있게.']],
-        tags: ['과묵', '정밀', '냉정'], hashtags: ['#카두세우스', '#닥터클라인'], species: '인간' },
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', role: '정찰 · 교란', name: '제인 힐스', en: 'JANE HILLS',
-        sub: '정찰 · 교란', accent: '#FF1A6B', real: true, metaNote: ' · 설정 일부 확정 중',
-        line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
-        specs: [['소속', '카두세우스 · 가족(동생)'], ['관계', '자드 힐스의 여동생'], ['인상', '붉은 크롭 재킷 · 하트 동공'], ['특징', '오빠가 사고 치기 전에 먼저 판 흔들어 놓는 쪽']],
-        status: [{ k: '교란도', v: 92, txt: '92%' }, { k: '기동력', v: 89, txt: '89%' }],
-        desc: '붉은 크롭 재킷을 입고 오빠보다 <strong class="hl">한 발 먼저 현장을 훑는</strong> 쪽. 눈으로 먼저 읽고, 발로 먼저 흔든다. 오빠가 크게 사고 치기 전에 판을 한 번 뒤집어 놓는 게 그녀의 방식이고, 도착한 순간 이미 다음 수는 정해져 있다.',
-        rel: '오빠 자드와 닮아도 다른 길을 걷는다. 평소에는 티격태격해도 위험 앞에서는 누구보다 먼저 등을 맞댄다.',
-        appearance: '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.',
-        personality: ['빠름', '능글', '호기심', '장난', '경계'],
-        firstDay: '“너가 새로 온 신입? 축하해 — 오늘 내가 제일 먼저 발견했어.”',
-        record: [['과거', '오빠를 따라다니며 재터의 폐철로에서 눈을 키웠다.'], ['현재', '카두세우스의 정찰·교란 담당. 먼저 훑고, 먼저 판을 흔든다.'], ['목표', '오빠가 또 무모하게 굴기 전에 한 수 앞서 움직이는 것.']],
-        tags: ['빠름', '능글', '호기심'], hashtags: ['#카두세우스', '#제인힐스'], species: '인간' },
-
-      { key: 'L0-01', code: 'L0—01', guild: 'crew', role: '선장', sub: '지휘 · 기관사',
-        desc: '노선과 정차 시간을 정하는 〈우로보로스〉의 최고 책임자. 기관사 출신이라 <strong class="hl">코어 소리만으로</strong> 상태를 알아챈다. 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는 사람.',
-        tags: ['판단', '책임', '고집'],
+      /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
+         빈 자리(모이라이 3 · 케르베로스 2)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
+      { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN',
+        role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
         line: '“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”',
-        rel: '에어락 경비(L0—04)와 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 닫는 건 경비의 판단.',
-        species: '인간 (가칭)' },
-      { key: 'L0-02', code: 'L0—02', guild: 'crew', role: '온실장', sub: '온실 관리',
-        desc: '유리 온실 아트리움의 나무와 식량을 책임진다. 37년 전 맑은 하늘을 직접 기억하는 몇 안 되는 사람이라, 온실의 초록을 누구보다 아낀다.',
-        tags: ['온화', '완고', '봄'],
-        line: '“이 나무가 숨 쉬는 한, 사람도 숨 쉴 수 있어.”',
-        rel: '정화관(L0—03)과 온실·의무실을 오가며 승객의 상태를 함께 본다.',
-        species: '인간 (가칭)' },
-      { key: 'L0-03', code: 'L0—03', guild: 'crew', role: '정화관', sub: '의무 · 정화 코어',
-        desc: '정화 코어와 의무실을 오가며 승객의 폐와 코어의 상태를 함께 살핀다. 코어가 이상 신호를 낼 때 가장 먼저 알아채는 건 늘 이 사람이다.',
-        tags: ['냉정', '정밀', '과묵'],
-        line: '“코어 소리가 조금 달라졌어요. 오늘은 의무실 문을 닫아 둡시다.”',
-        rel: '선장(L0—01)보다 코어 소리의 이상을 먼저 알아챈다.',
-        species: '인간 (가칭)' },
-      { key: 'L0-04', code: 'L0—04', guild: 'crew', role: '에어락 경비', sub: '에어락 경비',
-        desc: '문이 열릴 때마다 가장 먼저 바깥 공기를 마주하는 사람. 들어온 것, 나간 것, 돌아오지 않은 것 — <strong class="hl">정차 48시간</strong> 동안 세어야 할 것을 모두 센다.',
-        tags: ['경계', '무뚝뚝', '직감'],
-        line: '“문이 열리면 셋을 센다. 들어온 것, 나간 것, 돌아오지 않은 것.”',
-        rel: '〈케르베로스〉 수거대와 정차 때마다 가장 먼저 마주한다.',
-        species: '비인간 슬롯 (가칭)' },
-      { key: 'RD-01', code: 'RD—01', guild: 'rust', role: '수거대장', sub: '현장 지휘 · 흥정',
-        desc: '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.',
-        tags: ['현장', '흥정', '책임'],
-        line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
-        rel: '모이라이(L0—01)와 정차 때마다 교환을 흥정한다.',
-        species: '인간 (가칭)' },
-      { key: 'RD-02', code: 'RD—02', guild: 'rust', role: '방독면 정찰', sub: '정찰 · 안개 읽기',
-        desc: '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 세고, 안개가 짙어지는 방향까지 읽어 낸다.',
-        tags: ['조용', '예민', '안개'],
-        line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
-        rel: '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 길을 찾는다.',
-        species: '비인간 슬롯 (가칭)' },
-      { key: 'RD-03', code: 'RD—03', guild: 'rust', role: '고철 도끼', sub: '돌격 · 부품 수거',
-        desc: '열차 부품을 쇠도끼로 뜯어 오는 현장 주력. 말보다 손이 빠르고, 한 번 마음 붙인 사람은 끝까지 챙긴다.',
-        tags: ['직진', '화끈', '의리'],
-        line: '“말은 됐고, 뜯어 오면 되잖아.”',
-        rel: '견습 정비공(RD—04)을 늘 챙긴다 — 말보다 손이 빠른 걸 다정함으로 받아 주는 이유.',
-        species: '인간 (가칭)' },
-      { key: 'RD-04', code: 'RD—04', guild: 'rust', role: '견습 정비공', sub: '수리 · 견습',
-        desc: '고철 사이에서 태어나 아직 바깥 세상을 ‘고칠 것’으로만 본다. 수거대에서 자란 탓에 어른들보다 손재주가 빠르다.',
-        tags: ['호기심', '낙천', '손재주'],
-        line: '“이거… 고치면 되잖아요? 저 바깥도, 고칠 수 있는 거죠?”',
-        rel: '수거대장(RD—01)의 수거대에서 자랐다.',
-        species: '비인간 슬롯 (가칭)' }
-    ],
+        specs: [['소속', '모이라이 · MOIRAI'], ['역할', '선장 · 지휘'], ['거점', '기관실 · CAR 01'], ['상태', '탑승 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '판단 · 책임 · 고집. 흔들리는 순간에도 다음 정차를 정하는 목소리는 변하지 않는다.'],
+          ['TRAITS · 특징', '기관사 출신 — 코어 소리만으로 상태를 알아챈다. 열차 안에서 태어난 대기업 상속자, 모이라이를 물려받은 기차 선장.'],
+          ['BACKGROUND · 배경', '노선과 정차 시간을 정하는 〈우로보로스〉의 최고 책임자. 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.'],
+          ['RELATION · 관계', '에어락 경비(L0—04)와 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 닫는 건 경비의 판단.']
+        ],
+        scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
+        hashtags: ['#모이라이', '#선장'] },
 
-    STILLS: {
-      'CD-01': ['./images/caduceus/jad-hills-still-01.webp', './images/caduceus/jad-hills-still-02.webp', './images/caduceus/jad-hills-still-03.webp'],
-      'CD-02': ['./images/caduceus/klein-still-01.webp', './images/caduceus/klein-still-02.webp', './images/caduceus/klein-still-03.webp'],
-      'CD-03': ['./images/caduceus/jane-hills-still-01.webp', './images/caduceus/jane-hills-still-02.webp', './images/caduceus/jane-hills-still-03.webp'],
-      'L0-01': ['guild-l0-group', 'zone-06', 'zone-07'],
-      'L0-02': ['guild-l0-group', 'zone-05', 'zone-04'],
-      'L0-03': ['guild-l0-group', 'zone-06', 'zone-04'],
-      'L0-04': ['guild-l0-group', 'zone-07', 'zone-01'],
-      'RD-01': ['guild-rd-group', 'zone-01', 'zone-06'],
-      'RD-02': ['guild-rd-group', 'zone-01', 'zone-03'],
-      'RD-03': ['guild-rd-group', 'zone-01', 'zone-05'],
-      'RD-04': ['guild-rd-group', 'zone-01', 'zone-04']
-    }
+      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '라이오스', en: 'RAIOS',
+        role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
+        line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '고철 관리 · 파워'], ['거점', '01 재터 · 승강장'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '현장 · 흥정 · 책임. 고철 더미 앞에서 값을 부르는 목소리가 가장 크다.'],
+          ['TRAITS · 특징', '고철 산과 협곡을 오가는 수거대의 맷집 — 부품을 뜯어 내고, 짊어지고, 값을 매긴다.'],
+          ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.'],
+          ['RELATION · 관계', '모이라이(윈)와 정차 때마다 교환을 흥정한다 — 부품과 맑은 물의 값.']
+        ],
+        scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#고철관리'] },
+
+      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '에인', en: 'EIN',
+        role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 주변 확보',
+        line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
+          ['TRAITS · 특징', '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 세고, 안개가 짙어지는 방향까지 읽어 낸다.'],
+          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다.'],
+          ['RELATION · 관계', '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다.']
+        ],
+        scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#정찰'] },
+
+      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD',
+        role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 리더',
+        line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
+        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '행동대장 · 리더'], ['거점', '02 네온구 · 정차 승강장'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '돌격 · 직진 · 의리 · 무모 · 화끈. 생각은 발이 먼저 내디딘 뒤에 따라온다.'],
+          ['TRAITS · 특징', '흐트러진 금발, 붉은 눈, 주황빛 보머 재킷 아래 검은 터틀넥. 정차 시한 0초에 가장 먼저 뛰쳐나간다.'],
+          ['BACKGROUND · 배경', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다. 지금은 네온구 카두세우스의 실질적인 리더.'],
+          ['RELATION · 관계', '여동생 제인과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아본다.']
+        ],
+        scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
+        hashtags: ['#카두세우스', '#행동대장'] },
+
+      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN',
+        role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 의료',
+        line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
+        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '의무관 · 의료'], ['거점', '02 네온구 · 임시 의무실'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
+          ['TRAITS · 특징', '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
+          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
+          ['RELATION · 관계', '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.']
+        ],
+        scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
+        hashtags: ['#카두세우스', '#닥터클라인'] },
+
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', en: 'JANE',
+        role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
+        line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
+        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '빠름 · 능글 · 호기심 · 장난 · 경계. 눈으로 먼저 읽고, 발로 먼저 흔든다.'],
+          ['TRAITS · 특징', '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.'],
+          ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.'],
+          ['RELATION · 관계', '오빠 자드와 닮아도 다른 길을 걷는다. 클라인의 사이버 관련 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다.']
+        ],
+        scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
+        hashtags: ['#카두세우스', '#제인'] }
+    ]
   };
 })();
 
@@ -6190,6 +6413,24 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   const isoRow = $('#zpSpotSlot'), isoPins = $('#isoPins'), isoCap = $('#isoCap'), isoCapNo = $('#isoCapNo'), isoCapName = $('#isoCapName'), isoCapDesc = $('#isoCapDesc');
   const isoNums = $('#isoNums'), isoList = $('#isoList'), isoFocus = $('#isoFocus'), isoZoomBtn = $('#isoZoomBtn'), isoFrameBox = $('#isoFrame'), isoScrollBox = $('#isoScroll');
   const isoCam = $('#isoCam'), isoSpot = $('#isoSpot'), isoResetBtn = $('#isoResetBtn');
+  const isoPop = $('#isoPop'), isoPopN = $('#isoPopN'), isoPopName = $('#isoPopName'), isoPopDesc = $('#isoPopDesc'), isoPopMark = $('#isoPopMark'), isoPopClose = $('#isoPopClose');
+  function isoPopHide() { if (isoPop) isoPop.hidden = true; }
+  function isoPopShow(p) {
+    if (!isoPop || !p) return;
+    const st = stById(curZone);
+    isoPop.style.setProperty('--pin', p.acc || (st && st.accent) || '#F4F1EA');
+    if (isoPopN) isoPopN.textContent = pad2(p.n);
+    if (isoPopName) isoPopName.textContent = p.label;
+    if (isoPopDesc) isoPopDesc.textContent = p.desc || '';
+    if (isoPopMark) {
+      const im = isoPopMark.querySelector('img');
+      if (p.mark) { im.src = p.mark; im.alt = p.label + ' 길드 마크'; isoPopMark.hidden = false; }
+      else { isoPopMark.hidden = true; im.removeAttribute('src'); }
+    }
+    isoPop.hidden = false;
+    isoPop.classList.remove('is-in'); void isoPop.offsetWidth; isoPop.classList.add('is-in');
+  }
+  if (isoPopClose) isoPopClose.addEventListener('click', isoPopHide);
   let isoPinCur = -1;
   /* v7.6 — 전술 맵 카메라 줌 (핀/목록 클릭 → 1.65× 줌인 · 같은 핀 재클릭 또는 전체 보기 → 1× 복귀) */
   const ISO_ZOOM = 1.65;
@@ -6319,6 +6560,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     }
   }
   function isoZoomOut(instant) {
+    isoPopHide();
     const on = isoZoomed || (isoFrameBox && isoFrameBox.classList.contains('is-zoomed'));
     isoZoomed = false; isoZoomIdx = -1;
     if (isoFrameBox) isoFrameBox.classList.remove('is-zoomed');
@@ -6347,6 +6589,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     if (isoCapName) isoCapName.textContent = p.label;
     if (isoCapDesc) isoCapDesc.textContent = p.desc || (sp && sp.desc) || '';
     if (isoCap) isoCap.hidden = false;
+    isoPopShow(p);
   }
   function isoPinFromSpot(code) {
     const zd = isoZoneData(curZone); if (!zd || !zd.pins || !zd.pins.length) return;
@@ -6911,7 +7154,14 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       if (trdRole) trdRole.innerHTML = car.role;
       if (trdSpec) trdSpec.innerHTML = car.spec;
       if (trdMood) trdMood.innerHTML = car.mood;
-      if (trDetail) trDetail.classList.remove('is-swap');
+      if (trDetail) {
+        $$('.trd-img', trDetail).forEach((im, k) => im.classList.toggle('is-on', k === i));
+        const cno = $('#trdCapNo'), cen = $('#trdCapEn'), ctag = $('#trdTagTxt');
+        if (cno) cno.textContent = `${car.no} / 08`;
+        if (cen) cen.textContent = car.en;
+        if (ctag) ctag.textContent = `${car.no} · INTERIOR ARCHIVE`;
+        trDetail.classList.remove('is-swap');
+      }
     };
     if (trDetail && changed && !reduceMotion()) {
       trDetail.classList.add('is-swap');
@@ -7044,7 +7294,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   })();
 
   /* ---------------------------------------------------------
-     ROSTER — 05 등장인물: 길드 챕터별 1열 대형 .gm-card (11명 · 딱 한 번씩)
+     ROSTER — 05 ALL CAST 요약 스트립 (v7.9 · 긴 1열 대형 카드 벽 제거, 04 #lpCast 로 일원화)
      --------------------------------------------------------- */
   const rosterSection = $('#roster');
 
@@ -7076,40 +7326,61 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     el.__accTween = state;
   }
 
-  L.CHARS.forEach((c) => {
-    const host = document.querySelector(`.gm-list[data-grid="${c.guild}"]`);
-    if (host) host.insertAdjacentHTML('beforeend', guildMemberCard(c));
-  });
-  /* 05 카드 클릭 — 아트/도시에 열기 버튼 → 인물 도시에 모달 */
-  if (rosterSection) rosterSection.addEventListener('click', e => {
-    if (!e.target.closest) return;
-    if (e.target.closest('.gm-art-tab')) return;          /* CUT ↔ POSTER 전환은 아래 document 핸들러가 처리 */
-    const card = e.target.closest('.gm-card[data-key]');
-    if (!card) return;
-    if (!e.target.closest('.gm-open, .gm-art')) return;
-    const btn = card.querySelector('.gm-open');
-    if (btn) openModal(Number(btn.dataset.openChar));
-  });
-  function toggleArtTab(btn) {
-    const fig = btn.closest('.gm-art');
-    if (!fig) return;
-    fig.dataset.art = btn.dataset.artSet === 'poster' ? 'poster' : 'cut';
-    $$('.gm-art-tab', fig).forEach(b => {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-  }
-  document.addEventListener('click', e => {
-    const tab = e.target.closest ? e.target.closest('.gm-art-tab') : null;
-    if (tab) toggleArtTab(tab);
-  });
-
   /* ---------------------------------------------------------
-     LIFEPATH — 첫 정차, 세 갈래 출발지 (3-choice selector + route brief)
+     LIFEPATH — 첫 정차, 세 갈래 출발지 (v7.9)
+     · 상단 3카드: 출발 지역명 큼직 + 길드 이름 + 지역 태그
+     · 스티키 길드 전환 바(#guildBar) — 스크롤 중에도 topbar 아래 고정, 클릭 시 즉시 교체
+     · 같은 자리에서 ① 길드 브리핑(#lpBrief) → ② 인원 컴팩트 세로 카드(#lpCast) 교체
      --------------------------------------------------------- */
   const lpShell = $('#lpShell'), lpCards = $('#lpCards'), lpBrief = $('#lpBrief'), lpTabs = $('#lpTabs');
+  const guildBar = $('#guildBar'), lpCast = $('#lpCast');
   let lpCur = 0;
+
+  /* 길드별 인원 구성: 실존 누끼(CHARS) + 빈 세로 슬롯(GUILD_META.count 까지) */
+  function lpGuildRoster(gid) {
+    const g = L.GUILD_META[gid];
+    const members = L.CHARS.map((c, i) => ({ c, i })).filter(o => o.c.guild === gid);
+    const used = new Set(members.map(o => Number(String(o.c.code).replace(/[^0-9]/g, ''))));
+    const slots = [];
+    for (let n = 1; n <= g.count; n++) if (!used.has(n)) slots.push({ num: n, code: `${g.prefix}—${pad2(n)}` });
+    return { g, members, slots };
+  }
+  function lpCardHTML(o, n, g) {
+    const c = o.c;
+    return `<button class="pc-card" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 도시에 열기">` +
+        `<span class="pc-frame">` +
+          `<img class="pc-art" src="${L.ART.cut[c.key]}" alt="${c.name} 누끼 일러스트" loading="lazy">` +
+          `<span class="pc-badge"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span>` +
+          `<span class="pc-num" aria-hidden="true">${pad2(n)}</span>` +
+        `</span>` +
+        `<span class="pc-cap"><span class="pc-en mono">${c.en} · ${c.code}</span><strong class="pc-name">${c.name}</strong></span>` +
+        `<span class="pc-role">${c.tagline}</span>` +
+      `</button>`;
+  }
+  function lpSlotHTML(s, n, g) {
+    return `<div class="pc-card pc-card--slot" style="--cacc:${g.accent}" aria-label="${g.short} 빈 슬롯 ${pad2(n)}">` +
+        `<span class="pc-frame">` +
+          `<span class="pc-slot-tag"><b>빈 슬롯</b><i>PORTRAIT SLOT</i></span>` +
+          `<span class="pc-badge pc-badge--code">${g.prefix}</span>` +
+          `<span class="pc-num" aria-hidden="true">${pad2(n)}</span>` +
+        `</span>` +
+        `<span class="pc-cap"><span class="pc-en mono">${s.code}</span><strong class="pc-name">—</strong></span>` +
+        `<span class="pc-role">추후 공개</span>` +
+      `</div>`;
+  }
+  function renderLpCast(p) {
+    if (!lpCast) return;
+    const { g, members, slots } = lpGuildRoster(p.guild);
+    const cards = [];
+    let k = 0;
+    members.forEach(o => { k++; cards.push(lpCardHTML(o, k, g)); });
+    slots.forEach(s => { k++; cards.push(lpSlotHTML(s, k, g)); });
+    lpCast.style.setProperty('--acc', p.accent);
+    lpCast.innerHTML =
+      `<div class="pc-head"><span class="pc-k mono">STEP 02 · 인원 — ${p.no} ${p.regionBig} · ${g.short} ${g.count}인</span>` +
+      `<span class="pc-hint mono">${members.length} / ${g.count} 공개 · 카드를 누르면 상세 도시에가 열립니다</span></div>` +
+      `<div class="pc-grid${g.count <= 3 ? ' pc-grid--3' : ''}">${cards.join('')}</div>`;
+  }
   function renderLp(i, dir) {
     if (!lpShell || !lpCards || !lpBrief) return;
     const n = L.LIFEPATHS.length;
@@ -7128,6 +7399,11 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', String(on));
     });
+    if (guildBar) $$('.gbar-btn', guildBar).forEach((b, k) => {
+      const on = k === lpCur;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
     const sx = (p.spot.x / 1344 * 100).toFixed(2) + '%';
     const sy = (p.spot.y / 756 * 100).toFixed(2) + '%';
     lpBrief.style.setProperty('--acc', p.accent);
@@ -7141,7 +7417,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
           `<div class="lpb-map">` +
             `<img src="${p.map}" alt="${p.mapAlt}" width="1344" height="756" loading="lazy">` +
             `<span class="lpb-spot" style="left:${sx};top:${sy}" aria-hidden="true"><i class="lpb-spot-ring"></i><i class="lpb-spot-ring lpb-spot-ring--late"></i><i class="lpb-spot-core"></i></span>` +
-            `<span class="lpb-spot-tag" style="left:${sx};top:${sy};${p.labelStyle}"><i class="mono">BASE</i>${p.spotLabel}</span>` +
+            `<span class="lpb-spot-tag" style="left:${sx};top:${sy};${p.labelStyle}"><img class="lpb-spot-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024"><i class="mono">BASE</i>${p.spotLabel}</span>` +
           `</div>` +
           `<figcaption class="lpb-cap mono"><span>출발 거점 · ${p.baseName}</span><span>${p.baseDetail}</span></figcaption>` +
         `</figure>` +
@@ -7149,7 +7425,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
           `<div class="lpb-ghead">` +
             `<img class="lpb-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024">` +
             `<div class="lpb-gtitles">` +
-              `<span class="lpb-gk mono">${p.no} · ${p.en} · ${p.guildRole}</span>` +
+              `<span class="lpb-gk mono">${p.no} · ${p.en} · ${p.regionBig} · ${p.guildRole}</span>` +
               `<h3 class="lpb-gname">${p.name}</h3>` +
             `</div>` +
             `<span class="lpb-gtag mono">${p.count} FILES</span>` +
@@ -7182,79 +7458,81 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       if (Route && Route.jump) Route.jump(sid);
     });
     $$('.l00-sweep', lpBrief).forEach(el => { if (typeof sweepPlay === 'function') sweepPlay(el); });
-    /* 이 길드의 주요 인물은 05 등장인물 — 해당 길드 챕터의 1열 대형 .gm-card 로 일원화 (04 안 중복 렌더 제거) */
+    /* v7.9 — 같은 자리(브리핑 바로 아래)에서 그 길드 인원 카드 교체 */
+    renderLpCast(p);
     lpBrief.classList.remove('is-in');
+    if (lpCast) lpCast.classList.remove('is-in');
     void lpBrief.offsetWidth;
-    if (!reduceMotion() && dir) lpBrief.classList.add('is-in');
+    if (!reduceMotion() && dir) { lpBrief.classList.add('is-in'); if (lpCast) lpCast.classList.add('is-in'); }
   }
+  const scrollToGuildBar = () => { if (guildBar) scrollToEl(guildBar, topH()); else scrollToEl(lpBrief, 72); };
   if (lpShell && lpCards) {
     lpCards.innerHTML = L.LIFEPATHS.map((p, i) =>
       `<button class="lp-card${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-path="${p.id}" data-i="${i}" style="--acc:${p.accent}">` +
         `<span class="lp-top"><span class="lp-no mono kt-num">${p.no}</span><span class="lp-emblem"><span class="lp-en mono">${p.en}</span><img class="lp-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024"></span></span>` +
-        `<span class="lp-name kt-head">${p.name}</span>` +
-        `<span class="lp-region mono">${p.region}</span>` +
-        `<span class="lp-tag"><i aria-hidden="true"></i>${p.tag}</span>` +
+        `<span class="lp-region-big">${p.regionBig}</span>` +
+        `<span class="lp-guild-row"><b class="lp-name kt-head">${p.name}</b><span class="lp-en mono">${p.en}</span></span>` +
+        `<span class="lp-tag"><i aria-hidden="true"></i>${p.regionTag}</span>` +
         `<span class="lp-state"><i aria-hidden="true"></i><span>브리핑 보기</span></span>` +
       `</button>`
     ).join('');
     lpCards.classList.add('kt-block');
     if (lpTabs) {
       lpTabs.innerHTML = L.LIFEPATHS.map((p, i) =>
-        `<button class="lp-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${p.accent}"><span class="mono">${p.no}</span><b>${p.name}</b></button>`
+        `<button class="lp-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${p.accent}"><span class="lp-tab-r">${p.regionTab}</span><b>${p.name}</b></button>`
       ).join('');
       $$('.lp-tab', lpTabs).forEach(t => t.addEventListener('click', () => {
         const k = Number(t.dataset.i);
-        if (k !== lpCur) renderLp(k, 1);
+        if (k !== lpCur) { renderLp(k, 1); scrollToGuildBar(); }
+        else scrollToGuildBar();
       }));
+    }
+    if (guildBar) {
+      guildBar.innerHTML = L.LIFEPATHS.map((p, i) =>
+        `<button class="gbar-btn${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${p.accent}">` +
+          `<img class="gbar-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024">` +
+          `<span class="gbar-txt"><span class="gbar-region">${p.regionBig}</span><span class="gbar-sub"><b>${p.name}</b><i>${p.regionTag}</i></span></span>` +
+        `</button>`
+      ).join('');
+      guildBar.addEventListener('click', e => {
+        const b = e.target.closest ? e.target.closest('.gbar-btn') : null;
+        if (!b) return;
+        const k = Number(b.dataset.i);
+        if (k !== lpCur) renderLp(k, 1);
+      });
     }
     $$('.lp-card', lpCards).forEach(c => c.addEventListener('click', () => {
       const k = Number(c.dataset.i);
       if (k !== lpCur) renderLp(k, 1);
+      scrollToGuildBar();
     }));
+    if (lpCast) lpCast.addEventListener('click', e => {
+      const b = e.target.closest ? e.target.closest('.pc-card[data-open-char]') : null;
+      if (b) openModal(Number(b.dataset.openChar));
+    });
     renderLp(0, 0);
   }
 
   /* ---------------------------------------------------------
      GUILD WINDOW — 첫 정차 길드 창 (dark modal · 01/02/03 탭 · ESC/배경 닫기)
+     v7.9 — 새 누끼 데이터 기준으로 카드 단순화(UI 진입점은 없음 · QA 훅 전용)
      --------------------------------------------------------- */
   const gm = $('#guildModal'), gmBody = $('#gmBody'), gmTabs = $('#gmTabs');
   const gmName = $('#gmName'), gmEn = $('#gmEn'), gmLede = $('#gmLede'), gmKicker = $('#gmKicker'), gmFootL = $('#gmFootL'), gmMark = $('#gmMark');
   const GUILD_ORDER = ['crew', 'rust', 'dead'];
   let gmCur = 'crew', gmLastFocus = null;
 
-  function genderOf(c) { return (L.GENDER && L.GENDER[c.key]) || L.GENDER_UNSET || '미정 (가칭)'; }
-
   function guildMemberCard(c) {
     const g = L.GUILD_META[c.guild];
-    const isReal = !!c.real;
-    const art = isReal ? ((L.ART.modalCut && L.ART.modalCut[c.key]) || L.ART.cut[c.key]) : L.ART.full[c.key];
-    const name = c.name || c.role;
-    const role = isReal ? c.role : c.sub;
-    const traits = (isReal && c.personality) ? c.personality : c.tags;
-    const specs = (isReal && c.specs) ? `<dl class="gm-specs">` + c.specs.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('') + `</dl>` : '';
-    const poster = isReal ? (L.ART.poster && L.ART.poster[c.key]) : '';
-    const artFig = poster
-      ? `<figure class="gm-art" data-art="cut">` +
-          `<img class="gm-art-cut" src="${art}" alt="${name} 누끼 일러스트" loading="lazy">` +
-          `<img class="gm-art-poster" src="${poster}" alt="${name} 포스터 화보" loading="lazy">` +
-          `<div class="gm-art-tabs" role="group" aria-label="${name} 아트 보기 전환">` +
-            `<button class="gm-art-tab is-active" type="button" data-art-set="cut" aria-pressed="true">CUT</button>` +
-            `<button class="gm-art-tab" type="button" data-art-set="poster" aria-pressed="false">POSTER</button>` +
-          `</div>` +
-        `</figure>`
-      : `<figure class="gm-art"><img src="${art}" alt="${name} 일러스트" loading="lazy"></figure>`;
-    return `<article class="gm-card${isReal ? ' gm-card--real' : ''}" data-key="${c.key}" style="--cacc:${isReal ? c.accent : g.accent}">` +
-      artFig +
+    const bg = (c.blocks || []).find(b => /BACKGROUND/.test(b[0]));
+    return `<article class="gm-card gm-card--real" data-key="${c.key}" style="--cacc:${g.accent}">` +
+      `<figure class="gm-art"><img src="${L.ART.cut[c.key]}" alt="${c.name} 누끼 일러스트" loading="lazy"></figure>` +
       `<div class="gm-info">` +
-        `<span class="gm-code mono">${c.code} · ${g.en}${isReal ? '' : ' · 가칭'}</span>` +
-        `<h3 class="gm-mname">${name}</h3>` +
-        `<div class="gm-mmeta"><span><i>성별</i>${genderOf(c)}</span><span><i>역할</i>${role}</span></div>` +
-        `<div class="gm-chips">${traits.map(t => `<span>${t}</span>`).join('')}</div>` +
-        `<p class="gm-desc">${c.desc}</p>` +
-        `<p class="gm-rel">${c.rel}</p>` +
+        `<span class="gm-code mono">${c.code} · ${g.en}</span>` +
+        `<h3 class="gm-mname">${c.name}</h3>` +
+        `<div class="gm-mmeta"><span><i>역할</i>${c.role}</span><span><i>키워드</i>${c.tagline}</span></div>` +
+        `<p class="gm-desc">${bg ? bg[1] : c.sub}</p>` +
         `<blockquote class="gm-quote">${c.line}</blockquote>` +
-        specs +
-        `<span class="gm-key mono">SPECIES — ${c.species}</span>` +
         `<button class="gm-open" type="button" data-open-char="${L.CHARS.indexOf(c)}">도시에 열기 →</button>` +
       `</div></article>`;
   }
@@ -7313,15 +7591,17 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     });
   }
 
+  function topH() {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'));
+    return Number.isFinite(v) ? v : 56;
+  }
   function scrollToEl(el, offset) {
     if (!el) return;
     const y = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 
-  /* STEP 01 → 02 → 03 연결
-     · 04 브리핑의 '이 길드 주요 인물 보기 ↓' → 05 해당 길드 챕터로 스크롤 + 잠깐 강조 펄스
-     · 05 챕터의 '04 길드 브리핑 보기 ↑' → 04 브리핑으로 (그 길드 선택 상태 유지) + 펄스 */
+  /* STEP 01 → 02 → 03 연결 (v7.9 — 인원 카드는 04 안 #lpCast 로 일원화) */
   function pulseClass(el, cls, ms) {
     if (!el) return;
     el.classList.remove(cls);
@@ -7331,16 +7611,16 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     el.__pulseT = setTimeout(() => el.classList.remove(cls), ms || 2400);
   }
   function focusGuildChapter(guild) {
-    const ch = document.getElementById('guild-' + guild);
-    if (!ch) return;
-    ch.hidden = false;
-    scrollToEl(ch, 72);
-    pulseClass(ch, 'is-target', 2300);
+    const k = L.LIFEPATHS.findIndex(p => p.guild === guild);
+    if (k >= 0 && lpShell && lpCards) renderLp(k, 1);
+    const target = lpCast || lpBrief;
+    scrollToEl(target, 92);
+    pulseClass(target, 'is-target', 2000);
   }
   function focusGuildBrief(guild) {
     const k = L.LIFEPATHS.findIndex(p => p.guild === guild);
     if (k >= 0 && lpShell && lpCards) renderLp(k, 1);
-    scrollToEl(lpBrief, 72);
+    if (guildBar) scrollToEl(guildBar, topH()); else scrollToEl(lpBrief, 72);
     pulseClass(lpBrief, 'is-target', 2000);
   }
   $$('.gch-back').forEach(a => a.addEventListener('click', e => {
@@ -7356,7 +7636,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     if (filter !== 'all' && ch) pulseClass(ch, 'is-target', 2300);
   }
 
-  /* STEP 레일 — 시작(01) → 길드(02) → 캐릭터(03) 흐름 표시 + 점프 */
+  /* STEP 레일 — 출발지(01) → 길드(02) → 전체 얼굴(03) 흐름 표시 + 점프 */
   const flowRail = $('#flowRail');
   if (flowRail) {
     const fSteps = $$('.flow-step', flowRail);
@@ -7364,11 +7644,11 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       e.preventDefault();
       const to = s.dataset.flow;
       if (to === 'cards' && lpCards) scrollToEl(lpCards, 110);
-      else if (to === 'brief' && lpBrief) scrollToEl(lpBrief, 92);
+      else if (to === 'brief') { if (guildBar) scrollToEl(guildBar, topH()); else if (lpBrief) scrollToEl(lpBrief, 92); }
       else if (to === 'roster' && rosterSection) scrollToEl(rosterSection, 56);
     }));
     const setNow = k => fSteps.forEach((s, i) => s.classList.toggle('is-now', i === k));
-    /* 스크롤 위치에 따라 STEP 01(출발지) ↔ STEP 02(브리핑) 표시 동기화 */
+    /* 스크롤 위치에 따라 STEP 출발지 ↔ 길드 표시 동기화 */
     let fRaf = 0;
     const syncNow = () => {
       fRaf = 0;
@@ -7381,22 +7661,8 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     syncNow();
   }
 
-  /* 05 대형 카드 등장 — 스크롤 진입 시 한 번만 상승 (기본 상태는 항상 보임) */
-  (function cardReveal() {
-    const list = $$('.gm-list .gm-card');
-    if (!list.length || reduceMotion() || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
-    list.forEach(el => io.observe(el));
-  })();
-
   /* ---------------------------------------------------------
-     ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (3단 가로 와이드)
+     ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (v7.9 슬림 요약 스트립 · 6인 누끼 + 5 빈 슬롯)
      --------------------------------------------------------- */
   const castGuilds = $('#castGuilds');
   const CAST_ROLE = { crew: 'CREW', rust: 'SCAVENGER', dead: 'MEDICAL' };
@@ -7408,20 +7674,23 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   if (castGuilds) {
     castGuilds.innerHTML = GUILD_ORDER.map(gid => {
       const g = L.GUILD_META[gid], z = CAST_ZONE[gid];
-      const members = L.CHARS.map((c, i) => ({ c, i })).filter(o => o.c.guild === gid);
-      const faces = members.map((o, k) => {
-        const c = o.c, real = !!c.real;
-        const nm = c.name || c.role;
-        const src = real ? ((L.ART.modalCut && L.ART.modalCut[c.key]) || L.ART.cut[c.key]) : '';
-        const inner = real
-          ? `<img src="${src}" alt="${nm} 얼굴" loading="lazy">`
-          : `<span class="cg-slot-code mono">${c.code}</span><span class="cg-slot-num" aria-hidden="true">${pad2(k + 1)}</span><span class="cg-slot-k mono">Portrait slot</span>`;
-        return `<button class="cg-face ${real ? 'cg-face--real' : 'cg-face--slot'}" type="button" data-open-char="${o.i}" style="--cacc:${real ? c.accent : g.accent}" aria-label="${nm} — 도시에 열기">` +
-          `<span class="cg-face-img">${inner}</span>` +
-          `<strong class="cg-face-name">${nm}</strong>` +
-          `<span class="cg-face-mark"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span>` +
+      const { members, slots } = lpGuildRoster(gid);
+      const faceReal = (o, k) => {
+        const c = o.c;
+        return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 도시에 열기">` +
+          `<span class="cg-face-img"><img src="${L.ART.cut[c.key]}" alt="${c.name} 얼굴" loading="lazy"></span>` +
+          `<span class="cg-face-txt"><strong class="cg-face-name">${c.name}</strong>` +
+          `<span class="cg-face-mark"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span></span>` +
         `</button>`;
-      }).join('');
+      };
+      const faceSlot = (s, k) => `<div class="cg-face cg-face--slot" style="--cacc:${g.accent}" aria-label="빈 슬롯 ${s.code}">` +
+          `<span class="cg-face-img"><span class="cg-slot-code mono">${s.code}</span></span>` +
+          `<span class="cg-face-txt"><strong class="cg-face-name">빈 슬롯</strong>` +
+          `<span class="cg-face-mark"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span></span>` +
+        `</div>`;
+      let faces = '';
+      members.forEach((o, k) => { faces += faceReal(o, k); });
+      slots.forEach((s, j) => { faces += faceSlot(s, members.length + j); });
       return `<article class="cg" data-guild="${gid}" style="--gacc:${g.accent}">` +
         `<div class="cg-guild">` +
           `<img class="cg-guild-mark" src="${g.mark}" alt="" width="1024" height="1024" loading="lazy">` +
@@ -7443,200 +7712,80 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     }).join('');
     castGuilds.addEventListener('click', e => {
       const b = e.target.closest ? e.target.closest('.cg-face') : null;
-      if (b) openModal(Number(b.dataset.openChar));
+      if (b && b.dataset.openChar != null) openModal(Number(b.dataset.openChar));
     });
   }
 
   /* ---------------------------------------------------------
-     CHARACTER DOSSIER MODAL — 산킨도쿄 split layout
-     (+ CADUCEUS graphic poster mode: accent tint, poster layers,
-      stills preview switch, APPEARANCE / PERSONALITY / FIRST DAY / RECORD)
+     CHARACTER DOSSIER MODAL — v7.9 THEMIS 레지스트리 + ● REC · SCENE
      --------------------------------------------------------- */
-  const modal = $('#charModal'), panel = $('.cm-panel', modal), cmImg = $('#cmImg'), paper = $('#cmPaper');
-  const cmVisual = $('#cmVisual'), cmBgMedia = $('#cmBgMedia');
-  let curChar = 0, lastFocus = null, activeStill = -1;
-
-  /* optional looping bg media (BG_MEDIA map) — empty today → exact static portrait, zero requests */
-  function fillBgMedia(src, label) {
-    if (!cmBgMedia) return;
-    while (cmBgMedia.firstChild) cmBgMedia.removeChild(cmBgMedia.firstChild);
-    if (!src) {
-      cmBgMedia.hidden = true;
-      cmBgMedia.style.removeProperty('--media-op');
-      if (cmVisual) cmVisual.classList.remove('has-media');
-      return;
-    }
-    const isVideo = /\.(mp4|webm|mov)([?#].*)?$/i.test(src);
-    const el = document.createElement(isVideo ? 'video' : 'img');
-    el.className = 'cm-media-el';
-    el.src = src;
-    el.setAttribute('aria-hidden', 'true');
-    if (isVideo) {
-      el.autoplay = true; el.loop = true; el.muted = true; el.playsInline = true;
-      el.setAttribute('playsinline', ''); el.setAttribute('muted', '');
-    } else {
-      el.alt = '';
-    }
-    cmBgMedia.appendChild(el);
-    cmBgMedia.hidden = false;
-    cmBgMedia.style.setProperty('--media-op', String(L.BG_MEDIA_OPACITY == null ? 0.5 : L.BG_MEDIA_OPACITY));
-    if (cmVisual) cmVisual.classList.add('has-media');
-  }
-
-  function currentImgSrc(c) { return c.real ? ((L.ART.modalCut && L.ART.modalCut[c.key]) || L.ART.cut[c.key]) : L.ART.full[c.key]; }
-
-  function resetStill() {
-    activeStill = -1;
-    cmVisual.classList.remove('is-still');
-    const cap = $('#cmStillCap');
-    if (cap) cap.hidden = true;
-    $$('.m-still.is-active', modal).forEach(el => el.classList.remove('is-active'));
-  }
-
-  function previewStill(btn) {
-    const c = L.CHARS[curChar];
-    if (!c || !c.real) return;
-    const k = Number(btn.dataset.k);
-    if (activeStill === k) {
-      resetStill();
-      cmImg.src = currentImgSrc(c);
-      cmImg.alt = `${c.name} 일러스트`;
-      return;
-    }
-    activeStill = k;
-    $$('.m-still', modal).forEach(el => el.classList.toggle('is-active', el === btn));
-    cmImg.src = btn.dataset.src;
-    cmImg.alt = `${c.name} 장면 컷 0${k + 1}`;
-    cmVisual.classList.add('is-still');
-    const cap = $('#cmStillCap');
-    if (cap) { cap.hidden = false; const t = $('#cmStillCapTxt'); if (t) t.textContent = `STILL 0${k + 1} · ${c.en}`; }
-    cmVisual.classList.remove('is-shot');
-    void cmVisual.offsetWidth;
-    cmVisual.classList.add('is-shot');
-  }
+  const modal = $('#charModal'), panel = $('.cm-panel', modal);
+  let curChar = 0, lastFocus = null;
+  const scz = $('#sceneZoom'), sczFrame = $('#sczFrame'), sczName = $('#sczName'), sczDesc = $('#sczDesc');
 
   function fillModal(i, dir) {
     const n = L.CHARS.length;
     curChar = ((i % n) + n) % n;
     const c = L.CHARS[curChar], g = L.GUILD_META[c.guild];
-    const isReal = !!c.real;
-    resetStill();
+    const art = L.ART.cut[c.key];
 
-    /* signature accent (smooth cross-fade) + tint mode */
-    tweenAccent(modal, isReal ? c.accent : '#C93B22', dir ? 300 : 0);
-    modal.dataset.real = isReal ? '1' : '0';
+    /* signature accent (smooth cross-fade) */
+    tweenAccent(modal, g.accent, dir ? 300 : 0);
     modal.dataset.key = c.key;
+    modal.dataset.guild = c.guild;
 
-    $('#cmMeta').textContent = isReal
-      ? `${pad2(curChar + 1)} / ${pad2(n)} · ${g.en} · CONFIRMED${c.metaNote || ''}`
-      : `${pad2(curChar + 1)} / ${pad2(n)} · ${g.en} · 가칭`;
-    $('#cmRole').textContent = c.name || c.role;
-    $('#cmSub').textContent = isReal ? `${c.code} · ${g.short} · ${c.role}` : `${c.code} · ${c.sub}`;
+    /* 1 · 상단 16:9 아트 배너 슬롯 (가로 아트가 생기면 c.wideArt 또는 #thArtWide.src 에 경로만 넣으면 표시) */
+    const thArt = $('#thArt');
+    thArt.classList.toggle('has-wide', !!c.wideArt);
+    const wide = $('#thArtWide');
+    if (c.wideArt) { wide.src = c.wideArt; wide.alt = `${c.name} 와이드 아트`; } else wide.removeAttribute('src');
+    const cut = $('#thArtCut');
+    cut.src = art; cut.alt = '';
+    $('#thFile').textContent = `FILE ${pad2(curChar + 1)} / ${pad2(n)}`;
+    $('#thArtCode').textContent = `${c.code} · ${g.en}`;
+    $('#thSignMark').src = g.mark;
+    $('#thSignMark').alt = `${g.short} 마크`;
+    $('#thSignName').textContent = g.en;
+
+    /* 2 · 크림 레지스트리 정보판 */
+    $('#thBadgeGuild').textContent = g.en;
+    $('#thBadgeRole').textContent = g.roleBadge || g.chip;
+    $('#cmBigName').textContent = c.en;
+    $('#cmKrName').textContent = c.name;
+    $('#cmRoman').textContent = `${c.code} · ${c.sub}`;
     $('#cmQuoteTxt').textContent = c.line;
+    $('#cmSpecs').innerHTML = (c.specs || []).map(([k, v]) =>
+      `<div><dt><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`).join('');
+    $('#cmBlocks').innerHTML = (c.blocks || []).map(([k, v]) =>
+      `<div class="th-block"><span class="th-lab">${k}</span><p>${v}</p></div>`).join('');
+    $('#cmFileCode').textContent = `${c.code} · ${c.en}`;
 
-    /* hashtag / role chips */
-    const chips = $('#cmChips');
-    if (isReal) {
-      chips.hidden = false;
-      const tags = c.hashtags || [];
-      const dup = tags.some(t => t.replace('#', '') === String(c.role).replace(/\s/g, ''));
-      chips.innerHTML = tags.map((t, k) => `<span class="chip${k === 0 ? ' chip--acc' : ''}">${t}</span>`).join('') +
-        (dup ? '' : `<span class="chip">${c.role}</span>`);
+    /* 3 · ● REC · SCENE — data-video-src 에 MP4 경로가 있으면 자동 재생 비디오, 없으면 스틸 */
+    const sc = c.scene || {};
+    const frame = $('#thSceneFrame');
+    frame.dataset.videoSrc = sc.video || '';
+    const host = $('#thSceneMedia');
+    host.innerHTML = '';
+    if (sc.video) {
+      const v = document.createElement('video');
+      v.src = sc.video; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
+      host.appendChild(v);
     } else {
-      chips.hidden = true;
-      chips.innerHTML = '';
+      const im = document.createElement('img');
+      im.src = sc.still || art;
+      im.alt = `${c.name} 장면 스틸`;
+      host.appendChild(im);
     }
+    $('#thSceneNo').textContent = `SCENE ${pad2(curChar + 1)} / ${pad2(n)}`;
+    $('#thSceneIdx').textContent = pad2(curChar + 1);
+    $('#thSceneName').textContent = c.name;
+    $('#thSceneDesc').textContent = sc.desc || '';
 
-    /* spec rows (dynamic per character) */
-    const specs = $('#cmSpecs');
-    if (isReal) {
-      specs.innerHTML = c.specs.map(([k, v], r) =>
-        `<div style="--d:4;--r:${r}"><dt class="mono"><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`
-      ).join('');
-    } else {
-      specs.innerHTML =
-        `<div style="--d:4;--r:0"><dt class="mono"><i aria-hidden="true"></i>ROLE</dt><dd>${c.sub}</dd></div>` +
-        `<div style="--d:4;--r:1"><dt class="mono"><i aria-hidden="true"></i>GUILD</dt><dd>${g.name} · ${g.count}인</dd></div>` +
-        `<div style="--d:4;--r:2"><dt class="mono"><i aria-hidden="true"></i>PROFILE</dt><dd class="is-slot">${L.CHAR_PROFILE}</dd></div>` +
-        `<div style="--d:4;--r:3"><dt class="mono"><i aria-hidden="true"></i>ZONE</dt><dd>${L.CHAR_ZONE[c.key] || ''}</dd></div>`;
-    }
-
-    /* STATUS // mini bars */
-    const status = $('#cmStatus');
-    if (isReal && c.status) {
-      status.hidden = false;
-      status.innerHTML = c.status.map(s =>
-        `<div class="m-stat"><div class="m-stat-top"><span>${s.k}</span><b class="mono">${s.txt || (s.v + '%')}</b></div><span class="m-stat-bar" aria-hidden="true"><i style="width:${s.v}%"></i></span></div>`
-      ).join('');
-    } else {
-      status.hidden = true;
-      status.innerHTML = '';
-    }
-
-    $('#cmDesc').innerHTML = c.desc;
-    $('#cmRel').innerHTML = c.rel;
-    $('#cmKeys').textContent = `KEYWORDS — ${c.tags.join(' / ')} · SPECIES — ${c.species}`;
-
-    /* APPEARANCE · PERSONALITY · FIRST DAY · RECORD */
-    const extra = $('#cmExtra');
-    if (isReal) {
-      extra.hidden = false;
-      $('#cmAppearance').textContent = c.appearance || '';
-      $('#cmTraits').innerHTML = (c.personality || []).map(p => `<span>${p}</span>`).join('');
-      $('#cmFirstTxt').textContent = (c.firstDay || '').replace('{user}', '당신');
-      $('#cmRecord').innerHTML = (c.record || []).map(([k, v]) =>
-        `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('');
-    } else {
-      extra.hidden = true;
-    }
-
-    /* landscape graphic banner */
-    const bw = $('#cmBannerWrap');
-    if (isReal && L.ART.banner[c.key]) {
-      bw.hidden = false;
-      $('#cmBanner').src = L.ART.banner[c.key];
-      $('#cmBanner').alt = `${c.name} 그래픽 배너`;
-      $('#cmBannerCap').textContent = `${c.code} · ${c.en}`;
-    } else {
-      bw.hidden = true;
-      $('#cmBanner').removeAttribute('src');
-    }
-
-    /* left visual */
-    cmImg.src = currentImgSrc(c);
-    cmImg.alt = isReal ? `${c.name} 일러스트` : `${c.role} 전신 일러스트`;
-    if (isReal) {
-      $('#cmBgName').innerHTML = c.en.replace(' ', '<br>');
-      $('#cmPosterCode').textContent = `${c.code} · ${g.en}`;
-    }
-    fillBgMedia(L.BG_MEDIA ? L.BG_MEDIA[c.key] : '', c.name || c.role);
-
-    /* pass + stills */
-    $('#cmPassCode').textContent = c.code;
-    $('#cmPassGuild').textContent = `${g.en} · OUROBOROS`;
-    $('#cmPassRole').textContent = c.name || c.role;
-    const st = L.STILLS[c.key] || [];
-    const stillsHost = $('#cmStills');
-    if (isReal) {
-      stillsHost.innerHTML = st.map((src, k) =>
-        `<button class="m-still" type="button" data-src="${src}" data-k="${k}" aria-label="${c.name} 장면 컷 0${k + 1} 크게 보기">` +
-          `<img src="${src}" alt="${c.name} 장면 컷 0${k + 1}"><figcaption>0${k + 1}</figcaption>` +
-        `</button>`
-      ).join('');
-      $('#cmStillsK').textContent = 'STILLS 01 / 02 / 03 — 눌러서 크게 보기';
-    } else {
-      stillsHost.innerHTML = st.map((src, k) => {
-        const u = src.startsWith('./') ? src : `./images/${src}.png`;
-        return `<figure><img src="${u}" alt="${c.role} 장면 컷 0${k + 1}"><figcaption>0${k + 1}</figcaption></figure>`;
-      }).join('');
-      $('#cmStillsK').textContent = 'STILLS 01 / 02 / 03';
-    }
-
-    const prevC = L.CHARS[(curChar - 1 + n) % n], nextC = L.CHARS[(curChar + 1) % n];
-    $('#cmPrevName').textContent = prevC.name || prevC.role;
-    $('#cmNextName').textContent = nextC.name || nextC.role;
+    $('#cmPrevName').textContent = L.CHARS[(curChar - 1 + n) % n].name;
+    $('#cmNextName').textContent = L.CHARS[(curChar + 1) % n].name;
     $('#cmCount').textContent = `${pad2(curChar + 1)} / ${pad2(n)}`;
-    paper.scrollTop = 0;
+    const scroller = $('#cmScroll'); if (scroller) scroller.scrollTop = 0;
   }
   function replayModal(dir) {
     panel.classList.remove('is-anim', 'dir-next', 'dir-prev');
@@ -7656,29 +7805,48 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
   }
   function closeModal() {
     if (modal.hidden) return;
+    closeSceneZoom();
     modal.hidden = true;
     root.classList.remove('is-locked');
-    resetStill();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function stepModal(d) {
     fillModal(curChar + d, d);
     replayModal(d);
   }
+  /* SCENE 크게 보기 — 눌러서 크게 ↗ */
+  function openSceneZoom() {
+    if (!scz) return;
+    const c = L.CHARS[curChar], sc = c.scene || {};
+    sczFrame.innerHTML = '';
+    if (sc.video) {
+      const v = document.createElement('video');
+      v.src = sc.video; v.controls = true; v.autoplay = true; v.loop = true; v.muted = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      sczFrame.appendChild(v);
+    } else {
+      const im = document.createElement('img');
+      im.src = sc.still || L.ART.cut[c.key];
+      im.alt = `${c.name} 장면 크게 보기`;
+      sczFrame.appendChild(im);
+    }
+    sczName.textContent = c.name;
+    sczDesc.textContent = sc.desc || '';
+    scz.hidden = false;
+    $('#sczClose').focus({ preventScroll: true });
+  }
+  function closeSceneZoom() {
+    if (!scz || scz.hidden) return;
+    scz.hidden = true;
+    sczFrame.innerHTML = '';
+  }
   $('#cmClose').addEventListener('click', closeModal);
   $('#cmScrim').addEventListener('click', closeModal);
   $('#cmPrev').addEventListener('click', () => stepModal(-1));
   $('#cmNext').addEventListener('click', () => stepModal(1));
-  $('#cmStills').addEventListener('click', e => {
-    const b = e.target.closest('.m-still');
-    if (b) previewStill(b);
-  });
-  $('#cmStillBack').addEventListener('click', () => {
-    const c = L.CHARS[curChar];
-    resetStill();
-    cmImg.src = currentImgSrc(c);
-    cmImg.alt = c.real ? `${c.name} 일러스트` : `${c.role} 전신 일러스트`;
-  });
+  $('#thSceneExpand').addEventListener('click', openSceneZoom);
+  $('#sczClose').addEventListener('click', closeSceneZoom);
+  if (scz) scz.addEventListener('click', e => { if (e.target === scz) closeSceneZoom(); });
 
   /* ---------------------------------------------------------
      CLASSIFIED DRAWER — 비밀
@@ -7716,6 +7884,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
      --------------------------------------------------------- */
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      if (scz && !scz.hidden) { closeSceneZoom(); return; }
       if (cdOpen) { closeCd(); return; }
       if (gm && !gm.hidden) { closeGuild(); return; }
       if (!modal.hidden) { closeModal(); return; }
@@ -7723,6 +7892,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
       return;
     }
     if (!modal.hidden) {
+      if (scz && !scz.hidden) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepModal(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepModal(1); }
       else if (e.key === 'Tab') {
@@ -8124,8 +8294,7 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     state: () => ({
       boarded, gateDone: gate.classList.contains('is-done'), modalOpen: !modal.hidden,
       modalKey: L.CHARS[curChar].key, filter, zone: curZone, drawerOpen: cdOpen, bgm: BGM.state(),
-      lp: lpCur, still: activeStill, accent: modal.style.getPropertyValue('--acc').trim(),
-      modalReal: modal.dataset.real
+      lp: lpCur, accent: modal.style.getPropertyValue('--acc').trim()
     }),
     board, openModal, closeModal, applyFilter, selectZone, openCd, closeCd, stepModal,
     selectLp: (i, d) => { renderLp(i, d == null ? 0 : d); return lpCur; },
@@ -8134,7 +8303,10 @@ html.lb-lock,html.lb-lock body{overflow:hidden;}
     selectSpot: i => { selectSpot(i); return curSpot; },
     atlas: () => ({ hits: atlasHits.length, chips: atlasChips.length, active: atlasSvg ? Array.from(new Set($$('.atlas-hit.is-active', atlasSvg).map(e => e.dataset.zone))) : [], spot: ($('#zpSpotName') || {}).textContent || '' }),
     openGuild, closeGuild, guildState: () => ({ open: !!gm && !gm.hidden, guild: gmCur, cards: gmBody ? gmBody.querySelectorAll('.gm-card').length : 0 }),
-    previewStill: k => { const b = modal.querySelector(`.m-still[data-k="${k}"]`); if (b) previewStill(b); return activeStill; },
+    charInfo: () => ({ key: L.CHARS[curChar].key, name: L.CHARS[curChar].name, big: ($('#cmBigName') || {}).textContent || '', file: ($('#thFile') || {}).textContent || '', sceneVideo: ($('#thSceneFrame') || { dataset: {} }).dataset.videoSrc || '', sceneName: ($('#thSceneName') || {}).textContent || '' }),
+    openSceneZoom, closeSceneZoom,
+    isoPop: () => ({ hidden: !isoPop || isoPop.hidden, n: isoPopN ? isoPopN.textContent : '', name: isoPopName ? isoPopName.textContent : '', desc: isoPopDesc ? isoPopDesc.textContent : '', mark: isoPopMark && !isoPopMark.hidden ? (isoPopMark.querySelector('img') || {}).getAttribute('src') : '' }),
+    lpCast: () => ({ guild: L.LIFEPATHS[lpCur].guild, cards: $$('#lpCast .pc-card:not(.pc-card--slot)').length, slots: $$('#lpCast .pc-card--slot').length, names: $$('#lpCast .pc-name').map(e => e.textContent), roles: $$('#lpCast .pc-role').map(e => e.textContent), bar: $$('#guildBar .gbar-btn').map(b => b.querySelector('.gbar-region').textContent + ' / ' + b.querySelector('.gbar-sub b').textContent) }),
     selectCar, setTrainView, trainView: () => (trainBp ? trainBp.dataset.view : ''), trainScroll: () => ({ left: Math.round(trScroll ? trScroll.scrollLeft : 0), scrollW: trScroll ? trScroll.scrollWidth : 0, clientW: trScroll ? trScroll.clientWidth : 0 }),
     train: () => ({ car: trCur, name: (trdName || {}).textContent || '', selected: trSvg ? $$('.car.is-sel', trSvg).map(g => g.dataset.car) : [], dim: trSvg ? $$('.car.is-dim', trSvg).length : 0, gear: window.__L00_TRAIN_GEAR__ ? window.__L00_TRAIN_GEAR__.state() : null }),
     isoMobile: () => ({ nums: isoNums ? $$('.iso-num-btn', isoNums).length : 0, list: isoList ? $$('.iso-list-btn', isoList).length : 0,
