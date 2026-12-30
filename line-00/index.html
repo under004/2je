@@ -6413,9 +6413,11 @@ li.rv{transform:translateY(12px);}
 
     CHARS: [
       /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
+         v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
+         avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 없는 클라인 폴백 전용).
          빈 자리(모이라이 3 · 케르베로스 2)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
-        avatar: '', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
+        avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
         role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
         line: '“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '선장 · 지휘'], ['거점', '기관실 · CAR 01'], ['상태', '탑승 중 · 현역']],
@@ -6429,7 +6431,7 @@ li.rv{transform:translateY(12px);}
         hashtags: ['#모이라이', '#선장'] },
 
       { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
-        avatar: '', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
+        avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
         role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
         line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '고철 관리 · 파워'], ['거점', '01 재터 · 승강장'], ['상태', '활동 중 · 현역']],
@@ -6443,7 +6445,7 @@ li.rv{transform:translateY(12px);}
         hashtags: ['#케르베로스', '#고철관리'] },
 
       { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '안개 정찰',
-        avatar: '', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
+        avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
         role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 주변 확보',
         line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
@@ -6457,7 +6459,7 @@ li.rv{transform:translateY(12px);}
         hashtags: ['#케르베로스', '#정찰'] },
 
       { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
-        avatar: '', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
+        avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
         role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 리더',
         line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '행동대장 · 리더'], ['거점', '02 네온구 · 정차 승강장'], ['상태', '활동 중 · 현역']],
@@ -6485,7 +6487,7 @@ li.rv{transform:translateY(12px);}
         hashtags: ['#카두세우스', '#닥터클라인'] },
 
       { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
-        avatar: '', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
+        avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
         role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
