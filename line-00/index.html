@@ -5818,12 +5818,12 @@ li.rv{transform:translateY(12px);}
     ART: {
       /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0)
          v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0
-         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 에인 → RD-03 라이오스 → RD-04 빈 슬롯 */
+         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯 */
       cut: {
         'L0-01': './images/cast/win.webp',
         'RD-01': './images/cast/hector.webp?v=1',
-        'RD-02': './images/cast/ein.webp',
-        'RD-03': './images/cast/raios.webp',
+        'RD-02': './images/cast/raios.webp',
+        'RD-03': './images/cast/ein.webp',
         'CD-01': './images/cast/jad.webp',
         'CD-02': './images/cast/klein.webp?v=2',
         'CD-03': './images/cast/jane.webp?v=2'
@@ -6411,7 +6411,7 @@ li.rv{transform:translateY(12px);}
     CHAR_ZONE: {
       'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
-      'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 승강장', 'RD-04': '01 재터 · 고철 산'
+      'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
@@ -6420,7 +6420,7 @@ li.rv{transform:translateY(12px);}
          v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
          avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 없는 클라인 폴백 전용).
          v7.10-cd — 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
-         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 에인 → RD-03 라이오스 → RD-04 빈 슬롯.
+         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯.
          빈 자리(모이라이 3 · 케르베로스 1)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
@@ -6450,21 +6450,7 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#대장'] },
 
-      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '안개 정찰',
-        avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
-        role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 주변 확보',
-        line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
-        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
-        blocks: [
-          ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
-          ['TRAITS · 특징', '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 세고, 안개가 짙어지는 방향까지 읽어 낸다.'],
-          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다.'],
-          ['RELATION · 관계', '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다.']
-        ],
-        scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
-        hashtags: ['#케르베로스', '#정찰'] },
-
-      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
+      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
         avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
         role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
         line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
@@ -6477,6 +6463,20 @@ li.rv{transform:translateY(12px);}
         ],
         scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#고철관리'] },
+
+      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '안개 정찰',
+        avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
+        role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 주변 확보',
+        line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
+          ['TRAITS · 특징', '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 세고, 안개가 짙어지는 방향까지 읽어 낸다.'],
+          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다.'],
+          ['RELATION · 관계', '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다.']
+        ],
+        scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#정찰'] },
 
       { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
