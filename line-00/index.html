@@ -1835,7 +1835,7 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .bnav{display:none;}
 @media (max-width:760px){
   .bnav{
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
     position:fixed;left:0;right:0;bottom:0;z-index:88;
     background:rgba(6,6,6,.97);border-top:1px solid var(--hair-d);
     padding-bottom:env(safe-area-inset-bottom);
@@ -2951,6 +2951,72 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
+<style id="v711-style">
+/* =========================================================
+   LINE 00 v7.11 — 04 ROSTER & ROUTE (A안 단일 섹션 통합)
+   선택기 겸 11인 명단(3길드 리본 + 작은 1:1 인물 칩) → 선택 길드 브리핑 + 큰 세로 포스터 카드
+   ========================================================= */
+.ur-pick{margin:0 0 clamp(18px,2.2vw,28px);}
+#start{scroll-margin-top:calc(var(--top) + 8px);}
+.ur-pick-head{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-bottom:10px;font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.5);}
+.ur-pick-head span:first-child{color:var(--verm-on-d);}
+.ur-pick .cast-guilds{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);}
+.ur-pick .cg{position:relative;border:1px solid var(--hair-d);background:#0B0B0E;padding:0 0 12px;transition:border-color .25s ease,box-shadow .3s ease,background-color .25s ease;}
+.ur-pick .cg:hover{border-color:color-mix(in srgb,var(--gacc) 52%,transparent);}
+.ur-pick .cg.is-picked{border-color:var(--gacc);box-shadow:inset 0 0 0 1px var(--gacc),0 0 72px -24px color-mix(in srgb,var(--gacc) 82%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gacc) 8%,#0B0B0E) 0%,#0B0B0E 58%);}
+.ur-pick .cg-guild{appearance:none;width:100%;border:0;border-left:4px solid var(--gacc);border-bottom:1px solid var(--hair-d);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0 18px 0 16px;}
+.ur-pick .cg.is-picked .cg-guild{background-image:linear-gradient(90deg,color-mix(in srgb,var(--gacc) 42%,#0C0C0E) 0%,color-mix(in srgb,var(--gacc) 14%,#0C0C0E) 40%,#0C0C0E 100%),repeating-linear-gradient(118deg,rgba(244,241,234,.05) 0 1px,transparent 1px 9px);}
+.ur-pick .cg-guild:focus-visible{outline:2px solid var(--gacc);outline-offset:-2px;}
+.ur-pick .cg-guild-wm{right:190px;}
+.cg-pick{position:relative;z-index:2;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 14px 9px;border:1px solid rgba(244,241,234,.28);background:rgba(8,8,10,.55);font-weight:800;font-size:12.5px;letter-spacing:-.01em;line-height:1;color:rgba(244,241,234,.86);white-space:nowrap;transition:border-color .22s ease,background-color .22s ease,color .22s ease;}
+.cg-pick b{font-size:10px;line-height:1;color:var(--gacc);}
+.cg-guild:hover .cg-pick{border-color:var(--gacc);color:var(--cream);}
+.cg-pick-on{display:none;align-items:center;gap:7px;}
+.cg-pick-on i{display:block;width:7px;height:7px;flex:none;background:var(--gacc);box-shadow:0 0 10px var(--gacc);}
+.cg.is-picked .cg-pick-go{display:none;}
+.cg.is-picked .cg-pick-on{display:inline-flex;}
+.cg.is-picked .cg-pick{background:var(--gacc);border-color:var(--gacc);color:#070707;}
+.cg.is-picked .cg-pick-on i{background:#070707;box-shadow:none;}
+.ur-pick .cg-faces{margin-top:0;padding:12px 12px 0;gap:10px;}
+
+/* 선택된 길드 패널 상단 — 스티키 인디케이터 + 길드 다시 고르기 (패널 안에서만 고정) */
+.ur-bar{position:sticky;top:var(--top);z-index:46;}
+.ur-bar{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px 6px 16px;background:#0D0D10;border-bottom:1px solid var(--hair-d);box-shadow:0 10px 26px -16px rgba(0,0,0,.8);}
+.ur-bar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);}
+.ur-bar-k{flex:none;font-size:9px;letter-spacing:.14em;color:var(--acc);white-space:nowrap;}
+.ur-bar-g{display:flex;align-items:center;gap:8px;min-width:0;}
+.ur-bar-mark{width:22px;height:22px;object-fit:contain;display:block;flex:none;}
+.ur-bar-name{font-weight:900;font-size:15px;letter-spacing:-.03em;line-height:1.1;color:var(--cream);white-space:nowrap;}
+.ur-bar-sub{font-style:normal;font-weight:600;font-size:11px;letter-spacing:-.01em;color:rgba(244,241,234,.56);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ur-again{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 11px 6px;border:1px solid rgba(244,241,234,.26);background:transparent;font-weight:800;font-size:11.5px;letter-spacing:-.01em;line-height:1;color:rgba(244,241,234,.86);cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease;}
+.ur-again span{font-weight:800;color:var(--acc);}
+.ur-again:hover{border-color:var(--acc);color:var(--cream);background:color-mix(in srgb,var(--acc) 10%,transparent);}
+
+/* 큰 포스터 카드 — 자드(CD-01) 세로 누끼만 살짝 확대 (머리 위 잘림 0 · 클라인·제인과 균형) */
+.pc-card--jad .pc-art{transform:scale(1.12);transform-origin:50% 6%;}
+.pc-card--jad:hover .pc-art,.pc-card--jad:focus-visible .pc-art{transform:scale(1.155);transform-origin:50% 6%;}
+
+@media (max-width:1040px){
+  .ur-pick .cg-guild-wm{display:none;}
+}
+@media (max-width:860px){
+  .ur-pick .cg-guild{padding:0 12px 0 12px;gap:10px;min-height:56px;}
+  .ur-pick .cg-guild-mark{width:32px;height:32px;}
+  .ur-pick .cg-guild-name{font-size:20px;}
+  .cg-pick{padding:7px 9px 6px;font-size:11px;gap:6px;}
+  .ur-pick .cg-faces{padding:10px 8px 0;gap:6px;}
+  .ur-bar{padding:5px 8px 5px 12px;gap:8px;min-height:40px;}
+  .ur-bar-k{display:none;}
+  .ur-bar-mark{width:19px;height:19px;}
+  .ur-bar-name{font-size:13.5px;}
+  .ur-bar-sub{font-size:10px;}
+  .ur-again{padding:6px 8px 5px;font-size:10.5px;gap:4px;}
+}
+@media (max-width:380px){
+  .ur-bar-sub{display:none;}
+}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -2966,7 +3032,6 @@ li.rv{transform:translateY(12px);}
       <a href="#home" data-sec="home" class="is-active">홈</a>
       <a href="#world" data-sec="world">세계관</a>
       <a href="#route" data-sec="route">노선도</a>
-      <a href="#start" data-sec="start">시작</a>
       <a href="#roster" data-sec="roster">인물</a>
     </nav>
     <div class="topbar-actions">
@@ -2998,8 +3063,7 @@ li.rv{transform:translateY(12px);}
     <a href="#home" data-sec="home" class="is-active">홈 <span>00</span></a>
     <a href="#world" data-sec="world">세계관 <span>02</span></a>
     <a href="#route" data-sec="route">노선도 <span>03</span></a>
-    <a href="#start" data-sec="start">시작 <span>04</span></a>
-    <a href="#roster" data-sec="roster">인물 <span>05</span></a>
+    <a href="#roster" data-sec="roster">인물 <span>04</span></a>
   </nav>
 </header>
 
@@ -5487,28 +5551,31 @@ li.rv{transform:translateY(12px);}
   </section>
 
   <!-- =========================================================
-       04 · LIFEPATH — 첫 정차, 세 갈래 출발지 (v7.9)
-       상단 3카드(출발 지역명 + 길드) → 스티키 길드 바 → 같은 자리에서 브리핑 + 인원 카드 교체
+       04 · ROSTER & ROUTE — 길드와 인물, 한눈에 (v7.11 A안 통합)
+       상단: 3길드 리본 + 작은 1:1 인물 칩 (11인 명단 겸 출발 길드 선택기 · JS 가 #castGuilds 에 렌더)
+       하단: 선택된 길드의 브리핑(#lpBrief) + 큰 세로 포스터 카드(#lpCast) — 중복 ZERO
        ========================================================= -->
-  <section id="start" class="start sec" aria-labelledby="startTitle">
+  <section id="roster" class="roster ur-sec sec" aria-labelledby="rosterTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">04 — LIFEPATH · 첫 정차</span>
-        <h2 id="startTitle" class="sec-h l00-sweep">첫 정차, 세 갈래 출발지</h2>
-        <p class="sec-lede">시작 — 세 갈래 출발지 중 하나를 고르면, 같은 자리에 그 길드의 브리핑과 인원 카드가 바로 열립니다. 스티키 길드 바에서 길드를 바꾸면 스크롤 없이 브리핑과 인원이 즉시 교체되고, 인물 카드를 누르면 상세 도시에가 열립니다.</p>
+        <span class="sec-no mono">04 — ROSTER &amp; ROUTE</span>
+        <h2 id="rosterTitle" class="sec-h l00-sweep">길드와 인물, 한눈에</h2>
+        <p class="sec-lede">세 갈래 길드의 11인을 한눈에 둘러보세요. 길드 헤더를 누르면 출발할 길드가 정해지고, 아래에 그 길드의 브리핑과 큰 포스터 카드가 열립니다. 작은 인물 카드를 누르면 상세 기록이 열립니다.</p>
       </header>
 
-      <!-- STEP 01 → 02 → 03 · 출발지(지역 + 길드) → 브리핑 + 인원 카드 → 전체 얼굴 요약 -->
-      <nav class="flow-rail" id="flowRail" aria-label="진행 순서 — 출발지 · 길드 · 전체 얼굴">
-        <button class="flow-step is-now" type="button" data-flow="cards"><span class="flow-no mono">STEP 01</span><b>출발지</b><span class="flow-sub">세 갈래 출발지 고르기</span></button>
-        <button class="flow-step" type="button" data-flow="brief"><span class="flow-no mono">STEP 02</span><b>길드</b><span class="flow-sub">브리핑 · 인원 카드</span></button>
-        <a class="flow-step flow-step--next" href="#roster" data-flow="roster"><span class="flow-no mono">STEP 03</span><b>전체 얼굴</b><span class="flow-sub">ALL CAST · 11 요약 ↓</span></a>
-      </nav>
+      <!-- 선택기 겸 11인 명단 — 길드 리본(클릭 = 출발 길드 선택) + 작은 1:1 인물 칩(클릭 = 도시에) -->
+      <div class="ur-pick" id="start">
+        <div class="ur-pick-head mono"><span>SELECT YOUR GUILD · 출발 길드 선택</span><span>3 GUILDS · 11인 명단</span></div>
+        <div class="cast-guilds" id="castGuilds" role="group" aria-label="출발 길드 선택 — 길드별 인원 명단"></div>
+      </div>
 
-      <div class="lp-tabs" id="lpTabs" role="tablist" aria-label="출발지 길드 3탭"></div>
+      <!-- 선택된 길드 상세 패널 — ① 길드 브리핑 ② 큰 세로 포스터 카드 -->
       <div class="lp-shell" id="lpShell" style="--acc:#E08B3C">
-        <div class="lp-cards" id="lpCards" role="tablist" aria-label="출발 길드 선택"></div>
-        <nav class="gbar" id="guildBar" role="tablist" aria-label="길드 전환 (스티키)"></nav>
+        <div class="ur-bar" id="urBar">
+          <span class="ur-bar-k mono">PICKED GUILD · 선택된 길드</span>
+          <span class="ur-bar-g"><img class="ur-bar-mark" src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024"><b class="ur-bar-name">모이라이</b><i class="ur-bar-sub">승무원 · 열차 내부 · 4인</i></span>
+          <button class="ur-again" id="urAgain" type="button"><span aria-hidden="true">↑</span> 길드 다시 고르기</button>
+        </div>
         <article class="lp-brief" id="lpBrief" aria-live="polite"></article>
         <section class="lp-cast" id="lpCast" aria-live="polite" aria-label="이 길드의 인원 카드"></section>
       </div>
@@ -5517,24 +5584,6 @@ li.rv{transform:translateY(12px);}
         <span>세 루트 모두 같은 열차에서 시작한다</span>
         <span>가칭 · 초안 — 정식 설정 확정 전</span>
       </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       05 · ALL CAST — 11 FACES (v7.9 슬림 요약 스트립 · 긴 1열 카드 벽 제거)
-       ========================================================= -->
-  <section id="roster" class="roster sec" aria-labelledby="rosterTitle">
-    <div class="wrap">
-      <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">05 — ALL CAST · 11 FACES</span>
-        <h2 id="rosterTitle" class="sec-h l00-sweep">열한 명, 한눈에</h2>
-        <p class="sec-lede">세 갈래 길드의 11인을 한눈에 둘러보세요. 얼굴을 누르면 상세 기록이 열립니다.</p>
-      </header>
-
-      <!-- ALL CAST — 길드 리본 → 구역 리본 → 얼굴 칩 (JS 가 #castGuilds 에 렌더) -->
-      <section class="cast" id="cast" aria-label="전체 얼굴 한눈에">
-        <div class="cast-guilds" id="castGuilds"></div>
-      </section>
     </div>
   </section>
 
@@ -5560,9 +5609,6 @@ li.rv{transform:translateY(12px);}
   </a>
   <a href="#route" data-sec="route">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.4v3M12 17.6v3M3.4 12h3M17.6 12h3"/></svg><span>노선</span>
-  </a>
-  <a href="#start" data-sec="start">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 4h15.2v4.1a2.3 2.3 0 0 0 0 4.5V20H4.4v-7.4a2.3 2.3 0 0 0 0-4.5z"/><path d="M10.2 9.3 15 12l-4.8 2.7z"/></svg><span>시작</span>
   </a>
   <a href="#roster" data-sec="roster">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.2" r="3.2"/><path d="M2.8 20c0-3.4 2.7-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><circle cx="17.2" cy="9.2" r="2.2"/><path d="M16 14.8c3 .2 5.2 2.2 5.2 5.2"/></svg><span>인물</span>
@@ -5717,7 +5763,7 @@ li.rv{transform:translateY(12px);}
       <footer class="th-nav">
         <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
         <span class="m-count" id="cmCount">01 / 08</span>
-        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">헥토르</b> · NEXT <span aria-hidden="true">→</span></button>
+        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">클라인</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
   </div>
@@ -5839,7 +5885,7 @@ li.rv{transform:translateY(12px);}
          v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0
          v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯
          v7.10-pesri — under004/KC `페스리_1.png` 누끼 추가 → 페스리(케르베로스 말단 · RD-04) · RGBA WebP · 메타데이터 0
-         v7.10-cdorder — 카두세우스 순서 변경: CD-01 자드 → CD-02 제인 → CD-03 클라인 */
+         v7.10-cdorder — 카두세우스 순서: CD-01 자드 → CD-02 클라인 → CD-03 제인 (v7.11 최종 순서) */
       cut: {
         'L0-01': './images/cast/win.webp',
         'RD-01': './images/cast/hector.webp?v=1',
@@ -5847,8 +5893,8 @@ li.rv{transform:translateY(12px);}
         'RD-03': './images/cast/ein.webp',
         'RD-04': './images/cast/pesri.webp?v=1',
         'CD-01': './images/cast/jad.webp',
-        'CD-02': './images/cast/jane.webp?v=2',
-        'CD-03': './images/cast/klein.webp?v=2'
+        'CD-02': './images/cast/klein.webp?v=2',
+        'CD-03': './images/cast/jane.webp?v=2'
       },
       zone: id => `./images/zone-${id}.png`
     },
@@ -5862,7 +5908,7 @@ li.rv{transform:translateY(12px);}
         lede: '02 네온구에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사와 행동대장, 정찰 담당.' }
     },
     /* 성별 — 확정된 3인만 기재, 나머지 임시(가칭) 캐릭터는 미정으로 솔직하게 표기 */
-    GENDER: { 'CD-01': '남', 'CD-02': '여', 'CD-03': '남' },
+    GENDER: { 'CD-01': '남', 'CD-02': '남', 'CD-03': '여' },
     GENDER_UNSET: '미정 (가칭)',
 
     /* 7 stops — 01~06 main loop (atlas clockwise track), 07 sealed southern spur (해저 철교 붕괴 · 봉인)
@@ -6431,7 +6477,7 @@ li.rv{transform:translateY(12px);}
 },
 
     CHAR_ZONE: {
-      'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 지하 신호망', 'CD-03': '02 네온구 · 임시 의무실',
+      'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
       'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
@@ -6445,7 +6491,7 @@ li.rv{transform:translateY(12px);}
          v7.10-cd — 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
          v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯.
          v7.10-pesri — 케르베로스 4인 완전체: RD-04 페스리 추가 (under004/KC `페스리_1.png` → pesri.webp, `페스리_2.png` → avatar-pesri.webp 512×512 RGB).
-         v7.10-cdorder — 카두세우스 순서 변경: CD-01 자드 → CD-02 제인 → CD-03 클라인 (가나다·이름 순 재배치, 키·코드·존·성별 일괄).
+         v7.10-cdorder — 카두세우스 순서: CD-01 자드 → CD-02 클라인 → CD-03 제인 (v7.11 최종 · 키·코드·존·성별 일괄).
          빈 자리(모이라이 3)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
@@ -6531,21 +6577,7 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#행동대장'] },
 
-      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
-        avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
-        role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
-        line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
-        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
-        blocks: [
-          ['PERSONALITY · 성격', '빠름 · 능글 · 호기심 · 장난 · 경계. 눈으로 먼저 읽고, 발로 먼저 흔든다.'],
-          ['TRAITS · 특징', '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.'],
-          ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.'],
-          ['RELATION · 관계', '오빠 자드와 닮아도 다른 길을 걷는다. 클라인의 사이버 관련 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다.']
-        ],
-        scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
-        hashtags: ['#카두세우스', '#제인'] },
-
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '사이버웨어 의무',
+      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '사이버웨어 의무',
         avatar: './images/cast/avatar-klein.webp?v=1', face: { fx: 0.553, fy: 0.312, vw: 0.481 },
         role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 의료',
         line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
@@ -6557,7 +6589,21 @@ li.rv{transform:translateY(12px);}
           ['RELATION · 관계', '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.']
         ],
         scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
-        hashtags: ['#카두세우스', '#닥터클라인'] }
+        hashtags: ['#카두세우스', '#닥터클라인'] },
+
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
+        avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
+        role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
+        line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
+        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '빠름 · 능글 · 호기심 · 장난 · 경계. 눈으로 먼저 읽고, 발로 먼저 흔든다.'],
+          ['TRAITS · 특징', '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.'],
+          ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.'],
+          ['RELATION · 관계', '오빠 자드와 닮아도 다른 길을 걷는다. 클라인의 사이버 관련 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다.']
+        ],
+        scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
+        hashtags: ['#카두세우스', '#제인'] }
     ]
   };
 })();
@@ -6723,7 +6769,7 @@ li.rv{transform:translateY(12px);}
   function setActive(id) {
     navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.sec === id));
   }
-  const secIds = ['home', 'world', 'route', 'start', 'roster'];
+  const secIds = ['home', 'world', 'route', 'roster'];
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
@@ -7745,14 +7791,42 @@ li.rv{transform:translateY(12px);}
   }
 
   /* ---------------------------------------------------------
-     LIFEPATH — 첫 정차, 세 갈래 출발지 (v7.9)
-     · 상단 3카드: 출발 지역명 큼직 + 길드 이름 + 지역 태그
-     · 스티키 길드 전환 바(#guildBar) — 스크롤 중에도 topbar 아래 고정, 클릭 시 즉시 교체
-     · 같은 자리에서 ① 길드 브리핑(#lpBrief) → ② 인원 컴팩트 세로 카드(#lpCast) 교체
+     ROSTER & ROUTE — 길드와 인물, 한눈에 (v7.11 A안 통합)
+     · 상단 #castGuilds: 3길드 리본(헤더 클릭 = 출발 길드 선택) + 작은 1:1 인물 칩(클릭 = 도시에)
+     · 하단 #lpShell: 선택된 길드의 ① 브리핑(#lpBrief) → ② 큰 세로 포스터 카드(#lpCast)
+     · 패널 상단 스티키 바(#urBar) — 선택된 길드 표시 + '↑ 길드 다시 고르기'
      --------------------------------------------------------- */
-  const lpShell = $('#lpShell'), lpCards = $('#lpCards'), lpBrief = $('#lpBrief'), lpTabs = $('#lpTabs');
-  const guildBar = $('#guildBar'), lpCast = $('#lpCast');
+  const lpShell = $('#lpShell'), lpBrief = $('#lpBrief'), lpCast = $('#lpCast');
+  const urBar = $('#urBar'), urAgain = $('#urAgain');
+  const castGuilds = $('#castGuilds');
   let lpCur = 0;
+
+  /* 선택 상태 → 상단 3길드 박스 + 스티키 바 동기화 */
+  function syncUrPick() {
+    const p = L.LIFEPATHS[lpCur];
+    if (castGuilds) $$('.cg[data-guild]', castGuilds).forEach(cg => {
+      const on = cg.dataset.guild === p.guild;
+      cg.classList.toggle('is-picked', on);
+      const b = cg.querySelector('.cg-guild');
+      if (b) b.setAttribute('aria-pressed', String(on));
+    });
+    if (urBar) {
+      urBar.style.setProperty('--acc', p.accent);
+      const mk = urBar.querySelector('.ur-bar-mark');
+      if (mk) { mk.src = `./images/guilds/mark-${p.en.toLowerCase()}.png`; mk.alt = ''; }
+      const nm = urBar.querySelector('.ur-bar-name'); if (nm) nm.textContent = p.name;
+      const sb = urBar.querySelector('.ur-bar-sub'); if (sb) sb.textContent = `${p.regionTag} · ${p.count}인 · ${p.route}`;
+    }
+  }
+
+  /* 길드 헤더 클릭 → 출발 길드 선택 + 아래 패널로 부드럽게 이동 */
+  function pickGuild(guild) {
+    const k = L.LIFEPATHS.findIndex(p => p.guild === guild);
+    if (k < 0) return;
+    if (k !== lpCur) renderLp(k, 1);
+    if (lpShell) scrollToEl(lpShell, topH() + 8);
+    pulseClass(lpBrief, 'is-target', 1800);
+  }
 
   /* 길드별 인원 구성: 실존 누끼(CHARS) + 빈 세로 슬롯(GUILD_META.count 까지) */
   function lpGuildRoster(gid) {
@@ -7771,7 +7845,7 @@ li.rv{transform:translateY(12px);}
   ];
   function lpCardHTML(o, n, g) {
     const c = o.c, shard = PC_SHARDS[(o.i || n) % PC_SHARDS.length];
-    return `<button class="pc-card pc-card--real" type="button" data-open-char="${o.i}" data-guild="${c.guild}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 도시에 열기">` +
+    return `<button class="pc-card pc-card--real${c.key === 'CD-01' ? ' pc-card--jad' : ''}" type="button" data-open-char="${o.i}" data-guild="${c.guild}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 도시에 열기">` +
         `<span class="pc-frame">` +
           `<svg class="pc-shard" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">${shard}</svg>` +
           `<span class="pc-typo" aria-hidden="true">${c.en}</span>` +
@@ -7810,7 +7884,7 @@ li.rv{transform:translateY(12px);}
     slots.forEach(s => { k++; cards.push(lpSlotHTML(s, k, g)); });
     lpCast.style.setProperty('--acc', p.accent);
     lpCast.innerHTML =
-      `<div class="pc-head"><span class="pc-k mono">STEP 02 · 인원 — ${p.regionBig} · ${g.short} ${g.count}인</span>` +
+      `<div class="pc-head"><span class="pc-k mono">인원 카드 — ${p.regionBig} · ${g.short} ${g.count}인</span>` +
       `<span class="pc-hint mono">${members.length} / ${g.count} 공개 · 카드를 누르면 상세 도시에가 열립니다</span></div>` +
       `<div class="pc-grid">${cards.join('')}</div>`;
   }
@@ -7848,28 +7922,12 @@ li.rv{transform:translateY(12px);}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layoutLpbTag());
   window.addEventListener('load', () => layoutLpbTag());
   function renderLp(i, dir) {
-    if (!lpShell || !lpCards || !lpBrief) return;
+    if (!lpShell || !lpBrief) return;
     const n = L.LIFEPATHS.length;
     lpCur = ((i % n) + n) % n;
     const p = L.LIFEPATHS[lpCur];
     tweenAccent(lpShell, p.accent, dir ? 300 : 0);
-    $$('.lp-card', lpCards).forEach((c, k) => {
-      const on = k === lpCur;
-      c.classList.toggle('is-active', on);
-      c.setAttribute('aria-selected', String(on));
-      const sl = c.querySelector('.lp-state span');
-      if (sl) sl.textContent = on ? '브리핑 표시 중' : '브리핑 보기';
-    });
-    if (lpTabs) $$('.lp-tab', lpTabs).forEach((t, k) => {
-      const on = k === lpCur;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-    });
-    if (guildBar) $$('.gbar-btn', guildBar).forEach((b, k) => {
-      const on = k === lpCur;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
+    syncUrPick();
     const sx = (p.spot.x / 1344 * 100).toFixed(2) + '%';
     const sy = (p.spot.y / 756 * 100).toFixed(2) + '%';
     /* v7.10 — 〈우로보로스〉 같은 꺾쇠 고유명사를 nowrap 스팬으로 감싸 여는 꺾쇠 고아 줄바꿈을 막는다 */
@@ -7877,7 +7935,7 @@ li.rv{transform:translateY(12px);}
     lpBrief.style.setProperty('--acc', p.accent);
     lpBrief.innerHTML =
       `<div class="lpb-head">` +
-        `<span class="lpb-k mono">STEP 02 · 길드 브리핑 — ${p.en} · ${p.route}</span>` +
+        `<span class="lpb-k mono">길드 브리핑 — ${p.en} · ${p.route}</span>` +
         `<span class="lpb-streak mono">PATH ${p.no} / ${pad2(n)} · ${nw(p.chapter)}</span>` +
       `</div>` +
       `<div class="lpb-grid">` +
@@ -7935,50 +7993,14 @@ li.rv{transform:translateY(12px);}
     void lpBrief.offsetWidth;
     if (!reduceMotion() && dir) { lpBrief.classList.add('is-in'); if (lpCast) lpCast.classList.add('is-in'); }
   }
-  const scrollToGuildBar = () => { if (guildBar) scrollToEl(guildBar, topH()); else scrollToEl(lpBrief, 72); };
-  if (lpShell && lpCards) {
-    lpCards.innerHTML = L.LIFEPATHS.map((p, i) =>
-      `<button class="lp-card${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-path="${p.id}" data-i="${i}" style="--acc:${p.accent}">` +
-        `<span class="lp-top"><span class="lp-no mono kt-num">${p.no}</span><span class="lp-emblem"><span class="lp-en mono">${p.en}</span><img class="lp-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024"></span></span>` +
-        `<span class="lp-region-big">${p.regionBig}</span>` +
-        `<span class="lp-guild-row"><b class="lp-name kt-head">${p.name}</b><span class="lp-en mono">${p.en}</span></span>` +
-        `<span class="lp-tag"><i aria-hidden="true"></i>${p.regionTag}</span>` +
-        `<span class="lp-state"><i aria-hidden="true"></i><span>브리핑 보기</span></span>` +
-      `</button>`
-    ).join('');
-    lpCards.classList.add('kt-block');
-    if (lpTabs) {
-      lpTabs.innerHTML = L.LIFEPATHS.map((p, i) =>
-        `<button class="lp-tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${p.accent}"><span class="lp-tab-r">${p.regionTab}</span><b>${p.name}</b></button>`
-      ).join('');
-      $$('.lp-tab', lpTabs).forEach(t => t.addEventListener('click', () => {
-        const k = Number(t.dataset.i);
-        if (k !== lpCur) { renderLp(k, 1); scrollToGuildBar(); }
-        else scrollToGuildBar();
-      }));
-    }
-    if (guildBar) {
-      guildBar.innerHTML = L.LIFEPATHS.map((p, i) =>
-        `<button class="gbar-btn${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}" style="--acc:${p.accent}">` +
-          `<img class="gbar-mark" src="./images/guilds/mark-${p.en.toLowerCase()}.png" alt="" width="1024" height="1024">` +
-          `<span class="gbar-txt"><span class="gbar-region"><span class="gbar-rg-full">${p.regionBig}</span><span class="gbar-rg-short">${p.regionShort || p.regionTab}</span></span><span class="gbar-sub"><b>${p.name}</b><i>${p.regionTag}</i></span></span>` +
-        `</button>`
-      ).join('');
-      guildBar.addEventListener('click', e => {
-        const b = e.target.closest ? e.target.closest('.gbar-btn') : null;
-        if (!b) return;
-        const k = Number(b.dataset.i);
-        if (k !== lpCur) renderLp(k, 1);
-      });
-    }
-    $$('.lp-card', lpCards).forEach(c => c.addEventListener('click', () => {
-      const k = Number(c.dataset.i);
-      if (k !== lpCur) renderLp(k, 1);
-      scrollToGuildBar();
-    }));
+  if (lpShell && lpBrief) {
     if (lpCast) lpCast.addEventListener('click', e => {
       const b = e.target.closest ? e.target.closest('.pc-card[data-open-char]') : null;
       if (b) openModal(Number(b.dataset.openChar));
+    });
+    if (urAgain) urAgain.addEventListener('click', () => {
+      const picker = $('#start');
+      if (picker) scrollToEl(picker, topH() + 8);
     });
     renderLp(0, 0);
   }
@@ -8082,21 +8104,18 @@ li.rv{transform:translateY(12px);}
   }
   function focusGuildChapter(guild) {
     const k = L.LIFEPATHS.findIndex(p => p.guild === guild);
-    if (k >= 0 && lpShell && lpCards) renderLp(k, 1);
+    if (k >= 0 && lpShell) renderLp(k, 1);
     const target = lpCast || lpBrief;
-    scrollToEl(target, 92);
+    scrollToEl(target, topH() + 52);
     pulseClass(target, 'is-target', 2000);
   }
   function focusGuildBrief(guild) {
     const k = L.LIFEPATHS.findIndex(p => p.guild === guild);
-    if (k >= 0 && lpShell && lpCards) renderLp(k, 1);
-    if (guildBar) scrollToEl(guildBar, topH()); else scrollToEl(lpBrief, 72);
+    if (k >= 0 && lpShell) renderLp(k, 1);
+    const picker = $('#start');
+    if (picker) scrollToEl(picker, topH() + 8); else scrollToEl(lpBrief, 72);
     pulseClass(lpBrief, 'is-target', 2000);
   }
-  $$('.gch-back').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    focusGuildBrief(a.dataset.guildBrief || 'crew');
-  }));
 
   let filter = 'all';
   function applyFilter(f, animate) {   /* compat — __L00__ 훅 & 레거시 호출 */
@@ -8106,44 +8125,13 @@ li.rv{transform:translateY(12px);}
     if (filter !== 'all' && ch) pulseClass(ch, 'is-target', 2300);
   }
 
-  /* STEP 레일 — 출발지(01) → 길드(02) → 전체 얼굴(03) 흐름 표시 + 점프 */
-  const flowRail = $('#flowRail');
-  if (flowRail) {
-    const fSteps = $$('.flow-step', flowRail);
-    fSteps.forEach(s => s.addEventListener('click', e => {
-      e.preventDefault();
-      const to = s.dataset.flow;
-      if (to === 'cards' && lpCards) scrollToEl(lpCards, 110);
-      else if (to === 'brief') { if (guildBar) scrollToEl(guildBar, topH()); else if (lpBrief) scrollToEl(lpBrief, 92); }
-      else if (to === 'roster' && rosterSection) scrollToEl(rosterSection, 56);
-    }));
-    const setNow = k => fSteps.forEach((s, i) => s.classList.toggle('is-now', i === k));
-    /* 스크롤 위치에 따라 STEP 출발지 ↔ 길드 표시 동기화 */
-    let fRaf = 0;
-    const syncNow = () => {
-      fRaf = 0;
-      if (!lpBrief) return;
-      setNow(lpBrief.getBoundingClientRect().top <= window.innerHeight * 0.35 ? 1 : 0);
-    };
-    window.addEventListener('scroll', () => { if (!fRaf) fRaf = requestAnimationFrame(syncNow); }, { passive: true });
-    window.addEventListener('resize', syncNow, { passive: true });
-    fSteps.forEach((s, i) => s.addEventListener('click', () => { if (s.dataset.flow !== 'roster') setTimeout(syncNow, reduceMotion() ? 0 : 700); }));
-    syncNow();
-  }
-
   /* ---------------------------------------------------------
      ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (v7.9 슬림 요약 스트립 · v7.10-cd 7인 얼굴 + 4 빈 슬롯)
      --------------------------------------------------------- */
-  const castGuilds = $('#castGuilds');
   const CAST_ROLE = { crew: 'CREW', rust: 'SCAVENGER', dead: 'MEDICAL' };
-  const CAST_ZONE = {
-    crew: { k: 'ZONE 00 · OUROBOROS', name: '〈우로보로스〉 열차 내부', trait: '정화 코어 · 유리 온실 · 에어락 — 대륙에서 유일하게 숨을 편히 쉬는 곳', img: './images/iso/train-iso-base-v3.png' },
-    rust: { k: 'ZONE 01 · ASH CANYON', name: '01 재터 · 폐기 구역', trait: '고철 산과 협곡 — 방독면 필터 하나가 목숨값', img: './images/iso/ash-iso-base.png' },
-    dead: { k: 'ZONE 02 · NEON BLOCK', name: '02 네온구 · 네온 블록', trait: '무너진 마천루 아래, 꺼지지 않는 홀로그램 암시장', img: './images/iso/neon-iso-base.png' }
-  };
   if (castGuilds) {
     castGuilds.innerHTML = GUILD_ORDER.map(gid => {
-      const g = L.GUILD_META[gid], z = CAST_ZONE[gid];
+      const g = L.GUILD_META[gid];
       const { members, slots } = lpGuildRoster(gid);
       const faceReal = (o, k) => {
         const c = o.c;
@@ -8177,28 +8165,27 @@ li.rv{transform:translateY(12px);}
       members.forEach((o, k) => { faces += faceReal(o, k); });
       slots.forEach((s, j) => { faces += faceSlot(s, members.length + j); });
       return `<article class="cg" data-guild="${gid}" style="--gacc:${g.accent}">` +
-        `<div class="cg-guild">` +
+        `<button class="cg-guild" type="button" data-pick-guild="${gid}" aria-pressed="false" aria-label="${g.short} — 출발 길드 선택">` +
           `<img class="cg-guild-mark" src="${g.mark}" alt="" width="1024" height="1024" loading="lazy">` +
-          `<div class="cg-guild-txt">` +
+          `<span class="cg-guild-txt">` +
             `<span class="cg-guild-k mono">GUILD ${g.no} · ${CAST_ROLE[gid]} · ${g.count}인</span>` +
             `<span class="cg-guild-name">${g.short}<i>${g.en}</i></span>` +
-          `</div>` +
+          `</span>` +
           `<span class="cg-guild-wm" aria-hidden="true">${g.en}</span>` +
-        `</div>` +
-        `<div class="cg-zone" style="background-image:url('${z.img}')">` +
-          `<div class="cg-zone-txt">` +
-            `<span class="cg-zone-k mono">${z.k}</span>` +
-            `<strong class="cg-zone-name">${z.name}</strong>` +
-            `<span class="cg-zone-trait">${z.trait}</span>` +
-          `</div>` +
-        `</div>` +
-        `<div class="cg-faces" aria-label="${g.short} ${g.count}인 얼굴">${faces}</div>` +
+          `<span class="cg-pick"><span class="cg-pick-go">여기서 출발 <b aria-hidden="true">▶</b></span><span class="cg-pick-on"><i aria-hidden="true"></i>선택됨</span></span>` +
+        `</button>` +
+        `<div class="cg-faces" role="group" aria-label="${g.short} ${g.count}인 인물">${faces}</div>` +
       `</article>`;
     }).join('');
     castGuilds.addEventListener('click', e => {
-      const b = e.target.closest ? e.target.closest('.cg-face') : null;
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const pick = t.closest('.cg-guild[data-pick-guild]');
+      if (pick) { pickGuild(pick.dataset.pickGuild); return; }
+      const b = t.closest('.cg-face');
       if (b && b.dataset.openChar != null) openModal(Number(b.dataset.openChar));
     });
+    syncUrPick();
   }
 
   /* ---------------------------------------------------------
@@ -8543,7 +8530,7 @@ li.rv{transform:translateY(12px);}
      --------------------------------------------------------- */
   (function scrollReveal() {
     if (reduceMotion() || !('IntersectionObserver' in window)) return;
-    const els = $$('.strip--board .strip-copy, .strip--board .strip-fig, .strip--board .board-list li, .zone-panel, #lpShell .lp-cards, #lpBrief, #lpCast, #castGuilds .cg');
+    const els = $$('.strip--board .strip-copy, .strip--board .strip-fig, .strip--board .board-list li, .zone-panel, #lpBrief, #lpCast, #castGuilds .cg');
     let bi = 0;
     els.forEach(el => {
       el.classList.add('rv');
@@ -8822,7 +8809,7 @@ li.rv{transform:translateY(12px);}
     charInfo: () => ({ key: L.CHARS[curChar].key, name: L.CHARS[curChar].name, big: ($('#cmBigName') || {}).textContent || '', file: ($('#thFile') || {}).textContent || '', sceneVideo: ($('#thSceneFrame') || { dataset: {} }).dataset.videoSrc || '', sceneName: ($('#thSceneName') || {}).textContent || '' }),
     openSceneZoom, closeSceneZoom,
     isoPop: () => ({ hidden: !isoPop || isoPop.hidden, n: isoPopN ? isoPopN.textContent : '', name: isoPopName ? isoPopName.textContent : '', desc: isoPopDesc ? isoPopDesc.textContent : '', mark: isoPopMark && !isoPopMark.hidden ? (isoPopMark.querySelector('img') || {}).getAttribute('src') : '' }),
-    lpCast: () => ({ guild: L.LIFEPATHS[lpCur].guild, cards: $$('#lpCast .pc-card:not(.pc-card--slot)').length, slots: $$('#lpCast .pc-card--slot').length, names: $$('#lpCast .pc-name').map(e => e.textContent), roles: $$('#lpCast .pc-role').map(e => e.textContent), bar: $$('#guildBar .gbar-btn').map(b => b.querySelector('.gbar-region').textContent + ' / ' + b.querySelector('.gbar-sub b').textContent) }),
+    lpCast: () => ({ guild: L.LIFEPATHS[lpCur].guild, cards: $$('#lpCast .pc-card:not(.pc-card--slot)').length, slots: $$('#lpCast .pc-card--slot').length, names: $$('#lpCast .pc-name').map(e => e.textContent), roles: $$('#lpCast .pc-role').map(e => e.textContent), picked: $$('#castGuilds .cg.is-picked').map(e => e.dataset.guild), bar: $$('#castGuilds .cg-guild-name').map(e => e.textContent.trim()) }),
     selectCar, setTrainView, trainView: () => (trainBp ? trainBp.dataset.view : ''), trainScroll: () => ({ left: Math.round(trScroll ? trScroll.scrollLeft : 0), scrollW: trScroll ? trScroll.scrollWidth : 0, clientW: trScroll ? trScroll.clientWidth : 0 }),
     train: () => ({ car: trCur, name: (trdName || {}).textContent || '', selected: trSvg ? $$('.car.is-sel', trSvg).map(g => g.dataset.car) : [], dim: trSvg ? $$('.car.is-dim', trSvg).length : 0, gear: window.__L00_TRAIN_GEAR__ ? window.__L00_TRAIN_GEAR__.state() : null }),
     isoMobile: () => ({ nums: isoNums ? $$('.iso-num-btn', isoNums).length : 0, list: isoList ? $$('.iso-list-btn', isoList).length : 0,
