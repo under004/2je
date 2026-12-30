@@ -3016,6 +3016,249 @@ li.rv{transform:translateY(12px);}
   .ur-bar-sub{display:none;}
 }
 </style>
+<style id="v711n-style">
+/* =========================================================
+   LINE 00 v7.11-np — 02 열차(도면 확대 · 좌/우 컴팩트 상세) · 03 승차권 · 03 노선도 2단 분할 ·
+   04 시작 설정 3장 카드 · BGM 슬림 스트립 · 절제된 택티컬 에디토리얼(챔퍼 · 헤어라인 · 선택형 글로우)
+   ========================================================= */
+
+/* ---------- 02 열차: 도면 풀블리드 확대(좌우 패딩만큼 밖으로) + 상세 카드 ---------- */
+.tr-bp{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);margin-top:6px;}
+.tr-bp-scroll{box-shadow:inset 0 1px 0 rgba(244,241,234,.16),inset 0 -1px 0 rgba(244,241,234,.16);}
+.tr-detail{margin-top:10px;margin-left:auto;margin-right:auto;width:calc(100% - var(--pad) * 2);
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(16px,2.2vw,30px);
+  padding:14px 18px 14px;align-items:start;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));}
+.trd-left{min-width:0;align-self:stretch;padding-right:clamp(14px,1.8vw,26px);border-right:1px solid rgba(244,241,234,.12);}
+.trd-head{min-width:0;}
+.trd-name{margin:9px 0 0;font-size:clamp(22px,2vw,30px);}
+.trd-en{margin-top:7px;}
+.trd-rows--role{margin-top:14px;}
+.trd-rows--role > div{grid-template-columns:62px minmax(0,1fr);}
+.trd-right{min-width:0;display:grid;grid-template-columns:minmax(0,min(320px,42%)) minmax(0,1fr);gap:clamp(14px,1.6vw,22px);align-items:start;}
+.trd-media{margin:0;min-width:0;width:100%;}
+.trd-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#060809;border:1px solid rgba(224,139,60,.5);}
+.trd-info{min-width:0;padding-right:2px;}
+.trd-info .trd-rows > div:first-child{border-top:0;padding-top:0;}
+#trdCapEn{display:none;}
+.trd-tag{left:8px;top:7px;padding:4px 6px 3px;font-size:8px;letter-spacing:.1em;}
+.trd-cap{left:8px;right:8px;bottom:6px;font-size:8.5px;}
+.trd-info .trd-rows > div{grid-template-columns:76px minmax(0,1fr);}
+.trd-info .trd-rows dd{font-size:13.2px;line-height:1.6;}
+.trd-info .trd-rows dd.trd-mood{font-size:14.5px;}
+
+/* ---------- 03 탑승 규칙 — BOARDING PASS 승차권(순수 CSS/SVG) ---------- */
+.board-side{min-width:0;display:flex;flex-direction:column;gap:14px;}
+.bp-pass{margin:0;position:relative;padding:0;background:#0E0E0E;color:#F4F1EA;
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));}
+.bp-pass::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#E08B3C;}
+.bp-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px 12px 22px;border-bottom:1px solid rgba(244,241,234,.16);}
+.bp-brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.bp-mark{flex:none;width:34px;height:34px;color:#E08B3C;}
+.bp-mark svg{display:block;width:100%;height:100%;}
+.bp-titles{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.bp-titles b{font-family:var(--f-en);font-weight:700;font-size:clamp(17px,1.6vw,23px);letter-spacing:.03em;line-height:1;color:#F4F1EA;white-space:nowrap;}
+.bp-titles i{font-style:normal;font-family:var(--f-m);font-size:9px;letter-spacing:.16em;color:#E08B3C;}
+.bp-no{flex:none;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:rgba(244,241,234,.6);white-space:nowrap;}
+.bp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid rgba(244,241,234,.16);}
+.bp-stats > div{padding:10px 20px 11px;border-left:1px solid rgba(244,241,234,.16);min-width:0;}
+.bp-stats > div:first-child{border-left:0;padding-left:22px;}
+.bp-stats dt{font-family:var(--f-m);font-size:8.5px;letter-spacing:.14em;color:rgba(244,241,234,.5);text-transform:uppercase;}
+.bp-stats dd{margin:4px 0 0;font-family:var(--f-en);font-weight:700;font-size:clamp(14px,1.35vw,19px);letter-spacing:.02em;line-height:1.1;color:#F4F1EA;white-space:nowrap;}
+.bp-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.bp-tier{display:flex;flex-direction:column;gap:3px;padding:10px 20px 11px;border-left:1px solid rgba(244,241,234,.16);min-width:0;}
+.bp-tier:first-child{border-left:0;padding-left:22px;}
+.bp-tier i{font-style:normal;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:#E08B3C;}
+.bp-tier b{font-weight:800;font-size:clamp(11.5px,1.02vw,14px);letter-spacing:-.02em;color:#F4F1EA;line-height:1.3;word-break:keep-all;}
+.bp-tier span{font-family:var(--f-m);font-size:8px;letter-spacing:.16em;color:rgba(244,241,234,.46);}
+.bp-tear{position:relative;height:1px;background:repeating-linear-gradient(90deg,rgba(244,241,234,.44) 0 7px,transparent 7px 13px);}
+.bp-tear::before,.bp-tear::after{content:'';position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--cream);}
+.bp-tear::before{left:-9px;}
+.bp-tear::after{right:-9px;}
+.bp-stub{display:flex;align-items:center;gap:16px;padding:10px 20px 12px 22px;}
+.bp-bar{flex:1;min-width:0;height:28px;display:block;fill:#F4F1EA;}
+.bp-stub-t{flex:none;font-family:var(--f-m);font-size:8.5px;letter-spacing:.14em;color:rgba(244,241,234,.52);white-space:nowrap;}
+.strip--board .strip-fig img{aspect-ratio:16/8.2;}
+
+/* ---------- 03 노선도 — 좌(스티키 아틀라스) · 우(정차역 상세) 2단 분할 ---------- */
+.rt-split{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(16px,2vw,28px);align-items:start;}
+.rt-left{position:sticky;top:calc(var(--top) + 12px);min-width:0;align-self:start;}
+.rt-atlas{min-width:0;}
+.rt-left .atlas-bleed{padding:0;}
+.rt-left .atlas{border:1px solid var(--hair-d);}
+.rt-deck{margin-top:8px;}
+.rt-right{min-width:0;display:flex;flex-direction:column;gap:8px;}
+.rt-right .atlas-chips{margin-bottom:0;gap:5px;}
+.rt-right .atlas-chip{min-height:38px;padding:0 6px;gap:5px;}
+.rt-right .atlas-chip i{font-size:9px;}
+.rt-right .atlas-chip b{font-size:12.5px;}
+.rt-right .atlas-chip.is-active{box-shadow:0 0 0 1px var(--c,#E08B3C),0 0 20px -8px var(--c,#E08B3C);}
+.rt-right .zone-panel{margin-top:0;grid-template-columns:minmax(0,1fr);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));}
+.rt-right .zp-card{height:auto;min-height:0;display:flex;background:#0a0a0a;}
+.rt-right .zp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%;}
+.rt-right .zp-num{font-size:clamp(52px,4.4vw,72px);right:14px;top:0;}
+.rt-right .zp-over{position:relative;z-index:3;width:100%;min-height:118px;justify-content:flex-end;padding:12px 16px 13px;gap:5px;}
+.rt-right .zp-name{font-size:clamp(26px,2.4vw,36px);}
+.rt-right .zp-lore{font-size:13px;line-height:1.5;}
+.rt-right .zp-risk b{font-size:16px;}
+.rt-right .iso-row{border-top:1px solid var(--hair-d);background:#070B0D;}
+.iso-head{display:flex;flex-direction:column;gap:8px;padding:11px 14px 10px;background:#0B0D0F;border-bottom:1px solid var(--hair-d);}
+.iso-headrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.iso-headrow h4{margin:0;font-size:10px;letter-spacing:.16em;color:var(--zone);text-transform:uppercase;}
+.iso-head .zp-spot-tabs{gap:5px;}
+.iso-head .zp-spot-tab{padding:6px 10px;font-size:12.5px;}
+.rt-right .iso-cap{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0;padding:9px 14px 10px;border-top:0;border-bottom:1px solid var(--hair-d);background:#0B0D0F;color:rgba(244,241,234,.86);font-size:12.5px;line-height:1.55;}
+.rt-right .iso-cap i{font-style:normal;font-family:var(--f-m);font-weight:700;font-size:9.5px;letter-spacing:.12em;color:var(--zone);flex:none;}
+.rt-right .iso-cap b{font-weight:900;font-size:14.5px;letter-spacing:-.02em;color:var(--cream);flex:none;}
+.rt-right .iso-cap span{flex:1 1 220px;min-width:0;color:rgba(244,241,234,.78);word-break:keep-all;}
+.rt-right .iso-frame{min-width:0;width:100%;aspect-ratio:16/9;}
+.rt-right .iso-scroll{overflow-x:hidden;}
+.rt-right .zp-body{padding:16px 18px 18px;gap:0;}
+.rt-right .zp-spots{margin-top:0;padding-top:0;border-top:0;}
+.rt-right .zp-spot-panel{grid-template-columns:minmax(0,1fr);margin-top:0;padding:12px 14px;}
+.rt-right .zp-quote{margin-top:16px;}
+.rt-right .zp-quote p{font-size:15px;}
+.rt-right .zp-rows dd{font-size:13.8px;line-height:1.66;}
+
+/* ---------- 04 시작 설정 — 세로 카드 3장 (모이라이 · 케르베로스 · 카두세우스) ---------- */
+.lp-pick{margin:0 0 clamp(16px,2vw,24px);}
+.lpp-head{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-bottom:10px;font-size:9.5px;letter-spacing:.14em;color:rgba(244,241,234,.5);}
+.lpp-head span:first-child{color:var(--verm-on-d);}
+.lpp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end;}
+.lpp-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:0;text-align:left;background:none;border:0;color:inherit;cursor:pointer;
+  filter:saturate(.68) brightness(.56);transition:filter .3s ease,transform .3s var(--ease);}
+.lpp-card:hover{filter:saturate(.86) brightness(.8);}
+.lpp-card.is-picked{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--acc) 36%,transparent));}
+.lpp-card:focus-visible{outline:none;filter:none;}
+.lpp-card:focus-visible .lpp-frame{outline:var(--acc) solid 2px;outline-offset:2px;}
+.lpp-label{display:flex;align-items:baseline;gap:8px;min-width:0;padding:0 2px;}
+.lpp-label i{font-style:normal;flex:none;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:var(--acc);}
+.lpp-label b{font-weight:900;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.03em;line-height:1;color:var(--acc);white-space:nowrap;}
+.lpp-label em{font-style:normal;min-width:0;font-size:9px;letter-spacing:.1em;color:rgba(244,241,234,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lpp-frame{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:2px;background:color-mix(in srgb,var(--acc) 24%,#1c1c1c);
+  clip-path:polygon(0 22px,22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);transition:background-color .3s ease;}
+.lpp-card.is-picked .lpp-frame{background:var(--acc);}
+.lpp-in{position:absolute;inset:2px;background-color:#0B0C0F;background-position:center;background-size:cover;background-repeat:no-repeat;
+  clip-path:polygon(0 21px,21px 0,100% 0,100% calc(100% - 21px),calc(100% - 21px) 100%,0 100%);}
+.lpp-shade{position:absolute;inset:2px;pointer-events:none;
+  clip-path:polygon(0 21px,21px 0,100% 0,100% calc(100% - 21px),calc(100% - 21px) 100%,0 100%);
+  background:linear-gradient(180deg,rgba(6,7,9,.52) 0%,rgba(6,7,9,0) 26%,rgba(6,7,9,.1) 52%,rgba(6,7,9,.93) 100%);}
+.lpp-ver{position:absolute;left:14px;top:14px;z-index:2;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:var(--acc);background:rgba(6,7,9,.72);padding:4px 6px 3px;border-left:2px solid var(--acc);}
+.lpp-foot{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.lpp-foot b{font-weight:900;font-size:clamp(15px,1.4vw,19px);letter-spacing:-.03em;color:#F4F1EA;line-height:1.1;}
+.lpp-foot i{font-style:normal;font-family:var(--f-m);font-size:8.5px;letter-spacing:.12em;color:rgba(244,241,234,.62);}
+.lpp-sum{margin-top:14px;min-height:3.3em;padding-left:14px;border-left:2px solid var(--acc,#E08B3C);font-size:clamp(13.5px,1.1vw,15px);line-height:1.65;color:rgba(244,241,234,.84);word-break:keep-all;}
+.lpp-sum b{color:var(--acc,#E08B3C);font-weight:900;letter-spacing:-.02em;margin-right:8px;}
+/* 상단 인물 칩 헤더의 '여기서 출발 ▶' 제거 — 3장 세로 카드가 출발 길드 선택기 */
+.ur-pick .cg-pick{display:none !important;}
+.ur-pick .cg-guild{cursor:pointer;}
+
+/* ---------- BGM 슬림 스트립 (상단바 도킹 · 챔퍼 · 앰버 헤어라인 · 진행바) ---------- */
+.bgm{position:relative;gap:0;height:34px;padding:0 4px 0 2px;background:#0E1013;border:1px solid rgba(244,241,234,.2);border-left:2px solid #E08B3C;
+  clip-path:polygon(0 6px,6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);}
+.bgm-btn{width:27px;height:32px;}
+.bgm-btn svg{width:9px;height:9px;}
+.bgm-prev svg,.bgm-next svg{width:8px;height:8px;opacity:.72;}
+.bgm-prev:hover svg,.bgm-next:hover svg{opacity:1;}
+.bgm-info{gap:6px;padding:0 8px 0 5px;}
+.bgm-no{font-size:8px;letter-spacing:.14em;color:#E08B3C;}
+.bgm-info b{font-size:11.5px;}
+.bgm-mute{margin-left:0;}
+.bgm-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,241,234,.12);pointer-events:none;}
+.bgm-prog i{display:block;height:100%;width:0;background:#E08B3C;transition:width .25s linear;}
+.bgm[data-track="1"]{border-left-color:#F01D52;}
+.bgm[data-track="1"] .bgm-no{color:#F01D52;}
+.bgm[data-track="1"] .bgm-prog i{background:#F01D52;}
+@media (max-width:960px){
+  .bgm-info,.bgm-mute,.bgm-vol{display:none !important;}
+  .bgm{height:34px;padding:0 2px 0 1px;}
+}
+@media (max-width:860px){
+  .bgm{width:auto !important;height:34px;padding:0 1px 0 0;justify-content:flex-start;gap:0;background:#0E1013;border-color:rgba(244,241,234,.2);border-left:2px solid #E08B3C;}
+  .bgm-btn{width:27px;height:32px;}
+  .bgm-btn svg{width:9px;height:9px;}
+  .bgm-prev svg,.bgm-next svg{width:8px;height:8px;}
+}
+
+/* ---------- 절제된 택티컬 에디토리얼: 챔퍼 · 헤어라인 · 선택형 글로우 ---------- */
+.lp-shell{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));}
+.ur-bar{background:#0D0D10;}
+.ur-bar::after{content:'';position:absolute;right:0;top:0;width:18px;height:18px;background:linear-gradient(225deg,transparent 49%,var(--acc) 50%,var(--acc) 100%);pointer-events:none;opacity:.9;}
+.lp-pick{border-top:1px solid rgba(244,241,234,.12);padding-top:12px;}
+.lpp-head span:first-child{color:#E08B3C;}
+.rt-split .atlas-deck .rs-bar{border-left:2px solid var(--train-acc,#E08B3C);}
+.l00-train-svg .car.is-sel .hoverbox{stroke-opacity:.7;}
+.sec-head .sec-no::before{content:'';}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1040px){
+  .trd-right{grid-template-columns:minmax(0,1fr);gap:10px;}
+  .trd-media{max-width:420px;}
+}
+@media (max-width:1023px){
+  .rt-split{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .rt-left{position:static;}
+  .rt-left .atlas-bleed{padding:0 8px;}
+  .rt-right .atlas-chips{display:flex;gap:5px;overflow-x:auto;position:sticky;top:var(--top);z-index:30;
+    margin:0 calc(var(--pad) * -1);padding:7px var(--pad);background:#0A0A0C;border-bottom:1px solid var(--hair-d);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .rt-right .atlas-chips::-webkit-scrollbar{display:none;}
+  .rt-right .atlas-chip{flex:none;min-height:36px;padding:0 10px;}
+  .rt-right .atlas-chip b{font-size:12px;}
+  .rt-right .atlas-chip i{font-size:9px;}
+  .rt-right .iso-frame{min-width:0;width:100%;}
+  .rt-right .iso-scroll{overflow-x:hidden;}
+  .rt-atlas .atlas{max-width:720px;margin:0 auto;}
+}
+@media (max-width:899px){
+  .strip--board{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .strip--board .strip-fig img{aspect-ratio:16/8.6;}
+}
+@media (max-width:767px){
+  .tr-bp{margin-left:0;margin-right:0;}
+  .tr-detail{width:auto;margin-left:0;margin-right:0;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 12px 14px;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));}
+  .trd-left{padding-right:0;padding-bottom:10px;border-right:0;border-bottom:1px solid rgba(244,241,234,.12);}
+  .trd-rows--role{margin-top:10px;}
+  .trd-media{max-width:none;}
+  .trd-frame{max-height:180px;}
+  .trd-info .trd-rows > div:first-child{border-top:1px solid rgba(244,241,234,.12);padding-top:8px;}
+  .trd-info .trd-rows > div{grid-template-columns:70px minmax(0,1fr);gap:10px;}
+  .tr-bp[data-view="overview"] .tr-bp-scroll{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);width:calc(100% + var(--pad) * 2);}
+  .tr-bp[data-view="overview"] .tr-detail{width:auto;}
+  .rt-right .zp-num{font-size:52px;}
+  .rt-right .zp-over{min-height:0;padding:12px 14px 14px;}
+  .rt-right .zp-body{padding:14px 14px 16px;}
+  .rt-right .iso-cap{padding:8px 12px 9px;}
+  .rt-right .zone-panel{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));}
+  .lpp-cards{gap:8px;}
+  .lpp-label{flex-direction:column;align-items:flex-start;gap:3px;padding:0 1px;}
+  .lpp-label i{font-size:8px;}
+  .lpp-label b{font-size:14.5px;}
+  .lpp-label em{display:none;}
+  .lpp-card{gap:7px;}
+  .lpp-ver{left:7px;top:7px;font-size:7px;padding:3px 4px 2px;letter-spacing:.06em;}
+  .lpp-foot{left:7px;right:7px;bottom:7px;flex-direction:column;align-items:flex-start;gap:1px;}
+  .lpp-foot b{font-size:12.5px;}
+  .lpp-foot i{font-size:7px;}
+  .lpp-sum{font-size:13px;margin-top:10px;padding-left:10px;}
+  .bp-top{padding:12px 12px 10px 14px;}
+  .bp-mark{width:26px;height:26px;}
+  .bp-titles b{font-size:16px;}
+  .bp-no{font-size:8px;}
+  .bp-stats > div{padding:8px 8px 9px;}
+  .bp-stats > div:first-child{padding-left:14px;}
+  .bp-stats dt{font-size:7.5px;letter-spacing:.08em;}
+  .bp-stats dd{font-size:13px;}
+  .bp-tier{padding:8px 8px 9px;}
+  .bp-tier:first-child{padding-left:14px;}
+  .bp-tier b{font-size:11px;}
+  .bp-tier span{font-size:7px;letter-spacing:.1em;}
+  .bp-stub{padding:9px 12px 11px 14px;gap:10px;}
+  .bp-bar{height:22px;}
+  .bp-stub-t{font-size:7px;letter-spacing:.06em;}
+}
+</style>
 
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
@@ -3037,22 +3280,27 @@ li.rv{transform:translateY(12px);}
     <div class="topbar-actions">
       <!-- BGM — docked inside the top bar so it never covers body text (desktop: flat mini bar · mobile: single square toggle) -->
       <aside class="bgm" id="bgm" aria-label="배경 음악">
+        <button class="bgm-btn bgm-prev" id="bgmPrev" type="button" aria-label="이전 트랙">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 1v10L4 6zM2.4 1h1.8v10H2.4z"/></svg>
+        </button>
         <button class="bgm-btn bgm-play" id="bgmPlay" type="button" aria-label="배경 음악 재생" aria-pressed="false">
           <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0l12 7-12 7z"/></svg>
           <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.2v12H2zM8.8 1H12v12H8.8z"/></svg>
         </button>
+        <button class="bgm-btn bgm-next" id="bgmNext" type="button" aria-label="다음 트랙">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1v10l7-5zM7.8 1h1.8v10H7.8z"/></svg>
+        </button>
         <div class="bgm-info">
-          <span class="bgm-tag mono" aria-hidden="true">BGM</span>
           <span class="bgm-no mono" id="bgmNo">TRACK 01</span>
           <b class="bgm-title-full" id="bgmTitle">야간선 · 네온 펄스</b>
           <b class="bgm-title-short" id="bgmShort">야간선</b>
         </div>
-        <button class="bgm-sw" id="bgmSw" type="button" aria-label="다른 트랙으로 전환">→ 정시 출발</button>
         <button class="bgm-btn bgm-mute" id="bgmMute" type="button" aria-label="음소거" aria-pressed="false">
           <svg class="i-mute-on" viewBox="0 0 14 14" aria-hidden="true"><path d="M0 4.5h2.6L6.5 1v12L2.6 9.5H0zM8.6 4.4l1-1a4.6 4.6 0 0 1 0 7.2l-1-1a3.2 3.2 0 0 0 0-5.2z"/></svg>
           <svg class="i-mute-x" viewBox="0 0 14 14" aria-hidden="true"><path d="M0 4.5h2.6L6.5 1v12L2.6 9.5H0zM8.6 4.4l1-1 1.5 1.5 1.5-1.5 1 1-1.5 1.5 1.5 1.5-1 1-1.5-1.5-1.5 1.5-1-1 1.5-1.5z"/></svg>
         </button>
         <input class="bgm-vol" id="bgmVol" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="볼륨">
+        <span class="bgm-prog" aria-hidden="true"><i id="bgmProg"></i></span>
         <audio id="bgmAudio" src="./audio/track-05-nightline.mp3" loop preload="metadata"></audio>
       </aside>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav">메뉴</button>
@@ -3132,7 +3380,7 @@ li.rv{transform:translateY(12px);}
   <section id="world" class="world sec" aria-labelledby="worldTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">02 — WORLD &amp; TRAIN</span>
+        <span class="sec-no mono">// 02 — WORLD &amp; TRAIN</span>
         <h2 id="worldTitle" class="sec-h l00-sweep">세상이 숨을 멈춘 날,<br>강철 뱀은 제 꼬리를 물었다.</h2>
         <p class="sec-lede">바깥은 <strong class="hl">목숨을 앗아 가는 지대</strong>, 안은 숨 쉴 수 있는 <strong class="hl">안전 가옥</strong>. 그 경계를 가르는 것은 〈우로보로스〉 한 대뿐입니다.</p>
       </header>
@@ -5054,8 +5302,19 @@ li.rv{transform:translateY(12px);}
             </div>
           </div>
           <div class="tr-detail" id="trDetail" aria-live="polite">
-            <figure class="trd-media" id="trdMedia">
-              <div class="trd-frame">
+            <div class="trd-left">
+              <div class="trd-head">
+                <span class="trd-no mono" id="trdNo">CAR 01</span>
+                <h4 class="trd-name" id="trdName">지휘 기관실</h4>
+                <span class="trd-en mono" id="trdEn">COMMAND ENGINE</span>
+              </div>
+              <dl class="trd-rows trd-rows--role">
+                <div><dt class="mono">역할 ROLE</dt><dd id="trdRole"></dd></div>
+              </dl>
+            </div>
+            <div class="trd-right">
+              <figure class="trd-media" id="trdMedia">
+                <div class="trd-frame">
                 <img class="trd-img is-on" data-car="0" src="./images/cars/car-01.webp" alt="CAR 01 지휘 기관실 내부" width="1344" height="756">
                 <img class="trd-img" data-car="1" src="./images/cars/car-02.webp" alt="CAR 02 〈모이라이〉 관제실 내부" width="1344" height="756" loading="lazy">
                 <img class="trd-img" data-car="2" src="./images/cars/car-03.webp" alt="CAR 03 정화 코어 내부" width="1344" height="756" loading="lazy">
@@ -5067,19 +5326,14 @@ li.rv{transform:translateY(12px);}
                 <span class="trd-vig" aria-hidden="true"></span>
                 <span class="trd-tag mono"><i aria-hidden="true"></i><span id="trdTagTxt">CAR 01 · INTERIOR ARCHIVE</span></span>
                 <figcaption class="trd-cap mono"><span id="trdCapNo">CAR 01 / 08</span><span id="trdCapEn">COMMAND ENGINE · STEAM × CYBER</span></figcaption>
+                </div>
+              </figure>
+              <div class="trd-info">
+                <dl class="trd-rows">
+                  <div><dt class="mono">수용 · 특징</dt><dd id="trdSpec"></dd></div>
+                  <div><dt class="mono">한 줄 분위기</dt><dd class="trd-mood" id="trdMood"></dd></div>
+                </dl>
               </div>
-            </figure>
-            <div class="trd-info">
-              <div class="trd-head">
-                <span class="trd-no mono" id="trdNo">CAR 01</span>
-                <h4 class="trd-name" id="trdName">지휘 기관실</h4>
-                <span class="trd-en mono" id="trdEn">COMMAND ENGINE</span>
-              </div>
-              <dl class="trd-rows">
-                <div><dt class="mono">역할 ROLE</dt><dd id="trdRole"></dd></div>
-                <div><dt class="mono">수용 · 특징</dt><dd id="trdSpec"></dd></div>
-                <div><dt class="mono">한 줄 분위기</dt><dd class="trd-mood" id="trdMood"></dd></div>
-              </dl>
             </div>
           </div>
         </div>
@@ -5101,10 +5355,36 @@ li.rv{transform:translateY(12px);}
             <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>함께 살아갈 자격</b><span>망가진 기계를 살리는 손, 다친 사람을 일으키는 의술, 바깥의 길을 읽는 눈. 가진 게 없어도 괜찮습니다 — 이 열차에 왜 당신이 필요한지, 그 이유면 충분해요.</span></div></li>
           </ol>
         </div>
-        <figure class="strip-fig">
-          <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역" loading="lazy">
-          <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 정차 2일</figcaption>
-        </figure>
+        <div class="board-side">
+          <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 — 〈우로보로스〉 승차권">
+            <div class="bp-top">
+              <div class="bp-brand">
+                <span class="bp-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="15" stroke="currentColor" stroke-width="3"/><path d="M22 7a15 15 0 0 1 13.6 8.6" stroke="currentColor" stroke-width="3"/><path d="M35.4 13.2l5.3 3.1-5.9 2.4z" fill="currentColor"/><circle cx="22" cy="22" r="5.5" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="1.8" fill="currentColor"/></svg></span>
+                <span class="bp-titles"><b>BOARDING PASS</b><i class="mono">OUROBOROS // LINE 00</i></span>
+              </div>
+              <span class="bp-no mono">NO. L00–0602</span>
+            </div>
+            <dl class="bp-stats">
+              <div><dt class="mono">CYCLE · 순환</dt><dd>6 MONTHS</dd></div>
+              <div><dt class="mono">STOP · 정차</dt><dd>2 DAYS</dd></div>
+              <div><dt class="mono">CAPACITY · 정원</dt><dd>~100</dd></div>
+            </dl>
+            <div class="bp-tiers">
+              <div class="bp-tier"><i class="mono">01</i><b>탑승권</b><span class="mono">PASS</span></div>
+              <div class="bp-tier"><i class="mono">02</i><b>열차를 살리는 자원</b><span class="mono">RESOURCE</span></div>
+              <div class="bp-tier"><i class="mono">03</i><b>함께 살아갈 자격</b><span class="mono">PURPOSE</span></div>
+            </div>
+            <div class="bp-tear" aria-hidden="true"></div>
+            <div class="bp-stub">
+              <svg class="bp-bar" viewBox="0 0 99 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="3" height="40"/><rect x="4" y="0" width="1" height="40"/><rect x="7" y="0" width="1" height="40"/><rect x="12" y="0" width="1" height="40"/><rect x="14" y="0" width="2" height="40"/><rect x="19" y="0" width="1" height="40"/><rect x="21" y="0" width="4" height="40"/><rect x="26" y="0" width="2" height="40"/><rect x="29" y="0" width="1" height="40"/><rect x="33" y="0" width="1" height="40"/><rect x="36" y="0" width="4" height="40"/><rect x="41" y="0" width="1" height="40"/><rect x="44" y="0" width="1" height="40"/><rect x="48" y="0" width="1" height="40"/><rect x="50" y="0" width="4" height="40"/><rect x="56" y="0" width="1" height="40"/><rect x="58" y="0" width="3" height="40"/><rect x="62" y="0" width="2" height="40"/><rect x="65" y="0" width="4" height="40"/><rect x="70" y="0" width="1" height="40"/><rect x="73" y="0" width="3" height="40"/><rect x="77" y="0" width="1" height="40"/><rect x="80" y="0" width="4" height="40"/><rect x="85" y="0" width="1" height="40"/><rect x="89" y="0" width="1" height="40"/><rect x="92" y="0" width="1" height="40"/><rect x="94" y="0" width="4" height="40"/></svg>
+              <span class="bp-stub-t mono">STUB · CAR 01–08 · 1 LOOP = 6 MO</span>
+            </div>
+          </figure>
+          <figure class="strip-fig">
+            <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역" loading="lazy">
+            <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 정차 2일</figcaption>
+          </figure>
+        </div>
       </article>
 
     </div>
@@ -5116,14 +5396,16 @@ li.rv{transform:translateY(12px);}
   <section id="route" class="route on-dark sec" aria-labelledby="routeTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">03 — ROUTE · CONTINENT ATLAS · 7 STOPS</span>
+        <span class="sec-no mono">// 03 — ROUTE · CONTINENT ATLAS · 7 STOPS</span>
         <h2 id="routeTitle" class="sec-h l00-sweep">순환 철로, 일곱 정차역</h2>
         <p class="sec-lede">정규 순환 <strong class="hl">6개월</strong> — 한 구역에 약 1달, 그중 <strong class="hl">정차 2일</strong>. 기상과 선로 이상이 없으면 시계 방향으로만 돕니다. 01~06은 본선 순환역이고, 07 제로 하버 역은 해저 철교가 끊겨 봉인된 남단 지선이에요.</p>
       </header>
     </div>
 
-    <!-- 우로보로스 대륙 아틀라스 (v1 지도 베이스 + 인터랙티브 SVG 오버레이: 기차 주행 · 클릭 콜아웃) -->
-    <div class="atlas-bleed">
+    <!-- v7.11 — 03 노선도: 좌(도는 아틀라스 · 정차/출발) · 우(정차역 헤더 · 7역 전환 · 아이소 지도 · 설명) 2단 분할 -->
+    <div class="wrap rt-split">
+      <div class="rt-left">
+        <div class="rt-atlas">
       <div class="atlas" id="atlas" role="group" aria-label="우로보로스 대륙 아틀라스 — 일곱 정차역. 역 노드나 검은 설명 박스를 누르면 그 역으로 열차가 이동해 정차하고, 아래 구역 상세가 열립니다.">
         <img class="atlas-base" id="atlasBase" src="./images/map/ouroboros-map-base.png" alt="아포칼립스 대륙과 순환철로 베이스 지도" width="1920" height="1080" draggable="false">
 <svg class="atlas-svg" id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-kerning="normal" role="group" aria-labelledby="atlasTitle atlasDesc">
@@ -5442,10 +5724,18 @@ li.rv{transform:translateY(12px);}
 </svg>
         <button class="atlas-zoom-btn" id="atlasZoomBtn" type="button" aria-label="대륙 지도 크게 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5V1h4M11 7v4H7M1 1l4 4M11 11L7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>크게 보기</button>
       </div>
-    </div>
-
-    <div class="wrap">
-      <div class="atlas-deck">
+        </div>
+        <div class="atlas-deck rt-deck">
+        <div class="rs-bar" id="rsBar" data-mode="run">
+          <div class="rs-info">
+            <p class="rs-status" aria-live="polite"><i class="rs-dot" aria-hidden="true"></i><span id="rsState">운행 중 → 02 네온구</span></p>
+            <p class="rs-hint mono" id="rsHint">지도 위 역 · 설명 박스 · 01~07 칩을 누르면 그 역으로 이동 · 정차합니다</p>
+          </div>
+          <button class="rs-btn" id="rsToggle" type="button" aria-pressed="false">정차하기</button>
+        </div>
+        </div>
+      </div>
+      <div class="rt-right">
         <div class="atlas-chips" id="atlasChips" role="group" aria-label="구역 빠른 선택 01~07">
           <button class="atlas-chip is-active" type="button" data-zone="01" style="--c:#E0A24A" aria-pressed="true" aria-label="01 재터 — 구역 상세 보기"><i>01</i><b>재터</b></button>
           <button class="atlas-chip" type="button" data-zone="02" style="--c:#FF5C9E" aria-pressed="false" aria-label="02 네온구 — 구역 상세 보기"><i>02</i><b>네온구</b></button>
@@ -5455,15 +5745,6 @@ li.rv{transform:translateY(12px);}
           <button class="atlas-chip" type="button" data-zone="06" style="--c:#D9B25C" aria-pressed="false" aria-label="06 철종탑 — 구역 상세 보기"><i>06</i><b>철종탑</b></button>
           <button class="atlas-chip atlas-chip--spur" type="button" data-zone="07" style="--c:#C93B22" aria-pressed="false" aria-label="07 제로 하버 역 — 구역 상세 보기"><i>07</i><b>제로 하버</b></button>
         </div>
-        <div class="rs-bar" id="rsBar" data-mode="run">
-          <div class="rs-info">
-            <p class="rs-status" aria-live="polite"><i class="rs-dot" aria-hidden="true"></i><span id="rsState">운행 중 → 02 네온구</span></p>
-            <p class="rs-hint mono" id="rsHint">지도 위 역 · 설명 박스 · 01~07 칩을 누르면 그 역으로 이동 · 정차합니다</p>
-          </div>
-          <button class="rs-btn" id="rsToggle" type="button" aria-pressed="false">정차하기</button>
-        </div>
-      </div>
-
       <article class="zone-panel" id="zonePanel" aria-live="polite">
         <figure class="zp-card">
           <img id="zpImg" src="./images/zone-01.png" alt="01 재터 구역 배경" width="1344" height="756">
@@ -5481,36 +5762,19 @@ li.rv{transform:translateY(12px);}
           </div>
           <span class="zp-risk-bar" aria-hidden="true"><span id="zpRiskBar"></span></span>
         </figure>
-        <div class="zp-body">
-          <blockquote class="zp-quote">
-            <span class="mono">한 줄 현장 기록</span>
-            <p id="zpQuote" class="l00-sweep"></p>
-          </blockquote>
-          <dl class="zp-rows">
-            <div><dt class="mono">형성</dt><dd id="zpForm"></dd></div>
-            <div><dt class="mono">명물</dt><dd id="zpItems"></dd></div>
-            <div><dt class="mono">길드 · 분쟁</dt><dd id="zpLink"></dd></div>
-          </dl>
-          <section class="zp-spots" aria-labelledby="zpSpotsHead">
-            <header class="zp-spots-head">
+        <div class="iso-row" id="zpSpotSlot" data-slot="iso-spot">
+          <header class="iso-head">
+            <div class="iso-headrow">
               <h4 class="mono" id="zpSpotsHead">세부 구역 · SUB AREAS</h4>
               <span class="zp-spots-n mono" id="zpSpotsN">4 SPOTS</span>
-            </header>
-            <div class="zp-spot-tabs" id="zpSpotTabs" role="tablist" aria-label="세부 스팟 선택"></div>
-            <div class="zp-spot-panel" id="zpSpotPanel" role="tabpanel">
-              <div class="zp-spot-info">
-                <span class="zp-spot-code mono" id="zpSpotCode">SPOT 01-A</span>
-                <h5 class="zp-spot-name" id="zpSpotName">고철 협곡</h5>
-                <p class="zp-spot-desc" id="zpSpotDesc"></p>
-                <dl class="zp-spot-meta">
-                  <div><dt class="mono">위험도</dt><dd id="zpSpotRisk"></dd></div>
-                  <div><dt class="mono">역할</dt><dd id="zpSpotRole"></dd></div>
-                </dl>
-              </div>
             </div>
-          </section>
-        </div>
-        <figure class="iso-row" id="zpSpotSlot" data-slot="iso-spot">
+            <div class="zp-spot-tabs" id="zpSpotTabs" role="tablist" aria-label="세부 스팟 선택"></div>
+          </header>
+          <div class="iso-cap" id="isoCap" aria-live="polite">
+            <i class="mono" id="isoCapNo">01 · A</i>
+            <b id="isoCapName">고철 협곡</b>
+            <span id="isoCapDesc"></span>
+          </div>
           <div class="iso-scroll" id="isoScroll">
             <div class="iso-frame" id="isoFrame">
               <div class="iso-cam" id="isoCam">
@@ -5540,13 +5804,33 @@ li.rv{transform:translateY(12px);}
           </div>
           <div class="iso-list" id="isoList" role="group" aria-label="세부 구역 빠른 선택"></div>
           <span class="iso-swipe mono" aria-hidden="true">← 좌우로 밀어 지도 보기 →</span>
-          <figcaption class="iso-cap" id="isoCap" aria-live="polite">
-            <i class="mono" id="isoCapNo">01 · A</i>
-            <b id="isoCapName">고철 협곡</b>
-            <span id="isoCapDesc"></span>
-          </figcaption>
-        </figure>
+        </div>
+        <div class="zp-body">
+          <section class="zp-spots" aria-labelledby="zpSpotsHead">
+            <div class="zp-spot-panel" id="zpSpotPanel" role="tabpanel">
+              <div class="zp-spot-info">
+                <span class="zp-spot-code mono" id="zpSpotCode">SPOT 01-A</span>
+                <h5 class="zp-spot-name" id="zpSpotName">고철 협곡</h5>
+                <p class="zp-spot-desc" id="zpSpotDesc"></p>
+                <dl class="zp-spot-meta">
+                  <div><dt class="mono">위험도</dt><dd id="zpSpotRisk"></dd></div>
+                  <div><dt class="mono">역할</dt><dd id="zpSpotRole"></dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+          <blockquote class="zp-quote">
+            <span class="mono">한 줄 현장 기록</span>
+            <p id="zpQuote" class="l00-sweep"></p>
+          </blockquote>
+          <dl class="zp-rows">
+            <div><dt class="mono">형성</dt><dd id="zpForm"></dd></div>
+            <div><dt class="mono">명물</dt><dd id="zpItems"></dd></div>
+            <div><dt class="mono">길드 · 분쟁</dt><dd id="zpLink"></dd></div>
+          </dl>
+        </div>
       </article>
+      </div>
     </div>
   </section>
 
@@ -5558,7 +5842,7 @@ li.rv{transform:translateY(12px);}
   <section id="roster" class="roster ur-sec sec" aria-labelledby="rosterTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">04 — ROSTER &amp; ROUTE</span>
+        <span class="sec-no mono">// 04 — ROSTER &amp; ROUTE</span>
         <h2 id="rosterTitle" class="sec-h l00-sweep">길드와 인물, 한눈에</h2>
         <p class="sec-lede">세 갈래 길드의 11인을 한눈에 둘러보세요. 길드 헤더를 누르면 출발할 길드가 정해지고, 아래에 그 길드의 브리핑과 큰 포스터 카드가 열립니다. 작은 인물 카드를 누르면 상세 기록이 열립니다.</p>
       </header>
@@ -5567,6 +5851,26 @@ li.rv{transform:translateY(12px);}
       <div class="ur-pick" id="start">
         <div class="ur-pick-head mono"><span>SELECT YOUR GUILD · 출발 길드 선택</span><span>3 GUILDS · 11인 명단</span></div>
         <div class="cast-guilds" id="castGuilds" role="group" aria-label="출발 길드 선택 — 길드별 인원 명단"></div>
+      </div>
+
+      <!-- v7.11 — 시작 설정: 세로 카드 3장(모이라이 · 케르베로스 · 카두세우스). 누르면 아래 패널이 통째로 바뀐다 -->
+      <div class="lp-pick" id="pathPick" aria-label="시작 설정 — 출발 길드 선택">
+        <div class="lpp-head"><span class="mono">// START SETUP · 시작 설정</span><span class="mono">SELECT YOUR PATH — 3 GUILDS</span></div>
+        <div class="lpp-cards" id="lppCards" role="radiogroup" aria-label="시작 설정 — 출발 길드 3택">
+          <button class="lpp-card is-picked" type="button" role="radio" aria-checked="true" data-guild="crew" style="--acc:#E08B3C">
+            <span class="lpp-label"><i class="mono">ROUTE 01</i><b>모이라이</b><em class="mono">MOIRAI · 우로보로스 열차</em></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/train-iso-base-v3.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">CREW · 승무원</span><span class="lpp-foot"><b>우로보로스 열차</b><i class="mono">4 FILES</i></span></span>
+          </button>
+          <button class="lpp-card" type="button" role="radio" aria-checked="false" data-guild="rust" style="--acc:#2AA98A">
+            <span class="lpp-label"><i class="mono">ROUTE 02</i><b>케르베로스</b><em class="mono">CERBERUS · 재터</em></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/ash-iso-base.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">SCAVENGER · 수거대</span><span class="lpp-foot"><b>01 재터</b><i class="mono">4 FILES</i></span></span>
+          </button>
+          <button class="lpp-card" type="button" role="radio" aria-checked="false" data-guild="dead" style="--acc:#F01D52">
+            <span class="lpp-label"><i class="mono">ROUTE 03</i><b>카두세우스</b><em class="mono">CADUCEUS · 네온시티</em></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/neon-iso-base.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">MEDICAL · 의무</span><span class="lpp-foot"><b>02 네온시티</b><i class="mono">3 FILES</i></span></span>
+          </button>
+        </div>
+        <p class="lpp-sum" id="lppSum" aria-live="polite"></p>
       </div>
 
       <!-- 선택된 길드 상세 패널 — ① 길드 브리핑 ② 큰 세로 포스터 카드 -->
@@ -5709,7 +6013,7 @@ li.rv{transform:translateY(12px);}
         <img class="th-art-wide" id="thArtWide" alt="">
         <div class="th-art-top">
           <span class="th-brand" id="thBrand">OUROBOROS — PASSENGER DOSSIER</span>
-          <span class="th-file" id="thFile">FILE 01 / 08</span>
+          <span class="th-file" id="thFile">FILE 01 / 10</span>
         </div>
         <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
         <span class="th-art-sign">
@@ -5723,7 +6027,7 @@ li.rv{transform:translateY(12px);}
         <div class="th-scene-bar">
           <span class="th-rec"><i aria-hidden="true"></i>REC</span>
           <span class="th-sk">● SCENE · 개인 영상 / 명장면</span>
-          <span class="th-sn" id="thSceneNo">SCENE 01 / 08</span>
+          <span class="th-sn" id="thSceneNo">SCENE 01 / 10</span>
         </div>
         <div class="th-scene-frame" id="thSceneFrame" data-video-src="">
           <div class="th-scene-media" id="thSceneMedia"></div>
@@ -5762,7 +6066,7 @@ li.rv{transform:translateY(12px);}
 
       <footer class="th-nav">
         <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
-        <span class="m-count" id="cmCount">01 / 08</span>
+        <span class="m-count" id="cmCount">01 / 10</span>
         <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">클라인</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
@@ -5888,6 +6192,8 @@ li.rv{transform:translateY(12px);}
          v7.10-cdorder — 카두세우스 순서: CD-01 자드 → CD-02 클라인 → CD-03 제인 (v7.11 최종 순서) */
       cut: {
         'L0-01': './images/cast/win.webp',
+        'L0-02': './images/cast/nerdri.webp?v=1',
+        'L0-03': './images/cast/philip.webp?v=1',
         'RD-01': './images/cast/hector.webp?v=1',
         'RD-02': './images/cast/raios.webp',
         'RD-03': './images/cast/ein.webp',
@@ -6478,7 +6784,7 @@ li.rv{transform:translateY(12px);}
 
     CHAR_ZONE: {
       'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
-      'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
+      'L0-01': '기관실 · CAR 01', 'L0-02': '기차 내부 · 정비', 'L0-03': '04 유리 온실 · 05 다이닝', 'L0-04': '04 정화 에어락 · 승강장',
       'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
@@ -6506,6 +6812,38 @@ li.rv{transform:translateY(12px);}
         ],
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
+
+      /* v7.11-np — under004/KC `널드리_1.png` → nerdri.webp, `널드리_2.png` → avatar-nerdri.webp (512×512 RGB)
+         역할만 확정(정비공 · 기차 내부 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
+      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드리 오', en: 'NERDRI', enFull: 'NERDRI OH', kw: '정비 · 내부 관리',
+        avatar: './images/cast/avatar-nerdri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
+        role: '정비공 · 기차 내부 관리', sub: '우로보로스 열차의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 내부 관리',
+        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        specs: [['소속', '모이라이 · MOIRAI'], ['역할', '정비공 · 기차 내부 관리'], ['거점', '기차 내부 · 정비'], ['상태', '탑승 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
+          ['TRAITS · 특징', '붉은빛 갈색 머리, 푸른 눈. 주황 배색의 정비복과 가슴의 공구 엠블럼 패치.'],
+          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
+          ['RELATION · 관계', '세부 설정 준비 중.']
+        ],
+        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        hashtags: ['#모이라이', '#정비공'] },
+
+      /* v7.11-np — under004/KC `필립_1.png` → philip.webp, `필립_2.png` → avatar-philip.webp (512×512 RGB)
+         역할만 확정(바텐더 · 식물 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
+      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 식물 관리',
+        avatar: './images/cast/avatar-philip.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
+        role: '바텐더 · 식물 관리', sub: '우로보로스 열차의 바텐더이자 식물(온실) 관리 담당', tagline: '바텐더 · 식물 관리',
+        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        specs: [['소속', '모이라이 · MOIRAI'], ['역할', '바텐더 · 식물 관리'], ['거점', '04 유리 온실 · 05 다이닝'], ['상태', '탑승 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
+          ['TRAITS · 특징', '흑발에 금빛 눈, 흰 셔츠 위 검은 조끼와 나비넥타이.'],
+          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
+          ['RELATION · 관계', '세부 설정 준비 중.']
+        ],
+        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        hashtags: ['#모이라이', '#바텐더'] },
 
       { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
         avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
@@ -6672,7 +7010,7 @@ li.rv{transform:translateY(12px);}
      BGM — flat bottom-left bar
      --------------------------------------------------------- */
   const BGM = (() => {
-    const bar = $('#bgm'), audio = $('#bgmAudio'), playBtn = $('#bgmPlay'), swBtn = $('#bgmSw'), muteBtn = $('#bgmMute'), vol = $('#bgmVol');
+    const bar = $('#bgm'), audio = $('#bgmAudio'), playBtn = $('#bgmPlay'), prevBtn = $('#bgmPrev'), nextBtn = $('#bgmNext'), muteBtn = $('#bgmMute'), vol = $('#bgmVol'), prog = $('#bgmProg');
     const no = $('#bgmNo'), title = $('#bgmTitle'), shortT = $('#bgmShort');
     const TRACKS = [
       { no: 'TRACK 01', src: './audio/track-05-nightline.mp3', title: '야간선 · 네온 펄스', short: '야간선' },
@@ -6689,12 +7027,18 @@ li.rv{transform:translateY(12px);}
       muteBtn.setAttribute('aria-pressed', String(!!(audio && audio.muted)));
     }
     function paint() {
-      const t = TRACKS[idx], nxt = TRACKS[(idx + 1) % TRACKS.length];
+      const t = TRACKS[idx];
       no.textContent = t.no;
       title.textContent = t.title;
       if (shortT) shortT.textContent = t.short;
-      swBtn.textContent = `→ ${nxt.short}`;
-      swBtn.setAttribute('aria-label', `${nxt.title} 트랙으로 전환`);
+      if (prevBtn) prevBtn.setAttribute('aria-label', `이전 트랙 — ${TRACKS[(idx - 1 + TRACKS.length) % TRACKS.length].title}`);
+      if (nextBtn) nextBtn.setAttribute('aria-label', `다음 트랙 — ${TRACKS[(idx + 1) % TRACKS.length].title}`);
+      bar.setAttribute('data-track', String(idx));
+    }
+    function paintProg() {
+      if (!prog || !audio) return;
+      const d = audio.duration;
+      prog.style.width = (d && isFinite(d) ? Math.min(100, (audio.currentTime / d) * 100) : 0).toFixed(1) + '%';
     }
     function setVol(v) {
       volVal = Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0.45));
@@ -6709,13 +7053,13 @@ li.rv{transform:translateY(12px);}
     }
     function start() { if (!audio) return; setVol(volVal); tryPlay(); }
     function toggle() { if (!audio) return; if (audio.paused) tryPlay(); else audio.pause(); sync(); }
-    function switchTrack() {
+    function switchTrack(dir) {
       if (!audio) return;
       const was = !audio.paused;
-      idx = (idx + 1) % TRACKS.length;
+      idx = (idx + (dir || 1) + TRACKS.length) % TRACKS.length;
       audio.src = TRACKS[idx].src;
       try { audio.load(); } catch (e) {}
-      paint();
+      paint(); paintProg();
       if (was) tryPlay();
       sync();
     }
@@ -6724,8 +7068,11 @@ li.rv{transform:translateY(12px);}
       paint();
       ['play', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, sync));
       audio.addEventListener('error', sync);
+      audio.addEventListener('timeupdate', paintProg);
+      audio.addEventListener('loadedmetadata', paintProg);
       playBtn.addEventListener('click', toggle);
-      swBtn.addEventListener('click', switchTrack);
+      if (prevBtn) prevBtn.addEventListener('click', () => switchTrack(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => switchTrack(1));
       muteBtn.addEventListener('click', () => { audio.muted = !audio.muted; sync(); });
       vol.addEventListener('input', () => {
         setVol(parseFloat(vol.value));
@@ -7799,6 +8146,7 @@ li.rv{transform:translateY(12px);}
   const lpShell = $('#lpShell'), lpBrief = $('#lpBrief'), lpCast = $('#lpCast');
   const urBar = $('#urBar'), urAgain = $('#urAgain');
   const castGuilds = $('#castGuilds');
+  const lppCards = $('#lppCards'), lppSum = $('#lppSum');
   let lpCur = 0;
 
   /* 선택 상태 → 상단 3길드 박스 + 스티키 바 동기화 */
@@ -7810,6 +8158,16 @@ li.rv{transform:translateY(12px);}
       const b = cg.querySelector('.cg-guild');
       if (b) b.setAttribute('aria-pressed', String(on));
     });
+    if (lppCards) $$('.lpp-card', lppCards).forEach(b => {
+      const on = b.dataset.guild === p.guild;
+      b.classList.toggle('is-picked', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+    if (lppSum) {
+      const g = L.GUILD_META[p.guild];
+      lppSum.style.setProperty('--acc', p.accent);
+      lppSum.innerHTML = `<b>${p.no} · ${g.name}</b><span>${g.lede}</span>`;
+    }
     if (urBar) {
       urBar.style.setProperty('--acc', p.accent);
       const mk = urBar.querySelector('.ur-bar-mark');
@@ -7993,6 +8351,12 @@ li.rv{transform:translateY(12px);}
     void lpBrief.offsetWidth;
     if (!reduceMotion() && dir) { lpBrief.classList.add('is-in'); if (lpCast) lpCast.classList.add('is-in'); }
   }
+  if (lppCards) lppCards.addEventListener('click', e => {
+    const b = e.target.closest ? e.target.closest('.lpp-card') : null;
+    if (!b) return;
+    const k = L.LIFEPATHS.findIndex(p => p.guild === b.dataset.guild);
+    if (k >= 0 && k !== lpCur && lpShell) renderLp(k, 1);
+  });
   if (lpShell && lpBrief) {
     if (lpCast) lpCast.addEventListener('click', e => {
       const b = e.target.closest ? e.target.closest('.pc-card[data-open-char]') : null;
@@ -8181,7 +8545,7 @@ li.rv{transform:translateY(12px);}
       const t = e.target;
       if (!t || !t.closest) return;
       const pick = t.closest('.cg-guild[data-pick-guild]');
-      if (pick) { pickGuild(pick.dataset.pickGuild); return; }
+      if (pick) { const k = L.LIFEPATHS.findIndex(p => p.guild === pick.dataset.pickGuild); if (k >= 0 && k !== lpCur) renderLp(k, 1); return; }
       const b = t.closest('.cg-face');
       if (b && b.dataset.openChar != null) openModal(Number(b.dataset.openChar));
     });
