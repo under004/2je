@@ -5697,8 +5697,8 @@ li.rv{transform:translateY(12px);}
 
       <footer class="th-nav">
         <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
-        <span class="m-count" id="cmCount">01 / 06</span>
-        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">라이오스</b> · NEXT <span aria-hidden="true">→</span></button>
+        <span class="m-count" id="cmCount">01 / 07</span>
+        <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">헥토르</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
   </div>
@@ -5817,12 +5817,13 @@ li.rv{transform:translateY(12px);}
   window.L00 = {
     ART: {
       /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0)
-         v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → RD-03 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0 */
+         v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0
+         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 에인 → RD-03 라이오스 → RD-04 빈 슬롯 */
       cut: {
         'L0-01': './images/cast/win.webp',
-        'RD-01': './images/cast/raios.webp',
+        'RD-01': './images/cast/hector.webp?v=1',
         'RD-02': './images/cast/ein.webp',
-        'RD-03': './images/cast/hector.webp?v=1',
+        'RD-03': './images/cast/raios.webp',
         'CD-01': './images/cast/jad.webp',
         'CD-02': './images/cast/klein.webp?v=2',
         'CD-03': './images/cast/jane.webp?v=2'
@@ -6410,7 +6411,7 @@ li.rv{transform:translateY(12px);}
     CHAR_ZONE: {
       'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
-      'RD-01': '01 재터 · 승강장', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 수거대', 'RD-04': '01 재터 · 고철 산'
+      'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 승강장', 'RD-04': '01 재터 · 고철 산'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
@@ -6418,7 +6419,8 @@ li.rv{transform:translateY(12px);}
       /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
          v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
          avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 없는 클라인 폴백 전용).
-         v7.10-cd — RD-03 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
+         v7.10-cd — 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
+         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 에인 → RD-03 라이오스 → RD-04 빈 슬롯.
          빈 자리(모이라이 3 · 케르베로스 1)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
@@ -6434,19 +6436,19 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
 
-      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
-        avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
-        role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
-        line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
-        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '고철 관리 · 파워'], ['거점', '01 재터 · 승강장'], ['상태', '활동 중 · 현역']],
+      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
+        avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
+        role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '케르베로스 대장',
+        line: '“재터의 길은 내가 안다. 뒤만 밟아라 — 떨어지면 두고 간다.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '대장 · 수거대 총괄'], ['거점', '01 재터 · 수거대'], ['상태', '활동 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '현장 · 흥정 · 책임. 고철 더미 앞에서 값을 부르는 목소리가 가장 크다.'],
-          ['TRAITS · 특징', '고철 산과 협곡을 오가는 수거대의 맷집 — 부품을 뜯어 내고, 짊어지고, 값을 매긴다.'],
-          ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.'],
-          ['RELATION · 관계', '모이라이(윈)와 정차 때마다 교환을 흥정한다 — 부품과 맑은 물의 값.']
+          ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
+          ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 목에 걸린 초록 렌즈 고글. 형광 초록 스트랩을 두른 검은 택티컬 수트로 고철 산을 달린다.'],
+          ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.'],
+          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어진다.']
         ],
-        scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
-        hashtags: ['#케르베로스', '#고철관리'] },
+        scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#대장'] },
 
       { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '안개 정찰',
         avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
@@ -6462,19 +6464,19 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
 
-      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
-        avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
-        role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '케르베로스 대장',
-        line: '“재터의 길은 내가 안다. 뒤만 밟아라 — 떨어지면 두고 간다.”',
-        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '대장 · 수거대 총괄'], ['거점', '01 재터 · 수거대'], ['상태', '활동 중 · 현역']],
+      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
+        avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
+        role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
+        line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '고철 관리 · 파워'], ['거점', '01 재터 · 승강장'], ['상태', '활동 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
-          ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 목에 걸린 초록 렌즈 고글. 형광 초록 스트랩을 두른 검은 택티컬 수트로 고철 산을 달린다.'],
-          ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.'],
-          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어진다.']
+          ['PERSONALITY · 성격', '현장 · 흥정 · 책임. 고철 더미 앞에서 값을 부르는 목소리가 가장 크다.'],
+          ['TRAITS · 특징', '고철 산과 협곡을 오가는 수거대의 맷집 — 부품을 뜯어 내고, 짊어지고, 값을 매긴다.'],
+          ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.'],
+          ['RELATION · 관계', '모이라이(윈)와 정차 때마다 교환을 흥정한다 — 부품과 맑은 물의 값.']
         ],
-        scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
-        hashtags: ['#케르베로스', '#대장'] },
+        scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#고철관리'] },
 
       { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
