@@ -2641,7 +2641,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .cast-guilds{gap:clamp(18px,2.2vw,26px);}
 .cg-zone{margin-top:6px;}
 .cg-faces{margin-top:10px;gap:10px;}
-.cg-face{display:flex;flex-direction:row;align-items:center;gap:11px;min-width:0;min-height:0;text-align:left;padding:8px 10px 8px 8px;background:#0C0C0E;border:1px solid var(--hair-d);transition:border-color .22s ease,background-color .22s ease;}
+.cg-face{position:relative;display:flex;flex-direction:row;align-items:center;gap:11px;min-width:0;min-height:0;text-align:left;padding:8px 10px 8px 8px;background:#0C0C0E;border:1px solid var(--hair-d);transition:border-color .22s ease,background-color .22s ease;}
 .cg-face:hover{border-color:color-mix(in srgb,var(--cacc,var(--gacc)) 62%,transparent);background:#0F0F12;}
 .cg-face-img{position:relative;flex:none;display:block;width:68px;height:68px;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,color-mix(in srgb,var(--cacc) 22%,#15120E) 0%,color-mix(in srgb,var(--cacc) 7%,#0A0A0B) 100%);box-shadow:0 8px 18px rgba(0,0,0,.45);}
 .cg-face-img::before{content:'';position:absolute;inset:2px;z-index:2;pointer-events:none;border:1px solid color-mix(in srgb,var(--cacc) 54%,transparent);}
@@ -2671,10 +2671,11 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .cg-face--slot .cg-face-code{color:rgba(244,241,234,.42);}
 .cg-kw{display:inline-block;max-width:100%;padding:2px 5px 2px 5px;border-left:2px solid var(--cacc);background:color-mix(in srgb,var(--cacc) 13%,transparent);font-weight:800;font-size:10.5px;line-height:1.3;letter-spacing:-.01em;color:color-mix(in srgb,var(--cacc) 80%,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cg-face--slot .cg-kw{border-left-color:rgba(244,241,234,.22);background:rgba(244,241,234,.04);color:rgba(244,241,234,.42);}
-.cg-face .cg-face-mark{position:absolute;right:4px;bottom:4px;z-index:4;display:flex;align-items:center;justify-content:center;width:18px;height:18px;margin:0;background:rgba(6,7,9,.86);border:1px solid color-mix(in srgb,var(--cacc) 55%,transparent);opacity:1;}
-.cg-face .cg-face-mark img{width:12px;height:12px;object-fit:contain;display:block;}
-.cg-face--slot .cg-face-mark{border-color:rgba(244,241,234,.18);}
-.cg-face--slot .cg-face-mark img{opacity:.5;}
+.cg-face .cg-face-mark{position:absolute;right:5px;top:5px;z-index:4;display:flex;align-items:center;justify-content:center;width:15px;height:15px;margin:0;background:none;border:0;opacity:.85;pointer-events:none;transition:opacity .2s ease;}
+.cg-face .cg-face-mark img{width:100%;height:100%;object-fit:contain;display:block;}
+.cg-face:hover .cg-face-mark{opacity:1;}
+.cg-face--slot .cg-face-mark{opacity:.5;}
+.cg-face--slot .cg-face-mark img{opacity:1;}
 
 /* ---------- v7.9 responsive ---------- */
 @media (max-width:1040px){
@@ -2775,8 +2776,8 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
   .cg-face .cg-face-name{font-size:14px;}
   .cg-face--slot .cg-face-name{font-size:12px;}
   .cg-kw{font-size:9.5px;padding:1px 4px 1px 4px;}
-  .cg-face .cg-face-mark{width:16px;height:16px;right:3px;bottom:3px;}
-  .cg-face .cg-face-mark img{width:10px;height:10px;}
+  .cg-face .cg-face-mark{width:14px;height:14px;right:4px;top:4px;}
+  .cg-face .cg-face-mark img{width:100%;height:100%;}
   .cg-slot-code{font-size:7.5px;}
 }
 @media (prefers-reduced-motion: reduce){
@@ -2907,7 +2908,7 @@ li.rv{transform:translateY(12px);}
   .cg-face-code{font-size:6.6px;letter-spacing:0;}
   .cg-face .cg-face-name{font-size:13.5px;}
   .cg-kw{font-size:9px;}
-  .cg-face .cg-face-mark{width:15px;height:15px;}
+  .cg-face .cg-face-mark{width:13px;height:13px;right:3px;top:3px;}
 }
 
 /* ---------- 04 · 모바일 #guildBar 3탭 한 줄 정렬 ---------- */
@@ -5815,11 +5816,13 @@ li.rv{transform:translateY(12px);}
 
   window.L00 = {
     ART: {
-      /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0) */
+      /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0)
+         v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → RD-03 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0 */
       cut: {
         'L0-01': './images/cast/win.webp',
         'RD-01': './images/cast/raios.webp',
         'RD-02': './images/cast/ein.webp',
+        'RD-03': './images/cast/hector.webp?v=1',
         'CD-01': './images/cast/jad.webp',
         'CD-02': './images/cast/klein.webp?v=2',
         'CD-03': './images/cast/jane.webp?v=2'
@@ -6407,7 +6410,7 @@ li.rv{transform:translateY(12px);}
     CHAR_ZONE: {
       'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
-      'RD-01': '01 재터 · 승강장', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 고철 산', 'RD-04': '01 재터 · 수거대'
+      'RD-01': '01 재터 · 승강장', 'RD-02': '01 재터 · 협곡 외곽', 'RD-03': '01 재터 · 수거대', 'RD-04': '01 재터 · 고철 산'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
@@ -6415,7 +6418,8 @@ li.rv{transform:translateY(12px);}
       /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
          v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
          avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 없는 클라인 폴백 전용).
-         빈 자리(모이라이 3 · 케르베로스 2)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
+         v7.10-cd — RD-03 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
+         빈 자리(모이라이 3 · 케르베로스 1)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
         role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
@@ -6457,6 +6461,20 @@ li.rv{transform:translateY(12px);}
         ],
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
+
+      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
+        avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
+        role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '케르베로스 대장',
+        line: '“재터의 길은 내가 안다. 뒤만 밟아라 — 떨어지면 두고 간다.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '대장 · 수거대 총괄'], ['거점', '01 재터 · 수거대'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
+          ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 목에 걸린 초록 렌즈 고글. 형광 초록 스트랩을 두른 검은 택티컬 수트로 고철 산을 달린다.'],
+          ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.'],
+          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어진다.']
+        ],
+        scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#대장'] },
 
       { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
@@ -8038,7 +8056,7 @@ li.rv{transform:translateY(12px);}
   }
 
   /* ---------------------------------------------------------
-     ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (v7.9 슬림 요약 스트립 · 6인 누끼 + 5 빈 슬롯)
+     ALL CAST — 길드 리본 → 구역 리본 → 얼굴 줄 (v7.9 슬림 요약 스트립 · v7.10-cd 7인 얼굴 + 4 빈 슬롯)
      --------------------------------------------------------- */
   const castGuilds = $('#castGuilds');
   const CAST_ROLE = { crew: 'CREW', rust: 'SCAVENGER', dead: 'MEDICAL' };
@@ -8058,25 +8076,25 @@ li.rv{transform:translateY(12px);}
         const iw = (100 / f.vw).toFixed(1), il = (50 - f.fx * 100 / f.vw).toFixed(1), it = (50 - f.fy * 100 / f.vw).toFixed(1);
         const src = c.avatar || L.ART.cut[c.key];
         return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 도시에 열기">` +
-          `<span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}>` +
-          `<span class="cg-face-mark"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span></span>` +
+          `<span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}></span>` +
           `<span class="cg-face-txt">` +
             `<span class="cg-face-code mono">${c.key} · ${c.enFull || c.en}</span>` +
             `<strong class="cg-face-name">${c.name}</strong>` +
             `<span class="cg-kw">${c.kw || c.tagline}</span>` +
           `</span>` +
+          `<span class="cg-face-mark" aria-hidden="true"><img src="${g.mark}" alt="" width="1024" height="1024" loading="lazy"></span>` +
         `</button>`;
       };
       const faceSlot = (s, k) => {
         const code = String(s.code).replace('—', '-');
         return `<div class="cg-face cg-face--slot" style="--cacc:${g.accent}" aria-label="빈 슬롯 ${code}">` +
-          `<span class="cg-face-img"><span class="cg-slot-code mono">${code}</span>` +
-          `<span class="cg-face-mark"><img src="${g.mark}" alt="${g.short} 마크" width="1024" height="1024" loading="lazy"></span></span>` +
+          `<span class="cg-face-img"><span class="cg-slot-code mono">${code}</span></span>` +
           `<span class="cg-face-txt">` +
             `<span class="cg-face-code mono">${code} · ???</span>` +
             `<strong class="cg-face-name">미공개</strong>` +
             `<span class="cg-kw">추후 공개</span>` +
           `</span>` +
+          `<span class="cg-face-mark" aria-hidden="true"><img src="${g.mark}" alt="" width="1024" height="1024" loading="lazy"></span>` +
         `</div>`;
       };
       let faces = '';
