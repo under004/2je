@@ -1921,25 +1921,31 @@ body.is-boarded .hero-copy{animation:heroRise .6s var(--ease) .3s both;}
 .l00-train-svg .car:active{scale:.97;opacity:1;transition-duration:80ms;}
 .l00-train-svg #tv5-selection{transition:transform .34s cubic-bezier(.22,1,.36,1);}
 .l00-train-svg .cr-rod,.l00-train-svg #tv5-couplingRod,.l00-train-svg #tv5-mainRod,.l00-train-svg #tv5-crosshead{will-change:transform;}
-/* 스팀 플룸 — 아주 은은한 피어오름 루프 */
-.l00-train-svg #tv5-steam > *{transform-box:fill-box;transform-origin:50% 90%;animation:l00Steam 5.6s ease-in-out infinite;}
-.l00-train-svg #tv5-steam > *:nth-child(1){animation-duration:5.2s;animation-delay:-.3s;}
-.l00-train-svg #tv5-steam > *:nth-child(2){animation-duration:6.4s;animation-delay:-2.4s;}
-.l00-train-svg #tv5-steam > *:nth-child(3){animation-duration:5.8s;animation-delay:-4.1s;}
-.l00-train-svg #tv5-steam > *:nth-child(4){animation-duration:4.6s;animation-delay:-1.2s;}
-.l00-train-svg #tv5-steam > *:nth-child(5){animation:l00SteamLow 5.4s ease-in-out infinite;animation-delay:-1.9s;}
-.l00-train-svg #tv5-steam > *:nth-child(6){animation:l00SteamLow 6.2s ease-in-out infinite;animation-delay:-3.7s;}
+/* 스팀 플룸 — 달리는 증기 열차의 연기 퍼프 (v7.10-pesri: 크기 · 이동 거리 · 선명도 · 속도 강화 · 바람에 뒤로 나부끼는 방향 +x) */
+.l00-train-svg #tv5-steam > *{transform-box:fill-box;transform-origin:50% 90%;animation:l00Steam 3.5s ease-out infinite;}
+.l00-train-svg #tv5-steam > *:nth-child(1){animation-duration:3.4s;animation-delay:-.2s;}
+.l00-train-svg #tv5-steam > *:nth-child(2){animation-duration:4.2s;animation-delay:-1.6s;}
+.l00-train-svg #tv5-steam > *:nth-child(3){animation:l00SteamSide 3.8s ease-out infinite;animation-delay:-2.7s;}
+.l00-train-svg #tv5-steam > *:nth-child(4){animation:l00SteamLow 3.0s ease-out infinite;animation-delay:-.9s;}
+.l00-train-svg #tv5-steam > *:nth-child(5){animation:l00SteamLow 3.7s ease-out infinite;animation-delay:-1.3s;}
+.l00-train-svg #tv5-steam > *:nth-child(6){animation:l00SteamLow 4.3s ease-out infinite;animation-delay:-2.6s;}
 @keyframes l00Steam{
-  0%{opacity:.05;transform:translate(0px,4px) scale(.9);}
-  22%{opacity:.82;}
-  60%{opacity:.4;transform:translate(-7px,-18px) scale(1.06);}
-  100%{opacity:0;transform:translate(-14px,-36px) scale(1.15);}
+  0%{opacity:.05;transform:translate(-5px,6px) scale(.78);}
+  18%{opacity:.96;}
+  55%{opacity:.58;transform:translate(20px,-28px) scale(1.16);}
+  100%{opacity:0;transform:translate(48px,-64px) scale(1.48);}
+}
+@keyframes l00SteamSide{
+  0%{opacity:.04;transform:translate(0px,4px) scale(.84);}
+  20%{opacity:.64;}
+  58%{opacity:.36;transform:translate(15px,-19px) scale(1.12);}
+  100%{opacity:0;transform:translate(36px,-46px) scale(1.38);}
 }
 @keyframes l00SteamLow{
-  0%{opacity:.03;transform:translate(0px,2px) scale(.94);}
-  25%{opacity:.42;}
-  65%{opacity:.22;transform:translate(-4px,-10px) scale(1.05);}
-  100%{opacity:0;transform:translate(-8px,-20px) scale(1.12);}
+  0%{opacity:.03;transform:translate(-2px,3px) scale(.86);}
+  22%{opacity:.62;}
+  60%{opacity:.36;transform:translate(12px,-17px) scale(1.1);}
+  100%{opacity:0;transform:translate(30px,-40px) scale(1.34);}
 }
 
 /* ---------------- 02 열차: 차량 상세 카드 (CAR 01–08) ---------------- */
@@ -3546,6 +3552,19 @@ li.rv{transform:translateY(12px);}
   <line x1="0" y1="737.0" x2="2880" y2="737.0" stroke="rgba(150,172,194,0.09)" stroke-width="1"/>
   <rect x="0" y="710.0" width="2880" height="1.4" fill="url(#tv5-gAmberFade)" opacity="0.30"/>
   <rect x="120" y="671.0" width="2600" height="1.8" fill="url(#tv5-gAmberFade)" opacity="0.09"/>
+</g>
+<g id="tv5-speedlines" pointer-events="none" fill="none" stroke-linecap="round">
+  <line x1="18" y1="82" x2="168" y2="82" stroke="rgba(196,222,246,0.34)" stroke-width="2.2"/>
+  <line x1="210" y1="104" x2="294" y2="104" stroke="rgba(196,222,246,0.22)" stroke-width="1.9"/>
+  <line x1="330" y1="90" x2="500" y2="90" stroke="rgba(240,176,106,0.40)" stroke-width="2.2"/>
+  <line x1="540" y1="114" x2="660" y2="114" stroke="rgba(196,222,246,0.22)" stroke-width="1.9"/>
+  <line x1="600" y1="76" x2="670" y2="76" stroke="rgba(196,222,246,0.17)" stroke-width="1.6"/>
+  <line x1="120" y1="118" x2="166" y2="118" stroke="rgba(196,222,246,0.17)" stroke-width="1.6"/>
+  <line x1="34" y1="232" x2="132" y2="232" stroke="rgba(196,222,246,0.20)" stroke-width="2"/>
+  <line x1="596" y1="318" x2="706" y2="318" stroke="rgba(196,222,246,0.18)" stroke-width="2"/>
+  <line x1="70" y1="420" x2="140" y2="420" stroke="rgba(196,222,246,0.17)" stroke-width="1.8"/>
+  <line x1="624" y1="520" x2="714" y2="520" stroke="rgba(196,222,246,0.17)" stroke-width="1.8"/>
+  <line x1="20" y1="604" x2="140" y2="604" stroke="rgba(240,176,106,0.24)" stroke-width="2"/>
 </g>
 <g id="tv5-train">
 <g class="car" data-car="01" data-name="지휘 기관실" id="tv5-car-01">
@@ -5644,7 +5663,7 @@ li.rv{transform:translateY(12px);}
         <img class="th-art-wide" id="thArtWide" alt="">
         <div class="th-art-top">
           <span class="th-brand" id="thBrand">OUROBOROS — PASSENGER DOSSIER</span>
-          <span class="th-file" id="thFile">FILE 01 / 06</span>
+          <span class="th-file" id="thFile">FILE 01 / 08</span>
         </div>
         <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
         <span class="th-art-sign">
@@ -5658,7 +5677,7 @@ li.rv{transform:translateY(12px);}
         <div class="th-scene-bar">
           <span class="th-rec"><i aria-hidden="true"></i>REC</span>
           <span class="th-sk">● SCENE · 개인 영상 / 명장면</span>
-          <span class="th-sn" id="thSceneNo">SCENE 01 / 06</span>
+          <span class="th-sn" id="thSceneNo">SCENE 01 / 08</span>
         </div>
         <div class="th-scene-frame" id="thSceneFrame" data-video-src="">
           <div class="th-scene-media" id="thSceneMedia"></div>
@@ -5697,7 +5716,7 @@ li.rv{transform:translateY(12px);}
 
       <footer class="th-nav">
         <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
-        <span class="m-count" id="cmCount">01 / 07</span>
+        <span class="m-count" id="cmCount">01 / 08</span>
         <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">헥토르</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
@@ -5818,15 +5837,18 @@ li.rv{transform:translateY(12px);}
     ART: {
       /* v7.9 — under004/KC 새 투명 누끼 6장 (RGBA WebP · 메타데이터 0)
          v7.10-cd — under004/KC `헥토르_1.png` 누끼 추가 → 헥토르(케르베로스 대장) · RGBA WebP · 메타데이터 0
-         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯 */
+         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯
+         v7.10-pesri — under004/KC `페스리_1.png` 누끼 추가 → 페스리(케르베로스 말단 · RD-04) · RGBA WebP · 메타데이터 0
+         v7.10-cdorder — 카두세우스 순서 변경: CD-01 자드 → CD-02 제인 → CD-03 클라인 */
       cut: {
         'L0-01': './images/cast/win.webp',
         'RD-01': './images/cast/hector.webp?v=1',
         'RD-02': './images/cast/raios.webp',
         'RD-03': './images/cast/ein.webp',
+        'RD-04': './images/cast/pesri.webp?v=1',
         'CD-01': './images/cast/jad.webp',
-        'CD-02': './images/cast/klein.webp?v=2',
-        'CD-03': './images/cast/jane.webp?v=2'
+        'CD-02': './images/cast/jane.webp?v=2',
+        'CD-03': './images/cast/klein.webp?v=2'
       },
       zone: id => `./images/zone-${id}.png`
     },
@@ -5840,7 +5862,7 @@ li.rv{transform:translateY(12px);}
         lede: '02 네온구에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사와 행동대장, 정찰 담당.' }
     },
     /* 성별 — 확정된 3인만 기재, 나머지 임시(가칭) 캐릭터는 미정으로 솔직하게 표기 */
-    GENDER: { 'CD-01': '남', 'CD-02': '남', 'CD-03': '여' },
+    GENDER: { 'CD-01': '남', 'CD-02': '여', 'CD-03': '남' },
     GENDER_UNSET: '미정 (가칭)',
 
     /* 7 stops — 01~06 main loop (atlas clockwise track), 07 sealed southern spur (해저 철교 붕괴 · 봉인)
@@ -6409,7 +6431,7 @@ li.rv{transform:translateY(12px);}
 },
 
     CHAR_ZONE: {
-      'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
+      'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 지하 신호망', 'CD-03': '02 네온구 · 임시 의무실',
       'L0-01': '기관실 · CAR 01', 'L0-02': '02 온실 구역 · 아트리움', 'L0-03': '기관실 · 의무실', 'L0-04': '04 정화 에어락 · 승강장',
       'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
@@ -6418,10 +6440,13 @@ li.rv{transform:translateY(12px);}
     CHARS: [
       /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
          v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
-         avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 없는 클라인 폴백 전용).
+         avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 가 비었을 때의 폴백).
+         v7.10-pesri — `클라인_2.png` → avatar-klein.webp (512×512 RGB · 1:1) 연결로 카두세우스 3인 전원 `_2` 전용 아바타.
          v7.10-cd — 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
          v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯.
-         빈 자리(모이라이 3 · 케르베로스 1)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
+         v7.10-pesri — 케르베로스 4인 완전체: RD-04 페스리 추가 (under004/KC `페스리_1.png` → pesri.webp, `페스리_2.png` → avatar-pesri.webp 512×512 RGB).
+         v7.10-cdorder — 카두세우스 순서 변경: CD-01 자드 → CD-02 제인 → CD-03 클라인 (가나다·이름 순 재배치, 키·코드·존·성별 일괄).
+         빈 자리(모이라이 3)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
         role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
@@ -6478,6 +6503,20 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
 
+      { key: 'RD-04', code: 'RD—04', guild: 'rust', name: '페스리', en: 'PESRI', enFull: 'PESRI', kw: '말단 · 막내',
+        avatar: './images/cast/avatar-pesri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.520 },
+        role: '말단 · 수거 지원', sub: '〈케르베로스〉 말단 · 갈색 머리의 순둥 막내', tagline: '말단 · 수거 지원',
+        line: '“무거운 건 제가 들게요. 대신… 조금만 천천히 가요.”',
+        specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '말단 · 수거 지원'], ['거점', '01 재터 · 고철 산'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '순둥 · 성실 · 겁많음 · 다정. 무섭다는 말을 들어도 발이 먼저 움직이는 막내.'],
+          ['TRAITS · 특징', '갈색 머리, 회색빛 눈. 형광 초록 스트랩을 두른 검은 택티컬 수트에 방독면 — 얼굴에 올리면 눈만 커다랗게 남는다.'],
+          ['BACKGROUND · 배경', '01 재터 고철 산에서 굴러다니던 아이. 헥토르가 주워 〈케르베로스〉에 데려와, 수거대의 짐을 나르고 뒤를 챙기는 막내가 됐다.'],
+          ['RELATION · 관계', '헥토르에게 제일 많이 혼나고 제일 많이 챙김받는다. 라이오스는 무거운 짐을 반씩 나눠 들게 하고, 에인은 안개 속에서도 페스리의 발소리를 알아본다.']
+        ],
+        scene: { desc: '01 재터 고철 산. 페스리가 방독면을 얼굴에 올리고, 양손 가득 부품을 안은 채 수거대 뒤를 따라간다.', video: '', still: '' },
+        hashtags: ['#케르베로스', '#막내'] },
+
       { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
         role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 리더',
@@ -6492,21 +6531,7 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#행동대장'] },
 
-      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '사이버웨어 의무',
-        avatar: '', face: { fx: 0.553, fy: 0.312, vw: 0.481 },
-        role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 의료',
-        line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
-        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '의무관 · 의료'], ['거점', '02 네온구 · 임시 의무실'], ['상태', '활동 중 · 현역']],
-        blocks: [
-          ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
-          ['TRAITS · 특징', '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
-          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
-          ['RELATION · 관계', '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.']
-        ],
-        scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
-        hashtags: ['#카두세우스', '#닥터클라인'] },
-
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
+      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
         avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
         role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
@@ -6518,7 +6543,21 @@ li.rv{transform:translateY(12px);}
           ['RELATION · 관계', '오빠 자드와 닮아도 다른 길을 걷는다. 클라인의 사이버 관련 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다.']
         ],
         scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
-        hashtags: ['#카두세우스', '#제인'] }
+        hashtags: ['#카두세우스', '#제인'] },
+
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '사이버웨어 의무',
+        avatar: './images/cast/avatar-klein.webp?v=1', face: { fx: 0.553, fy: 0.312, vw: 0.481 },
+        role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 의료',
+        line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
+        specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '의무관 · 의료'], ['거점', '02 네온구 · 임시 의무실'], ['상태', '활동 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
+          ['TRAITS · 특징', '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
+          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
+          ['RELATION · 관계', '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.']
+        ],
+        scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
+        hashtags: ['#카두세우스', '#닥터클라인'] }
     ]
   };
 })();
@@ -7547,19 +7586,42 @@ li.rv{transform:translateY(12px);}
     let sleepers2 = null, truss2 = null;
     if (sleepers) { sleepers2 = sleepers.cloneNode(true); sleepers2.removeAttribute('id'); sleepers.parentNode.insertBefore(sleepers2, sleepers); }
     if (truss) { truss2 = truss.cloneNode(true); truss2.removeAttribute('id'); truss.parentNode.insertBefore(truss2, truss); }
+    /* v7.10-pesri — 스피드 라인(바람 가닥): 720px 타일을 5겹으로 복제해 좌우 여유까지 덮고, 진행 반대(+x)로 흘려보낸다 */
+    const speedLines = trSvg.querySelector('#tv5-speedlines');
+    const speedLayers = [];
+    if (speedLines) {
+      for (let k = 0; k < 5; k++) {
+        if (k === 0) { speedLayers.push(speedLines); continue; }
+        const c = speedLines.cloneNode(true); c.removeAttribute('id');
+        speedLines.parentNode.insertBefore(c, speedLines); speedLayers.push(c);
+      }
+    }
+    /* 스팀 퍼프 2가닥 추가 — 같은 플룸을 위상만 어긋나게 덧붙여 연기가 더 자욱하게 흐른다 */
+    const steamG = trSvg.querySelector('#tv5-steam');
+    if (steamG && steamG.children.length >= 2) {
+      Array.from(steamG.children).slice(0, 2).forEach((el, i) => {
+        const c = el.cloneNode(true);
+        c.style.animationDuration = i ? '4.7s' : '3.9s';
+        c.style.animationDelay = i ? '-3.1s' : '-2.1s';
+        steamG.appendChild(c);
+      });
+    }
     wheels.forEach(w => { w.style.transformBox = 'fill-box'; w.style.transformOrigin = 'center'; });
 
-    const T_WHEEL = 2.8;                                   /* 동륜 1회전 주기(s) */
+    const T_WHEEL = 1.95;                                  /* 동륜 1회전 주기(s) — v7.10-pesri: 2.8 → 1.95 (≈1.44× 경쾌하게) */
     const WHEEL_R = 58;                                    /* 동륜 반지름(단면 px) */
-    const FLOW_V = (2 * Math.PI * WHEEL_R) / T_WHEEL;      /* ≈ 130.2 px/s — 바퀴 구름과 물리 연동 */
+    const FLOW_V = (2 * Math.PI * WHEEL_R) / T_WHEEL;      /* ≈ 186.9 px/s — 바퀴 구름과 물리 연동 (기존 130.2의 ≈1.44×) */
     const R_CRANK = Math.hypot(22, 16);                    /* 27.203 — 정지 도면의 핀 중심(254,602) = (276,618)+( -22,-16) */
     const PHI0 = Math.atan2(-16, -22);                     /* 정지 도면의 핀 방향: 중심(276,618) → (254,602) */
     const PIN_X0 = 344, PIN_Y0 = 602, CROSS_Y = 619, CROSS_X0 = 314;
     const ROD_L = Math.hypot(PIN_X0 - CROSS_X0, CROSS_Y - PIN_Y0);   /* 34.48px — 정지 도면의 메인 로드 길이 */
     const SLEEPER_P = 29, TRUSS_P = 110;                   /* 침목·트러스 반복 주기(px) */
+    const SPEED_P = 720, SPEED_V = FLOW_V * 2.2;           /* 스피드 라인 타일 주기 / 흐름 속도 (≈411 px/s) */
+    const BOB_BIAS = 1.6;                                  /* 아래로 살짝 편향 — 바퀴가 레일에서 뜨지 않게 */
+    const BOB_MIN = -2.6, BOB_MAX = 8.2;                    /* 덜컹거림 상·하한 (단면 px) — 하한은 바퀴가 레일 위로 1px도 뜨지 않는 선 */
 
     let t = 0, last = 0, raf = 0, running = false, inView = true;
-    let angleDeg = 0, rodDX = 0, rodDY = 0, bobMax = 0;
+    let angleDeg = 0, rodDX = 0, rodDY = 0, bobMax = 0, pitchMax = 0, bobLo = 99, bobHi = -99;
 
     function pose(time) {
       /* 왼쪽(프라우) 진행 → 바퀴는 시계 반대 방향 회전 */
@@ -7582,15 +7644,21 @@ li.rv{transform:translateY(12px);}
         mainRodLines[k].setAttribute('x1', xc.toFixed(2)); mainRodLines[k].setAttribute('y1', String(CROSS_Y));
         mainRodLines[k].setAttribute('x2', px.toFixed(2)); mainRodLines[k].setAttribute('y2', py.toFixed(2));
       }
-      /* 차체 미세 진동 — 차량별 위상차 (최대 ±2.5 단위 ≈ ±1.2px) */
-      let mx = 0;
+      /* 차체 덜컹거림 + 미세 피칭 — 차량별 위상차 (v7.10-pesri: 진폭 ≈2.1× · 최대 ±6.3 단위 + 아래로 1.6 편향, 피칭 ±0.22°) */
+      let mx = 0, pm = 0;
       for (let i = 0; i < gearCars.length; i++) {
-        const ph = i * 0.74;
-        const bob = 1.75 * Math.sin((time / 0.86) * Math.PI * 2 + ph) + 0.75 * Math.sin((time / 0.43) * Math.PI * 2 + ph * 1.9);
-        if (Math.abs(bob) > mx) mx = Math.abs(bob);
+        const ph = i * 0.55;
+        const w1 = (time / 0.86) * Math.PI * 2;
+        const bobRaw = BOB_BIAS + 4.5 * Math.sin(w1 + ph) + 1.8 * Math.sin((time / 0.43) * Math.PI * 2 + ph * 1.9);
+        const bob = Math.max(BOB_MIN, Math.min(BOB_MAX, bobRaw));   /* 위아래 한계 — 바퀴가 레일에서 뜨거나 차체가 처지지 않는다 */
+        const pitch = 0.22 * Math.sin(w1 + ph + 0.9);
+        if (Math.abs(bob - BOB_BIAS) > mx) mx = Math.abs(bob - BOB_BIAS);
+        if (bob < bobLo) bobLo = bob; if (bob > bobHi) bobHi = bob;
+        if (Math.abs(pitch) > pm) pm = Math.abs(pitch);
         gearCars[i].style.translate = `0px ${bob.toFixed(2)}px`;
+        gearCars[i].style.rotate = `${pitch.toFixed(3)}deg`;
       }
-      bobMax = mx;
+      bobMax = mx; pitchMax = pm;
       /* 레일 침목 · 트러스: 진행 반대(왼쪽 → 오른쪽, +x)로 흘러가며 반복 */
       if (sleepers) {
         const d = (time * FLOW_V) % SLEEPER_P;
@@ -7601,6 +7669,11 @@ li.rv{transform:translateY(12px);}
         const d = (time * FLOW_V) % TRUSS_P;
         truss.style.transform = `translate(${d.toFixed(2)}px, 0px)`;
         if (truss2) truss2.style.transform = `translate(${(d + TRUSS_P).toFixed(2)}px, 0px)`;
+      }
+      /* 스피드 라인 — 바람 가닥이 열차보다 빠르게 뒤로 스쳐 지나간다 */
+      if (speedLines) {
+        const d = (time * SPEED_V) % SPEED_P;
+        for (let k = 0; k < speedLayers.length; k++) speedLayers[k].style.transform = `translate(${((k - 1) * SPEED_P + d).toFixed(2)}px, 0px)`;
       }
     }
 
@@ -7630,8 +7703,9 @@ li.rv{transform:translateY(12px);}
     window.__L00_TRAIN_GEAR__ = {
       state: () => ({
         t: +t.toFixed(3), angleDeg: +angleDeg.toFixed(2), rodDX: +rodDX.toFixed(2), rodDY: +rodDY.toFixed(2),
-        bobMax: +bobMax.toFixed(2), running, inView, wheels: wheels.length, drivers: $$('.driverwheel', trSvg).length,
-        T: T_WHEEL, R: R_CRANK, rodLen: +ROD_L.toFixed(2), flowV: +FLOW_V.toFixed(2)
+        bobMax: +bobMax.toFixed(2), pitchMax: +pitchMax.toFixed(3), bobBias: BOB_BIAS, bobLo: +bobLo.toFixed(2), bobHi: +bobHi.toFixed(2), running, inView,
+        wheels: wheels.length, drivers: $$('.driverwheel', trSvg).length,
+        T: T_WHEEL, R: R_CRANK, rodLen: +ROD_L.toFixed(2), flowV: +FLOW_V.toFixed(2), speedV: +SPEED_V.toFixed(2), speedLayers: speedLayers.length
       }),
       pose: time => { pose(time); return window.__L00_TRAIN_GEAR__.state(); }
     };
