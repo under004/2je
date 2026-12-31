@@ -4607,6 +4607,51 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
+<style id="v720-style">
+/* =========================================================
+   LINE 00 v7.20 — 11인 도시에: 키워드 헤어라인 칩 3 · PROFILE · ABILITY 박스
+   · 0px 칼각 · 100% 단색 판 · 형광 테두리/알약/유리 박스 없음
+   · 키워드 칩 = 길드 컬러(--acc) 1px 헤어라인 · ABILITY = 잉크(#0E0E0E) 단색 판 + 길드 컬러 3px 왼줄
+   ========================================================= */
+.th-keysrow{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:16px;}
+.th-keys{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;min-width:0;}
+.th-keys li{display:inline-flex;align-items:center;padding:4px 9px 3px;border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);font-weight:800;font-size:11.5px;line-height:1.35;letter-spacing:-.01em;color:color-mix(in srgb,var(--acc) 70%,#0E0E0E);word-break:keep-all;}
+.th-keys li::before{content:'#';margin-right:3px;font-family:var(--f-m);font-weight:700;font-size:9.5px;letter-spacing:0;opacity:.72;}
+.th-prof{display:inline-flex;align-items:baseline;gap:7px;margin-left:auto;font-family:var(--f-m);white-space:nowrap;}
+.th-prof i{font-style:normal;font-weight:700;font-size:8.5px;letter-spacing:.15em;color:var(--acc);}
+.th-prof b{font-family:var(--f-k);font-weight:900;font-size:12.5px;letter-spacing:-.01em;color:#0E0E0E;}
+.th-prof.is-unset b{font-weight:600;font-family:var(--f-k);color:rgba(14,14,14,.4);}
+.th-keysrow + .th-specs{margin-top:14px;}
+
+.th-ability{margin-top:14px;padding:12px 16px 13px;background:#0E0E0E;color:#F5F3EE;border-left:3px solid var(--acc);}
+.th-ability[hidden]{display:none;}
+.th-ab-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.th-ab-head .th-lab{margin-bottom:0;color:var(--acc);}
+.th-ab-draft{display:inline-flex;align-items:center;padding:2px 5px 1px;border:1px solid color-mix(in srgb,var(--acc) 58%,transparent);font-family:var(--f-m);font-weight:700;font-size:8px;letter-spacing:.14em;line-height:1.2;color:color-mix(in srgb,var(--acc) 78%,#fff);}
+.th-ab-draft[hidden]{display:none;}
+.th-ab-name{display:block;font-family:var(--f-k);font-weight:900;font-size:clamp(16px,1.5vw,19px);line-height:1.32;letter-spacing:-.025em;color:#F5F3EE;word-break:keep-all;}
+.th-ab-desc{margin:6px 0 0;font-size:12.8px;line-height:1.68;font-weight:500;color:rgba(244,241,234,.8);word-break:keep-all;}
+
+/* 등장 스태거 — 키워드 → 스펙 → ABILITY → 블록 */
+.cm-panel.is-anim .th-keysrow{animation:thRise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.12s;}
+.cm-panel.is-anim .th-ability{animation:thRise .52s cubic-bezier(.22,1,.36,1) both;animation-delay:.165s;}
+
+@media (max-width:860px){
+  .th-keysrow{margin-top:14px;gap:8px 10px;}
+  .th-keys{gap:5px;}
+  .th-keys li{font-size:10.5px;padding:3px 7px 2px;}
+  .th-keys li::before{font-size:9px;}
+  .th-prof{margin-left:0;}
+  .th-prof b{font-size:11.5px;}
+  .th-ability{margin-top:12px;padding:11px 13px 12px;}
+  .th-ab-name{font-size:16px;}
+  .th-ab-desc{font-size:12px;line-height:1.62;}
+}
+@media (prefers-reduced-motion:reduce){
+  .cm-panel.is-anim .th-keysrow,.cm-panel.is-anim .th-ability{animation:none !important;}
+}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -7556,7 +7601,18 @@ li.rv{transform:translateY(12px);}
           </div>
           <blockquote class="th-quote" id="cmQuote"><span id="cmQuoteTxt">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</span></blockquote>
         </div>
+        <!-- v7.20 · 키워드 3 헤어라인 칩 + PROFILE -->
+        <div class="th-keysrow">
+          <ul class="th-keys" id="cmKeys" aria-label="캐릭터 키워드"></ul>
+          <span class="th-prof" id="cmProf"><i>PROFILE</i><b id="cmProfVal">미확정</b></span>
+        </div>
         <dl class="th-specs" id="cmSpecs"></dl>
+        <!-- v7.20 · ABILITY — 능력 박스 -->
+        <div class="th-ability" id="cmAbility">
+          <div class="th-ab-head"><span class="th-lab">ABILITY · 능력</span><span class="th-ab-draft" id="cmAbDraft" hidden>초안</span></div>
+          <strong class="th-ab-name" id="cmAbName"></strong>
+          <p class="th-ab-desc" id="cmAbDesc"></p>
+        </div>
         <div class="th-grid2" id="cmBlocks"></div>
         <div class="th-foot">
           <span>OUROBOROS / LINE 00 · PASSENGER ARCHIVE</span>
@@ -8328,174 +8384,202 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
 
     CHARS: [
-      /* ========== v7.9 — under004/KC 새 투명 누끼 6장 (윈 · 라이오스 · 에인 · 자드 · 클라인 · 제인) ==========
-         v7.10-avatars — under004/KC `*_2` 정사각 얼굴(1000×1000) → images/cast/avatar-{id}.webp (512×512 RGB WebP · 1:1).
-         avatar 가 있으면 05 ALL CAST 얼굴 칩은 그 정사각 얼굴만 꽂는다(face fx/fy/vw 는 avatar 가 비었을 때의 폴백).
-         v7.10-pesri — `클라인_2.png` → avatar-klein.webp (512×512 RGB · 1:1) 연결로 카두세우스 3인 전원 `_2` 전용 아바타.
-         v7.10-cd — 헥토르(〈케르베로스〉 대장) 추가: under004/KC `헥토르_1.png` → hector.webp, `헥토르_2.png` → avatar-hector.webp (512×512 RGB · 1:1).
-         v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯.
-         v7.10-pesri — 케르베로스 4인 완전체: RD-04 페스리 추가 (under004/KC `페스리_1.png` → pesri.webp, `페스리_2.png` → avatar-pesri.webp 512×512 RGB).
-         v7.10-cdorder — 카두세우스 순서: CD-01 자드 → CD-02 클라인 → CD-03 제인 (v7.11 최종 · 키·코드·존·성별 일괄).
-         v7.17 — 이젠 필립(새 이미지 교체) · 자말(L0-04 · 과학자) 추가로 11인 전원 완성. 빈 슬롯이 남으면 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
-      { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
+      /* ========== v7.20 — 11인 전원 설정 완성: 실제 일러스트(TRAITS) · 키워드 3칩(keywords) · 능력(ability) · PROFILE
+         · 윈 → 널드 오 → 이젠 필립 → 자말(모이라이 4) → 헥토르 → 라이오스 → 에인 → 페스리(케르베로스 4) → 자드 → 클라인 → 제인(카두세우스 3)
+         · ability.draft: true = 모이라이 3인(널드 오·이젠 필립·자말) 이미지 기반 초안(도시에에 [초안] 표시) / 그 외 8인 = 2026-12-30 확정 능력
+         · keywords[3] = 도시에 길드 컬러 헤어라인 칩 · kw/tagline = 04 포스터 카드 · 시작 설정 얼굴 칩 키워드
+         · profile = 확정된 이젠 필립만 '26세 · 182cm' (나머지는 미확정 그대로) */
+      { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장 · 독심',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
-        role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
+        role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '상속자 선장 · 독심',
+        keywords: ['독심', '시간표 절대주의', '곱게 웃는 상속자'],
+        ability: { name: '독심 · 자원 → 에너지 변환',
+          desc: '사람의 마음에 그대로 닿는 독심 — 그리고 손에 닿은 자원을 흔적도 없이 에너지로 바꾸는 힘. 협상 테이블에서든 기관실에서든, 그는 먼저 상대의 속을 읽고 나서 웃는다.' },
         line: '“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '선장 · 지휘'], ['거점', '기관실 · CAR 01'], ['상태', '탑승 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '판단 · 책임 · 고집. 흔들리는 순간에도 다음 정차를 정하는 목소리는 변하지 않는다.'],
-          ['TRAITS · 특징', '기관사 출신 — 코어 소리만으로 상태를 알아챈다. 열차 안에서 태어난 대기업 상속자, 모이라이를 물려받은 기차 선장.'],
-          ['BACKGROUND · 배경', '노선과 정차 시간을 정하는 〈우로보로스〉의 최고 책임자. 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.'],
-          ['RELATION · 관계', '연구실의 자말(L0—04)과 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 그 문 너머를 재는 건 연구실의 판단.']
+          ['TRAITS · 특징', '은회색 머리를 갈라 넘기고, 금빛 눈으로 옅게 웃는다. 검은 제복의 칼라와 견장을 금실 자수로 감고, 파란 셔츠 위로 금사슬을 늘어뜨렸다.'],
+          ['BACKGROUND · 배경', '열차 안에서 태어난 모이라 가문의 큰 상속자. 부모가 연로해 돌아가신 뒤 〈우로보로스〉를 물려받아 노선과 정차 시간을 정하는 최고 책임자가 됐다. 기관사 출신이라 코어 소리만으로 상태를 알아채고, 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.'],
+          ['RELATION · 관계', '안개 너머를 재는 연구실의 자말(L0—04)과 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 그 문 너머를 재는 건 연구실의 판단. 매 정차마다 헥토르(RD—01)와 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어지고, 05 다이닝의 이젠 필립(L0—03)에게만은 시간표 밖의 잔을 허락한다.']
         ],
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
 
-      /* v7.11-np — under004/KC 원본 → nerdri.webp, avatar-nerdri.webp (512×512 RGB) · v7.12 표기 이름: 널드 / 널드 오 / NERD / NERD OH
-         역할만 확정(정비공 · 기차 내부 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드', nameFull: '널드 오', en: 'NERD', enFull: 'NERD OH', kw: '정비 · 내부 관리',
+      /* v7.20 — 널드 오: 이미지(붉은빛 갈색 머리·하늘색 눈·올리브 정비복·070 패치) 기반 설정·능력 초안 완성 */
+      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드', nameFull: '널드 오', en: 'NERD', enFull: 'NERD OH', kw: '정비공 · 손끝 공명',
         avatar: './images/cast/avatar-nerdri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
-        role: '정비공 · 기차 내부 관리', sub: '우로보로스 열차의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 내부 관리',
-        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        role: '정비공 · 기차 내부 관리', sub: '우로보로스 열차의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 손끝 공명',
+        keywords: ['기차가 곧 집', '렌치 한 자루', '웃으며 고친다'],
+        ability: { name: '손끝 공명 · 임기응변 정비', draft: true,
+          desc: '손을 대기만 해도 기계의 맥이 짚힌다. 느슨해진 나사 하나, 코어가 숨을 고르는 리듬까지 손끝으로 듣고 — 8량 어디가 아픈지 3초면 안다. 공구는 그다음이다.' },
+        line: '“그거 그냥 망가진 게 아니야. 잠깐 쉬는 거지 — …자, 이제 내가 볼 시간이다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '정비공 · 기차 내부 관리'], ['거점', '기차 내부 · 정비'], ['상태', '탑승 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
-          ['TRAITS · 특징', '붉은빛 갈색 머리, 푸른 눈. 주황 배색의 정비복과 가슴의 공구 엠블럼 패치.'],
-          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
-          ['RELATION · 관계', '세부 설정 준비 중.']
+          ['PERSONALITY · 성격', '느긋 · 뻔뻔 · 호기심 · 승부욕. 웃으면서 고칠 건 다 고치고, 틀린 건 누구 앞에서도 바로 고친다.'],
+          ['TRAITS · 특징', '붉은빛 갈색의 헝클어진 머리, 하늘색 눈. 올리브빛 정비복에 주황 배색 — 가슴의 070 엠블럼 패치와 흰 사원증, 허리에는 벨트를 졸라맸다.'],
+          ['BACKGROUND · 배경', '〈우로보로스〉 8량의 배선과 덕트를 손끝까지 외우는 내부 정비 담당. 좁은 틈을 기어 다니며 밤새 이어 붙인 임시 배선 덕에 열차가 굴러가는 날이 적지 않다. 수리 도면에 없는 ‘땜질’도 자신 있다.'],
+          ['RELATION · 관계', '선장 윈(L0—01)은 코어의 소리를, 널드는 코어의 기분을 안다며 매 정차마다 투닥댄다. 이젠 필립(L0—03)과는 정비 부품과 온실의 차를 바꾸는 장난스런 거래를 하고, 자말(L0—04)의 연구실엔 문을 두드리지 않고 들어가서 욕을 가장 먼저 듣는다.']
         ],
-        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        scene: { desc: '〈우로보로스〉 열차 내부 — 널드가 정비복 소매를 걷어 올리고, 03 정화 코어 옆 덕트에 렌치를 밀어 넣는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#정비공'] },
 
-      /* v7.17 — under004/KC `이젠_1.png` → philip.webp, `이젠_2.png` → avatar-philip.webp (512×512 RGB) 새 이미지로 교체
-         역할만 확정(바텐더 · 식물 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 식물 관리',
+      /* v7.20 — 이젠 필립: 26세 · 182cm(확정) · 이미지(짙은 파란 머리·주홍빛 눈·나비넥타이·올리브 조끼) 기반 설정·능력 초안 완성 */
+      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 온실의 손',
         avatar: './images/cast/avatar-philip.webp?v=2', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
-        role: '바텐더 · 식물 관리', sub: '우로보로스 열차의 바텐더이자 식물(온실) 관리 담당', tagline: '바텐더 · 식물 관리',
-        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        role: '바텐더 · 식물 관리', sub: '우로보로스 열차의 바텐더이자 식물(온실) 관리 담당', tagline: '바텐더 · 온실의 손',
+        profile: '26세 · 182cm',
+        keywords: ['한 잔의 경청', '온실의 손끝', '부드러운 잔꾀'],
+        ability: { name: '배합 감각 · 초록 손길', draft: true,
+          desc: '한 모금이면 그 안에 든 것을 가려내는 혀 — 독인지 약인지, 어느 뿌리에서 왔는지까지. 유리 온실의 식물들은 그 손길이 닿으면 잎부터 먼저 돌린다.' },
+        line: '“앉으세요. 오늘 이야기는 한 잔 값이면 충분해요.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '바텐더 · 식물 관리'], ['거점', '04 유리 온실 · 05 다이닝'], ['상태', '탑승 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
-          ['TRAITS · 특징', '짙은 푸른빛 머리, 주홍빛 눈. 흰 셔츠에 검은 나비넥타이, 검은 조끼 위로 올리브빛 재킷을 걸쳤다.'],
-          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
-          ['RELATION · 관계', '세부 설정 준비 중.']
+          ['PERSONALITY · 성격', '다정 · 관찰 · 유머 · 단호. 말은 부드러운데 시선이 먼저 바닥을 본다 — 잔이 비고 나서야 가장 아픈 이야기를 꺼낸다.'],
+          ['TRAITS · 특징', '어깨까지 내려오는 짙은 파란 곱슬머리, 뒤통수는 검은 리본으로 반쯤 묶었다. 주홍빛 눈과 길게 떨어지는 속눈썹, 입가엔 옅은 미소. 흰 셔츠에 검은 나비넥타이, 검은 조끼 위로 올리브빛 재킷.'],
+          ['BACKGROUND · 배경', '05 다이닝 & 라운지의 바 카운터를 지키는 바텐더이자 04 유리 온실의 정원사. 37년 전 맑은 하늘을 옮겨 놓은 온실의 잎으로 칵테일 한 잔의 향을 빚는다.'],
+          ['RELATION · 관계', '널드 오(L0—02)에게 바 카운터의 빈 잔을 맡기며 웃고, 시간표 밖의 한 잔을 허락받은 유일한 손님이 선장 윈(L0—01)이다. 포자림의 약초 이야기가 나오면 늘 클라인(CD—02)의 수술대를 먼저 찾는다.']
         ],
-        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        scene: { desc: '04 유리 온실 아트리움. 이젠 필립이 잎에 물을 맞춘 뒤, 05 다이닝의 바 카운터에 잔을 내려놓는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#바텐더'] },
 
-      /* v7.17 — under004/KC `자말_1.png` → jamal.webp, `자말_2.png` → avatar-jamal.webp (512×512 RGB)
-         모이라이 L0-04 완성 · 역할만 확정(과학자). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-04', code: 'L0—04', guild: 'crew', name: '자말', en: 'JAMAL', enFull: 'JAMAL', kw: '과학자',
+      /* v7.20 — 자말: 이미지(흑발·은회색 눈·검은 택티컬 재킷·하네스·원형 엠블럼·청록 회로) 기반 설정·능력 초안 완성 */
+      { key: 'L0-04', code: 'L0—04', guild: 'crew', name: '자말', en: 'JAMAL', enFull: 'JAMAL', kw: '과학자 · 철교 해독',
         avatar: './images/cast/avatar-jamal.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
-        role: '과학자', sub: '우로보로스 열차의 과학자', tagline: '과학자',
-        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        role: '과학자', sub: '우로보로스 열차의 과학자', tagline: '과학자 · 해저 철교 해독',
+        keywords: ['해저 철교 해독', '조용한 집착', '은빛 눈의 관측자'],
+        ability: { name: '구조 해석 · 고속 관측', draft: true,
+          desc: '눈에 담은 것을 머릿속에서 도면으로 펼친다 — 꺾인 잔해, 번지는 균사, 안개 속 농도까지. 07 연구실의 벽은 그가 지운 열두 개의 틀린 가설로 이미 빼곡하다.' },
+        line: '“문을 여는 건 선장의 일이죠. 그 문 너머를 재는 건, 제 일이고요.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '과학자'], ['거점', '07 의무실 · 연구실'], ['상태', '탑승 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
-          ['TRAITS · 특징', '흑발에 은회색 눈. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치.'],
-          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
-          ['RELATION · 관계', '세부 설정 준비 중.']
+          ['PERSONALITY · 성격', '과묵 · 집요 · 냉철 · 은근한 승부욕. 모르는 것을 모른다고 넘기지 못해, 답이 나올 때까지 연구실 불을 끄지 않는다.'],
+          ['TRAITS · 특징', '이마를 덮은 검은 머리, 그 틈으로 은회색 눈이 옆을 본다. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치와 허리 벨트 — 소매 끝엔 옅은 청록빛 회로가 번진다.'],
+          ['BACKGROUND · 배경', '〈우로보로스〉 07 의무실·연구실의 과학자. 끊어진 07 제로 하버 역행 해저 철교를 다시 잇는 것이 이 연구실의 오랜 숙제이며, 그는 그 도면 앞에서 6개월마다 계산을 다시 시작한다.'],
+          ['RELATION · 관계', '선장 윈(L0—01)과는 문을 여는 결정 앞에서 정차마다 부딪힌다. 정비공 널드 오(L0—02)가 “그 부품은 버려라”고 말하면 유난히 고집을 부리고, 의무관 클라인(CD—02)과는 독성·감염 자료를 주고받는 몇 안 되는 말동무다.']
         ],
-        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        scene: { desc: '07 의무실 · 연구실. 자말이 해저 철교 도면을 켜 두고, 모니터 불빛 아래에서 다음 가설을 적는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#과학자'] },
 
-      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
+      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '대장 · 공간 도약',
         avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
-        role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '케르베로스 대장',
+        role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '대장 · 공간 도약',
+        keywords: ['먼저 들어가지 않는 대장', '볼의 흉터', '재터의 동선'],
+        ability: { name: '지휘 · 동선 파악 · 공간이동 점프',
+          desc: '한눈에 동선을 그려 부하를 안전한 길로 돌리고, 반보 앞의 공간을 튀어 넘는다. 들어갈 곳과 나올 곳을 정하는 건 언제나 그다음이다.' },
         line: '“재터의 길은 내가 안다. 뒤만 밟아라 — 떨어지면 두고 간다.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '대장 · 수거대 총괄'], ['거점', '01 재터 · 수거대'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
-          ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 목에 걸린 초록 렌즈 고글. 형광 초록 스트랩을 두른 검은 택티컬 수트로 고철 산을 달린다.'],
+          ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 회청색 눈. 목에 걸린 초록 렌즈 고글과 형광 초록 스트랩을 두른 검은 택티컬 수트, 장갑과 허벅지 홀스터 차림으로 고철 산을 달린다.'],
           ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.'],
-          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어진다.']
+          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어지고, 막내 페스리가 뒤처질 때면 누구보다 먼저 발을 멈춘다.']
         ],
         scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#대장'] },
 
-      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 파워',
+      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 핑크빛 괴력',
         avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
-        role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 파워',
+        role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 핑크빛 괴력',
+        keywords: ['고철 산을 드는 어깨', '핑크빛 괴력', '값은 내가 정해'],
+        ability: { name: '괴력 · 강화 시력',
+          desc: '산처럼 쌓인 고철을 어깨로 받아 내고, 몇십 걸음 밖 볼트의 녹슨 정도까지 눈으로 읽는다. 무게도 값도, 그가 먼저 안다.' },
         line: '“다음 정차까지 버텨. 그때까지는 이 고철도 다 값이 나가.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '고철 관리 · 파워'], ['거점', '01 재터 · 승강장'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '현장 · 흥정 · 책임. 고철 더미 앞에서 값을 부르는 목소리가 가장 크다.'],
-          ['TRAITS · 특징', '고철 산과 협곡을 오가는 수거대의 맷집 — 부품을 뜯어 내고, 짊어지고, 값을 매긴다.'],
+          ['TRAITS · 특징', '분홍빛으로 부스스한 머리, 하늘색 눈. 입에는 청록빛 십자등이 켜진 방독면, 형광 초록 스트랩을 X자로 두른 검은 수트와 어깨 장갑이 유난히 큰 체격을 감싼다.'],
           ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.'],
-          ['RELATION · 관계', '모이라이(윈)와 정차 때마다 교환을 흥정한다 — 부품과 맑은 물의 값.']
+          ['RELATION · 관계', '모이라이의 윈과 정차 때마다 부품과 맑은 물의 값으로 흥정한다 — 목소리가 큰 쪽이 늘 이긴다. 에인이 귀환 신호를 보내면 가장 먼저 짐을 어깨에 얹고, 페스리의 무거운 짐은 늘 반씩 나눠 든다.']
         ],
         scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#고철관리'] },
 
-      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '안개 정찰',
+      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '정찰 · 안개 청각',
         avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
-        role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 주변 확보',
+        role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 안개 청각',
+        keywords: ['안개를 먼저 듣는다', '초록 눈의 청각', '필터 세는 손'],
+        ability: { name: '초청각 · 기류 감지',
+          desc: '필터가 숨을 거두는 소리, 안개가 짙어지는 방향, 발밑을 스치는 기류의 결. 남보다 반 박자 먼저 듣고, 반걸음 먼저 길을 확보한다.' },
         line: '“쉿. 필터 소리 말고, 안개가 말하는 소리가 들려.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
-          ['TRAITS · 특징', '안개 속에서 남보다 먼저 이상한 소리를 듣는다. 필터 교체 주기를 초 단위로 세고, 안개가 짙어지는 방향까지 읽어 낸다.'],
-          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다.'],
-          ['RELATION · 관계', '〈카두세우스〉의 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다.']
+          ['TRAITS · 특징', '은회색에 보랏빛이 도는 물결머리, 초록빛 눈. 눈썹 위의 작은 초록 점, 코와 입을 가린 반쪽 방독면 — 형광 초록 스트랩을 두른 검은 수트로 안개 속을 낮게 걷는다.'],
+          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다. 안개 속에서 남보다 먼저 이상한 소리를 듣고, 필터 교체 주기를 초 단위로 세며, 안개가 짙어지는 방향까지 읽어 낸다.'],
+          ['RELATION · 관계', '〈카두세우스〉 제인(CD—03)이 흘리는 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다. 페스리의 발소리는 안개 속에서도 알아본다.']
         ],
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
 
-      { key: 'RD-04', code: 'RD—04', guild: 'rust', name: '페스리', en: 'PESRI', enFull: 'PESRI', kw: '말단 · 막내',
+      { key: 'RD-04', code: 'RD—04', guild: 'rust', name: '페스리', en: 'PESRI', enFull: 'PESRI', kw: '말단 · 반보 앞 직감',
         avatar: './images/cast/avatar-pesri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.520 },
-        role: '말단 · 수거 지원', sub: '〈케르베로스〉 말단 · 갈색 머리의 순둥 막내', tagline: '말단 · 수거 지원',
+        role: '말단 · 수거 지원', sub: '〈케르베로스〉 말단 · 갈색 머리의 순둥 막내', tagline: '말단 · 반보 앞 직감',
+        keywords: ['반보 앞 직감', '기묘한 행운', '말랑한 막내'],
+        ability: { name: '반보 앞 위기 직감 + 기묘한 생존 행운',
+          desc: '그가 한 발짝 물러서면 1초 뒤 그 자리에 고철이 떨어진다. 설명할 수 없는 운 — 케르베로스의 막내가 지금까지 살아 돌아온 진짜 이유다.' },
         line: '“무거운 건 제가 들게요. 대신… 조금만 천천히 가요.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '말단 · 수거 지원'], ['거점', '01 재터 · 고철 산'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '순둥 · 성실 · 겁많음 · 다정. 무섭다는 말을 들어도 발이 먼저 움직이는 막내.'],
-          ['TRAITS · 특징', '갈색 머리, 회색빛 눈. 형광 초록 스트랩을 두른 검은 택티컬 수트에 방독면 — 얼굴에 올리면 눈만 커다랗게 남는다.'],
+          ['TRAITS · 특징', '밝은 갈색의 부드러운 물결머리, 회색빛 눈. 방독면을 올리면 눈만 커다랗게 남는다. 형광 초록 스트랩을 두른 검은 수트, 어깨를 살짝 웅크린 말랑한 강아지상.'],
           ['BACKGROUND · 배경', '01 재터 고철 산에서 굴러다니던 아이. 헥토르가 주워 〈케르베로스〉에 데려와, 수거대의 짐을 나르고 뒤를 챙기는 막내가 됐다.'],
-          ['RELATION · 관계', '헥토르에게 제일 많이 혼나고 제일 많이 챙김받는다. 라이오스는 무거운 짐을 반씩 나눠 들게 하고, 에인은 안개 속에서도 페스리의 발소리를 알아본다.']
+          ['RELATION · 관계', '헥토르에게 제일 많이 혼나고 제일 많이 챙김받는다. 라이오스는 무거운 짐을 반씩 나눠 들게 하고, 에인은 안개 속에서도 페스리의 발소리를 알아본다. 〈카두세우스〉 클라인(CD—02)은 “그 아이가 다친 데가 없는 게 제일 이상한 일”이라고 말한다.']
         ],
         scene: { desc: '01 재터 고철 산. 페스리가 방독면을 얼굴에 올리고, 양손 가득 부품을 안은 채 수거대 뒤를 따라간다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#막내'] },
 
-      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', nameFull: '자드 힐스', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
+      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', nameFull: '자드 힐스', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장 · 돌격 연산',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
-        role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 리더',
+        role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 돌격 연산',
+        keywords: ['주먹이 먼저인 의리', '금발의 붉은 눈', '네온구의 실질 리더'],
+        ability: { name: '공격적 고속 연산 지능',
+          desc: '눈앞의 상황을 몇 백 갈래 수로 쪼개고, 그중 가장 공격적인 한 수를 먼저 집는다. 계산이 끝나기도 전에 주먹이 나가는 게 흠이다.' },
         line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '행동대장 · 리더'], ['거점', '02 네온구 · 정차 승강장'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '돌격 · 직진 · 의리 · 무모 · 화끈. 생각은 발이 먼저 내디딘 뒤에 따라온다.'],
-          ['TRAITS · 특징', '흐트러진 금발, 붉은 눈, 주황빛 보머 재킷 아래 검은 터틀넥. 정차 시한 0초에 가장 먼저 뛰쳐나간다.'],
+          ['TRAITS · 특징', '헝클어진 금발 아래 붉은 눈, 주황빛 보머 재킷을 활짝 열고 검은 터틀넥, 찢어진 청바지. 주먹을 쥔 어깨가 앞으로 쏠려 있다.'],
           ['BACKGROUND · 배경', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다. 지금은 네온구 카두세우스의 실질적인 리더.'],
-          ['RELATION · 관계', '여동생 제인과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아본다.']
+          ['RELATION · 관계', '여동생 제인(CD—03)과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아본다. 클라인(CD—02)이 “또 수선할 데를 들고 왔다”고 한숨 쉬도록 매번 다치고, 〈케르베로스〉 헥토르(RD—01)와는 서로 먼저 들어간다고 으르렁댄다.']
         ],
         scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#행동대장'] },
 
-      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '사이버웨어 의무',
+      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '의무관 · 독성 진단',
         avatar: './images/cast/avatar-klein.webp?v=1', face: { fx: 0.553, fy: 0.312, vw: 0.481 },
-        role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 의료',
+        role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 독성 진단',
+        keywords: ['구역 유일의 의사', '피 묻은 장갑', '옅은 눈매의 원칙'],
+        ability: { name: '독성 / 감염 진단 · 치유',
+          desc: '숨결과 핏빛만으로 어떤 독에, 어떤 균에 물들었는지 짚어 낸다. 수술대 위에서는 누가 말을 걸어도 고개조차 돌리지 않는다.' },
         line: '“살고 싶으면 조용히 누워. 값은 열차 떠난 뒤에 받는다.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '의무관 · 의료'], ['거점', '02 네온구 · 임시 의무실'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
-          ['TRAITS · 특징', '긴 흑발, 옅은 눈매. 보라색 택티컬 베스트 위로 검은 터틀넥. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
-          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
-          ['RELATION · 관계', '행동대장 자드가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다.']
+          ['TRAITS · 특징', '허리까지 흐르는 긴 흑발에 초록빛이 섞이고, 옅은 회보랏빛 눈매. 흰 트렌치코트 안에 검은 터틀넥, 손에는 검은 장갑 — 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
+          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
+          ['RELATION · 관계', '행동대장 자드(CD—01)가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다. 정찰 담당 제인(CD—03)에게는 사이버 신호 연결을 맡기고, 〈모이라이〉 연구실의 자말(L0—04)과는 독성 자료를 조용히 주고받는다.']
         ],
         scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#닥터클라인'] },
 
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', nameFull: '제인 힐스', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', nameFull: '제인 힐스', en: 'JANE', enFull: 'JANE HILLS', kw: '정찰 · 보안 해킹',
         avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
-        role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
+        role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 보안 해킹',
+        keywords: ['하트 모양 동공', '먼저 흔드는 정찰', '금발 트윈테일'],
+        ability: { name: '보안 해킹 · 추적 · 타인 변신',
+          desc: '카메라와 보안 신호를 뚫고, 쫓는 자의 위치를 되쫓아가고 — 필요하면 다른 사람의 얼굴과 목소리로 그 앞에 선다.' },
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '빠름 · 능글 · 호기심 · 장난 · 경계. 눈으로 먼저 읽고, 발로 먼저 흔든다.'],
-          ['TRAITS · 특징', '금발 트윈테일, 하트 모양 붉은 동공. 붉은 크롭 재킷과 검은 하이넥.'],
+          ['TRAITS · 특징', '커다란 금발 트윈테일, 붉은 하트 모양 동공에 발그레한 볼. 주황빛 크롭 재킷과 검은 하이넥 수트, 허벅지 위로 올라온 붉은 롱부츠.'],
           ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.'],
-          ['RELATION · 관계', '오빠 자드와 닮아도 다른 길을 걷는다. 클라인의 사이버 관련 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다.']
+          ['RELATION · 관계', '오빠 자드(CD—01)와 닮아도 다른 길을 걷는다. 클라인(CD—02)의 사이버 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다. 〈케르베로스〉 에인(RD—03)이 안개 속에서 주워 듣는 〈카두세우스〉의 신호는 대개 그녀가 흘린 파장이다.']
         ],
         scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#제인'] }
+
     ]
   };
 })();
@@ -10221,6 +10305,16 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     $('#cmKrName').textContent = c.nameFull || c.name;
     $('#cmRoman').textContent = `${c.code} · ${c.sub}`;
     $('#cmQuoteTxt').textContent = c.line;
+    /* v7.20 — 키워드 3칩(헤어라인) · PROFILE(확정치만) · ABILITY 박스 */
+    $('#cmKeys').innerHTML = (c.keywords || []).map(k => `<li>${k}</li>`).join('');
+    const prof = $('#cmProf');
+    prof.classList.toggle('is-unset', !c.profile);
+    $('#cmProfVal').textContent = c.profile || '미확정';
+    const ab = c.ability || {};
+    $('#cmAbility').hidden = !ab.name;
+    $('#cmAbName').textContent = ab.name || '';
+    $('#cmAbDesc').textContent = ab.desc || '';
+    $('#cmAbDraft').hidden = !ab.draft;
     $('#cmSpecs').innerHTML = (c.specs || []).map(([k, v]) =>
       `<div><dt><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#cmBlocks').innerHTML = (c.blocks || []).map(([k, v]) =>
