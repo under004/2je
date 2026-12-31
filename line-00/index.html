@@ -4652,6 +4652,109 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
+<style id="v721-style">
+/* =========================================================
+   LINE 00 v7.21 — ① FIG. 02 잉크 A(어두운 아치 철교) 10초 덜컹 영상 + 포스터 · 그림/글씨 0% 겹침
+                    ② 도시에 RELATION · 관계 — 클릭 가능한 네모 얼굴 카드 그리드
+                    ③ 모이라이 얼굴 칩 황동 광택 — 3.0s 리듬 · 음수 delay 스태거
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   ① FIG. 02 — 액자(.tb-plate)는 16:9 순수 프레임, 제목·설명·표는 그 아래
+   · 원화 색감 100%: filter:none · 덜컹은 영상 안에(1.0px/0.8px 2박자) → CSS 모션 0
+   · 구 이미지(IMG_2673)용 전조등 빔·램프·안개 오버레이(.tb-fx/.tb-fog)는 좌표가 달라 사용 안 함
+   --------------------------------------------------------- */
+.train-band{display:block;min-height:0;background:#060607;}
+.tb-plate{background:#0B0B0D;}
+.tb-plate .tb-bg video.tb-video,
+.tb-plate .tb-bg .tb-poster{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50% !important;
+  filter:none !important;animation:none !important;transform:none !important;transition:none !important;
+}
+.tb-plate .tb-fx,.tb-plate .tb-fog{display:none !important;}
+
+@media (min-width:861px){
+  /* PC — 상단 16:9 와이드 액자 전체 노출 → 바로 아래 좌(제목+설명) / 우(LOOP·CARS·CAPACITY·DWELL 표) */
+  .train-band .tb-plate{
+    position:relative;left:auto;right:auto;top:auto;height:auto;aspect-ratio:16/9;
+    width:calc(100% - 2*var(--pad));max-width:calc(1440px - 2*var(--pad));
+    margin:clamp(14px,1.6vw,24px) auto 0;
+  }
+  .train-band .tb-plate::before{
+    background:
+      linear-gradient(180deg, rgba(7,7,8,.88) 0%, rgba(7,7,8,.40) 3.4%, rgba(7,7,8,0) 8%),
+      linear-gradient(0deg, rgba(7,7,8,.40) 0%, rgba(7,7,8,.10) 3.4%, rgba(7,7,8,0) 8%);
+  }
+  .train-band .tb-plate::after{box-shadow:inset 0 0 44px 6px rgba(6,6,8,.38), inset 0 0 0 1px rgba(224,162,74,.14);}
+  .train-band .tb-plate .tb-top{padding:11px 34px 12px;font-size:10px;}
+  .train-band .tb-in{padding:clamp(26px,2.6vw,40px) var(--pad) clamp(22px,2.8vw,34px);gap:clamp(26px,4vh,44px);}
+  .train-band .tb-main{align-items:start;}
+  .train-band .tb-copy h3{font-size:clamp(40px,4.4vw,72px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .tb-plate .tb-bg video.tb-video{display:none !important;}
+  .tb-plate .tb-bg .tb-poster{display:block !important;filter:none !important;animation:none !important;transform:none !important;}
+}
+
+/* ---------------------------------------------------------
+   ② 도시에 RELATION · 관계 — 줄글 대신 클릭 가능한 네모 얼굴 카드
+   · 0px 칼각 · 1:1 얼굴 아바타(정사각 512 원본 → 얼굴 잘림 0) · 대상 길드 컬러 1px 헤어라인
+   · 누르면 그 인물의 도시에 모달로 전환 (모달 스크롤 맨 위로 리셋)
+   --------------------------------------------------------- */
+.th-rel{margin-top:18px;}
+.th-rel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.th-rel-head .th-lab{margin-bottom:0;}
+.th-rel-hint{font-family:var(--f-m);font-weight:500;font-size:8.5px;letter-spacing:.1em;color:rgba(14,14,14,.46);white-space:nowrap;}
+.th-rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.th-rel-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;padding:0;margin:0;text-align:left;cursor:pointer;
+  background:#FBFAF7;border:1px solid color-mix(in srgb,var(--racc) 56%,rgba(14,14,14,.34));
+  transition:border-color .2s ease,background-color .2s ease,transform .16s var(--ease);
+}
+.th-rel-card:hover,.th-rel-card:focus-visible{border-color:var(--racc);background:color-mix(in srgb,var(--racc) 9%,#FBFAF7);outline:none;}
+.th-rel-card:active{transform:scale(.985);}
+.th-rel-face{position:relative;display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#0E0E0E;border-bottom:1px solid color-mix(in srgb,var(--racc) 56%,rgba(14,14,14,.34));}
+.th-rel-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .5s var(--ease);}
+.th-rel-card:hover .th-rel-face img,.th-rel-card:focus-visible .th-rel-face img{transform:scale(1.05);}
+.th-rel-face::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--racc);}
+.th-rel-txt{display:flex;flex-direction:column;gap:3px;padding:8px 9px 9px;min-width:0;}
+.th-rel-name{display:block;font-weight:900;font-size:15.5px;line-height:1.2;letter-spacing:-.02em;color:#0E0E0E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.th-rel-note{display:block;font-size:11.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:rgba(14,14,14,.62);word-break:keep-all;}
+.th-rel-card:hover .th-rel-note,.th-rel-card:focus-visible .th-rel-note{color:rgba(14,14,14,.84);}
+@media (max-width:860px){
+  .th-rel{margin-top:14px;}
+  .th-rel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .th-rel-txt{padding:7px 8px 8px;}
+  .th-rel-name{font-size:14.5px;}
+  .th-rel-note{font-size:11px;}
+  .th-rel-hint{font-size:7.5px;letter-spacing:.06em;}
+}
+.cm-panel.is-anim .th-rel{animation:thRise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:.345s;}
+@media (prefers-reduced-motion:reduce){
+  .cm-panel.is-anim .th-rel{animation:none !important;}
+  .th-rel-face img{transition:none !important;}
+}
+
+/* ---------------------------------------------------------
+   ③ 모이라이 얼굴 칩 — 황동 포일 스윕: 3.0s 주기(구 6.8s) · 음수 delay로 4칩 시차
+   · ::before(3px 테두리 링 광택) 만지지 않음 = 얼굴 위 픽셀 0
+   · 키프레임: 0% 우측 밖 → 50% 에 좌하단으로 빠져나감(≈1.06s 실제 가시) → 100% 대기 없이 곧장 다음 주기
+   · 스태거 delay: 윈 −0.35s / 널드 −1.10s / 이젠 −1.85s / 자말 −2.60s (0.75s 간격)
+   --------------------------------------------------------- */
+.cg[data-guild="crew"] .cg-face-fx{animation:cgCrewGlow721 3s ease-in-out infinite;}
+.cg[data-guild="crew"] .cg-face-fx::before{animation:cgFoilSweep721 3s cubic-bezier(.42,0,.58,1) infinite;}
+@keyframes cgFoilSweep721{0%{background-position:20% 0;}50%,100%{background-position:-110% 0;}}
+@keyframes cgCrewGlow721{0%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}24%{box-shadow:0 0 11px 1px rgba(224,162,74,.30);}50%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx{animation-delay:-0.35s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx{animation-delay:-1.10s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx{animation-delay:-1.85s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx{animation-delay:-2.60s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx::before{animation-delay:-0.35s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx::before{animation-delay:-1.10s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx::before{animation-delay:-1.85s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx::before{animation-delay:-2.60s;}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -4856,7 +4959,7 @@ li.rv{transform:translateY(12px);}
     <!-- 02 · 순환 열차 우로보로스 — full-bleed cinematic band (new train art) -->
     <article class="train-band" id="train" aria-labelledby="trainTitle">
       <div class="tb-plate">
-        <div class="tb-bg" aria-hidden="true"><video id="fig02Video" class="tb-video" autoplay loop muted playsinline preload="metadata" poster="./images/ouroboros-train-bg.webp" width="1280" height="720"><source src="./video/fig02-ouroboros-clean-fade.mp4" type="video/mp4"></video><img class="tb-poster" src="./images/ouroboros-train-bg.webp" alt="" width="1344" height="756"><span class="tb-fog tb-fog--a"></span><span class="tb-fog tb-fog--b"></span></div>
+        <div class="tb-bg" aria-hidden="true"><video id="fig02Video" class="tb-video" autoplay loop muted playsinline preload="metadata" poster="./images/ouroboros-train-inkA.webp" width="1280" height="720"><source src="./video/fig02-inkA-rumble-fade.mp4" type="video/mp4"></video><img class="tb-poster" src="./images/ouroboros-train-inkA.webp" alt="" width="1344" height="756"><span class="tb-fog tb-fog--a"></span><span class="tb-fog tb-fog--b"></span></div>
         <div class="tb-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="tb-fx" aria-hidden="true"><span class="tb-beam tb-beam--a"></span><span class="tb-beam tb-beam--b"></span><span class="tb-lamp"></span></div>
         <div class="tb-top mono">
@@ -7614,6 +7717,11 @@ li.rv{transform:translateY(12px);}
           <p class="th-ab-desc" id="cmAbDesc"></p>
         </div>
         <div class="th-grid2" id="cmBlocks"></div>
+        <!-- v7.21 · RELATION · 관계 — 줄글 대신 클릭 가능한 네모 얼굴 카드 그리드 -->
+        <div class="th-rel" id="cmRel">
+          <div class="th-rel-head"><span class="th-lab">RELATION · 관계</span><span class="th-rel-hint mono">얼굴을 누르면 그 인물의 도시에로 →</span></div>
+          <div class="th-rel-grid" id="cmRelGrid" role="group" aria-label="관계 인물 — 누르면 도시에 전환"></div>
+        </div>
         <div class="th-foot">
           <span>OUROBOROS / LINE 00 · PASSENGER ARCHIVE</span>
           <span class="th-band" aria-hidden="true"></span>
@@ -8400,8 +8508,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '판단 · 책임 · 고집. 흔들리는 순간에도 다음 정차를 정하는 목소리는 변하지 않는다.'],
           ['TRAITS · 특징', '은회색 머리를 갈라 넘기고, 금빛 눈으로 옅게 웃는다. 검은 제복의 칼라와 견장을 금실 자수로 감고, 파란 셔츠 위로 금사슬을 늘어뜨렸다.'],
-          ['BACKGROUND · 배경', '열차 안에서 태어난 모이라 가문의 큰 상속자. 부모가 연로해 돌아가신 뒤 〈우로보로스〉를 물려받아 노선과 정차 시간을 정하는 최고 책임자가 됐다. 기관사 출신이라 코어 소리만으로 상태를 알아채고, 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.'],
-          ['RELATION · 관계', '안개 너머를 재는 연구실의 자말(L0—04)과 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 그 문 너머를 재는 건 연구실의 판단. 매 정차마다 헥토르(RD—01)와 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어지고, 05 다이닝의 이젠 필립(L0—03)에게만은 시간표 밖의 잔을 허락한다.']
+          ['BACKGROUND · 배경', '열차 안에서 태어난 모이라 가문의 큰 상속자. 부모가 연로해 돌아가신 뒤 〈우로보로스〉를 물려받아 노선과 정차 시간을 정하는 최고 책임자가 됐다. 기관사 출신이라 코어 소리만으로 상태를 알아채고, 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.']
+        ],
+        relLinks: [
+          { id: 'L0-04', note: '정차마다 부딪히는 사이' },
+          { id: 'RD-01', note: '정차 협상 파트너' },
+          { id: 'L0-03', note: '시간표 밖의 한 잔' }
         ],
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
@@ -8418,8 +8530,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '느긋 · 뻔뻔 · 호기심 · 승부욕. 웃으면서 고칠 건 다 고치고, 틀린 건 누구 앞에서도 바로 고친다.'],
           ['TRAITS · 특징', '붉은빛 갈색의 헝클어진 머리, 하늘색 눈. 올리브빛 정비복에 주황 배색 — 가슴의 070 엠블럼 패치와 흰 사원증, 허리에는 벨트를 졸라맸다.'],
-          ['BACKGROUND · 배경', '〈우로보로스〉 8량의 배선과 덕트를 손끝까지 외우는 내부 정비 담당. 좁은 틈을 기어 다니며 밤새 이어 붙인 임시 배선 덕에 열차가 굴러가는 날이 적지 않다. 수리 도면에 없는 ‘땜질’도 자신 있다.'],
-          ['RELATION · 관계', '선장 윈(L0—01)은 코어의 소리를, 널드는 코어의 기분을 안다며 매 정차마다 투닥댄다. 이젠 필립(L0—03)과는 정비 부품과 온실의 차를 바꾸는 장난스런 거래를 하고, 자말(L0—04)의 연구실엔 문을 두드리지 않고 들어가서 욕을 가장 먼저 듣는다.']
+          ['BACKGROUND · 배경', '〈우로보로스〉 8량의 배선과 덕트를 손끝까지 외우는 내부 정비 담당. 좁은 틈을 기어 다니며 밤새 이어 붙인 임시 배선 덕에 열차가 굴러가는 날이 적지 않다. 수리 도면에 없는 ‘땜질’도 자신 있다.']
+        ],
+        relLinks: [
+          { id: 'L0-01', note: '코어 두고 투닥투닥' },
+          { id: 'L0-03', note: '부품과 차 바꾸는 거래' },
+          { id: 'L0-04', note: '문 두드리지 않는 단골' }
         ],
         scene: { desc: '〈우로보로스〉 열차 내부 — 널드가 정비복 소매를 걷어 올리고, 03 정화 코어 옆 덕트에 렌치를 밀어 넣는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#정비공'] },
@@ -8437,8 +8553,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '다정 · 관찰 · 유머 · 단호. 말은 부드러운데 시선이 먼저 바닥을 본다 — 잔이 비고 나서야 가장 아픈 이야기를 꺼낸다.'],
           ['TRAITS · 특징', '어깨까지 내려오는 짙은 파란 곱슬머리, 뒤통수는 검은 리본으로 반쯤 묶었다. 주홍빛 눈과 길게 떨어지는 속눈썹, 입가엔 옅은 미소. 흰 셔츠에 검은 나비넥타이, 검은 조끼 위로 올리브빛 재킷.'],
-          ['BACKGROUND · 배경', '05 다이닝 & 라운지의 바 카운터를 지키는 바텐더이자 04 유리 온실의 정원사. 37년 전 맑은 하늘을 옮겨 놓은 온실의 잎으로 칵테일 한 잔의 향을 빚는다.'],
-          ['RELATION · 관계', '널드 오(L0—02)에게 바 카운터의 빈 잔을 맡기며 웃고, 시간표 밖의 한 잔을 허락받은 유일한 손님이 선장 윈(L0—01)이다. 포자림의 약초 이야기가 나오면 늘 클라인(CD—02)의 수술대를 먼저 찾는다.']
+          ['BACKGROUND · 배경', '05 다이닝 & 라운지의 바 카운터를 지키는 바텐더이자 04 유리 온실의 정원사. 37년 전 맑은 하늘을 옮겨 놓은 온실의 잎으로 칵테일 한 잔의 향을 빚는다.']
+        ],
+        relLinks: [
+          { id: 'L0-02', note: '빈 잔 맡기는 사이' },
+          { id: 'L0-01', note: '유일한 시간표 밖 손님' },
+          { id: 'CD-02', note: '약초·독성 교류' }
         ],
         scene: { desc: '04 유리 온실 아트리움. 이젠 필립이 잎에 물을 맞춘 뒤, 05 다이닝의 바 카운터에 잔을 내려놓는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#바텐더'] },
@@ -8455,8 +8575,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '과묵 · 집요 · 냉철 · 은근한 승부욕. 모르는 것을 모른다고 넘기지 못해, 답이 나올 때까지 연구실 불을 끄지 않는다.'],
           ['TRAITS · 특징', '이마를 덮은 검은 머리, 그 틈으로 은회색 눈이 옆을 본다. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치와 허리 벨트 — 소매 끝엔 옅은 청록빛 회로가 번진다.'],
-          ['BACKGROUND · 배경', '〈우로보로스〉 07 의무실·연구실의 과학자. 끊어진 07 제로 하버 역행 해저 철교를 다시 잇는 것이 이 연구실의 오랜 숙제이며, 그는 그 도면 앞에서 6개월마다 계산을 다시 시작한다.'],
-          ['RELATION · 관계', '선장 윈(L0—01)과는 문을 여는 결정 앞에서 정차마다 부딪힌다. 정비공 널드 오(L0—02)가 “그 부품은 버려라”고 말하면 유난히 고집을 부리고, 의무관 클라인(CD—02)과는 독성·감염 자료를 주고받는 몇 안 되는 말동무다.']
+          ['BACKGROUND · 배경', '〈우로보로스〉 07 의무실·연구실의 과학자. 끊어진 07 제로 하버 역행 해저 철교를 다시 잇는 것이 이 연구실의 오랜 숙제이며, 그는 그 도면 앞에서 6개월마다 계산을 다시 시작한다.']
+        ],
+        relLinks: [
+          { id: 'L0-01', note: '문 앞에서 부딪히는 사이' },
+          { id: 'L0-02', note: '버리라는 부품에 고집' },
+          { id: 'CD-02', note: '독성·감염 자료 말동무' }
         ],
         scene: { desc: '07 의무실 · 연구실. 자말이 해저 철교 도면을 켜 두고, 모니터 불빛 아래에서 다음 가설을 적는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#과학자'] },
@@ -8472,8 +8596,13 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
           ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 회청색 눈. 목에 걸린 초록 렌즈 고글과 형광 초록 스트랩을 두른 검은 택티컬 수트, 장갑과 허벅지 홀스터 차림으로 고철 산을 달린다.'],
-          ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.'],
-          ['RELATION · 관계', '고철과 무게는 라이오스에게, 안개와 방향은 에인에게 맡긴다. 〈모이라이〉의 윈과는 정차 때마다 교환 조건을 두고 짧게, 그러나 끝까지 물고 늘어지고, 막내 페스리가 뒤처질 때면 누구보다 먼저 발을 멈춘다.']
+          ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.']
+        ],
+        relLinks: [
+          { id: 'RD-02', note: '고철·무게 맡기는 부하' },
+          { id: 'RD-03', note: '안개·방향 맡기는 부하' },
+          { id: 'L0-01', note: '정차 협상 파트너' },
+          { id: 'RD-04', note: '끝까지 챙기는 막내' }
         ],
         scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#대장'] },
@@ -8489,8 +8618,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '현장 · 흥정 · 책임. 고철 더미 앞에서 값을 부르는 목소리가 가장 크다.'],
           ['TRAITS · 특징', '분홍빛으로 부스스한 머리, 하늘색 눈. 입에는 청록빛 십자등이 켜진 방독면, 형광 초록 스트랩을 X자로 두른 검은 수트와 어깨 장갑이 유난히 큰 체격을 감싼다.'],
-          ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.'],
-          ['RELATION · 관계', '모이라이의 윈과 정차 때마다 부품과 맑은 물의 값으로 흥정한다 — 목소리가 큰 쪽이 늘 이긴다. 에인이 귀환 신호를 보내면 가장 먼저 짐을 어깨에 얹고, 페스리의 무거운 짐은 늘 반씩 나눠 든다.']
+          ['BACKGROUND · 배경', '01 재터 협곡의 수거대를 이끈다. 부품을 뜯어 내고 값을 흥정하고, 다음 정차까지 부하들을 무사히 데려오는 게 이 사람의 일이다.']
+        ],
+        relLinks: [
+          { id: 'L0-01', note: '부품·물값 흥정 상대' },
+          { id: 'RD-03', note: '귀환 신호 기다리는 사이' },
+          { id: 'RD-04', note: '짐 반씩 나눠 드는 사이' }
         ],
         scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#고철관리'] },
@@ -8506,8 +8639,11 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
           ['TRAITS · 특징', '은회색에 보랏빛이 도는 물결머리, 초록빛 눈. 눈썹 위의 작은 초록 점, 코와 입을 가린 반쪽 방독면 — 형광 초록 스트랩을 두른 검은 수트로 안개 속을 낮게 걷는다.'],
-          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다. 안개 속에서 남보다 먼저 이상한 소리를 듣고, 필터 교체 주기를 초 단위로 세며, 안개가 짙어지는 방향까지 읽어 낸다.'],
-          ['RELATION · 관계', '〈카두세우스〉 제인(CD—03)이 흘리는 신호를 주워 듣고, 안개 속에서 수거대의 길을 찾는다. 페스리의 발소리는 안개 속에서도 알아본다.']
+          ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다. 안개 속에서 남보다 먼저 이상한 소리를 듣고, 필터 교체 주기를 초 단위로 세며, 안개가 짙어지는 방향까지 읽어 낸다.']
+        ],
+        relLinks: [
+          { id: 'CD-03', note: '신호를 주워 듣는 사이' },
+          { id: 'RD-04', note: '발소리도 알아보는 사이' }
         ],
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
@@ -8523,8 +8659,13 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '순둥 · 성실 · 겁많음 · 다정. 무섭다는 말을 들어도 발이 먼저 움직이는 막내.'],
           ['TRAITS · 특징', '밝은 갈색의 부드러운 물결머리, 회색빛 눈. 방독면을 올리면 눈만 커다랗게 남는다. 형광 초록 스트랩을 두른 검은 수트, 어깨를 살짝 웅크린 말랑한 강아지상.'],
-          ['BACKGROUND · 배경', '01 재터 고철 산에서 굴러다니던 아이. 헥토르가 주워 〈케르베로스〉에 데려와, 수거대의 짐을 나르고 뒤를 챙기는 막내가 됐다.'],
-          ['RELATION · 관계', '헥토르에게 제일 많이 혼나고 제일 많이 챙김받는다. 라이오스는 무거운 짐을 반씩 나눠 들게 하고, 에인은 안개 속에서도 페스리의 발소리를 알아본다. 〈카두세우스〉 클라인(CD—02)은 “그 아이가 다친 데가 없는 게 제일 이상한 일”이라고 말한다.']
+          ['BACKGROUND · 배경', '01 재터 고철 산에서 굴러다니던 아이. 헥토르가 주워 〈케르베로스〉에 데려와, 수거대의 짐을 나르고 뒤를 챙기는 막내가 됐다.']
+        ],
+        relLinks: [
+          { id: 'RD-01', note: '혼나고 챙김받는 대장' },
+          { id: 'RD-02', note: '무거운 짐 반씩 나누는' },
+          { id: 'RD-03', note: '안개 속도 아는 발소리' },
+          { id: 'CD-02', note: '안 다친 게 신기한 의사' }
         ],
         scene: { desc: '01 재터 고철 산. 페스리가 방독면을 얼굴에 올리고, 양손 가득 부품을 안은 채 수거대 뒤를 따라간다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#막내'] },
@@ -8540,8 +8681,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '돌격 · 직진 · 의리 · 무모 · 화끈. 생각은 발이 먼저 내디딘 뒤에 따라온다.'],
           ['TRAITS · 특징', '헝클어진 금발 아래 붉은 눈, 주황빛 보머 재킷을 활짝 열고 검은 터틀넥, 찢어진 청바지. 주먹을 쥔 어깨가 앞으로 쏠려 있다.'],
-          ['BACKGROUND · 배경', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다. 지금은 네온구 카두세우스의 실질적인 리더.'],
-          ['RELATION · 관계', '여동생 제인(CD—03)과는 만날 때마다 티격태격하지만, 위험한 자리에서는 제일 먼저 그녀를 돌아본다. 클라인(CD—02)이 “또 수선할 데를 들고 왔다”고 한숨 쉬도록 매번 다치고, 〈케르베로스〉 헥토르(RD—01)와는 서로 먼저 들어간다고 으르렁댄다.']
+          ['BACKGROUND · 배경', '01 재터의 철거 현장에서 고철을 뜯어 팔며 자랐다. 지금은 네온구 카두세우스의 실질적인 리더.']
+        ],
+        relLinks: [
+          { id: 'CD-03', note: '티격태격하는 여동생' },
+          { id: 'CD-02', note: '또 수선하러 온 단골' },
+          { id: 'RD-01', note: '먼저 들어가기 으르렁' }
         ],
         scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#행동대장'] },
@@ -8557,8 +8702,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
           ['TRAITS · 특징', '허리까지 흐르는 긴 흑발에 초록빛이 섞이고, 옅은 회보랏빛 눈매. 흰 트렌치코트 안에 검은 터틀넥, 손에는 검은 장갑 — 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
-          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.'],
-          ['RELATION · 관계', '행동대장 자드(CD—01)가 무모하게 굴다 돌아오면, 늘 그가 제일 먼저 수술대 불을 켠다. 정찰 담당 제인(CD—03)에게는 사이버 신호 연결을 맡기고, 〈모이라이〉 연구실의 자말(L0—04)과는 독성 자료를 조용히 주고받는다.']
+          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.']
+        ],
+        relLinks: [
+          { id: 'CD-01', note: '돌아오면 불 켜는 단골' },
+          { id: 'CD-03', note: '사이버 신호 연결 조력자' },
+          { id: 'L0-04', note: '독성 자료 조용히 교류' }
         ],
         scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#닥터클라인'] },
@@ -8574,8 +8723,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         blocks: [
           ['PERSONALITY · 성격', '빠름 · 능글 · 호기심 · 장난 · 경계. 눈으로 먼저 읽고, 발로 먼저 흔든다.'],
           ['TRAITS · 특징', '커다란 금발 트윈테일, 붉은 하트 모양 동공에 발그레한 볼. 주황빛 크롭 재킷과 검은 하이넥 수트, 허벅지 위로 올라온 붉은 롱부츠.'],
-          ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.'],
-          ['RELATION · 관계', '오빠 자드(CD—01)와 닮아도 다른 길을 걷는다. 클라인(CD—02)의 사이버 조력자 — 위험 앞에서는 누구보다 먼저 등을 맞댄다. 〈케르베로스〉 에인(RD—03)이 안개 속에서 주워 듣는 〈카두세우스〉의 신호는 대개 그녀가 흘린 파장이다.']
+          ['BACKGROUND · 배경', '오빠 자드를 따라다니며 재터의 폐철로에서 눈을 키웠다. 클라인의 사이버 신호를 등에 지고 판을 먼저 흔드는 정찰 담당.']
+        ],
+        relLinks: [
+          { id: 'CD-01', note: '닮아도 다른 길, 오빠' },
+          { id: 'CD-02', note: '먼저 등을 맞대는 사이' },
+          { id: 'RD-03', note: '흘린 파장을 주워 듣는' }
         ],
         scene: { desc: '02 네온구 지하 신호망. 제인이 클라인의 사이버 신호를 등에 지고 판을 먼저 흔든다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#제인'] }
@@ -10319,6 +10472,19 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       `<div><dt><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#cmBlocks').innerHTML = (c.blocks || []).map(([k, v]) =>
       `<div class="th-block"><span class="th-lab">${k}</span><p>${v}</p></div>`).join('');
+    /* v7.21 — RELATION · 관계: 줄글 대신 누르면 그 인물의 도시에로 전환되는 네모 얼굴 카드 */
+    const relGrid = $('#cmRelGrid');
+    if (relGrid) {
+      relGrid.innerHTML = (c.relLinks || []).map(link => {
+        const ti = L.CHARS.findIndex(x => x.key === link.id);
+        if (ti < 0) return '';
+        const tc = L.CHARS[ti], tg = L.GUILD_META[tc.guild];
+        return `<button class="th-rel-card" type="button" data-open-char="${ti}" style="--racc:${tg.accent}" aria-label="${tc.nameFull || tc.name} 도시에 열기 — ${link.note}">` +
+          `<span class="th-rel-face"><img src="${tc.avatar || L.ART.cut[tc.key]}" alt="${tc.name} 얼굴" loading="lazy" width="512" height="512"></span>` +
+          `<span class="th-rel-txt"><strong class="th-rel-name">${tc.name}</strong><span class="th-rel-note">${link.note}</span></span>` +
+        `</button>`;
+      }).join('');
+    }
     $('#cmFileCode').textContent = `${c.code} · ${c.enFull || c.en}`;
 
     /* 3 · ● REC · SCENE — data-video-src 에 MP4 경로가 있으면 자동 재생 비디오 · 16:9 스틸이 있으면 스틸 · 없으면 다크 시네마틱 스탠바이 (세로 누끼 금지) */
@@ -10363,7 +10529,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     if (!reduceMotion()) panel.classList.add('is-anim');
   }
   function openModal(i) {
-    lastFocus = document.activeElement;
+    if (modal.hidden) lastFocus = document.activeElement;   /* v7.21 — 관계 카드로 모달 안에서 갈아탈 땐 처음 연 카드로 복귀 */
     fillModal(i, 0);
     modal.hidden = false;
     root.classList.add('is-locked');
@@ -10413,6 +10579,14 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
   $('#cmScrim').addEventListener('click', closeModal);
   $('#cmPrev').addEventListener('click', () => stepModal(-1));
   $('#cmNext').addEventListener('click', () => stepModal(1));
+  /* v7.21 — RELATION 얼굴 카드 → 그 인물의 도시에로 바로 전환 (+ 스크롤 맨 위로) */
+  const cmRelGrid = $('#cmRelGrid');
+  if (cmRelGrid) cmRelGrid.addEventListener('click', e => {
+    const b = e.target.closest('.th-rel-card');
+    if (!b || b.dataset.openChar == null) return;
+    openModal(Number(b.dataset.openChar));
+    const sc = $('#cmScroll'); if (sc) sc.scrollTop = 0;
+  });
   $('#thSceneExpand').addEventListener('click', openSceneZoom);
   $('#sczClose').addEventListener('click', closeSceneZoom);
   if (scz) scz.addEventListener('click', e => { if (e.target === scz) closeSceneZoom(); });
@@ -10895,6 +11069,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     atlas: () => ({ hits: atlasHits.length, chips: atlasChips.length, active: atlasSvg ? Array.from(new Set($$('.atlas-hit.is-active', atlasSvg).map(e => e.dataset.zone))) : [], spot: ($('#zpSpotName') || {}).textContent || '' }),
     openGuild, closeGuild, guildState: () => ({ open: !!gm && !gm.hidden, guild: gmCur, cards: gmBody ? gmBody.querySelectorAll('.gm-card').length : 0 }),
     charInfo: () => ({ key: L.CHARS[curChar].key, name: L.CHARS[curChar].name, big: ($('#cmBigName') || {}).textContent || '', file: ($('#thFile') || {}).textContent || '', sceneVideo: ($('#thSceneFrame') || { dataset: {} }).dataset.videoSrc || '', sceneName: ($('#thSceneName') || {}).textContent || '' }),
+    rel: () => ({ key: L.CHARS[curChar].key, links: L.CHARS[curChar].relLinks || [], cards: $$('#cmRelGrid .th-rel-card').map(b => ({ idx: Number(b.dataset.openChar), key: (L.CHARS[Number(b.dataset.openChar)] || {}).key || '', name: (b.querySelector('.th-rel-name') || {}).textContent || '', note: (b.querySelector('.th-rel-note') || {}).textContent || '', border: getComputedStyle(b).borderTopColor, face: (b.querySelector('.th-rel-face img') || {}).getAttribute ? b.querySelector('.th-rel-face img').getAttribute('src') : '' })) }),
     openSceneZoom, closeSceneZoom,
     isoPop: () => ({ hidden: !isoPop || isoPop.hidden, n: isoPopN ? isoPopN.textContent : '', name: isoPopName ? isoPopName.textContent : '', desc: isoPopDesc ? isoPopDesc.textContent : '', mark: isoPopMark && !isoPopMark.hidden ? (isoPopMark.querySelector('img') || {}).getAttribute('src') : '' }),
     lpCast: () => ({ guild: L.LIFEPATHS[lpCur].guild, cards: $$('#lpCast .pc-card:not(.pc-card--slot)').length, slots: $$('#lpCast .pc-card--slot').length, names: $$('#lpCast .pc-name').map(e => e.textContent), roles: $$('#lpCast .pc-role').map(e => e.textContent), picked: $$('#castGuilds .cg.is-picked').map(e => e.dataset.guild), bar: $$('#castGuilds .cg-guild-name').map(e => e.textContent.trim()) }),
@@ -10914,7 +11089,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
 
 </script>
 <script id="v718-script">
-/* v7.18 — FIG. 02 열차 영상: prefers-reduced-motion 이면 정지 + poster 표시 */
+/* v7.18 → v7.21 — FIG. 02 열차 영상(잉크 A 10초 덜컹): prefers-reduced-motion 이면 정지 + ouroboros-train-inkA.webp 포스터 표시 */
 (function(){
   var v = document.getElementById('fig02Video'); if (!v) return;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
