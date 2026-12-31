@@ -3047,12 +3047,65 @@ li.rv{transform:translateY(12px);}
 .trd-info .trd-rows dd{font-size:13.2px;line-height:1.6;}
 .trd-info .trd-rows dd.trd-mood{font-size:14.5px;}
 
-/* ---------- 03 탑승 규칙 — BOARDING PASS 승차권 (v7.11 · 매트 블랙 포일 패스 · 순수 CSS/SVG) ---------- */
-.board-side{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:14px;}
-.strip--board{align-items:center;}
+/* ---------- 02-B 탑승 규칙 — C안: 2겹 승차권 + 검표 도장 + 7역 헤어라인 + 하단 파노라마 (v7.12 · 순수 CSS/SVG) ---------- */
+.strip--board{display:block;--bp-acc:#E08B3C;--bp-acc-d:#B4661A;--bp-hl:#A85C17;--bp-line:rgba(244,241,234,.13);--bp-bleed-b:clamp(72px,10vh,120px);}
+.strip--board .c-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4.2vw,56px);align-items:center;}
+.strip--board .strip-copy{min-width:0;padding-bottom:8px;}
+.strip--board .strip-copy .strip-idx{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--bp-acc-d);margin-bottom:14px;}
+.strip--board .strip-copy .strip-idx::before{content:'';width:18px;height:2px;background:var(--bp-acc);flex:none;}
+.strip--board .strip-copy .strip-idx b{font-weight:700;color:var(--ink);}
+.strip--board .strip-copy h3{font-weight:900;font-size:clamp(26px,2.5vw,36px);line-height:1.1;letter-spacing:-.045em;color:var(--ink);margin-bottom:14px;word-break:keep-all;}
+.strip--board .strip-copy p{margin-top:14px;max-width:516px;font-size:14px;line-height:1.72;letter-spacing:-.01em;color:rgba(14,14,14,.74);word-break:keep-all;}
+.strip--board .hl{color:var(--bp-hl);font-weight:800;}
+.strip--board .board-q{color:var(--ink);font-weight:800;}
+.strip--board .board-list{margin-top:22px;max-width:516px;border-top:2px solid var(--ink);}
+.strip--board .board-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 8px;padding:11px 0 12px;border-bottom:1px solid rgba(14,14,14,.2);align-items:start;}
+.strip--board .board-list .bl-no{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--bp-acc-d);padding-top:4px;}
+.bl-body{min-width:0;}
+.strip--board .bl-body b{display:block;font-weight:900;font-size:15.5px;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin-bottom:2px;word-break:keep-all;}
+.strip--board .bl-body span{display:block;font-size:12.7px;line-height:1.62;color:rgba(14,14,14,.72);word-break:keep-all;}
+.c-foot{margin-top:15px;display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--f-m);font-weight:500;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(14,14,14,.42);}
+.c-foot span{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.c-foot span::before{content:'';width:4px;height:4px;background:var(--bp-acc);display:block;flex:none;}
+
+/* — 오른쪽: 메타 줄 · 2겹 승차권 스테이지 · 발행 줄 — */
+.board-side{min-width:0;display:block;}
+.bp-meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 0 9px 4px;border-bottom:1px solid rgba(14,14,14,.22);
+  font-family:var(--f-m);font-weight:500;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(14,14,14,.46);white-space:nowrap;}
+.bp-meta-row b{font-weight:600;color:var(--ink);}
+.bp-stage{position:relative;container-type:inline-size;margin-top:clamp(26px,4.4vw,64px);padding:0 36px 64px 4px;}
+.bp-stub-cream{position:absolute;z-index:1;left:18px;top:5px;right:14px;bottom:0;transform:rotate(1.9deg);transform-origin:50% 50%;pointer-events:none;
+  filter:drop-shadow(0 16px 18px rgba(36,22,8,.16));}
+.sc-face{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(168deg,#FBF8F1,#EFE9DB);border:1px solid rgba(14,14,14,.78);
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));}
+.sc-grain{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(14,14,14,.08) .6px,transparent 1px);background-size:5px 5px;}
+.sc-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:1em 1.5em 1em 1.625em;color:rgba(14,14,14,.62);font-size:clamp(7px,2.26cqw,16px);}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6em;padding-bottom:.6875em;border-bottom:1px solid rgba(14,14,14,.3);}
+.sc-brand{display:flex;align-items:center;gap:.75em;min-width:0;}
+.sc-mark{flex:none;width:1.875em;height:1.875em;color:#0E0E0E;opacity:.85;}
+.sc-mark svg{display:block;width:100%;height:100%;}
+.sc-titles{display:flex;flex-direction:column;gap:.25em;min-width:0;}
+.sc-titles b{font-family:var(--f-en);font-weight:700;font-size:1.4375em;letter-spacing:.045em;line-height:1;color:rgba(14,14,14,.8);white-space:nowrap;}
+.sc-titles i{font-style:normal;font-family:var(--f-m);font-weight:500;font-size:.531em;letter-spacing:.2em;color:var(--bp-acc-d);white-space:nowrap;}
+.sc-no{flex:none;font-family:var(--f-m);font-weight:600;font-size:.531em;letter-spacing:.15em;color:rgba(14,14,14,.6);white-space:nowrap;padding-top:.35em;}
+.sc-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid rgba(14,14,14,.3);}
+.sc-rows>div{padding:.625em .625em .625em .875em;border-left:1px solid rgba(14,14,14,.24);min-width:0;}
+.sc-rows>div:first-child{border-left:0;padding-left:0;}
+.sc-rows dt{font-family:var(--f-m);font-weight:500;font-size:.469em;letter-spacing:.16em;color:rgba(14,14,14,.42);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc-rows dd{margin:.3em 0 0;font-family:var(--f-en);font-weight:700;font-size:1.1875em;line-height:1;letter-spacing:.01em;color:rgba(14,14,14,.62);white-space:nowrap;}
+.sc-note{margin-top:.625em;font-family:var(--f-m);font-weight:600;font-size:.5em;letter-spacing:.2em;color:rgba(14,14,14,.5);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc-tear{position:relative;margin-top:auto;height:1px;background:repeating-linear-gradient(90deg,rgba(14,14,14,.5) 0 .375em,transparent .375em .75em);}
+.sc-tear::before,.sc-tear::after{content:'';position:absolute;top:-.5625em;width:1.125em;height:1.125em;border-radius:50%;background:var(--cream);}
+.sc-tear::before{left:-1.31em;}
+.sc-tear::after{right:-1.31em;}
+.sc-stub{display:flex;align-items:center;gap:.875em;padding-top:.6875em;}
+.sc-bar{flex:1 1 auto;min-width:0;height:1.625em;display:block;fill:rgba(14,14,14,.6);opacity:.55;}
+.sc-stub-t{flex:none;font-family:var(--f-m);font-weight:500;font-size:.469em;letter-spacing:.14em;color:rgba(14,14,14,.5);white-space:nowrap;}
+
+/* — 매트 블랙 포일 승차권 — */
 .bp-pass{
   --bp-cham:26px;--bp-acc:#E08B3C;--bp-line:rgba(244,241,234,.13);
-  position:relative;isolation:isolate;margin:0;width:100%;max-width:760px;padding:0;color:#F4F1EA;
+  position:relative;z-index:2;isolation:isolate;margin:0;width:100%;max-width:none;padding:0;color:#F4F1EA;
   background-color:#0C0C0E;
   background-image:
     radial-gradient(rgba(244,241,234,.08) .7px,transparent 1.1px),
@@ -3068,6 +3121,17 @@ li.rv{transform:translateY(12px);}
   background:linear-gradient(110deg,transparent 30%,rgba(255,244,224,.1) 46%,rgba(224,139,60,.16) 53%,transparent 70%);
   transition:opacity .5s ease;}
 .bp-clip{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;}
+.bp-engrave,.bp-glint{position:absolute;right:1%;top:50%;width:50%;aspect-ratio:1/1;transform:translateY(-50%);pointer-events:none;}
+.bp-engrave svg,.bp-glint svg{display:block;width:100%;height:100%;}
+.bp-engrave{color:#E08B3C;opacity:.1;filter:drop-shadow(0 1px 0 rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,236,208,.07));}
+.bp-glint{color:#FFD9A8;opacity:.5;
+  -webkit-mask-image:linear-gradient(115deg,transparent 39%,#000 50%,transparent 61%);
+  mask-image:linear-gradient(115deg,transparent 39%,#000 50%,transparent 61%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:189% 0;mask-position:189% 0;
+  animation:bpGlint 5.5s cubic-bezier(.5,0,.2,1) infinite;}
+@keyframes bpGlint{0%{-webkit-mask-position:189% 0;mask-position:189% 0;}62%,100%{-webkit-mask-position:-41% 0;mask-position:-41% 0;}}
 .bp-foil{position:absolute;inset:0;pointer-events:none;opacity:.9;
   background:linear-gradient(115deg,transparent 35%,rgba(255,244,224,.13) 48%,rgba(224,139,60,.18) 52%,transparent 65%);
   transform:translateX(-115%);animation:bpFoil 5.5s cubic-bezier(.5,0,.2,1) infinite;will-change:transform;}
@@ -3105,8 +3169,49 @@ li.rv{transform:translateY(12px);}
 .bp-stub{display:flex;align-items:center;gap:16px;padding:12px 22px 14px 23px;}
 .bp-bar{flex:1 1 auto;min-width:0;height:30px;display:block;fill:#F4F1EA;opacity:.94;}
 .bp-stub-t{flex:none;font-family:var(--f-m);font-size:8.5px;letter-spacing:.16em;color:rgba(244,241,234,.55);white-space:nowrap;}
+
+/* — 검표 도장 (-12° · 원형 앰버 잉크 · 절취선 모서리 겹침) — */
+.bp-stamp{position:absolute;z-index:4;left:88.1%;top:calc(100% - 16.2cqw);width:24.5cqw;aspect-ratio:1/1;
+  transform:translate(-50%,-50%) rotate(-12deg);opacity:.86;pointer-events:none;}
+.bp-stamp svg{display:block;width:100%;height:100%;overflow:visible;}
+
+/* — 발행 줄 — */
+.bp-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(14,14,14,.24);
+  font-family:var(--f-m);font-weight:500;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(14,14,14,.46);white-space:nowrap;}
+.bp-foot .l{display:flex;align-items:center;gap:9px;color:rgba(14,14,14,.62);min-width:0;}
+.bp-foot .l svg{flex:none;width:16px;height:16px;color:#0E0E0E;}
+
+/* — 7역 정차 헤어라인 룰 — */
+.c-rule{margin-top:clamp(22px,3.2vw,46px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid rgba(14,14,14,.5);}
+.c-rule .rs{position:relative;padding-top:8px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0;}
+.c-rule .rs::before{content:'';position:absolute;left:0;top:-1px;width:1px;height:6px;background:rgba(14,14,14,.6);}
+.c-rule .rs i{font-style:normal;font-family:var(--f-m);font-weight:600;font-size:8px;letter-spacing:.08em;color:rgba(14,14,14,.46);}
+.c-rule .rs b{font-weight:800;font-size:10px;letter-spacing:-.02em;color:var(--ink);}
+.c-rule .rs.is-next i{color:var(--bp-acc-d);}
+.c-rule .rs.is-next::before{background:var(--bp-acc);height:8px;}
+.c-rule .rs.is-sealed i,.c-rule .rs.is-sealed b{color:rgba(14,14,14,.42);}
+
+/* — 하단 파노라마 (07 제로 하버 역 · 풀블리드) — */
+.c-pano{position:relative;isolation:isolate;margin:6px calc(var(--pad) * -1) calc(var(--bp-bleed-b) * -1);height:clamp(118px,13.75vw,198px);overflow:hidden;background:#0B1417;border-top:1px solid rgba(224,139,60,.55);}
+.c-pano img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;filter:saturate(1.04) contrast(1.05) brightness(.86);}
+.c-pano::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,8,10,.62) 0%,rgba(6,8,10,.04) 24%,rgba(6,8,10,.02) 54%,rgba(6,8,10,.74) 100%),
+    linear-gradient(90deg,rgba(6,8,10,.66) 0%,rgba(6,8,10,.16) 40%,rgba(6,8,10,0) 64%);}
+.c-pano::after{content:'';position:absolute;left:0;right:0;top:0;height:8px;z-index:3;background:linear-gradient(180deg,#0C0C0E,rgba(12,12,14,0));box-shadow:0 1px 0 rgba(224,139,60,.55);}
+.pano-cap{position:absolute;left:var(--pad);bottom:20px;z-index:4;display:flex;align-items:baseline;gap:10px;white-space:nowrap;color:rgba(244,241,234,.92);}
+.pano-cap .k{font-family:var(--f-m);font-weight:500;font-size:9.5px;letter-spacing:.2em;color:rgba(244,241,234,.62);}
+.pano-cap b{font-weight:800;font-size:14px;letter-spacing:-.01em;color:#F4F1EA;}
+.pano-cap .d{color:#E08B3C;font-weight:700;}
+.pano-cap .v{font-family:var(--f-m);font-weight:600;font-size:10px;letter-spacing:.18em;color:rgba(244,241,234,.92);}
+.pano-corner{position:absolute;right:var(--pad);top:22px;z-index:4;display:flex;align-items:baseline;gap:9px;white-space:nowrap;}
+.pano-corner .mono{font-family:var(--f-m);font-weight:600;font-size:9px;letter-spacing:.2em;color:#E08B3C;}
+.pano-corner b{font-weight:700;font-size:10.5px;letter-spacing:-.01em;color:rgba(244,241,234,.84);}
+.pano-frame{position:absolute;inset:0;z-index:5;pointer-events:none;border-top:1px solid rgba(244,241,234,.12);border-bottom:1px solid rgba(0,0,0,.6);}
+
 @media (prefers-reduced-motion:reduce){
   .bp-foil{animation:none !important;transform:none !important;opacity:.45;}
+  .bp-glint{animation:none !important;opacity:0;}
   .bp-pass,.bp-pass::before{transition:none !important;}
   .bp-pass:hover{transform:none !important;}
 }
@@ -3242,7 +3347,7 @@ li.rv{transform:translateY(12px);}
   .rt-atlas .atlas{max-width:720px;margin:0 auto;}
 }
 @media (max-width:899px){
-  .strip--board{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .strip--board .c-top{grid-template-columns:minmax(0,1fr);gap:22px;}
 }
 @media (max-width:767px){
   .tr-bp{margin-left:0;margin-right:0;}
@@ -3272,7 +3377,23 @@ li.rv{transform:translateY(12px);}
   .lpp-foot b{font-size:12.5px;}
   .lpp-foot i{font-size:7px;}
   .lpp-sum{font-size:13px;margin-top:10px;padding-left:10px;}
-  .bp-pass{--bp-cham:20px;max-width:none;}
+  .strip--board .strip-copy{padding-bottom:0;}
+  .strip--board .strip-copy .strip-idx{font-size:10px;letter-spacing:.12em;margin-bottom:10px;gap:8px;}
+  .strip--board .strip-copy .strip-idx::before{width:14px;}
+  .strip--board .strip-copy h3{font-size:26px;letter-spacing:-.04em;margin-bottom:10px;}
+  .strip--board .strip-copy p{margin-top:10px;font-size:13.6px;line-height:1.68;}
+  .strip--board .board-list{margin-top:16px;}
+  .strip--board .board-list li{grid-template-columns:32px minmax(0,1fr);gap:2px 6px;padding:9px 0 10px;}
+  .strip--board .board-list .bl-no{font-size:9.5px;padding-top:3px;}
+  .strip--board .bl-body b{font-size:15px;}
+  .strip--board .bl-body span{font-size:12.8px;line-height:1.6;}
+  .c-foot{margin-top:12px;gap:6px 14px;font-size:8px;letter-spacing:.12em;}
+  .bp-meta-row{font-size:7.4px;letter-spacing:.08em;gap:8px;padding:0 0 7px 2px;}
+  .bp-stage{margin-top:22px;padding:0 20px 38px 2px;}
+  .bp-stub-cream{left:10px;top:4px;right:8px;}
+  .sc-face{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+  .sc-in{font-size:7.4px;padding:.9em 1.1em .9em 1.2em;}
+  .bp-pass{--bp-cham:20px;}
   .bp-top{padding:12px 12px 10px 13px;gap:10px;}
   .bp-brand{gap:9px;}
   .bp-mark{width:28px;height:28px;}
@@ -3297,6 +3418,25 @@ li.rv{transform:translateY(12px);}
   .bp-stub{padding:10px 12px 12px 13px;gap:10px;}
   .bp-bar{height:24px;}
   .bp-stub-t{font-size:6.8px;letter-spacing:.07em;}
+  .bp-stamp{left:82%;top:calc(100% - 29cqw);width:33cqw;}
+  .bp-foot{margin-top:12px;padding-top:8px;font-size:6.8px;letter-spacing:.1em;gap:8px;}
+  .bp-foot .l{gap:6px;}
+  .bp-foot .l svg{width:12px;height:12px;}
+  .c-rule{margin-top:24px;border-top:1px solid rgba(14,14,14,.5);display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:2px;}
+  .c-rule .rs{padding-top:7px;gap:5px;}
+  .c-rule .rs i{font-size:7.5px;}
+  .c-rule .rs b{font-size:9.5px;}
+  .c-pano{margin-top:5px;height:clamp(104px,28vw,150px);}
+  .pano-cap{left:20px;bottom:12px;gap:7px;}
+  .pano-cap .k{font-size:7.4px;letter-spacing:.12em;}
+  .pano-cap b{font-size:11.5px;}
+  .pano-cap .v{font-size:8px;letter-spacing:.1em;}
+  .pano-corner{right:20px;top:14px;gap:6px;}
+  .pano-corner .mono{font-size:7.4px;letter-spacing:.12em;}
+  .pano-corner b{font-size:8.6px;}
+}
+@media (max-width:760px){
+  .strip--board{--bp-bleed-b:calc(72px + env(safe-area-inset-bottom));}
 }
 </style>
 
@@ -5385,8 +5525,9 @@ li.rv{transform:translateY(12px);}
 
       <!-- 03 · 탑승 규칙 — 〈우로보로스〉에 오르는 세 가지 길 -->
       <article class="strip strip--board">
-        <div class="strip-copy">
-          <span class="strip-idx mono">02-B / 탑승 규칙 · BOARDING</span>
+        <div class="c-top">
+          <div class="strip-copy">
+          <span class="strip-idx mono"><b>02-B</b> / 탑승 규칙 · BOARDING</span>
           <h3 class="l00-sweep">〈우로보로스〉에 오르는 세 가지 길</h3>
           <p>안개에 잠긴 대륙에서 <span class="nw">〈우로보로스〉</span>가 문을 여는 시간은 각 구역마다 단 <strong class="hl">2일</strong>. 이 짧은 승강장을 지나려면 저마다의 자격이 필요합니다. <b class="board-q">당신은 어떤 이유로 이 열차에 오르려 하나요?</b></p>
           <ol class="board-list">
@@ -5394,38 +5535,128 @@ li.rv{transform:translateY(12px);}
             <li><span class="bl-no mono" aria-hidden="true">02</span><div class="bl-body"><b>열차를 살리는 자원</b><span>오래된 회로를 이을 예비 부품, 숨을 지켜 줄 방독면 필터, 오염되지 않은 맑은 물. 이 거대한 심장을 하루 더 뛰게 할 만큼의 값어치가 필요합니다.</span></div></li>
             <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>함께 살아갈 자격</b><span>망가진 기계를 살리는 손, 다친 사람을 일으키는 의술, 바깥의 길을 읽는 눈. 가진 게 없어도 괜찮습니다 — 이 열차에 왜 당신이 필요한지, 그 이유면 충분해요.</span></div></li>
           </ol>
-        </div>
-        <div class="board-side">
-          <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 — 〈우로보로스〉 승차권">
-            <span class="bp-clip" aria-hidden="true"><span class="bp-foil"></span></span>
-            <div class="bp-top">
-              <div class="bp-brand">
-                <span class="bp-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false">
-                  <path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                  <path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/>
-                  <circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/>
-                  <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
-                </svg></span>
-                <span class="bp-titles"><b>BOARDING PASS</b><i class="mono">OUROBOROS // LINE 00</i></span>
+            <div class="c-foot" aria-hidden="true"><span>8 CARS · ~100</span><span>DWELL 48H</span><span>1 LOOP = 6 MONTHS</span></div>
+          </div>
+
+          <div class="board-side">
+            <div class="bp-meta-row" aria-hidden="true"><span><b>TICKET NO. L00–0602</b> — 2-PLY ISSUE</span><span>OUROBOROS // LINE 00</span></div>
+
+            <div class="bp-stage">
+              <!-- 크림색 복사 부본 (뒤 · +1.9° · 흐린 바코드) -->
+              <div class="bp-stub-cream" aria-hidden="true">
+                <div class="sc-face">
+                  <div class="sc-grain"></div>
+                  <div class="sc-in">
+                    <div class="sc-top">
+                      <div class="sc-brand">
+                        <span class="sc-mark"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
+                        <span class="sc-titles"><b>BOARDING PASS</b><i>DUPLICATE — PASSENGER COPY</i></span>
+                      </div>
+                      <span class="sc-no">NO. L00–0602</span>
+                    </div>
+                    <dl class="sc-rows">
+                      <div><dt>CYCLE · 순환</dt><dd>6 MONTHS</dd></div>
+                      <div><dt>STOP · 정차</dt><dd>2 DAYS</dd></div>
+                      <div><dt>CAPACITY · 정원</dt><dd>~100</dd></div>
+                    </dl>
+                    <div class="sc-note">ROUTE 01 → 06 (+07 SEALED) · ISSUED ALL PLATFORMS</div>
+                    <div class="sc-tear"></div>
+                    <div class="sc-stub">
+                      <svg class="sc-bar" viewBox="0 0 413 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2.5" height="36"/><rect x="4" y="0" width="2" height="36"/><rect x="8" y="0" width="2.5" height="36"/><rect x="13" y="0" width="2.5" height="36"/><rect x="16.5" y="0" width="3" height="36"/><rect x="20.5" y="0" width="2" height="36"/><rect x="25" y="0" width="3" height="36"/><rect x="30.5" y="0" width="1.5" height="36"/><rect x="34" y="0" width="1.5" height="36"/><rect x="37" y="0" width="1.5" height="36"/><rect x="40" y="0" width="3" height="36"/><rect x="44" y="0" width="2.5" height="36"/><rect x="48" y="0" width="1.5" height="36"/><rect x="52" y="0" width="1" height="36"/><rect x="54" y="0" width="1.5" height="36"/><rect x="57" y="0" width="3" height="36"/><rect x="62" y="0" width="2.5" height="36"/><rect x="65.5" y="0" width="1.5" height="36"/><rect x="68" y="0" width="1" height="36"/><rect x="71.5" y="0" width="1.5" height="36"/><rect x="74" y="0" width="2.5" height="36"/><rect x="78.5" y="0" width="1.5" height="36"/><rect x="82" y="0" width="2.5" height="36"/><rect x="87" y="0" width="1.5" height="36"/><rect x="89.5" y="0" width="3" height="36"/><rect x="94.5" y="0" width="1.5" height="36"/><rect x="97" y="0" width="2.5" height="36"/><rect x="101" y="0" width="1" height="36"/><rect x="104" y="0" width="2.5" height="36"/><rect x="107.5" y="0" width="2" height="36"/><rect x="112" y="0" width="2.5" height="36"/><rect x="115.5" y="0" width="2" height="36"/><rect x="120" y="0" width="1" height="36"/><rect x="122.5" y="0" width="3" height="36"/><rect x="128" y="0" width="1.5" height="36"/><rect x="131.5" y="0" width="2.5" height="36"/><rect x="136" y="0" width="2" height="36"/><rect x="139" y="0" width="2.5" height="36"/><rect x="142.5" y="0" width="2.5" height="36"/><rect x="147" y="0" width="1.5" height="36"/><rect x="149.5" y="0" width="1" height="36"/><rect x="152" y="0" width="2.5" height="36"/><rect x="155.5" y="0" width="2" height="36"/><rect x="159.5" y="0" width="3" height="36"/><rect x="163.5" y="0" width="1.5" height="36"/><rect x="166" y="0" width="1.5" height="36"/><rect x="169" y="0" width="3" height="36"/><rect x="174" y="0" width="3" height="36"/><rect x="178.5" y="0" width="1.5" height="36"/><rect x="181" y="0" width="1.5" height="36"/><rect x="183.5" y="0" width="3" height="36"/><rect x="188.5" y="0" width="1" height="36"/><rect x="190.5" y="0" width="1.5" height="36"/><rect x="193" y="0" width="1" height="36"/><rect x="195" y="0" width="2.5" height="36"/><rect x="199" y="0" width="2.5" height="36"/><rect x="203.5" y="0" width="1.5" height="36"/><rect x="206" y="0" width="1" height="36"/><rect x="208.5" y="0" width="3" height="36"/><rect x="212.5" y="0" width="3" height="36"/><rect x="218" y="0" width="3" height="36"/><rect x="222.5" y="0" width="1" height="36"/><rect x="225" y="0" width="3" height="36"/><rect x="230" y="0" width="1.5" height="36"/><rect x="232.5" y="0" width="3" height="36"/><rect x="236.5" y="0" width="2" height="36"/><rect x="240.5" y="0" width="2" height="36"/><rect x="244.5" y="0" width="3" height="36"/><rect x="249.5" y="0" width="2.5" height="36"/><rect x="254" y="0" width="1" height="36"/><rect x="256" y="0" width="2" height="36"/><rect x="259" y="0" width="3" height="36"/><rect x="263" y="0" width="1.5" height="36"/><rect x="267" y="0" width="1" height="36"/><rect x="269.5" y="0" width="1" height="36"/><rect x="272" y="0" width="2" height="36"/><rect x="276" y="0" width="2.5" height="36"/><rect x="280" y="0" width="1" height="36"/><rect x="283" y="0" width="3" height="36"/><rect x="288" y="0" width="2" height="36"/><rect x="292" y="0" width="1" height="36"/><rect x="295" y="0" width="3" height="36"/><rect x="299.5" y="0" width="1" height="36"/><rect x="301.5" y="0" width="3" height="36"/><rect x="306.5" y="0" width="3" height="36"/><rect x="312" y="0" width="1.5" height="36"/><rect x="316" y="0" width="2" height="36"/><rect x="320" y="0" width="2.5" height="36"/><rect x="325" y="0" width="2.5" height="36"/><rect x="329.5" y="0" width="2.5" height="36"/><rect x="333" y="0" width="3" height="36"/><rect x="338" y="0" width="1" height="36"/><rect x="340.5" y="0" width="1.5" height="36"/><rect x="344" y="0" width="2.5" height="36"/><rect x="349" y="0" width="2" height="36"/><rect x="352.5" y="0" width="1.5" height="36"/><rect x="356" y="0" width="2.5" height="36"/><rect x="359.5" y="0" width="1" height="36"/><rect x="361.5" y="0" width="2.5" height="36"/><rect x="365" y="0" width="1.5" height="36"/><rect x="368.5" y="0" width="1.5" height="36"/><rect x="371" y="0" width="2.5" height="36"/><rect x="375" y="0" width="3" height="36"/><rect x="379.5" y="0" width="3" height="36"/><rect x="384.5" y="0" width="1.5" height="36"/><rect x="388.5" y="0" width="3" height="36"/><rect x="392.5" y="0" width="2.5" height="36"/><rect x="397" y="0" width="1.5" height="36"/><rect x="401" y="0" width="2" height="36"/><rect x="404" y="0" width="1" height="36"/><rect x="407" y="0" width="1" height="36"/></svg>
+                      <span class="sc-stub-t">CAR 01–08 · 1 LOOP = 6 MO</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <span class="bp-no mono"><em>NO.</em>L00–0602</span>
+
+              <!-- 매트 블랙 포일 승차권 (앞 · 우로보로스 각인 워터마크 + 포일 글린트) -->
+              <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 — 〈우로보로스〉 승차권">
+                <span class="bp-clip" aria-hidden="true">
+                  <span class="bp-engrave"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
+                  <span class="bp-glint"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
+                  <span class="bp-foil"></span>
+                </span>
+                <div class="bp-top">
+                  <div class="bp-brand">
+                    <span class="bp-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
+                    <span class="bp-titles"><b>BOARDING PASS</b><i class="mono">OUROBOROS // LINE 00</i></span>
+                  </div>
+                  <span class="bp-no mono"><em>NO.</em>L00–0602</span>
+                </div>
+                <dl class="bp-stats">
+                  <div><dt class="mono">CYCLE · 순환</dt><dd>6 MONTHS</dd></div>
+                  <div><dt class="mono">STOP · 정차</dt><dd>2 DAYS</dd></div>
+                  <div><dt class="mono">CAPACITY · 정원</dt><dd>~100</dd></div>
+                </dl>
+                <dl class="bp-meta">
+                  <div><dt class="mono">ROUTE</dt><dd class="mono">01 → 06 <em>(+07 SEALED)</em></dd></div>
+                  <div><dt class="mono">ISSUED</dt><dd class="mono">ALL PLATFORMS</dd></div>
+                  <div><dt class="mono">STATUS</dt><dd class="mono bp-status"><i aria-hidden="true"></i>BOARDING</dd></div>
+                </dl>
+                <div class="bp-tear" aria-hidden="true"></div>
+                <div class="bp-stub">
+                  <svg class="bp-bar" viewBox="0 0 413 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="36"/><rect x="3" y="0" width="1" height="36"/><rect x="5" y="0" width="2" height="36"/><rect x="8" y="0" width="2" height="36"/><rect x="12" y="0" width="1" height="36"/><rect x="14" y="0" width="3" height="36"/><rect x="18" y="0" width="2.5" height="36"/><rect x="22.5" y="0" width="2" height="36"/><rect x="26" y="0" width="3" height="36"/><rect x="30.5" y="0" width="1" height="36"/><rect x="33.5" y="0" width="1" height="36"/><rect x="36" y="0" width="3" height="36"/><rect x="41" y="0" width="3" height="36"/><rect x="45" y="0" width="2.5" height="36"/><rect x="48.5" y="0" width="1.5" height="36"/><rect x="51" y="0" width="1.5" height="36"/><rect x="54.5" y="0" width="1" height="36"/><rect x="57" y="0" width="2" height="36"/><rect x="61" y="0" width="1.5" height="36"/><rect x="64" y="0" width="1" height="36"/><rect x="66" y="0" width="1.5" height="36"/><rect x="68.5" y="0" width="2.5" height="36"/><rect x="72.5" y="0" width="1" height="36"/><rect x="74.5" y="0" width="1" height="36"/><rect x="77.5" y="0" width="1" height="36"/><rect x="80" y="0" width="1.5" height="36"/><rect x="82.5" y="0" width="3" height="36"/><rect x="87.5" y="0" width="2.5" height="36"/><rect x="91" y="0" width="2.5" height="36"/><rect x="95" y="0" width="3" height="36"/><rect x="99" y="0" width="1" height="36"/><rect x="102" y="0" width="2" height="36"/><rect x="106.5" y="0" width="2" height="36"/><rect x="109.5" y="0" width="3" height="36"/><rect x="114.5" y="0" width="1.5" height="36"/><rect x="117" y="0" width="2.5" height="36"/><rect x="121" y="0" width="1" height="36"/><rect x="123.5" y="0" width="3" height="36"/><rect x="128" y="0" width="1" height="36"/><rect x="131.5" y="0" width="2.5" height="36"/><rect x="135.5" y="0" width="1" height="36"/><rect x="139" y="0" width="2" height="36"/><rect x="143.5" y="0" width="3" height="36"/><rect x="149" y="0" width="2" height="36"/><rect x="153" y="0" width="2.5" height="36"/><rect x="157" y="0" width="2.5" height="36"/><rect x="161" y="0" width="1" height="36"/><rect x="163.5" y="0" width="1" height="36"/><rect x="166" y="0" width="2" height="36"/><rect x="169" y="0" width="1" height="36"/><rect x="172" y="0" width="1" height="36"/><rect x="174" y="0" width="3" height="36"/><rect x="179.5" y="0" width="1" height="36"/><rect x="183" y="0" width="2.5" height="36"/><rect x="187" y="0" width="1" height="36"/><rect x="189" y="0" width="1" height="36"/><rect x="191" y="0" width="1.5" height="36"/><rect x="194.5" y="0" width="2.5" height="36"/><rect x="199" y="0" width="2" height="36"/><rect x="202" y="0" width="1" height="36"/><rect x="204" y="0" width="1" height="36"/><rect x="207" y="0" width="2.5" height="36"/><rect x="212" y="0" width="1" height="36"/><rect x="215.5" y="0" width="1" height="36"/><rect x="217.5" y="0" width="1" height="36"/><rect x="219.5" y="0" width="1" height="36"/><rect x="222" y="0" width="2" height="36"/><rect x="225.5" y="0" width="2" height="36"/><rect x="228.5" y="0" width="1" height="36"/><rect x="230.5" y="0" width="1.5" height="36"/><rect x="234" y="0" width="1" height="36"/><rect x="237" y="0" width="3" height="36"/><rect x="242.5" y="0" width="1.5" height="36"/><rect x="246.5" y="0" width="1" height="36"/><rect x="249.5" y="0" width="1.5" height="36"/><rect x="253" y="0" width="2.5" height="36"/><rect x="256.5" y="0" width="1" height="36"/><rect x="260" y="0" width="1" height="36"/><rect x="263.5" y="0" width="2" height="36"/><rect x="267.5" y="0" width="2" height="36"/><rect x="271" y="0" width="2.5" height="36"/><rect x="275.5" y="0" width="2.5" height="36"/><rect x="280.5" y="0" width="3" height="36"/><rect x="285" y="0" width="1" height="36"/><rect x="288" y="0" width="1" height="36"/><rect x="290.5" y="0" width="1" height="36"/><rect x="293.5" y="0" width="1" height="36"/><rect x="296.5" y="0" width="1.5" height="36"/><rect x="300.5" y="0" width="3" height="36"/><rect x="304.5" y="0" width="1.5" height="36"/><rect x="307" y="0" width="2" height="36"/><rect x="311.5" y="0" width="2" height="36"/><rect x="315" y="0" width="3" height="36"/><rect x="320.5" y="0" width="2" height="36"/><rect x="324.5" y="0" width="1" height="36"/><rect x="327.5" y="0" width="2.5" height="36"/><rect x="332.5" y="0" width="2.5" height="36"/><rect x="337" y="0" width="2" height="36"/><rect x="340.5" y="0" width="1" height="36"/><rect x="343" y="0" width="2" height="36"/><rect x="346" y="0" width="1" height="36"/><rect x="349" y="0" width="2.5" height="36"/><rect x="353.5" y="0" width="3" height="36"/><rect x="358.5" y="0" width="2" height="36"/><rect x="362.5" y="0" width="3" height="36"/><rect x="367.5" y="0" width="2.5" height="36"/><rect x="371.5" y="0" width="3" height="36"/><rect x="376" y="0" width="3" height="36"/><rect x="380.5" y="0" width="3" height="36"/><rect x="384.5" y="0" width="2.5" height="36"/><rect x="389" y="0" width="1" height="36"/><rect x="392.5" y="0" width="1.5" height="36"/><rect x="395" y="0" width="2" height="36"/><rect x="398.5" y="0" width="3" height="36"/><rect x="403" y="0" width="2" height="36"/><rect x="406" y="0" width="2" height="36"/><rect x="409" y="0" width="1" height="36"/><rect x="411" y="0" width="2" height="36"/></svg>
+                  <span class="bp-stub-t mono">CAR 01–08 · 1 LOOP = 6 MO</span>
+                </div>
+              </figure>
+
+              <!-- 검표 도장 (-12° · BOARDING APPROVED · 02 네온구) -->
+              <div class="bp-stamp" aria-hidden="true">
+                <svg viewBox="0 0 200 200" fill="none" focusable="false">
+                  <defs>
+                    <path id="bpStampTop" d="M 26 100 A 74 74 0 0 1 174 100"/>
+                    <path id="bpStampBot" d="M 26 100 A 74 74 0 0 0 174 100"/>
+                    <filter id="bpStampInk" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
+                      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.1" result="m"/>
+                      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+                    </filter>
+                  </defs>
+                  <g filter="url(#bpStampInk)">
+                    <circle cx="100" cy="100" r="94" stroke="#E08B3C" stroke-width="3.2"/>
+                    <circle cx="100" cy="100" r="66" stroke="#E08B3C" stroke-width="1.6"/>
+                    <circle cx="100" cy="100" r="60" stroke="#E08B3C" stroke-width="1"/>
+                    <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#E08B3C"><textPath href="#bpStampTop" startOffset="50%" text-anchor="middle">BOARDING APPROVED</textPath></text>
+                    <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.3" fill="#E08B3C"><textPath href="#bpStampBot" startOffset="50%" text-anchor="middle">2 DAYS · OUROBOROS RAIL CORP.</textPath></text>
+                    <path d="M55 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
+                    <path d="M137 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
+                    <g transform="translate(86,52) scale(0.58)" stroke="#E08B3C" fill="#E08B3C">
+                      <path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" fill="none" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M21.3 4.1 17.8 8.7 15.6 3.1z" stroke="none"/>
+                      <circle cx="24" cy="24" r="11.5" fill="none" stroke-width="1.3" opacity=".55"/>
+                      <circle cx="24" cy="24" r="2.8" stroke="none"/>
+                    </g>
+                    <text x="100" y="129" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="40" letter-spacing="2" fill="#E08B3C">02</text>
+                    <text x="100" y="150" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-weight="800" font-size="11.5" letter-spacing="2" fill="#E08B3C">네온구</text>
+                  </g>
+                </svg>
+              </div>
             </div>
-            <dl class="bp-stats">
-              <div><dt class="mono">CYCLE · 순환</dt><dd>6 MONTHS</dd></div>
-              <div><dt class="mono">STOP · 정차</dt><dd>2 DAYS</dd></div>
-              <div><dt class="mono">CAPACITY · 정원</dt><dd>~100</dd></div>
-            </dl>
-            <dl class="bp-meta">
-              <div><dt class="mono">ROUTE</dt><dd class="mono">01 → 06 <em>(+07 SEALED)</em></dd></div>
-              <div><dt class="mono">ISSUED</dt><dd class="mono">ALL PLATFORMS</dd></div>
-              <div><dt class="mono">STATUS</dt><dd class="mono bp-status"><i aria-hidden="true"></i>BOARDING</dd></div>
-            </dl>
-            <div class="bp-tear" aria-hidden="true"></div>
-            <div class="bp-stub">
-              <svg class="bp-bar" viewBox="0 0 413 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="36"/><rect x="3" y="0" width="1" height="36"/><rect x="5" y="0" width="2" height="36"/><rect x="8" y="0" width="2" height="36"/><rect x="12" y="0" width="1" height="36"/><rect x="14" y="0" width="3" height="36"/><rect x="18" y="0" width="2.5" height="36"/><rect x="22.5" y="0" width="2" height="36"/><rect x="26" y="0" width="3" height="36"/><rect x="30.5" y="0" width="1" height="36"/><rect x="33.5" y="0" width="1" height="36"/><rect x="36" y="0" width="3" height="36"/><rect x="41" y="0" width="3" height="36"/><rect x="45" y="0" width="2.5" height="36"/><rect x="48.5" y="0" width="1.5" height="36"/><rect x="51" y="0" width="1.5" height="36"/><rect x="54.5" y="0" width="1" height="36"/><rect x="57" y="0" width="2" height="36"/><rect x="61" y="0" width="1.5" height="36"/><rect x="64" y="0" width="1" height="36"/><rect x="66" y="0" width="1.5" height="36"/><rect x="68.5" y="0" width="2.5" height="36"/><rect x="72.5" y="0" width="1" height="36"/><rect x="74.5" y="0" width="1" height="36"/><rect x="77.5" y="0" width="1" height="36"/><rect x="80" y="0" width="1.5" height="36"/><rect x="82.5" y="0" width="3" height="36"/><rect x="87.5" y="0" width="2.5" height="36"/><rect x="91" y="0" width="2.5" height="36"/><rect x="95" y="0" width="3" height="36"/><rect x="99" y="0" width="1" height="36"/><rect x="102" y="0" width="2" height="36"/><rect x="106.5" y="0" width="2" height="36"/><rect x="109.5" y="0" width="3" height="36"/><rect x="114.5" y="0" width="1.5" height="36"/><rect x="117" y="0" width="2.5" height="36"/><rect x="121" y="0" width="1" height="36"/><rect x="123.5" y="0" width="3" height="36"/><rect x="128" y="0" width="1" height="36"/><rect x="131.5" y="0" width="2.5" height="36"/><rect x="135.5" y="0" width="1" height="36"/><rect x="139" y="0" width="2" height="36"/><rect x="143.5" y="0" width="3" height="36"/><rect x="149" y="0" width="2" height="36"/><rect x="153" y="0" width="2.5" height="36"/><rect x="157" y="0" width="2.5" height="36"/><rect x="161" y="0" width="1" height="36"/><rect x="163.5" y="0" width="1" height="36"/><rect x="166" y="0" width="2" height="36"/><rect x="169" y="0" width="1" height="36"/><rect x="172" y="0" width="1" height="36"/><rect x="174" y="0" width="3" height="36"/><rect x="179.5" y="0" width="1" height="36"/><rect x="183" y="0" width="2.5" height="36"/><rect x="187" y="0" width="1" height="36"/><rect x="189" y="0" width="1" height="36"/><rect x="191" y="0" width="1.5" height="36"/><rect x="194.5" y="0" width="2.5" height="36"/><rect x="199" y="0" width="2" height="36"/><rect x="202" y="0" width="1" height="36"/><rect x="204" y="0" width="1" height="36"/><rect x="207" y="0" width="2.5" height="36"/><rect x="212" y="0" width="1" height="36"/><rect x="215.5" y="0" width="1" height="36"/><rect x="217.5" y="0" width="1" height="36"/><rect x="219.5" y="0" width="1" height="36"/><rect x="222" y="0" width="2" height="36"/><rect x="225.5" y="0" width="2" height="36"/><rect x="228.5" y="0" width="1" height="36"/><rect x="230.5" y="0" width="1.5" height="36"/><rect x="234" y="0" width="1" height="36"/><rect x="237" y="0" width="3" height="36"/><rect x="242.5" y="0" width="1.5" height="36"/><rect x="246.5" y="0" width="1" height="36"/><rect x="249.5" y="0" width="1.5" height="36"/><rect x="253" y="0" width="2.5" height="36"/><rect x="256.5" y="0" width="1" height="36"/><rect x="260" y="0" width="1" height="36"/><rect x="263.5" y="0" width="2" height="36"/><rect x="267.5" y="0" width="2" height="36"/><rect x="271" y="0" width="2.5" height="36"/><rect x="275.5" y="0" width="2.5" height="36"/><rect x="280.5" y="0" width="3" height="36"/><rect x="285" y="0" width="1" height="36"/><rect x="288" y="0" width="1" height="36"/><rect x="290.5" y="0" width="1" height="36"/><rect x="293.5" y="0" width="1" height="36"/><rect x="296.5" y="0" width="1.5" height="36"/><rect x="300.5" y="0" width="3" height="36"/><rect x="304.5" y="0" width="1.5" height="36"/><rect x="307" y="0" width="2" height="36"/><rect x="311.5" y="0" width="2" height="36"/><rect x="315" y="0" width="3" height="36"/><rect x="320.5" y="0" width="2" height="36"/><rect x="324.5" y="0" width="1" height="36"/><rect x="327.5" y="0" width="2.5" height="36"/><rect x="332.5" y="0" width="2.5" height="36"/><rect x="337" y="0" width="2" height="36"/><rect x="340.5" y="0" width="1" height="36"/><rect x="343" y="0" width="2" height="36"/><rect x="346" y="0" width="1" height="36"/><rect x="349" y="0" width="2.5" height="36"/><rect x="353.5" y="0" width="3" height="36"/><rect x="358.5" y="0" width="2" height="36"/><rect x="362.5" y="0" width="3" height="36"/><rect x="367.5" y="0" width="2.5" height="36"/><rect x="371.5" y="0" width="3" height="36"/><rect x="376" y="0" width="3" height="36"/><rect x="380.5" y="0" width="3" height="36"/><rect x="384.5" y="0" width="2.5" height="36"/><rect x="389" y="0" width="1" height="36"/><rect x="392.5" y="0" width="1.5" height="36"/><rect x="395" y="0" width="2" height="36"/><rect x="398.5" y="0" width="3" height="36"/><rect x="403" y="0" width="2" height="36"/><rect x="406" y="0" width="2" height="36"/><rect x="409" y="0" width="1" height="36"/><rect x="411" y="0" width="2" height="36"/></svg>
-              <span class="bp-stub-t mono">CAR 01–08 · 1 LOOP = 6 MO</span>
+
+            <div class="bp-foot">
+              <span class="l"><svg viewBox="0 0 48 48" fill="none" focusable="false" aria-hidden="true"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg>AUTHORIZED — OUROBOROS RAIL CORP.</span>
+              <span>FORM 02-B · 1 LOOP = 6 MONTHS</span>
             </div>
-          </figure>
+          </div>
+        </div>
+
+        <!-- 7역 정차 헤어라인 룰 -->
+        <div class="c-rule" role="list" aria-label="순환 철로 정차역 순서">
+          <div class="rs" role="listitem"><i>01</i><b>재터</b></div>
+          <div class="rs is-next" role="listitem"><i>02</i><b>네온구</b></div>
+          <div class="rs" role="listitem"><i>03</i><b>백사선</b></div>
+          <div class="rs" role="listitem"><i>04</i><b>수몰구</b></div>
+          <div class="rs" role="listitem"><i>05</i><b>포자림</b></div>
+          <div class="rs" role="listitem"><i>06</i><b>철종탑</b></div>
+          <div class="rs is-sealed" role="listitem"><i>07</i><b>제로 하버 · SEALED</b></div>
+        </div>
+
+        <!-- 하단 파노라마 — 07 제로 하버 역 -->
+        <div class="c-pano">
+          <img src="./images/zone-07.png" alt="07 제로 하버 역 — 해저 철교가 끊겨 봉인된 남단 지선의 승강장" width="1344" height="756" draggable="false">
+          <div class="pano-corner"><span class="mono">HARBOR-00</span><b>해저 철교 봉인</b></div>
+          <div class="pano-cap"><span class="k">FIG. 03 —</span><b>07 제로 하버 역</b><span class="d">·</span><span class="v">1 LOOP = 6 MONTHS</span></div>
+          <span class="pano-frame" aria-hidden="true"></span>
         </div>
       </article>
 
@@ -6855,9 +7086,9 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
 
-      /* v7.11-np — under004/KC `널드리_1.png` → nerdri.webp, `널드리_2.png` → avatar-nerdri.webp (512×512 RGB)
+      /* v7.11-np — under004/KC 원본 → nerdri.webp, avatar-nerdri.webp (512×512 RGB) · v7.12 표기 이름: 널드 / 널드 오 / NERD / NERD OH
          역할만 확정(정비공 · 기차 내부 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드리', nameFull: '널드리 오', en: 'NERDRI', enFull: 'NERDRI OH', kw: '정비 · 내부 관리',
+      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드', nameFull: '널드 오', en: 'NERD', enFull: 'NERD OH', kw: '정비 · 내부 관리',
         avatar: './images/cast/avatar-nerdri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '정비공 · 기차 내부 관리', sub: '우로보로스 열차의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 내부 관리',
         line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
