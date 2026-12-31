@@ -3605,8 +3605,8 @@ li.rv{transform:translateY(12px);}
 .tk-stamp svg{display:block;width:100%;height:100%;overflow:visible;}
 .ticket.is-torn .tk-stamp{animation:tkStampIn .2s cubic-bezier(.2,.9,.3,1) forwards;}
 @keyframes tkStampIn{from{opacity:.5;transform:rotate(-12deg) scale(1.16);}to{opacity:.9;transform:rotate(-12deg) scale(1);}}
-.ticket.is-torn .tk-under{animation:tkUnderOff .4s cubic-bezier(.2,.7,.2,1) .18s forwards;}
-@keyframes tkUnderOff{to{opacity:0;transform:rotate(1.5deg) scale(.97);}}
+.ticket.is-torn .ticket-under{animation:tkUnderOff .3s cubic-bezier(.3,.1,.6,1) .06s forwards;}
+@keyframes tkUnderOff{0%{transform:rotate(1.5deg);opacity:1;}100%{transform:translate(6px,150px) rotate(2.6deg);opacity:0;}}
 
 @media (max-width:860px){
   .gate-head{top:18px;font-size:9px;}
