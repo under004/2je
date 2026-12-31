@@ -4548,6 +4548,40 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
+<style id="v718-style">
+/* =========================================================
+   LINE 00 v7.18 — FIG.02 열차 영상 루프 + 회색 아이소 원본 잔존 0 (발광판 교체)
+   ① FIG.02 프레임 안: 정지 이미지 → 5초 클린 루프 영상(0.45s 페이드 · 무음) · 영상에는 덜컹/흔들림 CSS 금지
+   ② 04 시작 설정 카드 · 길드 브리핑 지도 · 아이소 라이트박스: 회색 원본 → 발광판(glow)
+   ========================================================= */
+/* ① FIG.02 — 영상은 액자 안에서 매끄럽게 달린다 (tbRumble 등 CSS 모션 적용 금지) */
+.tb-plate .tb-bg video.tb-video{
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 66%;
+  filter:saturate(.76) contrast(1.06) brightness(.92) sepia(.10);
+  animation:none !important;transform:none !important;transition:none !important;
+  background:#0B0B0D;
+}
+.tb-plate .tb-bg .tb-poster{
+  display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%;
+  filter:saturate(.76) contrast(1.06) brightness(.92) sepia(.10);
+  animation:none !important;transform:none !important;
+}
+@media (max-width:860px){
+  .tb-plate .tb-bg video.tb-video{object-position:50% 56%;}
+  .tb-plate .tb-bg .tb-poster{object-position:50% 56%;}
+}
+@media (prefers-reduced-motion:reduce){
+  .tb-plate .tb-bg video.tb-video{display:none !important;}
+  .tb-plate .tb-bg .tb-poster{display:block !important;animation:none !important;transform:none !important;}
+}
+
+/* ② 시작 설정 카드 — 발광판(glow) 위에서도 비선택 카드의 네온이 살아 있게 톤 보정 */
+.lpp-card{filter:saturate(.84) brightness(.72);}
+.lpp-card:hover{filter:saturate(.96) brightness(.9);}
+.lpp-card.is-picked{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--acc) 36%,transparent));}
+.lpp-card:focus-visible{filter:none;}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -4752,7 +4786,7 @@ li.rv{transform:translateY(12px);}
     <!-- 02 · 순환 열차 우로보로스 — full-bleed cinematic band (new train art) -->
     <article class="train-band" id="train" aria-labelledby="trainTitle">
       <div class="tb-plate">
-        <div class="tb-bg" aria-hidden="true"><img src="./images/ouroboros-train-bg.webp" alt="" width="1344" height="756"><span class="tb-fog tb-fog--a"></span><span class="tb-fog tb-fog--b"></span></div>
+        <div class="tb-bg" aria-hidden="true"><video id="fig02Video" class="tb-video" autoplay loop muted playsinline preload="metadata" poster="./images/ouroboros-train-bg.webp" width="1280" height="720"><source src="./video/fig02-ouroboros-clean-fade.mp4" type="video/mp4"></video><img class="tb-poster" src="./images/ouroboros-train-bg.webp" alt="" width="1344" height="756"><span class="tb-fog tb-fog--a"></span><span class="tb-fog tb-fog--b"></span></div>
         <div class="tb-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="tb-fx" aria-hidden="true"><span class="tb-beam tb-beam--a"></span><span class="tb-beam tb-beam--b"></span><span class="tb-lamp"></span></div>
         <div class="tb-top mono">
@@ -7305,11 +7339,11 @@ li.rv{transform:translateY(12px);}
           </button>
           <button class="lpp-card" type="button" role="radio" aria-checked="false" data-guild="rust" style="--acc:#2AA98A">
             <span class="lpp-label"><i class="mono">ROUTE 02</i><b>케르베로스</b><em class="mono">CERBERUS · 재터</em></span>
-            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/ash-iso-base.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">SCAVENGER · 수거대</span><span class="lpp-foot"><b>01 재터</b><i class="mono">4 FILES</i></span></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/ash-iso-base-glow.webp')"></span><span class="lpp-shade"></span><span class="lpp-ver">SCAVENGER · 수거대</span><span class="lpp-foot"><b>01 재터</b><i class="mono">4 FILES</i></span></span>
           </button>
           <button class="lpp-card" type="button" role="radio" aria-checked="false" data-guild="dead" style="--acc:#F01D52">
             <span class="lpp-label"><i class="mono">ROUTE 03</i><b>카두세우스</b><em class="mono">CADUCEUS · 네온시티</em></span>
-            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/neon-iso-base.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">MEDICAL · 의무</span><span class="lpp-foot"><b>02 네온시티</b><i class="mono">3 FILES</i></span></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/neon-iso-base-glow.webp')"></span><span class="lpp-shade"></span><span class="lpp-ver">MEDICAL · 의무</span><span class="lpp-foot"><b>02 네온시티</b><i class="mono">3 FILES</i></span></span>
           </button>
         </div>
         <p class="lpp-sum" id="lppSum" aria-live="polite"></p>
@@ -7786,7 +7820,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         tag: '수거대 · 흥정 · 고철 협곡',
         keywords: ['수거대', '흥정', '고철', '생존자'],
         baseName: '01 재터 · ASH-01', baseDetail: '〈케르베로스〉 요새 기지 · 성벽 안 격납고',
-        map: './images/iso/ash-iso-base.png', mapAlt: '01 재터 아이소메트릭 지도 — 〈케르베로스〉 요새 기지 위치',
+        map: './images/iso/ash-iso-base-glow.webp', mapAlt: '01 재터 아이소메트릭 지도 — 〈케르베로스〉 요새 기지 위치',
         spot: { x: 1110, y: 355 }, spotLabel: '〈케르베로스〉 요새 기지', labelStyle: '--dx:calc(-100% - 26px);--dy:-50%',
         station: '01',
         identity: '01 재터의 폐기 구역을 오가는 수거대 길드. 무너진 공장과 고철 협곡에 들어가 열차 부품과 쓸 만한 유품을 건져 오고, 그 대가로 맑은 물과 약품을 받아 온다. 밖에서 살아남은 생존자를 열차로 넘기는 일도 이들의 몫이다.',
@@ -7801,7 +7835,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         tag: '의사 · 해커 · 위조 승선권',
         keywords: ['의사', '해커', '위조 승선권', '암시장'],
         baseName: '02 네온구 · NEON-04', baseDetail: '〈카두세우스〉 아지트 · 지하 신호망',
-        map: './images/iso/neon-iso-base.png', mapAlt: '02 네온구 아이소메트릭 지도 — 〈카두세우스〉 아지트 위치',
+        map: './images/iso/neon-iso-base-glow.webp', mapAlt: '02 네온구 아이소메트릭 지도 — 〈카두세우스〉 아지트 위치',
         spot: { x: 1005, y: 452 }, spotLabel: '〈카두세우스〉 아지트', labelStyle: '--dx:calc(-100% - 26px);--dy:-50%',
         station: '02',
         identity: '02 네온구의 사이버 슬럼에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사 클라인, 행동대장 자드, 정찰·교란 담당 제인이다. 임시 의무실 ‘네온구 의료시설’을 열고, 위조 승선권과 해킹칩이 오가는 암시장의 길목을 지킨다.',
@@ -8997,7 +9031,9 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       if (kEl) kEl.textContent = `ZONE MAP · ${st.code}`;
       if (tEl) tEl.textContent = `${st.id} ${st.name} — 아이소메트릭 지도`;
       content.className = 'l00-lb-content is-iso';
-      content.innerHTML = `<img src="${st.isoImg}" alt="${st.name} 아이소메트릭 지도" width="1344" height="756" draggable="false">`;
+      /* v7.18 — 라이트박스도 회색 원본 대신 선명한 발광판(glow)으로 */
+      const isoGlowSrc = st.isoImg.replace(/-iso-base\.png$/, '-iso-base-glow.webp');
+      content.innerHTML = `<img src="${isoGlowSrc}" alt="${st.name} 아이소메트릭 지도" width="1344" height="756" draggable="false">`;
       show();
     }
     function openAtlas() {
@@ -10740,6 +10776,30 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
   };
 })();
 
+</script>
+<script id="v718-script">
+/* v7.18 — FIG. 02 열차 영상: prefers-reduced-motion 이면 정지 + poster 표시 */
+(function(){
+  var v = document.getElementById('fig02Video'); if (!v) return;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function sync(){
+    if (mq && mq.matches) {
+      v.removeAttribute('autoplay'); v.pause();
+      try { v.currentTime = 0; } catch (e) {}
+    } else {
+      v.setAttribute('autoplay', '');
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    }
+  }
+  window.__L00_FIG02__ = function(){
+    return { readyState: v.readyState, paused: v.paused, ended: v.ended, currentTime: v.currentTime, muted: v.muted, loop: v.loop,
+      currentSrc: v.currentSrc || v.src, poster: v.getAttribute('poster'), reduced: !!(mq && mq.matches),
+      w: v.videoWidth, h: v.videoHeight, error: v.error ? v.error.code : null };
+  };
+  sync();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); }
+  v.addEventListener('loadedmetadata', function(){ if (mq && mq.matches) { v.pause(); } });
+})();
 </script>
 </body>
 </html>
