@@ -2671,7 +2671,7 @@ button.pc-card{appearance:none;background:none;padding:0;border:0;font:inherit;}
 .cg-face--slot .cg-face-img::after{--bc:rgba(244,241,234,.3);}
 .cg-slot-code{position:relative;z-index:4;font-family:var(--f-m);font-weight:700;font-size:8.5px;letter-spacing:.08em;line-height:1;color:color-mix(in srgb,var(--cacc) 78%,#fff);}
 .cg-face-txt{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
-.cg-face-code{display:block;max-width:100%;font-family:var(--f-m);font-weight:700;font-size:8.5px;letter-spacing:.07em;line-height:1.2;color:var(--cacc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cg-face-code{display:block;max-width:100%;padding-right:18px;font-family:var(--f-m);font-weight:700;font-size:8.5px;letter-spacing:.07em;line-height:1.2;color:var(--cacc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cg-face .cg-face-name{margin:0;text-align:left;font-weight:900;font-size:17px;line-height:1.15;letter-spacing:-.025em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cg-face--slot .cg-face-name{color:rgba(244,241,234,.36);font-weight:700;font-size:15px;}
 .cg-face--slot .cg-face-code{color:rgba(244,241,234,.42);}
@@ -3047,38 +3047,69 @@ li.rv{transform:translateY(12px);}
 .trd-info .trd-rows dd{font-size:13.2px;line-height:1.6;}
 .trd-info .trd-rows dd.trd-mood{font-size:14.5px;}
 
-/* ---------- 03 탑승 규칙 — BOARDING PASS 승차권(순수 CSS/SVG) ---------- */
-.board-side{min-width:0;display:flex;flex-direction:column;gap:14px;}
-.bp-pass{margin:0;position:relative;padding:0;background:#0E0E0E;color:#F4F1EA;
-  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));}
-.bp-pass::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#E08B3C;}
-.bp-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px 12px 22px;border-bottom:1px solid rgba(244,241,234,.16);}
-.bp-brand{display:flex;align-items:center;gap:12px;min-width:0;}
-.bp-mark{flex:none;width:34px;height:34px;color:#E08B3C;}
+/* ---------- 03 탑승 규칙 — BOARDING PASS 승차권 (v7.11 · 매트 블랙 포일 패스 · 순수 CSS/SVG) ---------- */
+.board-side{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.strip--board{align-items:center;}
+.bp-pass{
+  --bp-cham:26px;--bp-acc:#E08B3C;--bp-line:rgba(244,241,234,.13);
+  position:relative;isolation:isolate;margin:0;width:100%;max-width:760px;padding:0;color:#F4F1EA;
+  background-color:#0C0C0E;
+  background-image:
+    radial-gradient(rgba(244,241,234,.08) .7px,transparent 1.1px),
+    radial-gradient(120% 95% at 12% -10%,rgba(224,139,60,.14),transparent 58%),
+    linear-gradient(155deg,rgba(244,241,234,.055) 0%,rgba(244,241,234,0) 34%,rgba(224,139,60,.055) 100%);
+  background-size:7px 7px,100% 100%,100% 100%;
+  border-left:3px solid var(--bp-acc);
+  clip-path:polygon(0 0,calc(100% - var(--bp-cham)) 0,100% var(--bp-cham),100% 100%,var(--bp-cham) 100%,0 calc(100% - var(--bp-cham)));
+  box-shadow:inset 0 0 0 1px rgba(244,241,234,.14);
+  transition:transform .45s cubic-bezier(.22,.8,.26,1),box-shadow .45s ease;
+}
+.bp-pass::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,244,224,.1) 46%,rgba(224,139,60,.16) 53%,transparent 70%);
+  transition:opacity .5s ease;}
+.bp-clip{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;}
+.bp-foil{position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,244,224,.13) 48%,rgba(224,139,60,.18) 52%,transparent 65%);
+  transform:translateX(-115%);animation:bpFoil 5.5s cubic-bezier(.5,0,.2,1) infinite;will-change:transform;}
+@keyframes bpFoil{0%{transform:translateX(-115%);}62%,100%{transform:translateX(115%);}}
+@media (hover:hover) and (pointer:fine){
+  .bp-pass:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(224,139,60,.6);}
+  .bp-pass:hover::before{opacity:1;}
+}
+.bp-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px 13px 23px;border-bottom:1px solid var(--bp-line);}
+.bp-brand{display:flex;align-items:center;gap:13px;min-width:0;}
+.bp-mark{flex:none;width:38px;height:38px;color:#E08B3C;}
 .bp-mark svg{display:block;width:100%;height:100%;}
-.bp-titles{display:flex;flex-direction:column;gap:4px;min-width:0;}
-.bp-titles b{font-family:var(--f-en);font-weight:700;font-size:clamp(17px,1.6vw,23px);letter-spacing:.03em;line-height:1;color:#F4F1EA;white-space:nowrap;}
-.bp-titles i{font-style:normal;font-family:var(--f-m);font-size:9px;letter-spacing:.16em;color:#E08B3C;}
-.bp-no{flex:none;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:rgba(244,241,234,.6);white-space:nowrap;}
-.bp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid rgba(244,241,234,.16);}
-.bp-stats > div{padding:10px 20px 11px;border-left:1px solid rgba(244,241,234,.16);min-width:0;}
-.bp-stats > div:first-child{border-left:0;padding-left:22px;}
-.bp-stats dt{font-family:var(--f-m);font-size:8.5px;letter-spacing:.14em;color:rgba(244,241,234,.5);text-transform:uppercase;}
-.bp-stats dd{margin:4px 0 0;font-family:var(--f-en);font-weight:700;font-size:clamp(14px,1.35vw,19px);letter-spacing:.02em;line-height:1.1;color:#F4F1EA;white-space:nowrap;}
-.bp-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
-.bp-tier{display:flex;flex-direction:column;gap:3px;padding:10px 20px 11px;border-left:1px solid rgba(244,241,234,.16);min-width:0;}
-.bp-tier:first-child{border-left:0;padding-left:22px;}
-.bp-tier i{font-style:normal;font-family:var(--f-m);font-size:9px;letter-spacing:.14em;color:#E08B3C;}
-.bp-tier b{font-weight:800;font-size:clamp(11.5px,1.02vw,14px);letter-spacing:-.02em;color:#F4F1EA;line-height:1.3;word-break:keep-all;}
-.bp-tier span{font-family:var(--f-m);font-size:8px;letter-spacing:.16em;color:rgba(244,241,234,.46);}
-.bp-tear{position:relative;height:1px;background:repeating-linear-gradient(90deg,rgba(244,241,234,.44) 0 7px,transparent 7px 13px);}
-.bp-tear::before,.bp-tear::after{content:'';position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--cream);}
-.bp-tear::before{left:-9px;}
+.bp-titles{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.bp-titles b{font-family:var(--f-en);font-weight:700;font-size:clamp(19px,1.75vw,25px);letter-spacing:.045em;line-height:1;color:#F4F1EA;white-space:nowrap;}
+.bp-titles i{font-style:normal;font-family:var(--f-m);font-size:9px;letter-spacing:.2em;color:#E08B3C;white-space:nowrap;}
+.bp-no{flex:none;font-family:var(--f-m);font-weight:600;font-size:9px;letter-spacing:.15em;color:rgba(244,241,234,.8);white-space:nowrap;}
+.bp-no em{font-style:normal;font-weight:400;color:rgba(244,241,234,.42);margin-right:3px;}
+.bp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-bottom:1px solid var(--bp-line);}
+.bp-stats > div{padding:11px 16px 13px 22px;border-left:1px solid var(--bp-line);min-width:0;}
+.bp-stats > div:first-child{border-left:0;padding-left:23px;}
+.bp-stats dt{font-family:var(--f-m);font-size:8px;letter-spacing:.16em;color:rgba(244,241,234,.46);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bp-stats dd{margin:5px 0 0;font-family:var(--f-en);font-weight:700;font-size:clamp(17px,1.5vw,23px);letter-spacing:.01em;line-height:1.05;color:#F4F1EA;white-space:nowrap;}
+.bp-meta{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);margin:0;border-bottom:1px solid var(--bp-line);}
+.bp-meta > div{display:flex;flex-direction:column;gap:4px;padding:9px 12px 10px 22px;border-left:1px solid var(--bp-line);min-width:0;}
+.bp-meta > div:first-child{border-left:0;padding-left:23px;}
+.bp-meta dt{font-family:var(--f-m);font-size:7.5px;letter-spacing:.18em;color:rgba(244,241,234,.4);}
+.bp-meta dd{margin:0;font-family:var(--f-m);font-weight:600;font-size:10.5px;letter-spacing:.06em;line-height:1.35;color:rgba(244,241,234,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bp-meta dd em{font-style:normal;font-weight:400;color:rgba(244,241,234,.44);}
+.bp-meta .bp-status{display:flex;align-items:center;gap:7px;color:#F2B06A;letter-spacing:.13em;}
+.bp-status i{flex:none;display:block;width:5px;height:5px;border-radius:50%;background:#E08B3C;}
+.bp-tear{position:relative;z-index:3;height:1px;background:repeating-linear-gradient(90deg,rgba(244,241,234,.5) 0 6px,transparent 6px 12px);}
+.bp-tear::before,.bp-tear::after{content:'';position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--cream);}
+.bp-tear::before{left:-12px;}
 .bp-tear::after{right:-9px;}
-.bp-stub{display:flex;align-items:center;gap:16px;padding:10px 20px 12px 22px;}
-.bp-bar{flex:1;min-width:0;height:28px;display:block;fill:#F4F1EA;}
-.bp-stub-t{flex:none;font-family:var(--f-m);font-size:8.5px;letter-spacing:.14em;color:rgba(244,241,234,.52);white-space:nowrap;}
-.strip--board .strip-fig img{aspect-ratio:16/8.2;}
+.bp-stub{display:flex;align-items:center;gap:16px;padding:12px 22px 14px 23px;}
+.bp-bar{flex:1 1 auto;min-width:0;height:30px;display:block;fill:#F4F1EA;opacity:.94;}
+.bp-stub-t{flex:none;font-family:var(--f-m);font-size:8.5px;letter-spacing:.16em;color:rgba(244,241,234,.55);white-space:nowrap;}
+@media (prefers-reduced-motion:reduce){
+  .bp-foil{animation:none !important;transform:none !important;opacity:.45;}
+  .bp-pass,.bp-pass::before{transition:none !important;}
+  .bp-pass:hover{transform:none !important;}
+}
 
 /* ---------- 03 노선도 — 좌(스티키 아틀라스) · 우(정차역 상세) 2단 분할 ---------- */
 .rt-split{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(16px,2vw,28px);align-items:start;}
@@ -3184,7 +3215,7 @@ li.rv{transform:translateY(12px);}
 /* ---------- 절제된 택티컬 에디토리얼: 챔퍼 · 헤어라인 · 선택형 글로우 ---------- */
 .lp-shell{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));}
 .ur-bar{background:#0D0D10;}
-.ur-bar::after{content:'';position:absolute;right:0;top:0;width:18px;height:18px;background:linear-gradient(225deg,transparent 49%,var(--acc) 50%,var(--acc) 100%);pointer-events:none;opacity:.9;}
+.ur-bar::after{content:none;}
 .lp-pick{border-top:1px solid rgba(244,241,234,.12);padding-top:12px;}
 .lpp-head span:first-child{color:#E08B3C;}
 .rt-split .atlas-deck .rs-bar{border-left:2px solid var(--train-acc,#E08B3C);}
@@ -3212,7 +3243,6 @@ li.rv{transform:translateY(12px);}
 }
 @media (max-width:899px){
   .strip--board{grid-template-columns:minmax(0,1fr);gap:18px;}
-  .strip--board .strip-fig img{aspect-ratio:16/8.6;}
 }
 @media (max-width:767px){
   .tr-bp{margin-left:0;margin-right:0;}
@@ -3242,21 +3272,31 @@ li.rv{transform:translateY(12px);}
   .lpp-foot b{font-size:12.5px;}
   .lpp-foot i{font-size:7px;}
   .lpp-sum{font-size:13px;margin-top:10px;padding-left:10px;}
-  .bp-top{padding:12px 12px 10px 14px;}
-  .bp-mark{width:26px;height:26px;}
-  .bp-titles b{font-size:16px;}
-  .bp-no{font-size:8px;}
-  .bp-stats > div{padding:8px 8px 9px;}
-  .bp-stats > div:first-child{padding-left:14px;}
-  .bp-stats dt{font-size:7.5px;letter-spacing:.08em;}
-  .bp-stats dd{font-size:13px;}
-  .bp-tier{padding:8px 8px 9px;}
-  .bp-tier:first-child{padding-left:14px;}
-  .bp-tier b{font-size:11px;}
-  .bp-tier span{font-size:7px;letter-spacing:.1em;}
-  .bp-stub{padding:9px 12px 11px 14px;gap:10px;}
-  .bp-bar{height:22px;}
-  .bp-stub-t{font-size:7px;letter-spacing:.06em;}
+  .bp-pass{--bp-cham:20px;max-width:none;}
+  .bp-top{padding:12px 12px 10px 13px;gap:10px;}
+  .bp-brand{gap:9px;}
+  .bp-mark{width:28px;height:28px;}
+  .bp-titles{gap:4px;}
+  .bp-titles b{font-size:16px;letter-spacing:.035em;}
+  .bp-titles i{font-size:7.8px;letter-spacing:.13em;}
+  .bp-no{font-size:7.6px;letter-spacing:.09em;}
+  .bp-stats > div{padding:8px 8px 9px 12px;}
+  .bp-stats > div:first-child{padding-left:13px;}
+  .bp-stats dt{font-size:6.9px;letter-spacing:.06em;}
+  .bp-stats dd{font-size:14px;margin-top:4px;}
+  .bp-meta{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.92fr);}
+  .bp-meta > div{padding:7px 6px 8px 12px;gap:3px;}
+  .bp-meta > div:first-child{padding-left:13px;}
+  .bp-meta dt{font-size:6.6px;letter-spacing:.12em;}
+  .bp-meta dd{font-size:8.6px;letter-spacing:.02em;white-space:normal;}
+  .bp-meta .bp-status{gap:5px;letter-spacing:.08em;}
+  .bp-status i{width:4px;height:4px;}
+  .bp-tear::before,.bp-tear::after{width:16px;height:16px;top:-8px;}
+  .bp-tear::before{left:-11px;}
+  .bp-tear::after{right:-8px;}
+  .bp-stub{padding:10px 12px 12px 13px;gap:10px;}
+  .bp-bar{height:24px;}
+  .bp-stub-t{font-size:6.8px;letter-spacing:.07em;}
 }
 </style>
 
@@ -5346,7 +5386,7 @@ li.rv{transform:translateY(12px);}
       <!-- 03 · 탑승 규칙 — 〈우로보로스〉에 오르는 세 가지 길 -->
       <article class="strip strip--board">
         <div class="strip-copy">
-          <span class="strip-idx mono">03 / 탑승 규칙 · BOARDING</span>
+          <span class="strip-idx mono">02-B / 탑승 규칙 · BOARDING</span>
           <h3 class="l00-sweep">〈우로보로스〉에 오르는 세 가지 길</h3>
           <p>안개에 잠긴 대륙에서 <span class="nw">〈우로보로스〉</span>가 문을 여는 시간은 각 구역마다 단 <strong class="hl">2일</strong>. 이 짧은 승강장을 지나려면 저마다의 자격이 필요합니다. <b class="board-q">당신은 어떤 이유로 이 열차에 오르려 하나요?</b></p>
           <ol class="board-list">
@@ -5357,32 +5397,34 @@ li.rv{transform:translateY(12px);}
         </div>
         <div class="board-side">
           <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 — 〈우로보로스〉 승차권">
+            <span class="bp-clip" aria-hidden="true"><span class="bp-foil"></span></span>
             <div class="bp-top">
               <div class="bp-brand">
-                <span class="bp-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="15" stroke="currentColor" stroke-width="3"/><path d="M22 7a15 15 0 0 1 13.6 8.6" stroke="currentColor" stroke-width="3"/><path d="M35.4 13.2l5.3 3.1-5.9 2.4z" fill="currentColor"/><circle cx="22" cy="22" r="5.5" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="1.8" fill="currentColor"/></svg></span>
+                <span class="bp-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false">
+                  <path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/>
+                  <circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/>
+                  <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+                </svg></span>
                 <span class="bp-titles"><b>BOARDING PASS</b><i class="mono">OUROBOROS // LINE 00</i></span>
               </div>
-              <span class="bp-no mono">NO. L00–0602</span>
+              <span class="bp-no mono"><em>NO.</em>L00–0602</span>
             </div>
             <dl class="bp-stats">
               <div><dt class="mono">CYCLE · 순환</dt><dd>6 MONTHS</dd></div>
               <div><dt class="mono">STOP · 정차</dt><dd>2 DAYS</dd></div>
               <div><dt class="mono">CAPACITY · 정원</dt><dd>~100</dd></div>
             </dl>
-            <div class="bp-tiers">
-              <div class="bp-tier"><i class="mono">01</i><b>탑승권</b><span class="mono">PASS</span></div>
-              <div class="bp-tier"><i class="mono">02</i><b>열차를 살리는 자원</b><span class="mono">RESOURCE</span></div>
-              <div class="bp-tier"><i class="mono">03</i><b>함께 살아갈 자격</b><span class="mono">PURPOSE</span></div>
-            </div>
+            <dl class="bp-meta">
+              <div><dt class="mono">ROUTE</dt><dd class="mono">01 → 06 <em>(+07 SEALED)</em></dd></div>
+              <div><dt class="mono">ISSUED</dt><dd class="mono">ALL PLATFORMS</dd></div>
+              <div><dt class="mono">STATUS</dt><dd class="mono bp-status"><i aria-hidden="true"></i>BOARDING</dd></div>
+            </dl>
             <div class="bp-tear" aria-hidden="true"></div>
             <div class="bp-stub">
-              <svg class="bp-bar" viewBox="0 0 99 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="3" height="40"/><rect x="4" y="0" width="1" height="40"/><rect x="7" y="0" width="1" height="40"/><rect x="12" y="0" width="1" height="40"/><rect x="14" y="0" width="2" height="40"/><rect x="19" y="0" width="1" height="40"/><rect x="21" y="0" width="4" height="40"/><rect x="26" y="0" width="2" height="40"/><rect x="29" y="0" width="1" height="40"/><rect x="33" y="0" width="1" height="40"/><rect x="36" y="0" width="4" height="40"/><rect x="41" y="0" width="1" height="40"/><rect x="44" y="0" width="1" height="40"/><rect x="48" y="0" width="1" height="40"/><rect x="50" y="0" width="4" height="40"/><rect x="56" y="0" width="1" height="40"/><rect x="58" y="0" width="3" height="40"/><rect x="62" y="0" width="2" height="40"/><rect x="65" y="0" width="4" height="40"/><rect x="70" y="0" width="1" height="40"/><rect x="73" y="0" width="3" height="40"/><rect x="77" y="0" width="1" height="40"/><rect x="80" y="0" width="4" height="40"/><rect x="85" y="0" width="1" height="40"/><rect x="89" y="0" width="1" height="40"/><rect x="92" y="0" width="1" height="40"/><rect x="94" y="0" width="4" height="40"/></svg>
-              <span class="bp-stub-t mono">STUB · CAR 01–08 · 1 LOOP = 6 MO</span>
+              <svg class="bp-bar" viewBox="0 0 413 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="2" height="36"/><rect x="3" y="0" width="1" height="36"/><rect x="5" y="0" width="2" height="36"/><rect x="8" y="0" width="2" height="36"/><rect x="12" y="0" width="1" height="36"/><rect x="14" y="0" width="3" height="36"/><rect x="18" y="0" width="2.5" height="36"/><rect x="22.5" y="0" width="2" height="36"/><rect x="26" y="0" width="3" height="36"/><rect x="30.5" y="0" width="1" height="36"/><rect x="33.5" y="0" width="1" height="36"/><rect x="36" y="0" width="3" height="36"/><rect x="41" y="0" width="3" height="36"/><rect x="45" y="0" width="2.5" height="36"/><rect x="48.5" y="0" width="1.5" height="36"/><rect x="51" y="0" width="1.5" height="36"/><rect x="54.5" y="0" width="1" height="36"/><rect x="57" y="0" width="2" height="36"/><rect x="61" y="0" width="1.5" height="36"/><rect x="64" y="0" width="1" height="36"/><rect x="66" y="0" width="1.5" height="36"/><rect x="68.5" y="0" width="2.5" height="36"/><rect x="72.5" y="0" width="1" height="36"/><rect x="74.5" y="0" width="1" height="36"/><rect x="77.5" y="0" width="1" height="36"/><rect x="80" y="0" width="1.5" height="36"/><rect x="82.5" y="0" width="3" height="36"/><rect x="87.5" y="0" width="2.5" height="36"/><rect x="91" y="0" width="2.5" height="36"/><rect x="95" y="0" width="3" height="36"/><rect x="99" y="0" width="1" height="36"/><rect x="102" y="0" width="2" height="36"/><rect x="106.5" y="0" width="2" height="36"/><rect x="109.5" y="0" width="3" height="36"/><rect x="114.5" y="0" width="1.5" height="36"/><rect x="117" y="0" width="2.5" height="36"/><rect x="121" y="0" width="1" height="36"/><rect x="123.5" y="0" width="3" height="36"/><rect x="128" y="0" width="1" height="36"/><rect x="131.5" y="0" width="2.5" height="36"/><rect x="135.5" y="0" width="1" height="36"/><rect x="139" y="0" width="2" height="36"/><rect x="143.5" y="0" width="3" height="36"/><rect x="149" y="0" width="2" height="36"/><rect x="153" y="0" width="2.5" height="36"/><rect x="157" y="0" width="2.5" height="36"/><rect x="161" y="0" width="1" height="36"/><rect x="163.5" y="0" width="1" height="36"/><rect x="166" y="0" width="2" height="36"/><rect x="169" y="0" width="1" height="36"/><rect x="172" y="0" width="1" height="36"/><rect x="174" y="0" width="3" height="36"/><rect x="179.5" y="0" width="1" height="36"/><rect x="183" y="0" width="2.5" height="36"/><rect x="187" y="0" width="1" height="36"/><rect x="189" y="0" width="1" height="36"/><rect x="191" y="0" width="1.5" height="36"/><rect x="194.5" y="0" width="2.5" height="36"/><rect x="199" y="0" width="2" height="36"/><rect x="202" y="0" width="1" height="36"/><rect x="204" y="0" width="1" height="36"/><rect x="207" y="0" width="2.5" height="36"/><rect x="212" y="0" width="1" height="36"/><rect x="215.5" y="0" width="1" height="36"/><rect x="217.5" y="0" width="1" height="36"/><rect x="219.5" y="0" width="1" height="36"/><rect x="222" y="0" width="2" height="36"/><rect x="225.5" y="0" width="2" height="36"/><rect x="228.5" y="0" width="1" height="36"/><rect x="230.5" y="0" width="1.5" height="36"/><rect x="234" y="0" width="1" height="36"/><rect x="237" y="0" width="3" height="36"/><rect x="242.5" y="0" width="1.5" height="36"/><rect x="246.5" y="0" width="1" height="36"/><rect x="249.5" y="0" width="1.5" height="36"/><rect x="253" y="0" width="2.5" height="36"/><rect x="256.5" y="0" width="1" height="36"/><rect x="260" y="0" width="1" height="36"/><rect x="263.5" y="0" width="2" height="36"/><rect x="267.5" y="0" width="2" height="36"/><rect x="271" y="0" width="2.5" height="36"/><rect x="275.5" y="0" width="2.5" height="36"/><rect x="280.5" y="0" width="3" height="36"/><rect x="285" y="0" width="1" height="36"/><rect x="288" y="0" width="1" height="36"/><rect x="290.5" y="0" width="1" height="36"/><rect x="293.5" y="0" width="1" height="36"/><rect x="296.5" y="0" width="1.5" height="36"/><rect x="300.5" y="0" width="3" height="36"/><rect x="304.5" y="0" width="1.5" height="36"/><rect x="307" y="0" width="2" height="36"/><rect x="311.5" y="0" width="2" height="36"/><rect x="315" y="0" width="3" height="36"/><rect x="320.5" y="0" width="2" height="36"/><rect x="324.5" y="0" width="1" height="36"/><rect x="327.5" y="0" width="2.5" height="36"/><rect x="332.5" y="0" width="2.5" height="36"/><rect x="337" y="0" width="2" height="36"/><rect x="340.5" y="0" width="1" height="36"/><rect x="343" y="0" width="2" height="36"/><rect x="346" y="0" width="1" height="36"/><rect x="349" y="0" width="2.5" height="36"/><rect x="353.5" y="0" width="3" height="36"/><rect x="358.5" y="0" width="2" height="36"/><rect x="362.5" y="0" width="3" height="36"/><rect x="367.5" y="0" width="2.5" height="36"/><rect x="371.5" y="0" width="3" height="36"/><rect x="376" y="0" width="3" height="36"/><rect x="380.5" y="0" width="3" height="36"/><rect x="384.5" y="0" width="2.5" height="36"/><rect x="389" y="0" width="1" height="36"/><rect x="392.5" y="0" width="1.5" height="36"/><rect x="395" y="0" width="2" height="36"/><rect x="398.5" y="0" width="3" height="36"/><rect x="403" y="0" width="2" height="36"/><rect x="406" y="0" width="2" height="36"/><rect x="409" y="0" width="1" height="36"/><rect x="411" y="0" width="2" height="36"/></svg>
+              <span class="bp-stub-t mono">CAR 01–08 · 1 LOOP = 6 MO</span>
             </div>
-          </figure>
-          <figure class="strip-fig">
-            <img src="./images/zone-07.png" alt="안개 낀 해안 철도 승강장, 07 제로 하버 역" loading="lazy">
-            <figcaption class="mono">FIG. 03 — 07 제로 하버 역 승강장 · 정차 2일</figcaption>
           </figure>
         </div>
       </article>
@@ -8506,7 +8548,7 @@ li.rv{transform:translateY(12px);}
         return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 도시에 열기">` +
           `<span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}></span>` +
           `<span class="cg-face-txt">` +
-            `<span class="cg-face-code mono">${c.key} · ${c.enFull || c.en}</span>` +
+            `<span class="cg-face-code mono">${c.key} · ${c.en}</span>` +
             `<strong class="cg-face-name">${c.name}</strong>` +
             `<span class="cg-kw">${c.kw || c.tagline}</span>` +
           `</span>` +
@@ -8587,7 +8629,7 @@ li.rv{transform:translateY(12px);}
     /* 2 · 크림 레지스트리 정보판 */
     $('#thBadgeGuild').textContent = g.en;
     $('#thBadgeRole').textContent = g.roleBadge || g.chip;
-    $('#cmBigName').textContent = c.en;
+    $('#cmBigName').textContent = c.enFull || c.en;
     $('#cmKrName').textContent = c.name;
     $('#cmRoman').textContent = `${c.code} · ${c.sub}`;
     $('#cmQuoteTxt').textContent = c.line;
@@ -8595,7 +8637,7 @@ li.rv{transform:translateY(12px);}
       `<div><dt><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#cmBlocks').innerHTML = (c.blocks || []).map(([k, v]) =>
       `<div class="th-block"><span class="th-lab">${k}</span><p>${v}</p></div>`).join('');
-    $('#cmFileCode').textContent = `${c.code} · ${c.en}`;
+    $('#cmFileCode').textContent = `${c.code} · ${c.enFull || c.en}`;
 
     /* 3 · ● REC · SCENE — data-video-src 에 MP4 경로가 있으면 자동 재생 비디오 · 16:9 스틸이 있으면 스틸 · 없으면 다크 시네마틱 스탠바이 (세로 누끼 금지) */
     const sc = c.scene || {};
