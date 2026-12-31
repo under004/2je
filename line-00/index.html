@@ -4755,6 +4755,48 @@ li.rv{transform:translateY(12px);}
 .cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx::before{animation-delay:-2.60s;}
 </style>
 
+<style id="v722-style">
+/* =========================================================
+   LINE 00 v7.22 — 도시에 RELATION · 관계: 컴팩트 정사각 얼굴 칩 + 길드 엠블럼 마크
+   · v7.21 거대한 4열(177px)/2열(175px) 그리드 → flex-wrap 컴팩트 칩(108~118px)
+     모바일 390px에서도 3장 한 줄 (112.7px × 3 + gap 20px = 358px)
+   · 얼굴 1:1 정사각(object-fit:cover · object-position:50% 18% — 눈·얼굴 안 잘림)
+   · 우상단 길드 엠블럼 마크(20px) — SELECT YOUR GUILD 얼굴 칩과 같은 g.mark 이미지
+     짙은 백킹 #0B0B0BF2 + 길드 컬러(--racc) 1px 링 · 얼굴 중앙 절대 안 가림
+   · 텍스트 초슬림 2줄: 약칭 이름 12px bold + 관계 태그 10px 1줄 · 0px 칼각·1px 헤어라인 유지
+   ========================================================= */
+.th-rel{margin-top:18px;}
+.th-rel-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.th-rel-card{flex:0 0 118px;width:118px;min-width:0;max-width:none;}
+
+/* 얼굴 — 1:1 정사각 · 아래 3px 길드 컬러 바(v7.21 ::after) 유지 */
+.th-rel-face{border-bottom:1px solid color-mix(in srgb,var(--racc) 56%,rgba(14,14,14,.34));}
+
+/* 길드 엠블럼 마크 배지 — 우상단 모서리, 얼굴 중앙 절대 안 가리게 */
+.th-rel-mark{
+  position:absolute;top:4px;right:4px;z-index:3;display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;background:#0B0B0BF2;border:1px solid var(--racc);
+  pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.42);
+}
+.th-rel-mark img{display:block;width:16px;height:16px;object-fit:contain;transition:none;}
+.th-rel-card:hover .th-rel-mark img,.th-rel-card:focus-visible .th-rel-mark img{transform:none;}
+
+/* 텍스트 — 초슬림 2줄 */
+.th-rel-txt{gap:1px;padding:5px 6px 7px;}
+.th-rel-name{font-size:12px;line-height:1.3;letter-spacing:-.02em;}
+.th-rel-note{font-size:10px;font-weight:700;line-height:1.4;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+@media (max-width:860px){
+  .th-rel{margin-top:14px;}
+  .th-rel-grid{gap:10px;}
+  /* 390px: 내용 폭 358 = 112.7 × 3 + gap 20 — 3장이 한 줄에 딱 나란히, 4번째(2줄)도 같은 폭 */
+  .th-rel-card{flex:0 0 calc((100% - 20px) / 3);width:calc((100% - 20px) / 3);max-width:118px;}
+  .th-rel-txt{padding:5px 6px 6px;}
+  .th-rel-name{font-size:12px;}
+  .th-rel-note{font-size:10px;}
+  .th-rel-hint{font-size:7.5px;letter-spacing:.06em;}
+}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -7717,7 +7759,7 @@ li.rv{transform:translateY(12px);}
           <p class="th-ab-desc" id="cmAbDesc"></p>
         </div>
         <div class="th-grid2" id="cmBlocks"></div>
-        <!-- v7.21 · RELATION · 관계 — 줄글 대신 클릭 가능한 네모 얼굴 카드 그리드 -->
+        <!-- v7.22 · RELATION · 관계 — 컴팩트 정사각 얼굴 칩(108~118px) + 우상단 길드 엠블럼 마크 -->
         <div class="th-rel" id="cmRel">
           <div class="th-rel-head"><span class="th-lab">RELATION · 관계</span><span class="th-rel-hint mono">얼굴을 누르면 그 인물의 도시에로 →</span></div>
           <div class="th-rel-grid" id="cmRelGrid" role="group" aria-label="관계 인물 — 누르면 도시에 전환"></div>
@@ -10472,15 +10514,15 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       `<div><dt><i aria-hidden="true"></i>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#cmBlocks').innerHTML = (c.blocks || []).map(([k, v]) =>
       `<div class="th-block"><span class="th-lab">${k}</span><p>${v}</p></div>`).join('');
-    /* v7.21 — RELATION · 관계: 줄글 대신 누르면 그 인물의 도시에로 전환되는 네모 얼굴 카드 */
+    /* v7.22 — RELATION · 관계: 컴팩트 정사각 얼굴 칩 + 우상단 길드 엠블럼 마크(SELECT YOUR GUILD 얼굴 칩과 같은 g.mark) */
     const relGrid = $('#cmRelGrid');
     if (relGrid) {
       relGrid.innerHTML = (c.relLinks || []).map(link => {
         const ti = L.CHARS.findIndex(x => x.key === link.id);
         if (ti < 0) return '';
         const tc = L.CHARS[ti], tg = L.GUILD_META[tc.guild];
-        return `<button class="th-rel-card" type="button" data-open-char="${ti}" style="--racc:${tg.accent}" aria-label="${tc.nameFull || tc.name} 도시에 열기 — ${link.note}">` +
-          `<span class="th-rel-face"><img src="${tc.avatar || L.ART.cut[tc.key]}" alt="${tc.name} 얼굴" loading="lazy" width="512" height="512"></span>` +
+        return `<button class="th-rel-card" type="button" data-open-char="${ti}" data-guild="${tc.guild}" style="--racc:${tg.accent}" aria-label="${tc.nameFull || tc.name} 도시에 열기 — ${link.note}">` +
+          `<span class="th-rel-face"><img src="${tc.avatar || L.ART.cut[tc.key]}" alt="${tc.name} 얼굴" loading="lazy" width="512" height="512"><span class="th-rel-mark" aria-hidden="true"><img src="${tg.mark}" alt="" width="1024" height="1024"></span></span>` +
           `<span class="th-rel-txt"><strong class="th-rel-name">${tc.name}</strong><span class="th-rel-note">${link.note}</span></span>` +
         `</button>`;
       }).join('');
@@ -11069,7 +11111,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     atlas: () => ({ hits: atlasHits.length, chips: atlasChips.length, active: atlasSvg ? Array.from(new Set($$('.atlas-hit.is-active', atlasSvg).map(e => e.dataset.zone))) : [], spot: ($('#zpSpotName') || {}).textContent || '' }),
     openGuild, closeGuild, guildState: () => ({ open: !!gm && !gm.hidden, guild: gmCur, cards: gmBody ? gmBody.querySelectorAll('.gm-card').length : 0 }),
     charInfo: () => ({ key: L.CHARS[curChar].key, name: L.CHARS[curChar].name, big: ($('#cmBigName') || {}).textContent || '', file: ($('#thFile') || {}).textContent || '', sceneVideo: ($('#thSceneFrame') || { dataset: {} }).dataset.videoSrc || '', sceneName: ($('#thSceneName') || {}).textContent || '' }),
-    rel: () => ({ key: L.CHARS[curChar].key, links: L.CHARS[curChar].relLinks || [], cards: $$('#cmRelGrid .th-rel-card').map(b => ({ idx: Number(b.dataset.openChar), key: (L.CHARS[Number(b.dataset.openChar)] || {}).key || '', name: (b.querySelector('.th-rel-name') || {}).textContent || '', note: (b.querySelector('.th-rel-note') || {}).textContent || '', border: getComputedStyle(b).borderTopColor, face: (b.querySelector('.th-rel-face img') || {}).getAttribute ? b.querySelector('.th-rel-face img').getAttribute('src') : '' })) }),
+    rel: () => ({ key: L.CHARS[curChar].key, links: L.CHARS[curChar].relLinks || [], cards: $$('#cmRelGrid .th-rel-card').map(b => ({ idx: Number(b.dataset.openChar), key: (L.CHARS[Number(b.dataset.openChar)] || {}).key || '', guild: b.dataset.guild || '', name: (b.querySelector('.th-rel-name') || {}).textContent || '', note: (b.querySelector('.th-rel-note') || {}).textContent || '', border: getComputedStyle(b).borderTopColor, face: (b.querySelector('.th-rel-face > img') || {}).getAttribute ? b.querySelector('.th-rel-face > img').getAttribute('src') : '', w: +b.getBoundingClientRect().width.toFixed(1), h: +b.getBoundingClientRect().height.toFixed(1), mark: b.querySelector('.th-rel-mark img') ? b.querySelector('.th-rel-mark img').getAttribute('src') : '', markW: b.querySelector('.th-rel-mark') ? +b.querySelector('.th-rel-mark').getBoundingClientRect().width.toFixed(1) : 0, noteOverflow: (() => { const n = b.querySelector('.th-rel-note'); return n ? n.scrollWidth - n.clientWidth : 0; })() })) }),
     openSceneZoom, closeSceneZoom,
     isoPop: () => ({ hidden: !isoPop || isoPop.hidden, n: isoPopN ? isoPopN.textContent : '', name: isoPopName ? isoPopName.textContent : '', desc: isoPopDesc ? isoPopDesc.textContent : '', mark: isoPopMark && !isoPopMark.hidden ? (isoPopMark.querySelector('img') || {}).getAttribute('src') : '' }),
     lpCast: () => ({ guild: L.LIFEPATHS[lpCur].guild, cards: $$('#lpCast .pc-card:not(.pc-card--slot)').length, slots: $$('#lpCast .pc-card--slot').length, names: $$('#lpCast .pc-name').map(e => e.textContent), roles: $$('#lpCast .pc-role').map(e => e.textContent), picked: $$('#castGuilds .cg.is-picked').map(e => e.dataset.guild), bar: $$('#castGuilds .cg-guild-name').map(e => e.textContent.trim()) }),
