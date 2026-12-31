@@ -6857,7 +6857,7 @@ li.rv{transform:translateY(12px);}
 
       /* v7.11-np — under004/KC `널드리_1.png` → nerdri.webp, `널드리_2.png` → avatar-nerdri.webp (512×512 RGB)
          역할만 확정(정비공 · 기차 내부 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드리 오', en: 'NERDRI', enFull: 'NERDRI OH', kw: '정비 · 내부 관리',
+      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드리', nameFull: '널드리 오', en: 'NERDRI', enFull: 'NERDRI OH', kw: '정비 · 내부 관리',
         avatar: './images/cast/avatar-nerdri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '정비공 · 기차 내부 관리', sub: '우로보로스 열차의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 내부 관리',
         line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
@@ -6873,7 +6873,7 @@ li.rv{transform:translateY(12px);}
 
       /* v7.11-np — under004/KC `필립_1.png` → philip.webp, `필립_2.png` → avatar-philip.webp (512×512 RGB)
          역할만 확정(바텐더 · 식물 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
-      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 식물 관리',
+      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 식물 관리',
         avatar: './images/cast/avatar-philip.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '바텐더 · 식물 관리', sub: '우로보로스 열차의 바텐더이자 식물(온실) 관리 담당', tagline: '바텐더 · 식물 관리',
         line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
@@ -6943,7 +6943,7 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '01 재터 고철 산. 페스리가 방독면을 얼굴에 올리고, 양손 가득 부품을 안은 채 수거대 뒤를 따라간다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#막내'] },
 
-      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
+      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', nameFull: '자드 힐스', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
         role: '행동대장', sub: '행동대장 · 실질적 네온시티/카두세우스 리더', tagline: '행동대장 · 리더',
         line: '“겁먹을 시간 있으면 뛰어. 열차는 안 기다려.”',
@@ -6971,7 +6971,7 @@ li.rv{transform:translateY(12px);}
         scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#닥터클라인'] },
 
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
+      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', nameFull: '제인 힐스', en: 'JANE', enFull: 'JANE HILLS', kw: '사이버 조력',
         avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
         role: '정찰', sub: '정찰 · 클라인의 사이버 관련 조력자', tagline: '정찰 · 조력자',
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
@@ -8424,10 +8424,10 @@ li.rv{transform:translateY(12px);}
     const g = L.GUILD_META[c.guild];
     const bg = (c.blocks || []).find(b => /BACKGROUND/.test(b[0]));
     return `<article class="gm-card gm-card--real" data-key="${c.key}" style="--cacc:${g.accent}">` +
-      `<figure class="gm-art"><img src="${L.ART.cut[c.key]}" alt="${c.name} 누끼 일러스트" loading="lazy"></figure>` +
+      `<figure class="gm-art"><img src="${L.ART.cut[c.key]}" alt="${c.nameFull || c.name} 누끼 일러스트" loading="lazy"></figure>` +
       `<div class="gm-info">` +
         `<span class="gm-code mono">${c.code} · ${g.en}</span>` +
-        `<h3 class="gm-mname">${c.name}</h3>` +
+        `<h3 class="gm-mname">${c.nameFull || c.name}</h3>` +
         `<div class="gm-mmeta"><span><i>역할</i>${c.role}</span><span><i>키워드</i>${c.tagline}</span></div>` +
         `<p class="gm-desc">${bg ? bg[1] : c.sub}</p>` +
         `<blockquote class="gm-quote">${c.line}</blockquote>` +
@@ -8616,9 +8616,9 @@ li.rv{transform:translateY(12px);}
     const thArt = $('#thArt');
     thArt.classList.toggle('has-wide', !!c.wideArt);
     const wide = $('#thArtWide');
-    if (c.wideArt) { wide.src = c.wideArt; wide.alt = `${c.name} 와이드 아트`; } else wide.removeAttribute('src');
+    if (c.wideArt) { wide.src = c.wideArt; wide.alt = `${c.nameFull || c.name} 와이드 아트`; } else wide.removeAttribute('src');
     $('#thPhMark').src = g.mark;
-    $('#thPhName').textContent = c.en;
+    $('#thPhName').textContent = c.enFull || c.en;
     $('#thPhCode').textContent = `${c.code} · 16:9 WIDE SLOT`;
     $('#thFile').textContent = `FILE ${pad2(curChar + 1)} / ${pad2(n)}`;
     $('#thArtCode').textContent = `${c.code} · ${g.en}`;
@@ -8630,7 +8630,7 @@ li.rv{transform:translateY(12px);}
     $('#thBadgeGuild').textContent = g.en;
     $('#thBadgeRole').textContent = g.roleBadge || g.chip;
     $('#cmBigName').textContent = c.enFull || c.en;
-    $('#cmKrName').textContent = c.name;
+    $('#cmKrName').textContent = c.nameFull || c.name;
     $('#cmRoman').textContent = `${c.code} · ${c.sub}`;
     $('#cmQuoteTxt').textContent = c.line;
     $('#cmSpecs').innerHTML = (c.specs || []).map(([k, v]) =>
@@ -8654,7 +8654,7 @@ li.rv{transform:translateY(12px);}
     } else if (sc.still) {
       const im = document.createElement('img');
       im.src = sc.still;
-      im.alt = `${c.name} 장면 스틸`;
+      im.alt = `${c.nameFull || c.name} 장면 스틸`;
       host.appendChild(im);
     } else {
       host.innerHTML = `<div class="th-standby" aria-hidden="true">` +
@@ -8665,7 +8665,7 @@ li.rv{transform:translateY(12px);}
     }
     $('#thSceneNo').textContent = `SCENE ${pad2(curChar + 1)} / ${pad2(n)}`;
     $('#thSceneIdx').textContent = pad2(curChar + 1);
-    $('#thSceneName').textContent = c.name;
+    $('#thSceneName').textContent = c.nameFull || c.name;
     $('#thSceneDesc').textContent = sc.desc || '';
 
     $('#cmPrevName').textContent = L.CHARS[(curChar - 1 + n) % n].name;
@@ -8714,10 +8714,10 @@ li.rv{transform:translateY(12px);}
     } else {
       const im = document.createElement('img');
       im.src = sc.still;
-      im.alt = `${c.name} 장면 크게 보기`;
+      im.alt = `${c.nameFull || c.name} 장면 크게 보기`;
       sczFrame.appendChild(im);
     }
-    sczName.textContent = c.name;
+    sczName.textContent = c.nameFull || c.name;
     sczDesc.textContent = sc.desc || '';
     scz.hidden = false;
     $('#sczClose').focus({ preventScroll: true });
