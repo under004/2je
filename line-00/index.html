@@ -3434,25 +3434,26 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
-<style id="v714-gate-style">
+<style id="v715-gate-style">
 /* =========================================================
-   LINE 00 v7.14-gate — 첫 화면 ENTRY GATE 승차권 리뉴얼
-   02-B C안(매트 블랙 포일 BOARDING PASS) 결로 개찰 승차권 재구성
-   2겹(크림 복사 부본) · 큰 각인 우로보로스 · 포일 글린트 · 원형 검표 도장
-   + 안쪽 비주얼 슬롯(#gateMediaSlot ← 스크립트 상단 GATE_MEDIA)
+   LINE 00 v7.15-gate — 첫 화면 ENTRY GATE 가로형 매트 블랙 포일 승차권
+   · 오른쪽 세로 VISUAL SLOT 박스 제거 → 한 장의 가로형 승차권(전체 폭)
+   · GATE_MEDIA = 티켓 전체 배경 레이어(position:absolute; inset:0; object-fit:cover; opacity:.30)
+   · 탭 → BOARDING APPROVED 도장 쾅 → 앰버 커터 횡단 → 크림 2겹 부본 비스듬히 낙하
+        → 본표 들림 → 어두운 커튼 걷힘 → BGM.start() (TRACK 01 · 네온 시티팝)
    ========================================================= */
 .gate{
   background:
-    radial-gradient(62% 52% at 50% 46%, rgba(224,139,60,.07), transparent 72%),
+    radial-gradient(62% 52% at 50% 46%, rgba(224,139,60,.08), transparent 72%),
     var(--black);
 }
-.gate-stage{padding:66px 16px 32px;gap:18px;}
+.gate-stage{padding:64px 16px 30px;gap:16px;}
 .ticket{
-  position:relative;width:min(780px,100%);color:#F4F1EA;isolation:isolate;
+  position:relative;width:min(960px,100%);color:#F4F1EA;isolation:isolate;
   filter:drop-shadow(0 28px 30px rgba(0,0,0,.6));
 }
 
-/* — 2겹: 뒤에 살짝 비치는 크림색 복사 부본 (+1.6°) — */
+/* — 2겹: 뒤에 살짝 비치는 크림색 복사 부본 (+1.5°) — */
 .ticket-under{
   position:absolute;z-index:0;left:12px;right:-6px;top:9px;bottom:-8px;
   transform:rotate(1.5deg);transform-origin:50% 50%;pointer-events:none;
@@ -3472,9 +3473,7 @@ li.rv{transform:translateY(12px);}
 
 /* — 매트 블랙 승차권 본체 — */
 .ticket-main{
-  position:relative;z-index:1;display:grid;padding:0;
-  grid-template-columns:minmax(0,1fr) 236px;
-  grid-template-areas:"top top" "copy media";
+  position:relative;z-index:1;overflow:hidden;
   background-color:#0C0C0E;
   background-image:
     radial-gradient(rgba(244,241,234,.08) .7px,transparent 1.1px),
@@ -3484,26 +3483,41 @@ li.rv{transform:translateY(12px);}
   border:0;border-left:3px solid #E08B3C;border-bottom:0;
   clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);
   box-shadow:inset 0 0 0 1px rgba(244,241,234,.14);
+  transform-origin:50% 42%;will-change:transform;
 }
-.tk-clip{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;}
-.tk-engrave{position:absolute;z-index:0;left:22%;top:52%;width:56%;aspect-ratio:1/1;transform:translateY(-50%);pointer-events:none;
+
+/* — GATE_MEDIA: 티켓 전체 배경 레이어 (텍스트·마크·도장 아래 · 기본 none 은 매트 블랙+도트만) — */
+.tk-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.tk-bg .tk-media-el{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  opacity:.30;pointer-events:none;user-select:none;
+}
+.tk-bg::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:linear-gradient(90deg,rgba(12,12,14,.74) 0%,rgba(12,12,14,.46) 46%,rgba(12,12,14,.58) 100%);
+}
+.tk-bg.is-filled::after{opacity:1;}
+
+/* — 각인 〈우로보로스〉 (문안 뒤 레이어) — */
+.tk-engrave{position:absolute;z-index:1;left:50%;top:52%;width:min(42%,400px);aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;
   color:#E08B3C;opacity:.085;filter:drop-shadow(0 1px 0 rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,236,208,.06));}
-.tk-glint{position:absolute;left:22%;top:52%;width:56%;aspect-ratio:1/1;transform:translateY(-50%);pointer-events:none;}
-.tk-engrave svg,.tk-glint svg{display:block;width:100%;height:100%;}
-.tk-glint{color:#FFD9A8;opacity:.5;
+.tk-clip{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;}
+.tk-glint{position:absolute;left:50%;top:52%;width:min(42%,400px);aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;color:#FFD9A8;opacity:.5;
   -webkit-mask-image:linear-gradient(115deg,transparent 39%,#000 50%,transparent 61%);
   mask-image:linear-gradient(115deg,transparent 39%,#000 50%,transparent 61%);
   -webkit-mask-size:300% 100%;mask-size:300% 100%;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:189% 0;mask-position:189% 0;
   animation:bpGlint 5.5s cubic-bezier(.5,0,.2,1) infinite;}
+.tk-engrave svg,.tk-glint svg{display:block;width:100%;height:100%;}
 .tk-foil{position:absolute;inset:0;pointer-events:none;opacity:.9;
   background:linear-gradient(115deg,transparent 35%,rgba(255,244,224,.13) 48%,rgba(224,139,60,.18) 52%,transparent 65%);
   transform:translateX(-115%);animation:bpFoil 5.5s cubic-bezier(.5,0,.2,1) infinite;will-change:transform;}
 
 /* — 상단 바: 앰버 우로보로스 마크 + BOARDING PASS · 승차권 / NO. L00—0000 — */
 .tk-top{
-  grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:12px 20px 11px 18px;border-bottom:1px solid rgba(244,241,234,.13);
   color:rgba(244,241,234,.62);font-size:9.5px;letter-spacing:.18em;white-space:nowrap;
 }
@@ -3515,50 +3529,39 @@ li.rv{transform:translateY(12px);}
 .tk-no{flex:none;font-weight:600;font-size:9px;letter-spacing:.15em;color:rgba(244,241,234,.8);}
 .tk-no em{font-style:normal;font-weight:400;color:rgba(244,241,234,.42);margin-right:3px;}
 
-/* — 승차권 문안 — */
-.tk-copy{grid-area:copy;position:relative;z-index:1;min-width:0;padding:18px 22px 20px 22px;color:#F4F1EA;}
+/* — 본문: 왼쪽 제목·인용 + 오른쪽 6칸 스펙(3×2) + 끝단 검표 도장 — */
+.tk-body{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.46fr);
+  gap:0 20px;align-items:center;
+  padding:17px 130px 19px 22px;
+}
+.tk-lead{min-width:0;}
 .tk-kicker{display:block;font-size:9px;letter-spacing:.2em;color:#E08B3C;}
 .tk-title{
-  font-family:var(--f-k);font-weight:900;font-size:clamp(40px,4.6vw,56px);line-height:.98;letter-spacing:-.05em;
-  margin:7px 0 11px;color:#F4F1EA;
+  font-family:var(--f-k);font-weight:900;font-size:clamp(42px,4.5vw,60px);line-height:.98;letter-spacing:-.05em;
+  margin:6px 0 10px;color:#F4F1EA;
 }
-.tk-quote{font-size:clamp(12.8px,1.28vw,14.5px);line-height:1.68;color:rgba(244,241,234,.78);word-break:keep-all;max-width:33em;}
-.tk-spec{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  margin:15px 0 0;border-top:1px solid rgba(244,241,234,.13);
-}
-.tk-spec > div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 10px 9px 0;border-bottom:1px solid rgba(244,241,234,.09);}
-.tk-spec > div:nth-child(even){padding-left:14px;padding-right:0;border-left:1px solid rgba(244,241,234,.1);}
-.tk-spec dt{font-size:7.6px;letter-spacing:.16em;color:rgba(244,241,234,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tk-spec dd{margin:0;font-family:var(--f-en);font-weight:700;font-size:clamp(14.5px,1.35vw,17px);letter-spacing:.01em;line-height:1.15;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.tk-spec dd em{font-style:normal;font-family:var(--f-m);font-weight:500;font-size:.66em;letter-spacing:.05em;color:rgba(244,241,234,.5);}
+.tk-quote{font-size:clamp(12.8px,1.18vw,14.4px);line-height:1.66;color:rgba(244,241,234,.78);word-break:keep-all;max-width:31em;}
 .tk-status{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:9.4px;letter-spacing:.14em;color:#F2B06A;white-space:nowrap;}
 .tk-led{flex:none;display:block;width:6px;height:6px;border-radius:50%;background:#E08B3C;box-shadow:0 0 0 4px rgba(224,139,60,.14),0 0 14px 3px rgba(224,139,60,.55);animation:tkLed 2.6s ease-in-out infinite;}
 @keyframes tkLed{0%,100%{opacity:1;}50%{opacity:.4;}}
 
-/* — 비주얼 슬롯: 지금은 각인 메달리온 + VISUAL SLOT 캡션 / 나중에 얼굴 이미지·영상으로 교체 — */
-.tk-media{
-  grid-area:media;position:relative;z-index:1;min-width:0;min-height:0;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
-  padding:26px 16px 18px;
-  border-left:1px solid rgba(244,241,234,.12);
-  background:
-    radial-gradient(85% 62% at 50% 46%,rgba(224,139,60,.12),transparent 68%),
-    radial-gradient(rgba(244,241,234,.07) .7px,transparent 1.1px) 0 0/7px 7px,
-    #0A0A0C;
+.tk-spec{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;margin:0;
+  border-top:1px solid rgba(244,241,234,.14);border-left:1px solid rgba(244,241,234,.11);
+  align-self:center;
 }
-.tk-media-frame{position:absolute;inset:11px;z-index:2;pointer-events:none;border:1px solid rgba(244,241,234,.07);}
-.tk-media-frame::before,.tk-media-frame::after{content:'';position:absolute;width:13px;height:13px;border:1px solid rgba(224,139,60,.6);}
-.tk-media-frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0;}
-.tk-media-frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0;}
-.tk-media-mark{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:clamp(64px,6.6vw,84px);aspect-ratio:1/1;color:#E08B3C;opacity:.66;transition:opacity .3s ease;}
-.tk-media-mark svg{position:relative;z-index:1;display:block;width:100%;height:100%;}
-.tk-media-mark::before{content:'';position:absolute;inset:-10px;border:1px solid rgba(224,139,60,.26);border-radius:50%;}
-.tk-media-mark::after{content:'';position:absolute;inset:-17px;border:1px dashed rgba(244,241,234,.11);border-radius:50%;}
-.tk-media-tag{position:absolute;left:20px;top:17px;z-index:2;font-size:6.8px;letter-spacing:.2em;color:rgba(244,241,234,.3);white-space:nowrap;pointer-events:none;transition:opacity .3s ease;}
-.tk-media-cap{font-size:7.2px;letter-spacing:.2em;color:rgba(244,241,234,.34);white-space:nowrap;text-align:center;transition:opacity .3s ease;}
-.tk-media-el{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 18%;}
-.tk-media.is-filled .tk-media-mark,.tk-media.is-filled .tk-media-cap,.tk-media.is-filled .tk-media-tag{opacity:0;visibility:hidden;}
+.tk-spec > div{
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+  padding:10px 9px 11px 11px;
+  border-right:1px solid rgba(244,241,234,.11);border-bottom:1px solid rgba(244,241,234,.11);
+}
+.tk-spec dt{font-size:7.4px;letter-spacing:.12em;color:rgba(244,241,234,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tk-spec dd{margin:0;font-family:var(--f-en);font-weight:700;font-size:clamp(14px,1.26vw,16.2px);letter-spacing:.01em;line-height:1.15;color:#F4F1EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tk-spec dd em{font-style:normal;font-family:var(--f-m);font-weight:500;font-size:.6em;letter-spacing:.01em;color:rgba(244,241,234,.5);}
+.tk-spec > div:nth-child(6) dd{font-size:clamp(12.6px,1.06vw,13.8px);letter-spacing:0;}
+.tk-spec > div:nth-child(6) dd em{font-size:.57em;}
 
 /* — 절취선: 크림 펀치 노치 + 앰버 커터 — */
 .tk-perf{position:relative;z-index:1;height:1px;border-top:0;background:repeating-linear-gradient(90deg,rgba(244,241,234,.46) 0 6px,transparent 6px 12px);}
@@ -3567,9 +3570,25 @@ li.rv{transform:translateY(12px);}
 .tk-perf::after{right:-9px;}
 .tk-zip{top:-4px;}
 .tk-zip-fiber{background:rgba(244,241,234,.9);}
-.tk-cut{background:#E08B3C;}
+.tk-cut{
+  position:absolute;top:-11px;left:0;width:3px;height:24px;margin-left:-1.5px;opacity:0;pointer-events:none;border-radius:2px;
+  background:linear-gradient(180deg,transparent 0%,#FFE3B8 28%,#FFC078 50%,#FFE3B8 72%,transparent 100%);
+  box-shadow:0 0 10px 2px rgba(255,190,110,.95),0 0 26px 6px rgba(224,139,60,.6);
+}
+.tk-cut::before{content:'';position:absolute;left:50%;top:50%;width:86px;height:2px;transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,transparent,rgba(255,226,180,.9),transparent);}
 
-/* — 절취 부본( stub ) — */
+/* — 절취 부본( stub ) + 크림 2겹 — */
+.tk-stub-wrap{position:relative;z-index:1;}
+.tk-stub-copy{
+  position:absolute;z-index:0;left:9px;right:-6px;top:6px;bottom:-7px;pointer-events:none;
+  background-color:#F3EEE2;
+  background-image:radial-gradient(rgba(14,14,14,.075) .6px,transparent 1px),linear-gradient(168deg,#FBF8F1,#EFE9DB);
+  background-size:5px 5px,100% 100%;
+  border:1px solid rgba(14,14,14,.78);
+  clip-path:polygon(0 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px));
+  transform:rotate(1.15deg);transform-origin:100% 0;box-shadow:0 10px 14px rgba(0,0,0,.35);
+}
 .tk-stub{
   position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:14px 22px 16px 20px;cursor:pointer;
@@ -3582,7 +3601,7 @@ li.rv{transform:translateY(12px);}
   border:0;border-left:3px solid #E08B3C;border-top:0;
   clip-path:polygon(0 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px));
   box-shadow:inset 0 0 0 1px rgba(244,241,234,.14);
-  transform-origin:100% 0;
+  transform-origin:100% 0;will-change:transform;
 }
 .stub-info{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .stub-info .mono{font-size:8.4px;letter-spacing:.18em;color:rgba(244,241,234,.5);}
@@ -3597,72 +3616,526 @@ li.rv{transform:translateY(12px);}
 .tk-stub:hover .btn-board,.btn-board:hover{background:#F4F1EA;color:#0C0C0E;}
 .btn-board:focus-visible{outline:2px solid #F4F1EA;outline-offset:3px;}
 
-/* — 원형 앰버 검표 도장 (-12° · BOARDING APPROVED · 우상단 미디어 슬롯 모서리) — */
+/* — 원형 앰버 검표 도장 (BOARDING APPROVED · 우측 끝단) — */
 .tk-stamp{
-  position:absolute;z-index:4;right:7px;top:56px;width:clamp(82px,8.6vw,112px);aspect-ratio:1/1;
-  transform:rotate(-12deg);opacity:.56;pointer-events:none;
+  position:absolute;z-index:4;right:18px;top:50%;width:96px;aspect-ratio:1/1;margin:-48px 0 0;
+  transform:rotate(-12deg);opacity:.56;pointer-events:none;will-change:transform,opacity;
 }
 .tk-stamp svg{display:block;width:100%;height:100%;overflow:visible;}
-.ticket.is-torn .tk-stamp{animation:tkStampIn .2s cubic-bezier(.2,.9,.3,1) forwards;}
-@keyframes tkStampIn{from{opacity:.5;transform:rotate(-12deg) scale(1.16);}to{opacity:.9;transform:rotate(-12deg) scale(1);}}
-.ticket.is-torn .ticket-under{animation:tkUnderOff .3s cubic-bezier(.3,.1,.6,1) .06s forwards;}
-@keyframes tkUnderOff{0%{transform:rotate(1.5deg);opacity:1;}100%{transform:translate(6px,150px) rotate(2.6deg);opacity:0;}}
+
+/* =========================================================
+   절취 타임라인 (v7.15 강화)
+   0.00s 도장 쾅(1.22→1.0 · 잉크 진해짐) → 0.08s 앰버 커터 횡단 + 톱니 절취
+   → 0.16s 크림 2겹 부본이 비스듬히 낙하 → 0.30s 본표 들림 → 0.60s 커튼 걷힘 ≈ 1.0s
+   ========================================================= */
+.ticket.is-torn .tk-stamp{animation:tkStampSlam .24s cubic-bezier(.16,1.5,.36,1) forwards;}
+@keyframes tkStampSlam{
+  0%{opacity:.28;transform:rotate(-15deg) scale(1.22);filter:brightness(1.65) saturate(.5);}
+  55%{opacity:.97;}
+  100%{opacity:.97;transform:rotate(-12deg) scale(1);filter:brightness(1) saturate(1);}
+}
+.ticket.is-torn .tk-zip{animation:tkZip .4s cubic-bezier(.3,.4,.45,1) .08s forwards;}
+.ticket.is-torn .tk-cut{animation:tkCut .42s cubic-bezier(.3,.4,.45,1) .08s forwards;}
+.ticket.is-torn .tk-perf::before,.ticket.is-torn .tk-perf::after{opacity:0;transition:opacity .1s linear;}
+.ticket.is-torn .tk-stub,
+.ticket.is-torn .tk-stub-copy{animation:tkStubOff .54s cubic-bezier(.34,.02,.68,.44) .16s forwards;}
+@keyframes tkStubOff{
+  0%{transform:translate(0,0) rotate(0deg);filter:drop-shadow(0 0 0 rgba(0,0,0,0));}
+  38%{transform:translate(-7px,58px) rotate(-3.6deg);filter:drop-shadow(-8px 18px 14px rgba(0,0,0,.48));animation-timing-function:cubic-bezier(.4,.02,.8,.6);}
+  100%{transform:translate(-30px,470px) rotate(-9.5deg);filter:drop-shadow(-20px 34px 22px rgba(0,0,0,.55));}
+}
+.ticket.is-torn .tk-stub-copy{animation-delay:.10s;}
+.ticket.is-torn .ticket-main{animation:tkMainOff .42s cubic-bezier(.2,.7,.2,1) .28s forwards;}
+@keyframes tkMainOff{0%{transform:translateY(0) scale(1);}100%{transform:translateY(-18px) scale(1.012);}}
+.ticket.is-torn .tk-perf{animation:tkPerfOff .26s ease .24s forwards;}
+@keyframes tkPerfOff{to{opacity:0;}}
+.ticket.is-torn .ticket-under{animation:tkUnderOff .34s cubic-bezier(.3,.1,.6,1) .06s forwards;}
+@keyframes tkUnderOff{0%{transform:rotate(1.5deg);opacity:1;}100%{transform:translate(10px,180px) rotate(3.2deg);opacity:0;}}
+.gate.is-torn .gate-head,.gate.is-torn .gate-hint{opacity:0;transition:opacity .2s ease;}
+.gate.is-torn{animation:tkGateOff .38s cubic-bezier(.4,0,.2,1) .6s forwards;pointer-events:none;overflow:hidden;}
+@keyframes tkGateOff{0%{opacity:1;}100%{opacity:0;visibility:hidden;}}
 
 @media (max-width:860px){
-  .gate-head{top:18px;font-size:9px;}
-  .gate-stage{padding:54px 14px 26px;gap:14px;}
-  .ticket-under{left:8px;right:-4px;top:7px;bottom:-7px;}
-  .ticket-main{
-    grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "media" "copy";
-    clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);
-  }
-  .tk-top{padding:10px 14px 9px 13px;gap:8px;font-size:7.4px;letter-spacing:.1em;}
-  .tk-brand{gap:8px;}
-  .tk-mark{width:22px;height:22px;}
+  .gate-head{top:14px;font-size:8.4px;}
+  .gate-stage{padding:44px 12px 18px;gap:10px;}
+  .ticket-under{left:7px;right:-4px;top:6px;bottom:-6px;}
+  .ticket-main{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);}
+  .tk-top{padding:6px 12px 5px 11px;gap:8px;font-size:7.2px;letter-spacing:.09em;}
+  .tk-brand{gap:7px;}
+  .tk-mark{width:18px;height:18px;}
   .tk-top-t{gap:4px;}
-  .tk-top-t b{font-size:11.6px;letter-spacing:.04em;}
-  .tk-no{font-size:7.4px;letter-spacing:.08em;}
-  .tk-media{
-    flex-direction:row;align-items:center;justify-content:center;gap:22px;
-    height:104px;padding:0 14px;
-    border-left:0;border-bottom:1px solid rgba(244,241,234,.12);
-  }
-  .tk-media-frame{inset:8px;}
-  .tk-media-frame::before,.tk-media-frame::after{width:9px;height:9px;}
-  .tk-media-mark{width:44px;}
-  .tk-media-mark::before{inset:-7px;}
-  .tk-media-mark::after{inset:-12px;}
-  .tk-media-tag{left:14px;top:13px;font-size:6px;letter-spacing:.14em;}
-  .tk-media-cap{font-size:6.8px;letter-spacing:.14em;}
-  .tk-copy{padding:14px 15px 15px 15px;}
-  .tk-kicker{font-size:7.8px;letter-spacing:.16em;}
-  .tk-title{font-size:clamp(36px,10.4vw,44px);margin:5px 0 8px;}
-  .tk-quote{font-size:12.8px;line-height:1.62;}
-  .tk-spec{margin-top:12px;}
-  .tk-spec > div{padding:7px 6px 8px 0;gap:2px;}
-  .tk-spec > div:nth-child(even){padding-left:10px;}
-  .tk-spec dt{font-size:6.6px;letter-spacing:.08em;}
-  .tk-spec dd{font-size:13.4px;}
-  .tk-spec dd em{font-size:.6em;letter-spacing:0;}
-  .tk-status{margin-top:11px;font-size:8.2px;letter-spacing:.08em;gap:7px;}
+  .tk-top-t b{font-size:10.6px;letter-spacing:.04em;}
+  .tk-no{font-size:7px;letter-spacing:.05em;}
+  .tk-body{grid-template-columns:minmax(0,1fr);gap:8px;padding:9px 13px 10px 13px;align-items:start;}
+  .tk-spec > div:nth-child(6) dd{font-size:11.6px;}
+  .tk-spec > div:nth-child(6) dd em{font-size:.5em;}
+  .tk-kicker{margin-right:56px;}
+  .tk-title{margin:3px 56px 5px 0;}
+  .tk-kicker{font-size:7.4px;letter-spacing:.14em;}
+  .tk-title{font-size:clamp(31px,9.2vw,38px);margin:3px 56px 5px 0;}
+  .tk-quote{font-size:11.8px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .tk-status{margin-top:5px;font-size:7.8px;letter-spacing:.06em;gap:6px;}
   .tk-led{width:5px;height:5px;}
-  .tk-stub{padding:12px 14px 14px 13px;gap:8px;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px));}
-  .stub-info{gap:4px;}
-  .stub-info .mono{font-size:7px;letter-spacing:.1em;}
-  .stub-route{font-size:12.4px;}
-  .barcode{width:104px;height:20px;}
-  .btn-board{height:44px;padding:0 14px;font-size:14px;gap:8px;}
-  .tk-stamp{right:7px;top:47px;width:72px;}
-  .gate-hint{font-size:9.4px;letter-spacing:.05em;padding:0 8px;}
+  .tk-spec{border-left:0;border-top:1px solid rgba(244,241,234,.14);}
+  .tk-spec > div{padding:5px 6px 6px 7px;gap:2px;}
+  .tk-spec > div:nth-child(3n+1){border-left:0;}
+  .tk-spec dt{font-size:6.1px;letter-spacing:.04em;}
+  .tk-spec dd{font-size:12.2px;}
+  .tk-spec dd em{font-size:.55em;letter-spacing:0;}
+  .tk-stamp{right:8px;top:60px;width:52px;margin:0;}
+  .tk-stub{padding:8px 12px 9px 12px;gap:8px;clip-path:polygon(0 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px));}
+  .tk-stub-copy{left:6px;right:-4px;top:3px;bottom:-4px;}
+  .stub-info{gap:3px;}
+  .stub-info .mono{font-size:6.4px;letter-spacing:.1em;}
+  .stub-route{font-size:11.6px;}
+  .barcode{width:92px;height:13px;}
+  .btn-board{height:38px;padding:0 12px;font-size:13px;gap:6px;}
+  .tk-engrave,.tk-glint{width:64%;}
+  .gate-hint{font-size:8.8px;letter-spacing:.04em;padding:0 8px;}
 }
-@media (max-width:400px){
-  .tk-media{padding:0 76px 0 14px;}
+@media (max-width:380px){
+  .tk-spec dd{font-size:11.4px;}
+  .tk-spec > div:nth-child(6) dd{font-size:9.8px;}
+  .tk-spec > div:nth-child(6) dd em{font-size:.42em;}
+  .tk-spec dt{font-size:5.6px;letter-spacing:.01em;}
+  .tk-title{font-size:30px;margin-right:50px;}
+  .tk-kicker{margin-right:50px;}
+  .tk-quote{font-size:11px;}
+  .tk-stamp{width:48px;top:58px;}
+  .tk-body{padding:8px 12px 9px 12px;}
+  .btn-board{height:36px;font-size:12.4px;padding:0 10px;}
 }
 @media (prefers-reduced-motion:reduce){
   .tk-foil{animation:none !important;transform:none !important;opacity:.45;}
   .tk-glint{animation:none !important;opacity:0;}
   .tk-led{animation:none !important;opacity:1;}
-  .ticket.is-torn .tk-stamp{animation:none !important;opacity:.85;transform:rotate(-12deg);}
+  .ticket.is-torn .tk-stamp{animation:none !important;opacity:.9;transform:rotate(-12deg);}
+  .ticket.is-torn .tk-zip,.ticket.is-torn .tk-cut,.ticket.is-torn .tk-stub,.ticket.is-torn .tk-stub-copy,
+  .ticket.is-torn .ticket-main,.ticket.is-torn .tk-perf,.ticket.is-torn .ticket-under{animation:none !important;}
+}
+</style>
+
+<style id="v715-style">
+/* =========================================================
+   LINE 00 v7.15 — 총집합 리뉴얼 마감 (강약 조절)
+   ① FIG.02 열차 — 흐르는 안개 + 헤드라이트 빛줄기 호흡 + 미세 레일 덜컹
+   ② 7구역 아이소 지도 — 숨쉬는 v3-max 발광(구역별 강/약 분리) + 포인트 등불 + 04 물빛 윤슬
+   ③ 7구역 풍경 카드 — 〈우로보로스〉 객실 창문 프레임 + 구역별 은은한 입자/빛
+   ④ 04 길드 얼굴 칩 — 길드별 테두리 효과(얼굴 0px 침범) · CAR 01~08 객실 조명 맥박
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   ① FIG. 02 — OUROBOROS 열차 외관 모션 (순수 CSS)
+   --------------------------------------------------------- */
+/* 데스크톱: 밴드 상단에 새 열차 외관이 보이도록 16:9 비율 밴드로 앉히고 아래로 어둠에 녹아들게 마스크 */
+.tb-bg{
+  bottom:auto;height:clamp(420px,60vh,640px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.62) 80%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,.62) 80%,transparent 100%);
+}
+.tb-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 72%;
+  will-change:transform;
+  animation:tbRumble 1.7s cubic-bezier(.37,0,.63,1) infinite;
+}
+@media (min-width:861px){
+  /* 새 열차 외관이 잘 보이도록 밴드 상단 대비를 살짝 올림(문안 가독성 유지) */
+  .tb-bg img{filter:saturate(1.06) contrast(1.05) brightness(.96);}
+  .train-band::before{background:
+    linear-gradient(90deg, rgba(6,6,6,.95) 0%, rgba(6,6,6,.87) 28%, rgba(6,6,6,.62) 44%, rgba(6,6,6,.32) 60%, rgba(6,6,6,.52) 100%),
+    linear-gradient(0deg, rgba(6,6,6,.96) 0%, rgba(6,6,6,.46) 26%, rgba(6,6,6,.04) 54%),
+    linear-gradient(180deg, rgba(6,6,6,.82) 0%, rgba(6,6,6,.14) 14%, rgba(6,6,6,0) 30%);}
+  .train-band .train-specs dd{text-shadow:0 1px 10px rgba(0,0,0,.75);}
+  .train-band .train-specs dt{text-shadow:0 1px 8px rgba(0,0,0,.8);}
+}
+/* 전조등 빛줄기·램프 레이어 — 어두운 그라데이션 위(.train-band::before 위 · .tb-in 아래) */
+.tb-fx{position:absolute;left:0;right:0;top:0;height:clamp(420px,60vh,640px);z-index:1;pointer-events:none;overflow:hidden;}
+@keyframes tbRumble{
+  0%,100%{transform:translateY(0) scale(1.006);}
+  22%{transform:translateY(-1.2px) scale(1.006);}
+  47%{transform:translateY(.6px) scale(1.006);}
+  71%{transform:translateY(-.8px) scale(1.006);}
+}
+.tb-fog{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background-repeat:repeat-x;background-size:200% 100%;
+  background-image:
+    radial-gradient(42% 24% at 18% 76%, rgba(130,214,224,.20), transparent 70%),
+    radial-gradient(36% 20% at 58% 82%, rgba(110,200,215,.17), transparent 72%),
+    radial-gradient(30% 18% at 86% 68%, rgba(120,196,222,.15), transparent 70%);
+  opacity:.85;will-change:background-position;
+  animation:tbFogDrift 34s linear infinite;
+}
+.tb-fog--b{
+  background-image:
+    radial-gradient(34% 20% at 30% 64%, rgba(150,226,232,.16), transparent 72%),
+    radial-gradient(40% 22% at 72% 74%, rgba(120,210,220,.15), transparent 72%);
+  opacity:.7;animation:tbFogDrift 52s linear infinite reverse;animation-delay:-14s;
+}
+@keyframes tbFogDrift{from{background-position:0% 0;}to{background-position:-200% 0;}}
+/* 전조등 빛줄기 — 새 열차 선두 헤드라이트(≈31.6% 72.8%)에서 진행 방향(좌하단)으로 뻗는 빛기둥 */
+.tb-beam{position:absolute;left:calc(31.6% - 22%);top:calc(72.8% - 4.2%);width:22%;height:12%;pointer-events:none;
+  transform-origin:100% 50%;mix-blend-mode:screen;filter:blur(5px);
+  background:linear-gradient(90deg,rgba(255,206,140,0) 0%,rgba(255,206,140,.16) 32%,rgba(255,214,150,.52) 78%,rgba(255,238,200,.9) 100%);
+  clip-path:polygon(0 0,100% 40%,100% 60%,0 100%);
+  will-change:opacity,transform;
+  animation:tbBeam 3.8s cubic-bezier(.45,0,.55,1) infinite;
+}
+.tb-beam--b{left:calc(31.6% - 17%);top:calc(72.8% - 2.8%);width:17%;height:8.5%;filter:blur(3px);animation-delay:-1.25s;}
+.tb-lamp{position:absolute;left:31.6%;top:72.8%;width:6.5%;aspect-ratio:1/1;transform:translate(-58%,-50%);pointer-events:none;
+  mix-blend-mode:screen;border-radius:50%;filter:blur(1px);
+  background:radial-gradient(circle,rgba(255,242,214,.95) 0%,rgba(255,206,130,.6) 24%,rgba(255,170,70,.22) 48%,transparent 72%);
+  animation:tbLamp 3.8s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes tbBeam{0%,100%{opacity:.34;transform:scaleX(.92);}42%{opacity:.95;transform:scaleX(1.05);}68%{opacity:.62;transform:scaleX(1);}}
+@keyframes tbLamp{0%,100%{opacity:.55;}42%{opacity:1;}68%{opacity:.75;}}
+
+/* ---------------------------------------------------------
+   ② 7구역 아이소 지도 — 숨쉬는 v3-max 발광 (0px 정렬 · GPU opacity)
+   구역별 호흡 범위 [lo ↔ hi]:
+     01 재터   .25 ↔ .95   | 02 네온구 .28 ↔ 1.00 | 04 수몰구 .24 ↔ .90 | 05 포자림 .24 ↔ .92
+     03 백사선 .10 ↔ .48   | 06 철종탑 .12 ↔ .50  | 07 제로 하버 .12 ↔ .52  (묵직·고요 — 은은하게)
+   --------------------------------------------------------- */
+.iso-frame{
+  --glo-a:.25;--glo-b:.95;--glo-c:.55;--glo-d:.95;--glo-t:5.4s;--dot-op:.9;
+  --glo-ease:cubic-bezier(.45,.05,.55,.95);
+}
+.iso-frame[data-zone="01"]{--glo-a:.25;--glo-b:.95;--glo-c:.56;--glo-d:.95;--glo-t:5.6s;--dot-op:.92;}
+.iso-frame[data-zone="02"]{--glo-a:.28;--glo-b:1;--glo-c:.60;--glo-d:1;--glo-t:4.9s;--dot-op:1;}
+.iso-frame[data-zone="03"]{--glo-a:.10;--glo-b:.48;--glo-c:.22;--glo-d:.48;--glo-t:6.2s;--dot-op:.42;}
+.iso-frame[data-zone="04"]{--glo-a:.24;--glo-b:.90;--glo-c:.50;--glo-d:.90;--glo-t:5.2s;--dot-op:.90;}
+.iso-frame[data-zone="05"]{--glo-a:.24;--glo-b:.92;--glo-c:.52;--glo-d:.92;--glo-t:5.0s;--dot-op:.90;}
+.iso-frame[data-zone="06"]{--glo-a:.12;--glo-b:.50;--glo-c:.25;--glo-d:.50;--glo-t:6.0s;--dot-op:.42;}
+.iso-frame[data-zone="07"]{--glo-a:.12;--glo-b:.52;--glo-c:.26;--glo-d:.52;--glo-t:6.2s;--dot-op:.45;}
+
+/* 밑장(어두운 원본) + 윗장(v3-max 발광 · 0px 정확히 겹침) */
+.iso-frame #zpSpotImg{filter:brightness(.62) saturate(.9);}
+.iso-glow{
+  position:absolute;inset:0;z-index:1;pointer-events:none;display:block;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  opacity:var(--glo-a);will-change:opacity;
+  animation:isoGlowBreath var(--glo-t) var(--glo-ease) infinite;
+}
+@keyframes isoGlowBreath{
+  0%{opacity:var(--glo-a);}
+  20%{opacity:var(--glo-b);}
+  44%{opacity:var(--glo-c);}
+  66%{opacity:var(--glo-d);}
+  100%{opacity:var(--glo-a);}
+}
+
+/* 구역별 포인트 등불 (SVG/CSS micro-pulse dots — 03·06·07 은 1~2개 · 저투명도) */
+.iso-dots{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--dot-op,1);}
+.iso-dot{
+  position:absolute;display:block;width:max(7px,1.05%);aspect-ratio:1/1;border-radius:50%;
+  transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.5;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 16%,var(--c,#FFB347) 30%,transparent 70%);
+  box-shadow:0 0 10px 2px color-mix(in srgb,var(--c,#FFB347) 70%,transparent),0 0 24px 7px color-mix(in srgb,var(--c,#FFB347) 36%,transparent);
+  animation:isoDot var(--s,2.8s) ease-in-out var(--d,0s) infinite;will-change:opacity,transform;
+}
+@keyframes isoDot{
+  0%,100%{opacity:.22;transform:translate(-50%,-50%) scale(.78);}
+  42%{opacity:1;transform:translate(-50%,-50%) scale(1.24);}
+  68%{opacity:.55;transform:translate(-50%,-50%) scale(1);}
+}
+
+/* 04 수몰구 — 살아 있는 밤바다/운하: 청록 윤슬(caustic shimmer)이 천천히 일렁이며 흐르는 수면 오버레이 */
+.iso-water{position:absolute;inset:0;z-index:1;pointer-events:none;display:block;opacity:0;mix-blend-mode:screen;
+  background-image:
+    radial-gradient(20% 9% at 18% 70%, rgba(140,240,252,.55), transparent 70%),
+    radial-gradient(24% 11% at 54% 80%, rgba(96,222,242,.5), transparent 72%),
+    radial-gradient(18% 8% at 82% 60%, rgba(160,246,255,.46), transparent 70%),
+    radial-gradient(22% 8% at 42% 56%, rgba(110,228,246,.4), transparent 70%),
+    radial-gradient(26% 11% at 68% 90%, rgba(120,236,250,.46), transparent 72%),
+    linear-gradient(104deg, transparent 30%, rgba(130,238,250,.22) 40%, rgba(190,250,255,.34) 46%, rgba(90,216,238,.14) 52%, transparent 64%);
+  background-size:220% 100%;background-repeat:repeat;background-position:0% 0;
+  -webkit-mask-image:radial-gradient(82% 68% at 50% 66%, #000 0%, rgba(0,0,0,.78) 52%, transparent 88%);
+  mask-image:radial-gradient(82% 68% at 50% 66%, #000 0%, rgba(0,0,0,.78) 52%, transparent 88%);
+  filter:blur(1.2px);transition:opacity .5s ease;
+}
+.iso-water::before{
+  content:'';position:absolute;inset:0;background-image:
+    repeating-linear-gradient(102deg, transparent 0 18px, rgba(150,244,255,.16) 20px 22px, transparent 24px 46px),
+    repeating-linear-gradient(96deg, transparent 0 30px, rgba(110,228,246,.12) 32px 34px, transparent 36px 70px);
+  background-size:200% 200%;background-position:0 0;opacity:.6;
+  animation:isoWaterRipple 11s linear infinite;
+}
+.iso-frame[data-zone="04"] .iso-water{opacity:.9;animation:isoWaterShimmer 9s var(--glo-ease) infinite;}
+@keyframes isoWaterShimmer{
+  0%{background-position:0% 0;opacity:.32;transform:translateX(-1.2%) scaleY(1);}
+  25%{background-position:34% 6%;opacity:.82;transform:translateX(-.4%) scaleY(1.01);}
+  50%{background-position:66% 0;opacity:.52;transform:translateX(.8%) scaleY(1.02);}
+  75%{background-position:98% 5%;opacity:.88;transform:translateX(.2%) scaleY(1.01);}
+  100%{background-position:132% 0;opacity:.32;transform:translateX(-1.2%) scaleY(1);}
+}
+@keyframes isoWaterRipple{from{background-position:0 0;}to{background-position:-200% -60px;}}
+
+/* ---------------------------------------------------------
+   ③ 7구역 풍경 카드 — 〈우로보로스〉 객실 창문 프레임 + 구역별 은은한 특색
+   --------------------------------------------------------- */
+.zp-card img{will-change:transform;animation:zpRailJiggle 4.6s steps(1,end) infinite;}
+@keyframes zpRailJiggle{
+  0%,100%{transform:translateY(0) scale(1.018);}
+  14%{transform:translateY(1px) scale(1.018);}
+  22%{transform:translateY(0) scale(1.018);}
+  58%{transform:translateY(.8px) scale(1.018);}
+  66%{transform:translateY(-.6px) scale(1.018);}
+}
+.zp-window{position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:7px solid #090A0C;
+  box-shadow:inset 0 0 0 1px rgba(244,241,234,.20),inset 0 0 0 2.5px rgba(0,0,0,.78),inset 0 0 24px 2px rgba(0,0,0,.5),0 0 0 1px rgba(244,241,234,.07);
+}
+.zp-rivets{position:absolute;inset:0;display:block;background-repeat:no-repeat;background-size:11px 11px;
+  background-image:
+    radial-gradient(circle, rgba(210,216,224,.6) 0 1.4px, rgba(0,0,0,.95) 2.3px, transparent 4px),
+    radial-gradient(circle, rgba(210,216,224,.6) 0 1.4px, rgba(0,0,0,.95) 2.3px, transparent 4px),
+    radial-gradient(circle, rgba(210,216,224,.6) 0 1.4px, rgba(0,0,0,.95) 2.3px, transparent 4px),
+    radial-gradient(circle, rgba(210,216,224,.6) 0 1.4px, rgba(0,0,0,.95) 2.3px, transparent 4px);
+  background-position:11px 11px,calc(100% - 22px) 11px,11px calc(100% - 22px),calc(100% - 22px) calc(100% - 22px);
+}
+.zp-glass{position:absolute;inset:0;display:block;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:linear-gradient(112deg,rgba(255,255,255,0) 30%,rgba(206,236,255,.10) 43%,rgba(255,255,255,.17) 47%,rgba(206,236,255,.06) 53%,transparent 64%);
+  background-size:230% 100%;background-repeat:no-repeat;background-position:120% 0;
+  animation:zpGlassSweep 11s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+@keyframes zpGlassSweep{0%{background-position:130% 0;opacity:.32;}45%{opacity:.72;}100%{background-position:-30% 0;opacity:.32;}}
+.zp-stencil{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:inline-block;padding:3px 7px 3px 7px;pointer-events:none;
+  font-family:var(--f-m);font-weight:600;font-size:7.6px;letter-spacing:.17em;line-height:1.2;color:rgba(244,241,234,.62);
+  background:rgba(6,7,8,.42);border-left:2px solid var(--zone,#E08B3C);text-shadow:0 1px 3px rgba(0,0,0,.85);white-space:nowrap;
+}
+
+/* 구역별 은은한 특색 레이어 (pointer-events: none · 텍스트 아래 · 저투명도) */
+.zp-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.45) 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.45) 84%,transparent 100%);
+}
+.zp-fx::before,.zp-fx::after{content:'';position:absolute;inset:-8% 0 0;pointer-events:none;display:block;}
+
+/* 01 재터 — 천천히 상승하는 앰버 불씨 */
+.zp-card[data-zone="01"] .zp-fx{opacity:1;}
+.zp-card[data-zone="01"] .zp-fx::before{
+  inset:0;background-image:radial-gradient(circle,rgba(255,200,120,.95) 0 1.3px,transparent 2.7px),radial-gradient(circle,rgba(255,150,60,.85) 0 1px,transparent 2.3px);
+  background-size:52px 96px,86px 140px;background-repeat:repeat;opacity:.75;
+  animation:zpEmbers 9s linear infinite;
+}
+.zp-card[data-zone="01"] .zp-fx::after{
+  inset:0;background-image:radial-gradient(circle,rgba(255,226,170,.85) 0 1px,transparent 2.3px);
+  background-size:68px 124px;background-repeat:repeat;opacity:.5;
+  animation:zpEmbers 14s linear infinite reverse;
+}
+@keyframes zpEmbers{
+  0%{background-position:0 20%,20px 30%,0 0;transform:translateY(5%);}
+  100%{background-position:-20px -40%,10px -60%,0 0;transform:translateY(-7%);}
+}
+
+/* 02 네온구 — 은은한 시안/마젠타 네온 숨쉬기 + 작은 간판 반짝임 */
+.zp-card[data-zone="02"] .zp-fx{opacity:1;filter:blur(.6px);}
+.zp-card[data-zone="02"] .zp-fx::before{
+  background:
+    radial-gradient(34% 26% at 24% 30%, rgba(90,222,255,.30), transparent 70%),
+    radial-gradient(32% 26% at 74% 26%, rgba(255,84,192,.30), transparent 70%),
+    radial-gradient(28% 22% at 50% 54%, rgba(255,96,200,.20), transparent 70%),
+    radial-gradient(26% 18% at 34% 66%, rgba(80,210,255,.16), transparent 70%);
+  filter:blur(3px);animation:zpNeonBreath 5.4s ease-in-out infinite;
+}
+.zp-card[data-zone="02"] .zp-fx::after{
+  background:
+    radial-gradient(9% 6% at 22% 34%, rgba(150,240,255,.55), transparent 70%),
+    radial-gradient(8% 5% at 76% 30%, rgba(255,130,215,.55), transparent 70%),
+    radial-gradient(7% 5% at 52% 40%, rgba(255,160,225,.42), transparent 70%),
+    radial-gradient(8% 5% at 40% 52%, rgba(140,235,255,.4), transparent 70%);
+  animation:zpNeonFlicker 3.9s steps(1,end) infinite;
+}
+@keyframes zpNeonBreath{0%,100%{opacity:.42;}50%{opacity:1;}}
+@keyframes zpNeonFlicker{0%,100%{opacity:.22;}7%{opacity:.95;}9%{opacity:.32;}11%{opacity:.9;}13%{opacity:.28;}38%{opacity:.2;}42%{opacity:.86;}45%{opacity:.24;}68%{opacity:.72;}71%{opacity:.26;}}
+
+/* 03 백사선 — 하얀 유리 결정 반짝임 4점 (차갑고 조용하게) */
+.zp-card[data-zone="03"] .zp-fx{opacity:.85;filter:blur(.4px);}
+.zp-card[data-zone="03"] .zp-fx::before{
+  background:
+    radial-gradient(circle at 26% 30%, rgba(236,247,255,.95) 0 1.4px, transparent 4px),
+    radial-gradient(circle at 62% 24%, rgba(228,242,255,.85) 0 1.1px, transparent 3.4px),
+    radial-gradient(circle at 80% 46%, rgba(236,247,255,.9) 0 1.2px, transparent 3.8px),
+    radial-gradient(circle at 40% 50%, rgba(224,240,255,.8) 0 1px, transparent 3.2px);
+  animation:zpTwinkle 5.2s ease-in-out infinite;
+}
+.zp-card[data-zone="03"] .zp-fx::after{
+  background:
+    radial-gradient(circle at 48% 26%, rgba(240,250,255,.85) 0 1.1px, transparent 3.4px),
+    radial-gradient(circle at 18% 48%, rgba(230,244,255,.8) 0 1px, transparent 3.2px),
+    radial-gradient(circle at 70% 36%, rgba(236,247,255,.9) 0 1.2px, transparent 3.8px);
+  animation:zpTwinkle 5.2s ease-in-out infinite;animation-delay:-2.6s;
+}
+@keyframes zpTwinkle{0%,100%{opacity:.12;}20%{opacity:.9;}34%{opacity:.28;}54%{opacity:1;}72%{opacity:.36;}}
+
+/* 04 수몰구 — 청록 물결 빛반사 스윕 + 살아 있는 수면 윤슬 */
+.zp-card[data-zone="04"] .zp-fx{opacity:1;}
+.zp-card[data-zone="04"] .zp-fx::before{
+  inset:0;background-image:
+    linear-gradient(104deg,transparent 0%,rgba(96,224,238,.20) 24%,rgba(170,246,255,.36) 36%,rgba(84,214,234,.16) 46%,transparent 60%,rgba(120,238,248,.22) 76%,transparent 100%),
+    repeating-linear-gradient(102deg,transparent 0 20px,rgba(150,244,255,.14) 22px 24px,transparent 26px 50px);
+  background-size:240% 100%,200% 200%;background-repeat:repeat-x,repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 56%,#000 100%);mask-image:linear-gradient(180deg,transparent 20%,#000 56%,#000 100%);
+  filter:blur(1.2px);animation:zpWaterSweep 7.6s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.zp-card[data-zone="04"] .zp-fx::after{
+  inset:0;background-image:
+    radial-gradient(22% 9% at 22% 64%, rgba(150,244,255,.55), transparent 70%),
+    radial-gradient(26% 10% at 56% 76%, rgba(104,226,242,.5), transparent 72%),
+    radial-gradient(20% 8% at 80% 58%, rgba(160,248,255,.46), transparent 70%),
+    radial-gradient(18% 8% at 38% 44%, rgba(120,234,248,.4), transparent 70%);
+  background-size:200% 100%;background-repeat:repeat-x;filter:blur(1px);
+  animation:zpWaterCaustic 9.2s cubic-bezier(.45,.05,.55,.95) infinite reverse;
+}
+@keyframes zpWaterSweep{
+  0%{background-position:0% 0,0 0;opacity:.32;}
+  50%{background-position:64% 0,-92px 34px;opacity:.9;}
+  100%{background-position:128% 0,-184px 0;opacity:.32;}
+}
+@keyframes zpWaterCaustic{
+  0%{background-position:0 0;opacity:.22;transform:translateY(0) scaleY(1);}
+  50%{background-position:52% 0;opacity:.78;transform:translateY(-3px) scaleY(1.02);}
+  100%{background-position:104% 0;opacity:.22;transform:translateY(0) scaleY(1);}
+}
+
+/* 05 포자림 — 느리게 떠다니는 민트 포자 입자 소량 */
+.zp-card[data-zone="05"] .zp-fx{opacity:.9;}
+.zp-card[data-zone="05"] .zp-fx::before{
+  inset:0;background-image:radial-gradient(circle,rgba(140,255,200,.8) 0 1.7px,transparent 3.6px),radial-gradient(circle,rgba(110,240,170,.6) 0 1.2px,transparent 2.9px);
+  background-size:64px 112px,96px 152px;background-repeat:repeat;filter:blur(.4px);opacity:.7;
+  animation:zpSpores 15s linear infinite;
+}
+.zp-card[data-zone="05"] .zp-fx::after{
+  inset:0;background-image:radial-gradient(circle,rgba(170,255,215,.6) 0 1px,transparent 2.5px);
+  background-size:124px 174px;background-repeat:repeat;opacity:.45;animation:zpSpores 21s linear infinite reverse;
+}
+@keyframes zpSpores{
+  0%{background-position:0 10%,30px 10%,0 0;transform:translate(0,4%);}
+  50%{transform:translate(2%,-2%);}
+  100%{background-position:24px -110%,-12px -158%,0 0;transform:translate(0,4%);}
+}
+
+/* 06 철종탑 — 따뜻한 황동 빛결 맥박 + 금빛 먼지 소량 */
+.zp-card[data-zone="06"] .zp-fx{opacity:.9;}
+.zp-card[data-zone="06"] .zp-fx::before{
+  background:
+    radial-gradient(40% 32% at 50% 38%, rgba(255,205,120,.24), transparent 70%),
+    radial-gradient(28% 24% at 24% 58%, rgba(230,180,90,.15), transparent 72%);
+  filter:blur(3px);animation:zpBrassPulse 5.8s ease-in-out infinite;
+}
+.zp-card[data-zone="06"] .zp-fx::after{
+  inset:0;background-image:radial-gradient(circle,rgba(255,220,150,.8) 0 1px,transparent 2.5px);
+  background-size:82px 132px;background-repeat:repeat;opacity:.42;
+  animation:zpDust 17s linear infinite;
+}
+@keyframes zpBrassPulse{0%,100%{opacity:.35;}50%{opacity:.92;}}
+@keyframes zpDust{0%{background-position:0 0;}100%{background-position:18px -132px;}}
+
+/* 07 제로 하버 — 옅은 해무 흐름 + 느린 적색 등대 빔 스윕 */
+.zp-card[data-zone="07"] .zp-fx{opacity:.9;}
+.zp-card[data-zone="07"] .zp-fx::before{
+  background:linear-gradient(180deg,transparent 26%,rgba(170,215,225,.14) 52%,rgba(180,222,232,.20) 68%,transparent 92%);
+  background-size:180% 100%;filter:blur(2px);animation:zpHarborFog 17s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.zp-card[data-zone="07"] .zp-fx::after{
+  inset:0;transform-origin:78% 46%;
+  background:conic-gradient(from 210deg at 78% 46%, transparent 0deg, rgba(255,84,62,.34) 7deg, rgba(255,96,74,.14) 17deg, transparent 28deg, transparent 360deg);
+  filter:blur(2px);opacity:0;animation:zpBeacon 9s ease-in-out infinite;
+}
+@keyframes zpHarborFog{0%{background-position:0% 0;opacity:.42;}50%{background-position:70% 0;opacity:.9;}100%{background-position:140% 0;opacity:.42;}}
+@keyframes zpBeacon{0%,100%{opacity:0;transform:rotate(-7deg);}20%{opacity:.5;}40%{opacity:.12;}60%{opacity:.56;transform:rotate(7deg);}80%{opacity:.08;}}
+
+/* ---------------------------------------------------------
+   ④ 04 길드 얼굴 칩 — 얼굴 0px 침범 없이 테두리 바깥 3px 링에만
+   모이라이(앰버): 대각 황금 포일 스윕 6.4s · 케르베로스(민트): 레이더 라인 스핀 5.4s · 카두세우스(로즈): 홀로 글린트 + 테두리 맥박 5.6s
+   --------------------------------------------------------- */
+.cg-face-imgwrap{position:relative;flex:none;display:block;width:68px;height:68px;}
+.cg-face-imgwrap .cg-face-img{width:100%;height:100%;}
+.cg-face-fx{position:absolute;inset:-3px;z-index:5;pointer-events:none;display:block;}
+.cg-face-fx::before{content:'';position:absolute;inset:0;padding:3px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;opacity:0;transition:opacity .3s ease;
+}
+.cg-face-fx::after{content:'';position:absolute;inset:0;pointer-events:none;}
+.cg[data-guild="crew"] .cg-face-fx{animation:cgCrewGlow 6.4s ease-in-out infinite;}
+.cg[data-guild="crew"] .cg-face-fx::before{
+  opacity:1;background:linear-gradient(115deg,rgba(255,222,164,0) 26%,rgba(255,232,186,.0) 34%,rgba(255,226,170,.95) 47%,rgba(224,139,60,.98) 52%,rgba(255,222,164,0) 64%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:150% 0;
+  animation:cgFoilSweep 6.4s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.cg[data-guild="crew"] .cg-face-fx::after{
+  background:radial-gradient(circle at 0 0,rgba(255,214,150,.9) 0 1.4px,transparent 3px),radial-gradient(circle at 100% 100%,rgba(255,214,150,.9) 0 1.4px,transparent 3px);
+  opacity:.7;
+}
+@keyframes cgFoilSweep{0%{background-position:150% 0;}52%,100%{background-position:-140% 0;}}
+@keyframes cgCrewGlow{0%,100%{box-shadow:0 0 0 rgba(224,139,60,0);}50%{box-shadow:0 0 12px 1px rgba(224,139,60,.34);}}
+
+.cg[data-guild="rust"] .cg-face-fx::before{
+  opacity:1;background:conic-gradient(from 0deg,rgba(42,169,138,0) 0deg,rgba(42,169,138,0) 246deg,rgba(125,255,215,.24) 308deg,rgba(125,255,215,.95) 350deg,rgba(236,255,248,.95) 357deg,rgba(42,169,138,0) 360deg);
+  animation:cgRadarSpin 5.4s linear infinite;
+}
+.cg[data-guild="rust"] .cg-face-fx::after{
+  background:
+    radial-gradient(circle at 0 0,rgba(150,255,220,.95) 0 1.6px,transparent 3.2px),
+    radial-gradient(circle at 100% 0,rgba(150,255,220,.7) 0 1.2px,transparent 2.8px),
+    radial-gradient(circle at 0 100%,rgba(150,255,220,.7) 0 1.2px,transparent 2.8px),
+    radial-gradient(circle at 100% 100%,rgba(150,255,220,.95) 0 1.6px,transparent 3.2px);
+  animation:cgMintGlow 5.4s ease-in-out infinite;
+}
+@keyframes cgRadarSpin{to{transform:rotate(360deg);}}
+@keyframes cgMintGlow{0%,100%{opacity:.22;}45%{opacity:.95;}65%{opacity:.45;}}
+
+.cg[data-guild="dead"] .cg-face-fx{animation:cgRosePulse 5.6s ease-in-out infinite;}
+.cg[data-guild="dead"] .cg-face-fx::before{
+  opacity:1;background:linear-gradient(125deg,rgba(240,29,82,0) 18%,rgba(240,29,82,.92) 38%,rgba(255,176,214,.96) 48%,rgba(126,222,255,.78) 58%,rgba(240,29,82,0) 78%);
+  background-size:280% 100%;background-repeat:no-repeat;background-position:140% 0;
+  animation:cgHoloSweep 5.6s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.cg[data-guild="dead"] .cg-face-fx::after{
+  background:linear-gradient(180deg,rgba(255,150,190,.5),transparent 30%,transparent 70%,rgba(255,150,190,.5));
+  opacity:.35;mix-blend-mode:screen;
+}
+@keyframes cgHoloSweep{0%{background-position:140% 0;}56%,100%{background-position:-110% 0;}}
+@keyframes cgRosePulse{0%,100%{box-shadow:0 0 0 rgba(240,29,82,0);}50%{box-shadow:0 0 11px 1px rgba(240,29,82,.44);}}
+
+/* CAR 01~08 — 객실 조명 아주 은은한 맥박 + 틀 마감 */
+.trd-frame::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(244,241,234,.08),inset 0 0 26px rgba(0,0,0,.34);}
+.trd-frame::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(62% 52% at 50% 42%,rgba(255,212,152,.12),transparent 70%),linear-gradient(180deg,rgba(255,224,180,.06),transparent 30%);
+  animation:trdCabinBreath 6.6s ease-in-out infinite;}
+@keyframes trdCabinBreath{0%,100%{opacity:.35;}50%{opacity:1;}}
+
+/* ---------------------------------------------------------
+   모바일 (≤860px)
+   --------------------------------------------------------- */
+@media (max-width:860px){
+  .tb-bg{height:auto;-webkit-mask-image:none;mask-image:none;}
+  .tb-bg img{height:auto;aspect-ratio:16/9;object-position:50% 54%;}
+  .tb-fx{height:56.25vw;}
+  .cg-face-imgwrap{width:56px;height:56px;}
+  .zp-stencil{left:50%;top:7px;font-size:6.6px;letter-spacing:.12em;padding:2px 5px;}
+  .zp-window{border-width:5px;}
+  .zp-rivets{background-position:9px 9px,calc(100% - 18px) 9px,9px calc(100% - 18px),calc(100% - 18px) calc(100% - 18px);}
+}
+
+/* ---------------------------------------------------------
+   prefers-reduced-motion — 모든 모션 정지(정적 상태 유지)
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .tb-bg img,.tb-fog,.tb-beam,.tb-lamp{animation:none !important;}
+  .tb-bg img{transform:scale(1.006);}
+  .iso-glow{animation:none !important;opacity:var(--glo-c);}
+  .iso-dot{animation:none !important;opacity:.7;transform:translate(-50%,-50%) scale(1);}
+  .iso-water,.iso-water::before{animation:none !important;}
+  .iso-frame[data-zone="04"] .iso-water{opacity:.5;}
+  .zp-card img{animation:none !important;transform:scale(1.018);}
+  .zp-glass,.zp-fx::before,.zp-fx::after{animation:none !important;}
+  .zp-card[data-zone="02"] .zp-fx::after,.zp-card[data-zone="03"] .zp-fx::before,.zp-card[data-zone="03"] .zp-fx::after{opacity:.5;}
+  .zp-card[data-zone="06"] .zp-fx::before{opacity:.6;}
+  .cg-face-fx,.cg-face-fx::before,.cg-face-fx::after{animation:none !important;}
+  .cg[data-guild="crew"] .cg-face-fx::before,.cg[data-guild="rust"] .cg-face-fx::before,.cg[data-guild="dead"] .cg-face-fx::before{opacity:.55;}
+  .trd-frame::after{animation:none !important;opacity:.5;}
 }
 </style>
 
@@ -3716,10 +4189,10 @@ li.rv{transform:translateY(12px);}
 </header>
 
 <!-- =========================================================
-     ENTRY GATE — 매트 블랙 포일 BOARDING PASS 승차권 (v7.14)
-     2겹 크림 부본 · 각인 우로보로스 · 포일 글린트 · 원형 검표 도장
-     클릭/스와이프 → 도장 → 절취선 zip → 게이트 열림
-     안쪽 비주얼 슬롯(#gateMediaSlot)은 스크립트 상단 GATE_MEDIA 로 교체
+     ENTRY GATE — 가로형 매트 블랙 포일 BOARDING PASS 승차권 (v7.15)
+     한 장의 가로형 티켓 · 2겹 크림 부본 · 각인 우로보로스 · 포일 글린트 · 원형 검표 도장
+     GATE_MEDIA = 티켓 전체 배경 레이어(opacity .30 · 텍스트 아래)
+     클릭/스와이프 → 도장 쾅 → 앰버 커터 횡단 → 크림 2겹 부본 낙하 → 본표 들림 → 커튼 걷힘
      ========================================================= -->
 <section id="gate" class="gate" aria-labelledby="gateTitle">
   <div class="gate-head mono"><span>OUROBOROS</span><span>LINE 00 · CIRCULAR RAIL ARCHIVE</span></div>
@@ -3727,6 +4200,7 @@ li.rv{transform:translateY(12px);}
     <div class="ticket" id="ticket">
       <div class="ticket-under" aria-hidden="true"></div>
       <div class="ticket-main">
+        <div class="tk-bg" id="gateMediaSlot" data-media="none" aria-hidden="true"></div>
         <span class="tk-engrave" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
         <span class="tk-clip" aria-hidden="true">
           <span class="tk-glint"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
@@ -3739,10 +4213,13 @@ li.rv{transform:translateY(12px);}
           </span>
           <span class="tk-no mono"><em>NO.</em> L00—0000</span>
         </div>
-        <div class="tk-copy">
-          <span class="tk-kicker mono">LINE 00 · 가칭 · 초안</span>
-          <h1 id="gateTitle" class="tk-title">우로보로스</h1>
-          <p class="tk-quote serif">“37년 전, 대기 정화 탑이 폭발했다. 그 뒤로 이 차만이 맑은 공기를 달고 대륙을 돈다.”</p>
+        <div class="tk-body">
+          <div class="tk-lead">
+            <span class="tk-kicker mono">LINE 00 · 가칭 · 초안</span>
+            <h1 id="gateTitle" class="tk-title">우로보로스</h1>
+            <p class="tk-quote serif">“37년 전, 대기 정화 탑이 폭발했다. 그 뒤로 이 차만이 맑은 공기를 달고 대륙을 돈다.”</p>
+            <div class="tk-status mono"><span class="tk-led" aria-hidden="true"></span>탑승 대기 · PLATFORM 00</div>
+          </div>
           <dl class="tk-spec">
             <div><dt class="mono">승객 PASSENGER</dt><dd>{user}</dd></div>
             <div><dt class="mono">게이트 GATE</dt><dd>00</dd></div>
@@ -3751,55 +4228,50 @@ li.rv{transform:translateY(12px);}
             <div><dt class="mono">정원 CAPACITY</dt><dd>~100</dd></div>
             <div><dt class="mono">노선 ROUTE</dt><dd>01 → 06 <em>(+07 SEALED)</em></dd></div>
           </dl>
-          <div class="tk-status mono"><span class="tk-led" aria-hidden="true"></span>탑승 대기 · PLATFORM 00</div>
         </div>
-        <!-- 비주얼 슬롯: 기본 = 각인 메달리온 · GATE_MEDIA 의 type 이 image/video 면 그 미디어로 채워짐 (슬롯 크기 고정 · 레이아웃 이동 0) -->
-        <div class="tk-media" id="gateMediaSlot" data-media="none">
-          <span class="tk-media-frame" aria-hidden="true"></span>
-          <span class="tk-media-tag mono" aria-hidden="true">Ticket Face</span>
-          <span class="tk-media-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
-          <span class="tk-media-cap mono">VISUAL SLOT · 추후 등록</span>
-        </div>
+        <!-- 검표 도장 — -12° 원형 앰버 잉크 · BOARDING APPROVED (우측 끝단 · 문안을 가리지 않음) -->
+          <div class="tk-stamp" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none" focusable="false">
+              <defs>
+                <path id="tkStampTop" d="M 26 100 A 74 74 0 0 1 174 100"/>
+                <path id="tkStampBot" d="M 26 100 A 74 74 0 0 0 174 100"/>
+                <filter id="tkStampInk" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+                  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.1" result="m"/>
+                  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+                </filter>
+              </defs>
+              <g filter="url(#tkStampInk)">
+                <circle cx="100" cy="100" r="94" stroke="#E08B3C" stroke-width="3.2"/>
+                <circle cx="100" cy="100" r="66" stroke="#E08B3C" stroke-width="1.6"/>
+                <circle cx="100" cy="100" r="60" stroke="#E08B3C" stroke-width="1"/>
+                <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="16" letter-spacing="1.8" fill="#E08B3C"><textPath href="#tkStampTop" startOffset="50%" text-anchor="middle">BOARDING APPROVED</textPath></text>
+                <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#E08B3C"><textPath href="#tkStampBot" startOffset="50%" text-anchor="middle">LINE 00 · OUROBOROS RAIL CORP.</textPath></text>
+                <path d="M55 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
+                <path d="M137 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
+                <g transform="translate(86,50) scale(0.58)" stroke="#E08B3C" fill="#E08B3C">
+                  <path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" fill="none" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M21.3 4.1 17.8 8.7 15.6 3.1z" stroke="none"/>
+                  <circle cx="24" cy="24" r="11.5" fill="none" stroke-width="1.3" opacity=".55"/>
+                  <circle cx="24" cy="24" r="2.8" stroke="none"/>
+                </g>
+                <text x="100" y="129" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="40" letter-spacing="2" fill="#E08B3C">00</text>
+                <text x="100" y="150" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-weight="800" font-size="11.5" letter-spacing="2" fill="#E08B3C">플랫폼</text>
+              </g>
+            </svg>
+          </div>
       </div>
       <div class="tk-perf" aria-hidden="true"><span class="tk-zip"><i class="tk-zip-fiber"></i></span><span class="tk-cut"></span></div>
-      <div class="tk-stub" id="ticketStub">
-        <div class="stub-info">
-          <span class="mono">STUB · 승차권 절취</span>
-          <span class="stub-route">순환 철로 · ROUND TRIP</span>
-          <span class="barcode" aria-hidden="true"></span>
+      <div class="tk-stub-wrap">
+        <span class="tk-stub-copy" aria-hidden="true"></span>
+        <div class="tk-stub" id="ticketStub">
+          <div class="stub-info">
+            <span class="mono">STUB · 승차권 절취</span>
+            <span class="stub-route">순환 철로 · ROUND TRIP</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+          <button id="boardBtn" class="btn-board" type="button"><span>승차하기</span><span aria-hidden="true">→</span></button>
         </div>
-        <button id="boardBtn" class="btn-board" type="button"><span>승차하기</span><span aria-hidden="true">→</span></button>
-      </div>
-      <!-- 검표 도장 — -12° 원형 앰버 잉크 · BOARDING APPROVED · 우상단 슬롯 모서리(문안을 가리지 않음) -->
-      <div class="tk-stamp" aria-hidden="true">
-        <svg viewBox="0 0 200 200" fill="none" focusable="false">
-          <defs>
-            <path id="tkStampTop" d="M 26 100 A 74 74 0 0 1 174 100"/>
-            <path id="tkStampBot" d="M 26 100 A 74 74 0 0 0 174 100"/>
-            <filter id="tkStampInk" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
-              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -0.1" result="m"/>
-              <feComposite in="SourceGraphic" in2="m" operator="in"/>
-            </filter>
-          </defs>
-          <g filter="url(#tkStampInk)">
-            <circle cx="100" cy="100" r="94" stroke="#E08B3C" stroke-width="3.2"/>
-            <circle cx="100" cy="100" r="66" stroke="#E08B3C" stroke-width="1.6"/>
-            <circle cx="100" cy="100" r="60" stroke="#E08B3C" stroke-width="1"/>
-            <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="16" letter-spacing="1.8" fill="#E08B3C"><textPath href="#tkStampTop" startOffset="50%" text-anchor="middle">BOARDING APPROVED</textPath></text>
-            <text font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#E08B3C"><textPath href="#tkStampBot" startOffset="50%" text-anchor="middle">LINE 00 · OUROBOROS RAIL CORP.</textPath></text>
-            <path d="M55 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
-            <path d="M137 100 l4 -4 4 4 -4 4z" fill="#E08B3C"/>
-            <g transform="translate(86,50) scale(0.58)" stroke="#E08B3C" fill="#E08B3C">
-              <path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" fill="none" stroke-width="2" stroke-linecap="round"/>
-              <path d="M21.3 4.1 17.8 8.7 15.6 3.1z" stroke="none"/>
-              <circle cx="24" cy="24" r="11.5" fill="none" stroke-width="1.3" opacity=".55"/>
-              <circle cx="24" cy="24" r="2.8" stroke="none"/>
-            </g>
-            <text x="100" y="129" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="40" letter-spacing="2" fill="#E08B3C">00</text>
-            <text x="100" y="150" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-weight="800" font-size="11.5" letter-spacing="2" fill="#E08B3C">플랫폼</text>
-          </g>
-        </svg>
       </div>
     </div>
     <p class="gate-hint mono">승차권을 누르면 개찰 도장이 찍히고, 열차에 오릅니다</p>
@@ -3870,8 +4342,9 @@ li.rv{transform:translateY(12px);}
 
     <!-- 02 · 순환 열차 우로보로스 — full-bleed cinematic band (new train art) -->
     <article class="train-band" id="train" aria-labelledby="trainTitle">
-      <div class="tb-bg" aria-hidden="true"><img src="./images/ouroboros-train-bg.webp" alt="" width="1344" height="756"></div>
+      <div class="tb-bg" aria-hidden="true"><img src="./images/ouroboros-train-bg.webp" alt="" width="1344" height="756"><span class="tb-fog tb-fog--a"></span><span class="tb-fog tb-fog--b"></span></div>
       <div class="tb-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tb-fx" aria-hidden="true"><span class="tb-beam tb-beam--a"></span><span class="tb-beam tb-beam--b"></span><span class="tb-lamp"></span></div>
       <div class="tb-in">
         <div class="tb-top mono">
           <span>FIG. 02 — OUROBOROS</span>
@@ -6295,8 +6768,10 @@ li.rv{transform:translateY(12px);}
           <button class="atlas-chip atlas-chip--spur" type="button" data-zone="07" style="--c:#C93B22" aria-pressed="false" aria-label="07 제로 하버 역 — 구역 상세 보기"><i>07</i><b>제로 하버</b></button>
         </div>
       <article class="zone-panel" id="zonePanel" aria-live="polite">
-        <figure class="zp-card">
+        <figure class="zp-card" id="zpCard" data-zone="01">
           <img id="zpImg" src="./images/zone-01.png" alt="01 재터 구역 배경" width="1344" height="756">
+          <span class="zp-fx" aria-hidden="true"></span>
+          <span class="zp-window" aria-hidden="true"><i class="zp-glass"></i><i class="zp-rivets"></i><span class="zp-stencil mono" id="zpStencil">CAR WINDOW · 01 ASH</span></span>
           <span class="zp-num" id="zpNum" aria-hidden="true">01</span>
           <div class="zp-over">
             <div class="zp-head">
@@ -6328,6 +6803,9 @@ li.rv{transform:translateY(12px);}
             <div class="iso-frame" id="isoFrame">
               <div class="iso-cam" id="isoCam">
                 <img id="zpSpotImg" alt="" width="1344" height="756" hidden>
+                <span class="iso-glow" id="zpSpotGlow" aria-hidden="true"></span>
+                <span class="iso-water" aria-hidden="true"></span>
+                <span class="iso-dots" id="isoDots" aria-hidden="true"></span>
                 <span class="iso-spot" id="isoSpot" aria-hidden="true"><i class="iso-spot-glow"></i><i class="iso-spot-ring"></i><i class="iso-spot-ring iso-spot-ring--late"></i></span>
                 <svg class="iso-pins" id="isoPins" viewBox="0 0 1344 756" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="세부 구역 핀" hidden></svg>
                 <div class="iso-nums" id="isoNums" role="group" aria-label="세부 구역 숫자 핀"></div>
@@ -6650,11 +7128,12 @@ li.rv{transform:translateY(12px);}
 
 <script>
 /* =========================================================
-   LINE 00 v7.14 — GATE MEDIA (첫 화면 승차권 안쪽 비주얼 슬롯 · 1줄 설정)
-   · 지금은 'none' — 각인 우로보로스 메달리온 + VISUAL SLOT 캡션이 기본으로 보입니다.
+   LINE 00 v7.15 — GATE MEDIA (첫 화면 승차권 전체 배경 레이어 · 1줄 설정)
+   · 지금은 'none' — 매트 블랙 + 마이크로 도트 + 각인 우로보로스 마크만 보입니다.
    · 캐릭터 얼굴 이미지 : type:'image', src:'./images/gate/gate-face.webp'
    · 루프 영상          : type:'video', src:'./images/gate/gate-loop.mp4', poster:'./images/gate/gate-face.webp' (poster는 선택)
-   경로는 이 index.html 기준 상대경로. 슬롯 크기는 고정이라 교체해도 레이아웃은 밀리지 않습니다.
+   경로는 이 index.html 기준 상대경로. 티켓 전체 배경에 opacity .30 · object-fit:cover 로 깔리고(텍스트/마크/도장 아래 레이어),
+   레이어가 absolute 라 교체해도 레이아웃은 밀리지 않습니다.
    (예: { type: 'image', src: './images/cast/win.webp', poster: '', alt: '우로보로스 티켓 비주얼' })
    ========================================================= */
 const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 티켓 비주얼' };
@@ -7554,7 +8033,6 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       el.alt = cfg.alt || '';
       el.decoding = 'async';
       el.style.objectFit = 'cover';
-      el.style.objectPosition = '50% 18%';
     }
     el.className = 'tk-media-el';
     gateSlot.insertBefore(el, gateSlot.firstChild);
@@ -7589,7 +8067,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     gate.classList.add('is-torn');
     ticket.classList.add('is-torn');
     BGM.start();
-    const wait = reduceMotion() ? 0 : 900;
+    const wait = reduceMotion() ? 0 : 1000;
     clearTimeout(boardTimer);
     boardTimer = setTimeout(() => {
       gate.classList.add('is-done');
@@ -7726,6 +8204,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
      · 구역 상세 카드 안에 세부 스팟(4곳) 탭 — 클릭 시 한 줄 설명·위험도/역할 메모 전환
      --------------------------------------------------------- */
   const zpImg = $('#zpImg'), zpCode = $('#zpCode'), zpName = $('#zpName'), zpForm = $('#zpForm'), zpItems = $('#zpItems'), zpLink = $('#zpLink'), zonePanel = $('#zonePanel');
+  const zpCard = $('#zpCard'), zpStencil = $('#zpStencil');
   const zpQuote = $('#zpQuote'), zpRisk = $('#zpRisk'), zpRiskBar = $('#zpRiskBar');
   const zpNum = $('#zpNum'), zpEn = $('#zpEn'), zpLore = $('#zpLore');
   const zpSpotTabs = $('#zpSpotTabs'), zpSpotPanel = $('#zpSpotPanel'), zpSpotName = $('#zpSpotName'), zpSpotDesc = $('#zpSpotDesc');
@@ -7742,6 +8221,17 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
   const isoRow = $('#zpSpotSlot'), isoPins = $('#isoPins'), isoCap = $('#isoCap'), isoCapNo = $('#isoCapNo'), isoCapName = $('#isoCapName'), isoCapDesc = $('#isoCapDesc');
   const isoNums = $('#isoNums'), isoList = $('#isoList'), isoFocus = $('#isoFocus'), isoZoomBtn = $('#isoZoomBtn'), isoFrameBox = $('#isoFrame'), isoScrollBox = $('#isoScroll');
   const isoCam = $('#isoCam'), isoSpot = $('#isoSpot'), isoResetBtn = $('#isoResetBtn');
+  const isoGlow = $('#zpSpotGlow'), isoDots = $('#isoDots');
+  /* v7.15 — 구역별 포인트 등불 좌표(1344×756 기준 % · 03·06·07 은 1~2개 저투명도로 절제) */
+  const ISO_DOTS = {
+    '01': [{ x: 69.6, y: 23.8, c: '#FFB347', s: 2.6, d: 0 }, { x: 47.6, y: 50.0, c: '#FFC56B', s: 3.1, d: .7 }, { x: 25.0, y: 36.6, c: '#FFA94D', s: 2.8, d: 1.3 }, { x: 48.7, y: 14.3, c: '#FFD27A', s: 3.4, d: .4 }],
+    '02': [{ x: 73.7, y: 50.0, c: '#5FE6F2', s: 2.2, d: 0 }, { x: 49.7, y: 39.7, c: '#FF4FD0', s: 2.6, d: .5 }, { x: 49.7, y: 32.3, c: '#FF5C9E', s: 1.9, d: 1.1 }, { x: 74.8, y: 59.8, c: '#FF5C9E', s: 2.4, d: 1.6 }],
+    '03': [{ x: 28.1, y: 44.2, c: '#DCEBFF', s: 3.6, d: 0 }, { x: 55.7, y: 69.0, c: '#CFE4FF', s: 4.2, d: 1.2 }],
+    '04': [{ x: 52.1, y: 46.3, c: '#6FF0FF', s: 2.8, d: 0 }, { x: 35.0, y: 27.1, c: '#8AF6FF', s: 3.2, d: .8 }, { x: 51.3, y: 67.7, c: '#FF8A6B', s: 2.4, d: 1.4 }, { x: 29.8, y: 54.2, c: '#6FF0FF', s: 3.0, d: .4 }],
+    '05': [{ x: 51.3, y: 43.7, c: '#7CF5C0', s: 3.4, d: 0 }, { x: 52.1, y: 19.8, c: '#9AFFD0', s: 2.9, d: .8 }, { x: 61.0, y: 56.2, c: '#5BD98A', s: 3.8, d: 1.5 }, { x: 81.1, y: 49.2, c: '#7CF5C0', s: 3.1, d: .4 }],
+    '06': [{ x: 42.5, y: 24.5, c: '#FFD27A', s: 4.4, d: 0 }, { x: 52.1, y: 17.2, c: '#FF5A4A', s: 2.8, d: 1.5 }],
+    '07': [{ x: 50.2, y: 60.8, c: '#FF5A45', s: 3.6, d: 0 }, { x: 35.0, y: 37.0, c: '#FF7A66', s: 4.2, d: 1.2 }]
+  };
   const isoPop = $('#isoPop'), isoPopN = $('#isoPopN'), isoPopName = $('#isoPopName'), isoPopDesc = $('#isoPopDesc'), isoPopMark = $('#isoPopMark'), isoPopClose = $('#isoPopClose');
   function isoPopHide() { if (isoPop) isoPop.hidden = true; }
   /* v7.10 — 선택한 핀 바로 위(여백 부족 시 아래)에 붙는 미니 플로팅 태그. 프레임 좌표(px)로 계산해 scale(1.65) 줌에서도 글자 크기 고정 */
@@ -8145,6 +8635,20 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
           zpSpotImg.hidden = true; zpSpotImg.removeAttribute('src');
           if (zpSpotPh) zpSpotPh.hidden = false;
         }
+      }
+      /* v7.15 — 발광 윗장(0px 정렬) · 수면 윤슬 · 포인트 등불 · 객실 창문 스텐실 */
+      if (isoGlow) {
+        const g = spotImg ? spotImg.replace(/-iso-base\.png$/, '-iso-base-glow.webp') : '';
+        const gu = (g && g !== spotImg) ? `url("${g}")` : 'none';
+        if (isoGlow.dataset.src !== gu) { isoGlow.dataset.src = gu; isoGlow.style.backgroundImage = gu; }
+      }
+      if (isoFrameBox) isoFrameBox.dataset.zone = st.id;
+      if (zpCard) zpCard.dataset.zone = st.id;
+      if (zpStencil) zpStencil.textContent = `CAR WINDOW · ${st.id} ${String(st.code || '').split('-')[0]}`;
+      if (isoDots && isoDots.dataset.zone !== st.id) {
+        isoDots.dataset.zone = st.id;
+        isoDots.innerHTML = (ISO_DOTS[st.id] || []).map(d =>
+          `<i class="iso-dot" style="left:${d.x}%;top:${d.y}%;--c:${d.c};--d:${d.d || 0}s;--s:${d.s || 2.8}s"></i>`).join('');
       }
       if (isoPins && isoPins.dataset.zone !== st.id) { isoPins.dataset.zone = st.id; buildIsoPins(st.id); }
       isoPinFromSpot(sp.code);
@@ -9094,7 +9598,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         const iw = (100 / f.vw).toFixed(1), il = (50 - f.fx * 100 / f.vw).toFixed(1), it = (50 - f.fy * 100 / f.vw).toFixed(1);
         const src = c.avatar || L.ART.cut[c.key];
         return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 도시에 열기">` +
-          `<span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}></span>` +
+          `<span class="cg-face-imgwrap"><span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}></span><span class="cg-face-fx" aria-hidden="true"></span></span>` +
           `<span class="cg-face-txt">` +
             `<span class="cg-face-code mono">${c.key} · ${c.en}</span>` +
             `<strong class="cg-face-name">${c.name}</strong>` +
@@ -9106,7 +9610,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       const faceSlot = (s, k) => {
         const code = String(s.code).replace('—', '-');
         return `<div class="cg-face cg-face--slot" style="--cacc:${g.accent}" aria-label="빈 슬롯 ${code}">` +
-          `<span class="cg-face-img"><span class="cg-slot-code mono">${code}</span></span>` +
+          `<span class="cg-face-imgwrap"><span class="cg-face-img"><span class="cg-slot-code mono">${code}</span></span><span class="cg-face-fx" aria-hidden="true"></span></span>` +
           `<span class="cg-face-txt">` +
             `<span class="cg-face-code mono">${code} · ???</span>` +
             `<strong class="cg-face-name">미공개</strong>` +
