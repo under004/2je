@@ -7455,7 +7455,7 @@ li.rv{transform:translateY(12px);}
         <img class="th-art-wide" id="thArtWide" alt="">
         <div class="th-art-top">
           <span class="th-brand" id="thBrand">OUROBOROS — PASSENGER DOSSIER</span>
-          <span class="th-file" id="thFile">FILE 01 / 10</span>
+          <span class="th-file" id="thFile">FILE 01 / 11</span>
         </div>
         <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
         <span class="th-art-sign">
@@ -7469,7 +7469,7 @@ li.rv{transform:translateY(12px);}
         <div class="th-scene-bar">
           <span class="th-rec"><i aria-hidden="true"></i>REC</span>
           <span class="th-sk">● SCENE · 개인 영상 / 명장면</span>
-          <span class="th-sn" id="thSceneNo">SCENE 01 / 10</span>
+          <span class="th-sn" id="thSceneNo">SCENE 01 / 11</span>
         </div>
         <div class="th-scene-frame" id="thSceneFrame" data-video-src="">
           <div class="th-scene-media" id="thSceneMedia"></div>
@@ -7508,7 +7508,7 @@ li.rv{transform:translateY(12px);}
 
       <footer class="th-nav">
         <button class="mbtn" id="cmPrev" type="button"><span aria-hidden="true">←</span> PREV · <b id="cmPrevName">제인</b></button>
-        <span class="m-count" id="cmCount">01 / 10</span>
+        <span class="m-count" id="cmCount">01 / 11</span>
         <button class="mbtn" id="cmNext" type="button"><b id="cmNextName">클라인</b> · NEXT <span aria-hidden="true">→</span></button>
       </footer>
     </div>
@@ -7646,7 +7646,8 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       cut: {
         'L0-01': './images/cast/win.webp',
         'L0-02': './images/cast/nerdri.webp?v=1',
-        'L0-03': './images/cast/philip.webp?v=1',
+        'L0-03': './images/cast/philip.webp?v=2',
+        'L0-04': './images/cast/jamal.webp?v=1',
         'RD-01': './images/cast/hector.webp?v=1',
         'RD-02': './images/cast/raios.webp',
         'RD-03': './images/cast/ein.webp',
@@ -8262,7 +8263,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
 
     CHAR_ZONE: {
       'CD-01': '02 네온구 · 정차 승강장', 'CD-02': '02 네온구 · 임시 의무실', 'CD-03': '02 네온구 · 지하 신호망',
-      'L0-01': '기관실 · CAR 01', 'L0-02': '기차 내부 · 정비', 'L0-03': '04 유리 온실 · 05 다이닝', 'L0-04': '04 정화 에어락 · 승강장',
+      'L0-01': '기관실 · CAR 01', 'L0-02': '기차 내부 · 정비', 'L0-03': '04 유리 온실 · 05 다이닝', 'L0-04': '07 의무실 · 연구실',
       'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
     CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
@@ -8276,7 +8277,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
          v7.10-order — 케르베로스 순서 변경: RD-01 헥토르 → RD-02 라이오스 → RD-03 에인 → RD-04 빈 슬롯.
          v7.10-pesri — 케르베로스 4인 완전체: RD-04 페스리 추가 (under004/KC `페스리_1.png` → pesri.webp, `페스리_2.png` → avatar-pesri.webp 512×512 RGB).
          v7.10-cdorder — 카두세우스 순서: CD-01 자드 → CD-02 클라인 → CD-03 제인 (v7.11 최종 · 키·코드·존·성별 일괄).
-         빈 자리(모이라이 3)는 CHARS 에 넣지 않고 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
+         v7.17 — 이젠 필립(새 이미지 교체) · 자말(L0-04 · 과학자) 추가로 11인 전원 완성. 빈 슬롯이 남으면 GUILD_META.count 까지 빈 세로 슬롯으로 렌더한다. */
       { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
         role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '선장 · 상속자',
@@ -8286,7 +8287,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
           ['PERSONALITY · 성격', '판단 · 책임 · 고집. 흔들리는 순간에도 다음 정차를 정하는 목소리는 변하지 않는다.'],
           ['TRAITS · 특징', '기관사 출신 — 코어 소리만으로 상태를 알아챈다. 열차 안에서 태어난 대기업 상속자, 모이라이를 물려받은 기차 선장.'],
           ['BACKGROUND · 배경', '노선과 정차 시간을 정하는 〈우로보로스〉의 최고 책임자. 37년을 버틴 건 시간표를 한 번도 어기지 않았기 때문이라고 굳게 믿는다.'],
-          ['RELATION · 관계', '에어락 경비(L0—04)와 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 닫는 건 경비의 판단.']
+          ['RELATION · 관계', '연구실의 자말(L0—04)과 정차마다 부딪힌다 — 문을 여는 건 선장의 명령, 그 문 너머를 재는 건 연구실의 판단.']
         ],
         scene: { desc: '첫 정차를 앞둔 〈우로보로스〉 관제실. 윈이 콘솔에 다음 정차 좌표를 찍고, 6개월짜리 시간표를 다시 맞춘다.', video: '', still: '' },
         hashtags: ['#모이라이', '#선장'] },
@@ -8307,21 +8308,37 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
         hashtags: ['#모이라이', '#정비공'] },
 
-      /* v7.11-np — under004/KC `필립_1.png` → philip.webp, `필립_2.png` → avatar-philip.webp (512×512 RGB)
+      /* v7.17 — under004/KC `이젠_1.png` → philip.webp, `이젠_2.png` → avatar-philip.webp (512×512 RGB) 새 이미지로 교체
          역할만 확정(바텐더 · 식물 관리). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
       { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 식물 관리',
-        avatar: './images/cast/avatar-philip.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
+        avatar: './images/cast/avatar-philip.webp?v=2', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '바텐더 · 식물 관리', sub: '우로보로스 열차의 바텐더이자 식물(온실) 관리 담당', tagline: '바텐더 · 식물 관리',
         line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '바텐더 · 식물 관리'], ['거점', '04 유리 온실 · 05 다이닝'], ['상태', '탑승 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '세부 설정 준비 중.'],
-          ['TRAITS · 특징', '흑발에 금빛 눈, 흰 셔츠 위 검은 조끼와 나비넥타이.'],
+          ['TRAITS · 특징', '짙은 푸른빛 머리, 주홍빛 눈. 흰 셔츠에 검은 나비넥타이, 검은 조끼 위로 올리브빛 재킷을 걸쳤다.'],
           ['BACKGROUND · 배경', '세부 설정 준비 중.'],
           ['RELATION · 관계', '세부 설정 준비 중.']
         ],
         scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
         hashtags: ['#모이라이', '#바텐더'] },
+
+      /* v7.17 — under004/KC `자말_1.png` → jamal.webp, `자말_2.png` → avatar-jamal.webp (512×512 RGB)
+         모이라이 L0-04 완성 · 역할만 확정(과학자). 성격·배경·관계는 유림님이 주지 않아 '세부 설정 준비 중' 그대로 둔다. */
+      { key: 'L0-04', code: 'L0—04', guild: 'crew', name: '자말', en: 'JAMAL', enFull: 'JAMAL', kw: '과학자',
+        avatar: './images/cast/avatar-jamal.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
+        role: '과학자', sub: '우로보로스 열차의 과학자', tagline: '과학자',
+        line: '“세부 설정 준비 중 — 추후 공개됩니다.”',
+        specs: [['소속', '모이라이 · MOIRAI'], ['역할', '과학자'], ['거점', '07 의무실 · 연구실'], ['상태', '탑승 중 · 현역']],
+        blocks: [
+          ['PERSONALITY · 성격', '세부 설정 준비 중.'],
+          ['TRAITS · 특징', '흑발에 은회색 눈. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치.'],
+          ['BACKGROUND · 배경', '세부 설정 준비 중.'],
+          ['RELATION · 관계', '세부 설정 준비 중.']
+        ],
+        scene: { desc: '〈우로보로스〉 열차 내부 — 장면 스틸 준비 중.', video: '', still: '' },
+        hashtags: ['#모이라이', '#과학자'] },
 
       { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '케르베로스 대장',
         avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
