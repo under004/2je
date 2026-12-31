@@ -3295,17 +3295,12 @@ li.rv{transform:translateY(12px);}
   clip-path:polygon(0 6px,6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);}
 .bgm-btn{width:27px;height:32px;}
 .bgm-btn svg{width:9px;height:9px;}
-.bgm-prev svg,.bgm-next svg{width:8px;height:8px;opacity:.72;}
-.bgm-prev:hover svg,.bgm-next:hover svg{opacity:1;}
 .bgm-info{gap:6px;padding:0 8px 0 5px;}
 .bgm-no{font-size:8px;letter-spacing:.14em;color:#E08B3C;}
 .bgm-info b{font-size:11.5px;}
 .bgm-mute{margin-left:0;}
 .bgm-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,241,234,.12);pointer-events:none;}
 .bgm-prog i{display:block;height:100%;width:0;background:#E08B3C;transition:width .25s linear;}
-.bgm[data-track="1"]{border-left-color:#F01D52;}
-.bgm[data-track="1"] .bgm-no{color:#F01D52;}
-.bgm[data-track="1"] .bgm-prog i{background:#F01D52;}
 @media (max-width:960px){
   .bgm-info,.bgm-mute,.bgm-vol{display:none !important;}
   .bgm{height:34px;padding:0 2px 0 1px;}
@@ -3314,7 +3309,6 @@ li.rv{transform:translateY(12px);}
   .bgm{width:auto !important;height:34px;padding:0 1px 0 0;justify-content:flex-start;gap:0;background:#0E1013;border-color:rgba(244,241,234,.2);border-left:2px solid #E08B3C;}
   .bgm-btn{width:27px;height:32px;}
   .bgm-btn svg{width:9px;height:9px;}
-  .bgm-prev svg,.bgm-next svg{width:8px;height:8px;}
 }
 
 /* ---------- 절제된 택티컬 에디토리얼: 챔퍼 · 헤어라인 · 선택형 글로우 ---------- */
@@ -3458,22 +3452,16 @@ li.rv{transform:translateY(12px);}
       <a href="#roster" data-sec="roster">인물</a>
     </nav>
     <div class="topbar-actions">
-      <!-- BGM — docked inside the top bar so it never covers body text (desktop: flat mini bar · mobile: single square toggle) -->
+      <!-- BGM — docked inside the top bar so it never covers body text (single-track neon citypop loop · desktop: slim strip · mobile: compact toggle) -->
       <aside class="bgm" id="bgm" aria-label="배경 음악">
-        <button class="bgm-btn bgm-prev" id="bgmPrev" type="button" aria-label="이전 트랙">
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M11 1v10L4 6zM2.4 1h1.8v10H2.4z"/></svg>
-        </button>
         <button class="bgm-btn bgm-play" id="bgmPlay" type="button" aria-label="배경 음악 재생" aria-pressed="false">
           <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 0l12 7-12 7z"/></svg>
           <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.2v12H2zM8.8 1H12v12H8.8z"/></svg>
         </button>
-        <button class="bgm-btn bgm-next" id="bgmNext" type="button" aria-label="다음 트랙">
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1v10l7-5zM7.8 1h1.8v10H7.8z"/></svg>
-        </button>
         <div class="bgm-info">
           <span class="bgm-no mono" id="bgmNo">TRACK 01</span>
-          <b class="bgm-title-full" id="bgmTitle">야간선 · 네온 펄스</b>
-          <b class="bgm-title-short" id="bgmShort">야간선</b>
+          <b class="bgm-title-full" id="bgmTitle">네온 시티팝</b>
+          <b class="bgm-title-short" id="bgmShort">네온 시티팝</b>
         </div>
         <button class="bgm-btn bgm-mute" id="bgmMute" type="button" aria-label="음소거" aria-pressed="false">
           <svg class="i-mute-on" viewBox="0 0 14 14" aria-hidden="true"><path d="M0 4.5h2.6L6.5 1v12L2.6 9.5H0zM8.6 4.4l1-1a4.6 4.6 0 0 1 0 7.2l-1-1a3.2 3.2 0 0 0 0-5.2z"/></svg>
@@ -3481,7 +3469,7 @@ li.rv{transform:translateY(12px);}
         </button>
         <input class="bgm-vol" id="bgmVol" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="볼륨">
         <span class="bgm-prog" aria-hidden="true"><i id="bgmProg"></i></span>
-        <audio id="bgmAudio" src="./audio/track-05-nightline.mp3" loop preload="metadata"></audio>
+        <audio id="bgmAudio" src="./audio/track-01-neon-citypop.mp3" loop preload="metadata"></audio>
       </aside>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav">메뉴</button>
       <button class="secret-btn" id="secretOpen" type="button" aria-haspopup="dialog" aria-controls="classified">비밀</button>
@@ -7280,19 +7268,17 @@ li.rv{transform:translateY(12px);}
   stub.addEventListener('click', e => { if (e.target.closest('#boardBtn')) return; board(); });
 
   /* ---------------------------------------------------------
-     BGM — flat bottom-left bar
+     BGM — single-track neon citypop loop docked in the top bar
      --------------------------------------------------------- */
   const BGM = (() => {
-    const bar = $('#bgm'), audio = $('#bgmAudio'), playBtn = $('#bgmPlay'), prevBtn = $('#bgmPrev'), nextBtn = $('#bgmNext'), muteBtn = $('#bgmMute'), vol = $('#bgmVol'), prog = $('#bgmProg');
+    const bar = $('#bgm'), audio = $('#bgmAudio'), playBtn = $('#bgmPlay'), muteBtn = $('#bgmMute'), vol = $('#bgmVol'), prog = $('#bgmProg');
     const no = $('#bgmNo'), title = $('#bgmTitle'), shortT = $('#bgmShort');
-    const TRACKS = [
-      { no: 'TRACK 01', src: './audio/track-05-nightline.mp3', title: '야간선 · 네온 펄스', short: '야간선' },
-      { no: 'TRACK 02', src: './audio/track-01-main.mp3', title: '정시 출발', short: '정시 출발' }
-    ];
-    let idx = 0, volVal = 0.45, retried = false;
+    const TRACK = { no: 'TRACK 01', title: '네온 시티팝', short: '네온 시티팝' };
+    let volVal = 0.45, retried = false;
 
     function sync() {
       const on = !!audio && !audio.paused && !audio.ended;
+      if (on) retried = true;
       bar.classList.toggle('is-playing', on);
       bar.classList.toggle('is-muted', !!(audio && audio.muted));
       playBtn.setAttribute('aria-pressed', String(on));
@@ -7300,13 +7286,9 @@ li.rv{transform:translateY(12px);}
       muteBtn.setAttribute('aria-pressed', String(!!(audio && audio.muted)));
     }
     function paint() {
-      const t = TRACKS[idx];
-      no.textContent = t.no;
-      title.textContent = t.title;
-      if (shortT) shortT.textContent = t.short;
-      if (prevBtn) prevBtn.setAttribute('aria-label', `이전 트랙 — ${TRACKS[(idx - 1 + TRACKS.length) % TRACKS.length].title}`);
-      if (nextBtn) nextBtn.setAttribute('aria-label', `다음 트랙 — ${TRACKS[(idx + 1) % TRACKS.length].title}`);
-      bar.setAttribute('data-track', String(idx));
+      no.textContent = TRACK.no;
+      title.textContent = TRACK.title;
+      if (shortT) shortT.textContent = TRACK.short;
     }
     function paintProg() {
       if (!prog || !audio) return;
@@ -7326,16 +7308,6 @@ li.rv{transform:translateY(12px);}
     }
     function start() { if (!audio) return; setVol(volVal); tryPlay(); }
     function toggle() { if (!audio) return; if (audio.paused) tryPlay(); else audio.pause(); sync(); }
-    function switchTrack(dir) {
-      if (!audio) return;
-      const was = !audio.paused;
-      idx = (idx + (dir || 1) + TRACKS.length) % TRACKS.length;
-      audio.src = TRACKS[idx].src;
-      try { audio.load(); } catch (e) {}
-      paint(); paintProg();
-      if (was) tryPlay();
-      sync();
-    }
     if (audio) {
       setVol(volVal);
       paint();
@@ -7344,23 +7316,23 @@ li.rv{transform:translateY(12px);}
       audio.addEventListener('timeupdate', paintProg);
       audio.addEventListener('loadedmetadata', paintProg);
       playBtn.addEventListener('click', toggle);
-      if (prevBtn) prevBtn.addEventListener('click', () => switchTrack(-1));
-      if (nextBtn) nextBtn.addEventListener('click', () => switchTrack(1));
       muteBtn.addEventListener('click', () => { audio.muted = !audio.muted; sync(); });
       vol.addEventListener('input', () => {
         setVol(parseFloat(vol.value));
         if (audio.muted && volVal > 0) { audio.muted = false; sync(); }
       });
-      const retry = () => {
-        if (!retried && boarded && audio.paused && !document.hidden) { retried = true; tryPlay(); }
+      const retry = (e) => {
+        if (retried || !boarded || !audio.paused || document.hidden) return;
+        if (e && e.target && e.target.closest && e.target.closest('#bgm')) return;
+        retried = true; tryPlay();
       };
       document.addEventListener('pointerdown', retry, { passive: true });
       sync();
     }
     return {
-      start, toggle, switchTrack,
+      start, toggle,
       state: () => ({
-        idx, playing: audio ? (!audio.paused) : false, muted: audio ? audio.muted : false,
+        idx: 0, playing: audio ? (!audio.paused) : false, muted: audio ? audio.muted : false,
         vol: audio ? audio.volume : 0, src: audio ? (audio.currentSrc || audio.src) : '',
         time: audio ? audio.currentTime : 0
       })
