@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#060606">
-<title>LINE 00 · 우로보로스 — 순환 철로 대륙 아카이브</title>
-<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS) — LINE 00 세계관 아카이브. 세 갈래 길드, 열한 명의 승객, 일곱 정차역.">
+<title>LINE 00 · 우로보로스 · 순환 철로 대륙 아카이브</title>
+<meta name="description" content="37년 뒤에도, 이 열차는 정시에 출발한다. 6개월에 한 바퀴 대륙을 도는 순환 열차 〈우로보로스〉(OUROBOROS)의 LINE 00 세계관 아카이브. 세 갈래 길드, 열한 명의 승객, 일곱 정차역.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -2936,7 +2936,7 @@ li.rv{transform:translateY(12px);}
 .th-scene{border-top:0;border-bottom:1px solid rgba(244,241,234,.14);}
 .th-scene-cap{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px;}
 .th-scene-cap b{flex:none;font-size:13px;font-weight:900;letter-spacing:-.01em;color:var(--acc);}
-.th-scene-cap b::after{content:'—';margin-left:6px;color:rgba(244,241,234,.34);font-weight:600;}
+.th-scene-cap b::after{content:'·';margin-left:6px;color:rgba(244,241,234,.34);font-weight:600;}
 .th-scene-cap p{flex:1 1 auto;min-width:0;margin:0;font-size:12px;line-height:1.55;color:rgba(244,241,234,.72);word-break:keep-all;}
 .th-paper{border-top:0;}
 @media (max-width:860px){
@@ -4741,18 +4741,19 @@ li.rv{transform:translateY(12px);}
    · 키프레임: 0% 우측 밖 → 50% 에 좌하단으로 빠져나감(≈1.06s 실제 가시) → 100% 대기 없이 곧장 다음 주기
    · 스태거 delay: 윈 −0.35s / 널드 −1.10s / 이젠 −1.85s / 자말 −2.60s (0.75s 간격)
    --------------------------------------------------------- */
-.cg[data-guild="crew"] .cg-face-fx{animation:cgCrewGlow721 3s ease-in-out infinite;}
-.cg[data-guild="crew"] .cg-face-fx::before{animation:cgFoilSweep721 3s cubic-bezier(.42,0,.58,1) infinite;}
-@keyframes cgFoilSweep721{0%{background-position:20% 0;}50%,100%{background-position:-110% 0;}}
-@keyframes cgCrewGlow721{0%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}24%{box-shadow:0 0 11px 1px rgba(224,162,74,.30);}50%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx{animation-delay:-0.35s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx{animation-delay:-1.10s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx{animation-delay:-1.85s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx{animation-delay:-2.60s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx::before{animation-delay:-0.35s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx::before{animation-delay:-1.10s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx::before{animation-delay:-1.85s;}
-.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx::before{animation-delay:-2.60s;}
+/* v7.24 — 모이라이 얼굴 칩: 3s → 4.8s (가시 스윕 0→68% ≈ 3.2s) · 앰버 글로우 강화 · 1.2s 간격 스태거 */
+.cg[data-guild="crew"] .cg-face-fx{animation:cgCrewGlow721 4.8s ease-in-out infinite;}
+.cg[data-guild="crew"] .cg-face-fx::before{animation:cgFoilSweep721 4.8s cubic-bezier(.42,0,.58,1) infinite;}
+@keyframes cgFoilSweep721{0%{background-position:20% 0;}68%,100%{background-position:-110% 0;}}
+@keyframes cgCrewGlow721{0%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}24%{box-shadow:0 0 16px 2px rgba(240,180,82,.56), inset 0 0 8px rgba(255,226,160,.25);}68%,100%{box-shadow:0 0 0 rgba(224,162,74,0);}}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx{animation-delay:-0.4s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx{animation-delay:-1.6s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx{animation-delay:-2.8s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx{animation-delay:-4.0s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(1) .cg-face-fx::before{animation-delay:-0.4s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(2) .cg-face-fx::before{animation-delay:-1.6s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(3) .cg-face-fx::before{animation-delay:-2.8s;}
+.cg[data-guild="crew"] .cg-faces > .cg-face:nth-child(4) .cg-face-fx::before{animation-delay:-4.0s;}
 </style>
 
 <style id="v722-style">
@@ -4797,6 +4798,44 @@ li.rv{transform:translateY(12px);}
 }
 </style>
 
+<style id="v724-style">
+/* =========================================================
+   LINE 00 v7.24 — 긴 줄표(—) 전수 제거 · 문장 다듬기 · 도시에 이름 메탈릭 그라데이션
+   · FIG.02 표 2단(핵심 값 + 보조 설명)
+   · 도시에 상단 이름(.th-ph-name) — 길드 컬러 메탈릭 그라데이션 + 6.0s 광택 스윕
+   · 모이라이 START SETUP 카드 배경 = moirai-card-blueprint.webp
+   ========================================================= */
+
+/* ① FIG.02 표 — 핵심 값(굵게) + 보조 설명(작게·은은하게) 2단 */
+.train-band .train-specs dd b{display:block;font-weight:800;letter-spacing:-.01em;color:rgba(244,241,234,.96);}
+.train-band .train-specs dd .ts-sub{display:block;margin-top:2px;font-size:12.5px;font-weight:500;line-height:1.55;letter-spacing:.005em;color:rgba(244,241,234,.64);}
+
+/* ② 도시에 상단 이름 — 속 빈 outline 제거 → 길드 컬러 채워진 메탈릭 그라데이션 */
+.th-ph-name{
+  color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;
+  background-repeat:no-repeat;background-size:240% 100%;background-position:0% 50%;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 14px rgba(224,139,60,.38));
+  animation:thNameSheen 6s linear infinite;
+}
+.cm[data-guild="crew"] .th-ph-name{
+  background-image:linear-gradient(100deg,#F6EBDC 0%,#FFE2A8 14.6%,#E08B3C 29.2%,#FFF0CF 43.75%,#F6EBDC 58.33%,#FFE2A8 72.9%,#E08B3C 87.5%,#FFF0CF 100%);
+  filter:drop-shadow(0 0 16px rgba(224,139,60,.42));
+}
+.cm[data-guild="rust"] .th-ph-name{
+  background-image:linear-gradient(100deg,#E6FBF4 0%,#6EF2CB 14.6%,#2AA98A 29.2%,#D2FFF0 43.75%,#E6FBF4 58.33%,#6EF2CB 72.9%,#2AA98A 87.5%,#D2FFF0 100%);
+  filter:drop-shadow(0 0 16px rgba(42,169,138,.48));
+}
+.cm[data-guild="dead"] .th-ph-name{
+  background-image:linear-gradient(100deg,#FFE4EC 0%,#FF6B93 14.6%,#F01D52 29.2%,#FFB8CE 43.75%,#FFE4EC 58.33%,#FF6B93 72.9%,#F01D52 87.5%,#FFB8CE 100%);
+  filter:drop-shadow(0 0 16px rgba(240,29,82,.46));
+}
+@keyframes thNameSheen{0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+@media (prefers-reduced-motion:reduce){
+  .th-ph-name{animation:none !important;background-position:0% 50% !important;}
+}
+</style>
+
 <body>
 <a class="skip" href="#world">본문으로 건너뛰기</a>
 
@@ -4805,7 +4844,7 @@ li.rv{transform:translateY(12px);}
      ========================================================= -->
 <header class="topbar" id="topbar">
   <div class="topbar-in">
-    <a class="wordmark" href="#home" aria-label="OUROBOROS — 홈으로">
+    <a class="wordmark" href="#home" aria-label="OUROBOROS · 홈으로">
       <span class="wm-en">OUROBOROS</span><span class="wm-sub mono">LINE 00</span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 섹션">
@@ -4869,7 +4908,7 @@ li.rv{transform:translateY(12px);}
             <span class="tk-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
             <span class="tk-top-t mono"><b>BOARDING PASS</b><span>· 승차권</span></span>
           </span>
-          <span class="tk-no mono"><em>NO.</em> L00—0000</span>
+          <span class="tk-no mono"><em>NO.</em> L00-0000</span>
         </div>
         <div class="tk-body">
           <div class="tk-lead">
@@ -4944,7 +4983,7 @@ li.rv{transform:translateY(12px);}
   <section id="home" class="hero" aria-label="홈">
     <div class="hero-type" aria-hidden="true">
       <span>OUROBOROS</span>
-      <span>LINE 00 —</span>
+      <span>LINE 00 ·</span>
       <span>THE FOG</span>
     </div>
     <div class="hero-ring" aria-hidden="true"><i></i></div>
@@ -4966,7 +5005,7 @@ li.rv{transform:translateY(12px);}
   <section id="world" class="world sec" aria-labelledby="worldTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">// 02 — WORLD &amp; TRAIN</span>
+        <span class="sec-no mono">// 02 · WORLD &amp; TRAIN</span>
         <h2 id="worldTitle" class="sec-h l00-sweep">세상이 숨을 멈춘 날,<br>강철 뱀은 제 꼬리를 물었다.</h2>
         <p class="sec-lede">바깥은 <strong class="hl">목숨을 앗아 가는 지대</strong>, 안은 숨 쉴 수 있는 <strong class="hl">유일한 안식처</strong>. 그 경계를 가르는 것은 〈우로보로스〉 한 대뿐입니다.</p>
       </header>
@@ -4980,8 +5019,8 @@ li.rv{transform:translateY(12px);}
       <canvas class="tower-fall" id="towerFall" aria-hidden="true"></canvas>
       <div class="tower-in">
         <div class="tower-top mono">
-          <span>FIG. 01 — ARCHIVE 00</span>
-          <span class="tower-stamp">YEAR 00 — COLLAPSE OF THE TOWER</span>
+          <span>FIG. 01 · ARCHIVE 00</span>
+          <span class="tower-stamp">YEAR 00 · COLLAPSE OF THE TOWER</span>
           <span>01 재터 외곽 · ASH-01</span>
         </div>
         <div class="tower-copy kt-block">
@@ -5016,14 +5055,14 @@ li.rv{transform:translateY(12px);}
           <div class="tb-copy kt-block">
             <span class="strip-idx mono kt-kick">02 / 살아 있는 강철 뱀</span>
             <h3 id="trainTitle" class="kt-head">순환 열차 〈우로보로스〉</h3>
-            <p class="kt-lede">대륙 철로를 시계 방향으로 한 바퀴 도는 데 꼭 <strong class="hl">6개월</strong>. 8량에 <strong class="hl">정원 약 100명</strong>을 태우는 거대한 방주 열차입니다. 승무원과 기술자, 승객까지 — 바깥의 안개를 견디지 못한 사람들이 이 열차 위에서 한 바퀴를 함께 버팁니다. 기상과 선로 사정에 따라 늦어지기도 하죠.</p>
+            <p class="kt-lede">대륙 철로를 시계 방향으로 한 바퀴 도는 데 꼭 <strong class="hl">6개월</strong>. 8량에 <strong class="hl">정원 약 100명</strong>을 태우는 거대한 방주 열차입니다. 승무원과 기술자, 승객까지 바깥 안개를 견디지 못한 사람들이 이 열차 위에서 한 바퀴를 함께 버팁니다. 기상과 선로 사정에 따라 늦어지기도 하죠.</p>
           </div>
           <div class="tb-side">
             <dl class="train-specs">
-              <div><dt class="mono">LOOP</dt><dd>정규 순환 6개월 — 한 구역에 약 1달, 그중 정차 2일</dd></div>
-              <div><dt class="mono">CARS</dt><dd>8량 — 지휘 기관실 / 관제실 / 정화 코어 / 온실 / 다이닝 / 주거 / 의무·연구 / 격납고·에어락</dd></div>
-              <div><dt class="mono">CAPACITY</dt><dd>최대 수용 약 100명 — 세 길드 주요 인물 11인 · 일반 승무원·기술자·승객 다수</dd></div>
-              <div><dt class="mono">STOP</dt><dd>정차 2일 — 정비 · 교대 · 거래가 이뤄지는 유일한 시간</dd></div>
+              <div><dt class="mono">LOOP</dt><dd><b>정규 순환 6개월</b><span class="ts-sub">한 구역에 약 1달, 그중 정차 2일</span></dd></div>
+              <div><dt class="mono">CARS</dt><dd><b>8량</b><span class="ts-sub">지휘 기관실 / 관제실 / 정화 코어 / 온실 / 다이닝 / 주거 / 의무·연구 / 격납고·에어락</span></dd></div>
+              <div><dt class="mono">CAPACITY</dt><dd><b>최대 수용 약 100명</b><span class="ts-sub">세 길드 주요 인물 11인 · 일반 승무원·기술자·승객 다수</span></dd></div>
+              <div><dt class="mono">STOP</dt><dd><b>정차 2일</b><span class="ts-sub">정비 · 교대 · 거래가 이뤄지는 유일한 시간</span></dd></div>
             </dl>
           </div>
         </div>
@@ -5651,7 +5690,7 @@ li.rv{transform:translateY(12px);}
 <line x1="482" y1="432" x2="552" y2="432" stroke="rgba(200,216,230,0.12)" stroke-width="1"/>
 <rect x="536" y="392" width="5" height="18" fill="rgba(200,216,230,0.55)"/>
 <rect x="490" y="452" width="54" height="16" fill="#0B1117" stroke="rgba(200,216,230,0.34)" stroke-width="1"/>
-<text x="517" y="464" text-anchor="middle" font-family="'JetBrains Mono','Liberation Mono','Noto Sans Mono CJK KR',ui-monospace,monospace" font-size="10" letter-spacing="1.6" fill="#F2B06A">L0—01</text>
+<text x="517" y="464" text-anchor="middle" font-family="'JetBrains Mono','Liberation Mono','Noto Sans Mono CJK KR',ui-monospace,monospace" font-size="10" letter-spacing="1.6" fill="#F2B06A">L0-01</text>
 <rect x="490" y="408" width="12" height="3.2" fill="rgba(240,180,110,0.50)"/>
 <rect x="508" y="408" width="12" height="3.2" fill="rgba(240,180,110,0.40)"/>
 <rect x="526" y="408" width="12" height="3.2" fill="rgba(240,180,110,0.30)"/>
@@ -6884,9 +6923,9 @@ li.rv{transform:translateY(12px);}
 <g id="tv5-chrome">
   <text class="tiny" x="34" y="24">SIDE ELEVATION · CAR 01–08 · SCALE 1:87</text>
   <text class="tiny" x="2846" y="24" text-anchor="end">BLUEPRINT · SHEET 01 · 8 CARS</text>
-  <text class="foot" x="34" y="748">LINE 00 · 〈우로보로스〉 OUROBOROS — FLAGSHIP CAR SECTION BLUEPRINT · 8 CARS</text>
+  <text class="foot" x="34" y="748">LINE 00 · 〈우로보로스〉 OUROBOROS · FLAGSHIP CAR SECTION BLUEPRINT · 8 CARS</text>
   <rect x="2036" y="738" width="9" height="9" fill="#E08B3C"/>
-  <text class="foot sel" id="tv5-footSel" x="2054" y="748">SELECTED — CAR 02 〈모이라이〉 관제실 · CLICK / HOVER 01–08</text>
+  <text class="foot sel" id="tv5-footSel" x="2054" y="748">SELECTED · CAR 02 〈모이라이〉 관제실 · CLICK / HOVER 01–08</text>
 </g>
 </svg>
             </div>
@@ -6946,13 +6985,13 @@ li.rv{transform:translateY(12px);}
           <ol class="board-list">
             <li><span class="bl-no mono" aria-hidden="true">01</span><div class="bl-body"><b>탑승권</b><span>정식 승선권을 손에 쥐거나, 암시장의 어두운 골목에서 값비싼 대가를 치르고 구한 위조 티켓으로 그 문을 통과합니다.</span></div></li>
             <li><span class="bl-no mono" aria-hidden="true">02</span><div class="bl-body"><b>열차를 살리는 자원</b><span>오래된 회로를 이을 예비 부품, 숨을 지켜 줄 방독면 필터, 오염되지 않은 물. 이 거대한 심장을 하루 더 뛰게 할 만큼의 값어치가 필요합니다.</span></div></li>
-            <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>함께 살아갈 자격</b><span>망가진 기계를 살리는 손, 다친 사람을 일으키는 의술, 바깥의 길을 읽는 눈. 가진 게 없어도 괜찮습니다 — 이 열차에 왜 당신이 필요한지, 그 이유면 충분해요.</span></div></li>
+            <li><span class="bl-no mono" aria-hidden="true">03</span><div class="bl-body"><b>함께 살아갈 자격</b><span>망가진 기계를 살리는 손, 다친 사람을 일으키는 의술, 바깥의 길을 읽는 눈. 가진 게 없어도 괜찮습니다. 이 열차에 왜 당신이 필요한지, 그 이유면 충분해요.</span></div></li>
           </ol>
             <div class="c-foot" aria-hidden="true"><span>8 CARS · ~100</span><span>STOP 2 DAYS</span><span>1 LOOP = 6 MONTHS</span></div>
           </div>
 
           <div class="board-side">
-            <div class="bp-meta-row" aria-hidden="true"><span><b>TICKET NO. L00–0602</b> — 2-PLY ISSUE</span><span>OUROBOROS // LINE 00</span></div>
+            <div class="bp-meta-row" aria-hidden="true"><span><b>TICKET NO. L00–0602</b> · 2-PLY ISSUE</span><span>OUROBOROS // LINE 00</span></div>
 
             <div class="bp-stage">
               <!-- 크림색 복사 부본 (뒤 · +1.9° · 흐린 바코드) -->
@@ -6963,7 +7002,7 @@ li.rv{transform:translateY(12px);}
                     <div class="sc-top">
                       <div class="sc-brand">
                         <span class="sc-mark"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
-                        <span class="sc-titles"><b>BOARDING PASS</b><i>DUPLICATE — PASSENGER COPY</i></span>
+                        <span class="sc-titles"><b>BOARDING PASS</b><i>DUPLICATE · PASSENGER COPY</i></span>
                       </div>
                       <span class="sc-no">NO. L00–0602</span>
                     </div>
@@ -6983,7 +7022,7 @@ li.rv{transform:translateY(12px);}
               </div>
 
               <!-- 매트 블랙 포일 승차권 (앞 · 우로보로스 각인 워터마크 + 포일 글린트) -->
-              <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 — 〈우로보로스〉 승차권">
+              <figure class="bp-pass" aria-label="BOARDING PASS · LINE 00 · 〈우로보로스〉 승차권">
                 <span class="bp-clip" aria-hidden="true">
                   <span class="bp-engrave"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
                   <span class="bp-glint"><svg viewBox="0 0 48 48" fill="none" focusable="false"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg></span>
@@ -7047,7 +7086,7 @@ li.rv{transform:translateY(12px);}
             </div>
 
             <div class="bp-foot">
-              <span class="l"><svg viewBox="0 0 48 48" fill="none" focusable="false" aria-hidden="true"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg>AUTHORIZED — OUROBOROS RAIL CORP.</span>
+              <span class="l"><svg viewBox="0 0 48 48" fill="none" focusable="false" aria-hidden="true"><path d="M26.7 4.7A19.5 19.5 0 1 1 16.7 5.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 4.1 17.8 8.7 15.6 3.1z" fill="currentColor"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.1" opacity=".42"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></svg>AUTHORIZED · OUROBOROS RAIL CORP.</span>
               <span>FORM 02-B · 1 LOOP = 6 MONTHS</span>
             </div>
           </div>
@@ -7066,9 +7105,9 @@ li.rv{transform:translateY(12px);}
 
         <!-- 하단 파노라마 — 07 제로 하버 역 -->
         <div class="c-pano">
-          <img src="./images/zone-07.png" alt="07 제로 하버 역 — 해저 철교가 끊겨 봉인된 남단 지선의 승강장" width="1344" height="756" draggable="false">
+          <img src="./images/zone-07.png" alt="07 제로 하버 역, 해저 철교가 끊겨 봉인된 남단 지선의 승강장" width="1344" height="756" draggable="false">
           <div class="pano-corner"><span class="mono">HARBOR-00</span><b>해저 철교 봉인</b></div>
-          <div class="pano-cap"><span class="k">FIG. 03 —</span><b>07 제로 하버 역</b><span class="d">·</span><span class="v">1 LOOP = 6 MONTHS</span></div>
+          <div class="pano-cap"><span class="k">FIG. 03</span><b>07 제로 하버 역</b><span class="d">·</span><span class="v">1 LOOP = 6 MONTHS</span></div>
           <span class="pano-frame" aria-hidden="true"></span>
         </div>
       </article>
@@ -7082,9 +7121,9 @@ li.rv{transform:translateY(12px);}
   <section id="route" class="route on-dark sec" aria-labelledby="routeTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">// 03 — ROUTE · CONTINENT ATLAS · 7 STOPS</span>
+        <span class="sec-no mono">// 03 · ROUTE · CONTINENT ATLAS · 7 STOPS</span>
         <h2 id="routeTitle" class="sec-h l00-sweep">순환 철로, 일곱 정차역</h2>
-        <p class="sec-lede">정규 순환 <strong class="hl">6개월</strong> — 한 구역에 약 1달, 그중 <strong class="hl">정차 2일</strong>. 기상과 선로 이상이 없으면 시계 방향으로만 돕니다. 01~06은 본선 순환역이고, 07 제로 하버 역은 해저 철교가 끊겨 봉인된 남단 지선이에요.</p>
+        <p class="sec-lede">정규 순환 <strong class="hl">6개월</strong>. 한 구역에 약 1달, 그중 <strong class="hl">정차 2일</strong>. 기상과 선로 이상이 없으면 시계 방향으로만 돕니다. 01~06은 본선 순환역이고, 07 제로 하버 역은 해저 철교가 끊겨 봉인된 남단 지선이에요.</p>
       </header>
     </div>
 
@@ -7092,10 +7131,10 @@ li.rv{transform:translateY(12px);}
     <div class="wrap rt-split">
       <div class="rt-left">
         <div class="rt-atlas">
-      <div class="atlas" id="atlas" role="group" aria-label="우로보로스 대륙 지도 — 일곱 정차역. 지도 위의 역이나 이름표를 누르면 그 역으로 열차가 이동해 정차하고, 아래 구역 상세가 열립니다.">
+      <div class="atlas" id="atlas" role="group" aria-label="우로보로스 대륙 지도, 일곱 정차역. 지도 위의 역이나 이름표를 누르면 그 역으로 열차가 이동해 정차하고, 아래 구역 상세가 열립니다.">
         <img class="atlas-base" id="atlasBase" src="./images/map/ouroboros-map-base.png" alt="아포칼립스 대륙과 순환철로 베이스 지도" width="1920" height="1080" draggable="false">
 <svg class="atlas-svg" id="atlasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-kerning="normal" role="group" aria-labelledby="atlasTitle atlasDesc">
-<title id="atlasTitle">LINE 00 · OUROBOROS CONTINENT ATLAS — 순환철로 대륙 지도</title>
+<title id="atlasTitle">LINE 00 · OUROBOROS CONTINENT ATLAS · 순환철로 대륙 지도</title>
 <desc id="atlasDesc">아포칼립스 대륙과 순환 열차 우로보로스의 노선도. 01 재터 · 02 네온구 · 03 백사선 · 04 수몰구 · 05 포자림 · 06 철종탑 본선 순환, 07 제로 하버 역 해저 철교 붕괴 · 봉인 지선.</desc>
 <defs>
 <style>
@@ -7157,7 +7196,7 @@ li.rv{transform:translateY(12px);}
 <g class="connector"><path d="M 482 643 L 477 643" stroke="#5BD98A" stroke-width="1.4" opacity="0.85" fill="none"/><rect x="474.5" y="640.5" width="5" height="5" fill="#5BD98A"/></g>
 <g class="connector"><path d="M 501 335 L 464 335" stroke="#D9B25C" stroke-width="1.4" opacity="0.85" fill="none"/><rect x="461.5" y="332.5" width="5" height="5" fill="#D9B25C"/></g>
 <g class="connector"><path d="M 1086 930 L 1100 930" stroke="#C93B22" stroke-width="1.4" opacity="0.85" fill="none"/><rect x="1097.5" y="927.5" width="5" height="5" fill="#C93B22"/></g>
-<g id="station-01" class="station atlas-hit" data-zone="01" role="button" tabindex="0" aria-label="01 재터 — 구역 상세 보기" style="--acc:#E0A24A">
+<g id="station-01" class="station atlas-hit" data-zone="01" role="button" tabindex="0" aria-label="01 재터 구역 상세 보기" style="--acc:#E0A24A">
 <circle class="halo" cx="893" cy="254" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="893" cy="254" r="25.5" fill="none" stroke="#E0A24A" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="893" cy="254" r="17.5" fill="#061316" stroke="#E0A24A" stroke-width="2.4"/>
@@ -7165,7 +7204,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="893" cy="254" r="25.5"/>
 <circle class="hit" cx="893" cy="254" r="46"/>
 </g>
-<g id="station-02" class="station atlas-hit" data-zone="02" role="button" tabindex="0" aria-label="02 네온구 — 구역 상세 보기" style="--acc:#FF5C9E">
+<g id="station-02" class="station atlas-hit" data-zone="02" role="button" tabindex="0" aria-label="02 네온구 구역 상세 보기" style="--acc:#FF5C9E">
 <circle class="halo" cx="1283" cy="346" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="1283" cy="346" r="25.5" fill="none" stroke="#FF5C9E" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="1283" cy="346" r="17.5" fill="#061316" stroke="#FF5C9E" stroke-width="2.4"/>
@@ -7173,7 +7212,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="1283" cy="346" r="25.5"/>
 <circle class="hit" cx="1283" cy="346" r="46"/>
 </g>
-<g id="station-03" class="station atlas-hit" data-zone="03" role="button" tabindex="0" aria-label="03 백사선 — 구역 상세 보기" style="--acc:#EAF2FF">
+<g id="station-03" class="station atlas-hit" data-zone="03" role="button" tabindex="0" aria-label="03 백사선 구역 상세 보기" style="--acc:#EAF2FF">
 <circle class="halo" cx="1411" cy="691" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="1411" cy="691" r="25.5" fill="none" stroke="#EAF2FF" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="1411" cy="691" r="17.5" fill="#061316" stroke="#EAF2FF" stroke-width="2.4"/>
@@ -7181,7 +7220,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="1411" cy="691" r="25.5"/>
 <circle class="hit" cx="1411" cy="691" r="46"/>
 </g>
-<g id="station-04" class="station atlas-hit" data-zone="04" role="button" tabindex="0" aria-label="04 수몰구 — 구역 상세 보기" style="--acc:#4FC9D9">
+<g id="station-04" class="station atlas-hit" data-zone="04" role="button" tabindex="0" aria-label="04 수몰구 구역 상세 보기" style="--acc:#4FC9D9">
 <circle class="halo" cx="902" cy="740" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="902" cy="740" r="25.5" fill="none" stroke="#4FC9D9" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="902" cy="740" r="17.5" fill="#061316" stroke="#4FC9D9" stroke-width="2.4"/>
@@ -7189,7 +7228,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="902" cy="740" r="25.5"/>
 <circle class="hit" cx="902" cy="740" r="46"/>
 </g>
-<g id="station-05" class="station atlas-hit" data-zone="05" role="button" tabindex="0" aria-label="05 포자림 — 구역 상세 보기" style="--acc:#5BD98A">
+<g id="station-05" class="station atlas-hit" data-zone="05" role="button" tabindex="0" aria-label="05 포자림 구역 상세 보기" style="--acc:#5BD98A">
 <circle class="halo" cx="509" cy="643" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="509" cy="643" r="25.5" fill="none" stroke="#5BD98A" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="509" cy="643" r="17.5" fill="#061316" stroke="#5BD98A" stroke-width="2.4"/>
@@ -7197,7 +7236,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="509" cy="643" r="25.5"/>
 <circle class="hit" cx="509" cy="643" r="46"/>
 </g>
-<g id="station-06" class="station atlas-hit" data-zone="06" role="button" tabindex="0" aria-label="06 철종탑 — 구역 상세 보기" style="--acc:#D9B25C">
+<g id="station-06" class="station atlas-hit" data-zone="06" role="button" tabindex="0" aria-label="06 철종탑 구역 상세 보기" style="--acc:#D9B25C">
 <circle class="halo" cx="528" cy="335" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="528" cy="335" r="25.5" fill="none" stroke="#D9B25C" stroke-width="1.3" opacity="0.8"/>
 <circle class="core" cx="528" cy="335" r="17.5" fill="#061316" stroke="#D9B25C" stroke-width="2.4"/>
@@ -7205,7 +7244,7 @@ li.rv{transform:translateY(12px);}
 <circle class="pulse" cx="528" cy="335" r="25.5"/>
 <circle class="hit" cx="528" cy="335" r="46"/>
 </g>
-<g id="station-07" class="station atlas-hit station--spur" data-zone="07" role="button" tabindex="0" aria-label="07 제로 하버 역 — 구역 상세 보기" style="--acc:#C93B22">
+<g id="station-07" class="station atlas-hit station--spur" data-zone="07" role="button" tabindex="0" aria-label="07 제로 하버 역 구역 상세 보기" style="--acc:#C93B22">
 <circle class="halo" cx="1059" cy="930" r="31" fill="rgba(4,14,16,0.50)"/>
 <circle class="ring" cx="1059" cy="930" r="25.5" fill="none" stroke="#C93B22" stroke-width="1.3" opacity="0.8" stroke-dasharray="3 3"/>
 <circle class="core" cx="1059" cy="930" r="17.5" fill="#061316" stroke="#C93B22" stroke-width="2.4"/>
@@ -7254,72 +7293,72 @@ li.rv{transform:translateY(12px);}
 </g>
 </g>
 <g id="layer-callouts">
-<g class="callout atlas-hit" data-zone="01" role="button" tabindex="0" aria-label="01 재터 — 구역 상세 보기" style="--acc:#E0A24A">
+<g class="callout atlas-hit" data-zone="01" role="button" tabindex="0" aria-label="01 재터 구역 상세 보기" style="--acc:#E0A24A">
 <rect class="cbg" x="707" y="122" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="707" y="122" width="3.5" height="88" fill="#E0A24A"/>
 <text x="726" y="153" class="cno mo" font-size="12.5" font-weight="700" fill="#F0B563" letter-spacing="0.6">01</text>
 <text x="756" y="154" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">재터</text>
 <text x="726" y="173" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">ASH-01 · ASH CANYON</text>
-<text x="726" y="195" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">고철 산과 협곡 — 〈케르베로스〉 4인 거점</text>
+<text x="726" y="195" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">고철 산과 협곡 · 〈케르베로스〉 4인 거점</text>
 </g>
-<g class="callout atlas-hit" data-zone="02" role="button" tabindex="0" aria-label="02 네온구 — 구역 상세 보기" style="--acc:#FF5C9E">
+<g class="callout atlas-hit" data-zone="02" role="button" tabindex="0" aria-label="02 네온구 구역 상세 보기" style="--acc:#FF5C9E">
 <rect class="cbg" x="1510" y="302" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="1510" y="302" width="3.5" height="88" fill="#FF5C9E"/>
 <text x="1529" y="333" class="cno mo" font-size="12.5" font-weight="700" fill="#FF77AE" letter-spacing="0.6">02</text>
 <text x="1559" y="334" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">네온구</text>
 <text x="1529" y="353" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">NEON-04 · NEON BLOCK</text>
-<text x="1529" y="375" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">지하 싱크홀 홀로그램 시장 — 〈카두세우스〉 3인 거점</text>
+<text x="1529" y="375" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">지하 싱크홀 홀로그램 시장 · 〈카두세우스〉 3인 거점</text>
 </g>
-<g class="callout atlas-hit" data-zone="03" role="button" tabindex="0" aria-label="03 백사선 — 구역 상세 보기" style="--acc:#EAF2FF">
+<g class="callout atlas-hit" data-zone="03" role="button" tabindex="0" aria-label="03 백사선 구역 상세 보기" style="--acc:#EAF2FF">
 <rect class="cbg" x="1452" y="647" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="1452" y="647" width="3.5" height="88" fill="#EAF2FF"/>
 <text x="1471" y="678" class="cno mo" font-size="12.5" font-weight="700" fill="#F4F8FF" letter-spacing="0.6">03</text>
 <text x="1501" y="679" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">백사선</text>
 <text x="1471" y="698" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">WHITE-07 · WHITE DUNE</text>
-<text x="1471" y="720" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">폭발의 열로 굳은 하얀 유리 평원 — 밤에만 문을 닫은 채 머무는 곳</text>
+<text x="1471" y="720" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">폭발의 열로 굳은 하얀 유리 평원 · 밤에만 문을 닫은 채 머무는 곳</text>
 </g>
-<g class="callout atlas-hit" data-zone="04" role="button" tabindex="0" aria-label="04 수몰구 — 구역 상세 보기" style="--acc:#4FC9D9">
+<g class="callout atlas-hit" data-zone="04" role="button" tabindex="0" aria-label="04 수몰구 구역 상세 보기" style="--acc:#4FC9D9">
 <rect class="cbg" x="716" y="612" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="716" y="612" width="3.5" height="88" fill="#4FC9D9"/>
 <text x="735" y="643" class="cno mo" font-size="12.5" font-weight="700" fill="#74D9E6" letter-spacing="0.6">04</text>
 <text x="765" y="644" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">수몰구</text>
 <text x="735" y="663" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">FLOOD-05 · FLOOD DISTRICT</text>
-<text x="735" y="685" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">1~3층이 물에 잠긴 도시 — 우로보로스 식수 산지</text>
+<text x="735" y="685" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">1~3층이 물에 잠긴 도시 · 우로보로스 식수 산지</text>
 </g>
-<g class="callout atlas-hit" data-zone="05" role="button" tabindex="0" aria-label="05 포자림 — 구역 상세 보기" style="--acc:#5BD98A">
+<g class="callout atlas-hit" data-zone="05" role="button" tabindex="0" aria-label="05 포자림 구역 상세 보기" style="--acc:#5BD98A">
 <rect class="cbg" x="105" y="599" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="105" y="599" width="3.5" height="88" fill="#5BD98A"/>
 <text x="124" y="630" class="cno mo" font-size="12.5" font-weight="700" fill="#79E4A2" letter-spacing="0.6">05</text>
 <text x="154" y="631" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">포자림</text>
 <text x="124" y="650" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">SPORE-03 · SPORE FOREST</text>
-<text x="124" y="672" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">형광 균사체의 숲 — 약품 거래가 시작되는 곳</text>
+<text x="124" y="672" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">형광 균사체의 숲 · 약품 거래가 시작되는 곳</text>
 </g>
-<g class="callout atlas-hit" data-zone="06" role="button" tabindex="0" aria-label="06 철종탑 — 구역 상세 보기" style="--acc:#D9B25C">
+<g class="callout atlas-hit" data-zone="06" role="button" tabindex="0" aria-label="06 철종탑 구역 상세 보기" style="--acc:#D9B25C">
 <rect class="cbg" x="92" y="291" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="92" y="291" width="3.5" height="88" fill="#D9B25C"/>
 <text x="111" y="322" class="cno mo" font-size="12.5" font-weight="700" fill="#E8C577" letter-spacing="0.6">06</text>
 <text x="141" y="323" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">철종탑</text>
 <text x="111" y="342" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">BELL-02 · IRON BELL TOWER</text>
-<text x="111" y="364" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">멈춘 거대한 시계와 종 — 모든 시간표의 기준</text>
+<text x="111" y="364" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">멈춘 거대한 시계와 종 · 모든 시간표의 기준</text>
 </g>
-<g class="callout atlas-hit" data-zone="07" role="button" tabindex="0" aria-label="07 제로 하버 역 — 구역 상세 보기" style="--acc:#C93B22">
+<g class="callout atlas-hit" data-zone="07" role="button" tabindex="0" aria-label="07 제로 하버 역 구역 상세 보기" style="--acc:#C93B22">
 <rect class="cbg" x="1100" y="874" width="372" height="88" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
 <rect class="cbar" x="1100" y="874" width="3.5" height="88" fill="#C93B22"/>
 <text x="1119" y="905" class="cno mo" font-size="12.5" font-weight="700" fill="#EC6A4E" letter-spacing="0.6">07</text>
 <text x="1149" y="906" class="cname se" font-size="25" font-weight="700" fill="#F4F1EA" letter-spacing="1.2">제로 하버 역</text>
 <text x="1119" y="925" class="ccode mo" font-size="10.2" fill="rgba(244,241,234,0.62)" letter-spacing="1.1">HARBOR-00 · ZERO HARBOR</text>
-<text x="1119" y="947" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">시간표에 지워진 마지막 항구 — 하차 인원 0</text>
+<text x="1119" y="947" class="cdesc sa" font-size="12.2" fill="#B4C1BD" letter-spacing="0.1">시간표에 지워진 마지막 항구 · 하차 인원 0</text>
 </g>
 </g>
 <g id="layer-title">
 <rect x="44" y="30" width="4" height="52" fill="#C93B22"/>
-<text x="60" y="44" class="mo" font-size="11" letter-spacing="2.6" fill="#48D6B0">LINE 00 · TRANSIT ATLAS — SHEET 01</text>
+<text x="60" y="44" class="mo" font-size="11" letter-spacing="2.6" fill="#48D6B0">LINE 00 · TRANSIT ATLAS · SHEET 01</text>
 <text x="59" y="96" class="se" font-size="39" font-weight="700" letter-spacing="1.0" fill="#F4F1EA">OUROBOROS CONTINENT ATLAS</text>
 <text x="60" y="131" class="se" font-size="24" font-weight="700" letter-spacing="1.6" fill="#F4F1EA" opacity="0.94">순환철로 대륙 지도</text>
 <text x="286" y="131" class="mo" font-size="10.2" letter-spacing="1.5" fill="#87948F">CLOCKWISE LOOP · 6 MO / CYCLE</text>
 <path d="M 60 144 H 640" stroke="rgba(244,241,234,0.22)" stroke-width="1"/>
 <path d="M 60 144 H 132" stroke="#48D6B0" stroke-width="2"/>
-<text x="60" y="165" class="sa" font-size="12" fill="#B4C1BD">그레이 아웃 37년 — 독성 안개가 삼킨 대륙, 열차 안만 맑은 공기. 정규 순환 6개월 · 정차 2일 · 7대 구역</text>
+<text x="60" y="165" class="sa" font-size="12" fill="#B4C1BD">그레이 아웃 37년, 독성 안개가 삼킨 대륙, 열차 안만 맑은 공기. 정규 순환 6개월 · 정차 2일 · 7대 구역</text>
 </g>
 <g id="layer-index">
 <rect x="1228" y="26" width="520" height="124" fill="rgba(6,18,21,0.91)" stroke="rgba(244,241,234,0.17)" stroke-width="1"/>
@@ -7346,7 +7385,7 @@ li.rv{transform:translateY(12px);}
 <text x="1496" y="123" class="mo" font-size="10.5" font-weight="700" fill="#EC6A4E">07</text>
 <text x="1522" y="123" class="se" font-size="15.5" font-weight="700" fill="#F4F1EA" letter-spacing="0.4">제로 하버 역</text>
 <text x="1732" y="123" class="mo" font-size="9.5" fill="rgba(244,241,234,0.55)" text-anchor="end" letter-spacing="0.4">HARBOR-00</text>
-<text x="1522" y="145" class="sa" font-size="10.2" fill="#E2674A" letter-spacing="0.3">↳ 남단 지선 · 해저 철교 붕괴 — 진입 불가</text>
+<text x="1522" y="145" class="sa" font-size="10.2" fill="#E2674A" letter-spacing="0.3">↳ 남단 지선 · 해저 철교 붕괴, 진입 불가</text>
 </g>
 <g id="layer-compass" transform="translate(1846,94)">
 <circle r="41" fill="rgba(6,18,21,0.55)" stroke="rgba(244,241,234,0.34)" stroke-width="1"/>
@@ -7404,7 +7443,7 @@ li.rv{transform:translateY(12px);}
 <text x="1452" y="991" class="mo" font-size="9.8" letter-spacing="2.2" fill="#48D6B0">ROUTE SEQUENCE · 순환 순서</text>
 <path d="M 1452 998 H 1860" stroke="rgba(244,241,234,0.16)" stroke-width="1"/>
 <text x="1452" y="1017" class="sa" font-size="11.2" fill="#F4F1EA" letter-spacing="0.1">01 재터 → 02 네온구 → 03 백사선 → 04 수몰구 → 05 포자림 → 06 철종탑 → 01</text>
-<text x="1452" y="1034" class="sa" font-size="10.8" fill="#E2674A" letter-spacing="0.1">지선 — 04 수몰구 → 07 제로 하버 역 · 해저 철교 붕괴 봉인</text>
+<text x="1452" y="1034" class="sa" font-size="10.8" fill="#E2674A" letter-spacing="0.1">지선: 04 수몰구 → 07 제로 하버 역 · 해저 철교 붕괴 봉인</text>
 <text x="1452" y="1049" class="mo" font-size="9" fill="#87948F" letter-spacing="1.1">1 LOOP = 6 MO · CLOCKWISE · 2-DAY STOP</text>
 </g>
 </svg>
@@ -7423,13 +7462,13 @@ li.rv{transform:translateY(12px);}
       </div>
       <div class="rt-right">
         <div class="atlas-chips" id="atlasChips" role="group" aria-label="구역 빠른 선택 01~07">
-          <button class="atlas-chip is-active" type="button" data-zone="01" style="--c:#E0A24A" aria-pressed="true" aria-label="01 재터 — 구역 상세 보기"><i>01</i><b>재터</b></button>
-          <button class="atlas-chip" type="button" data-zone="02" style="--c:#FF5C9E" aria-pressed="false" aria-label="02 네온구 — 구역 상세 보기"><i>02</i><b>네온구</b></button>
-          <button class="atlas-chip" type="button" data-zone="03" style="--c:#EAF2FF" aria-pressed="false" aria-label="03 백사선 — 구역 상세 보기"><i>03</i><b>백사선</b></button>
-          <button class="atlas-chip" type="button" data-zone="04" style="--c:#4FC9D9" aria-pressed="false" aria-label="04 수몰구 — 구역 상세 보기"><i>04</i><b>수몰구</b></button>
-          <button class="atlas-chip" type="button" data-zone="05" style="--c:#5BD98A" aria-pressed="false" aria-label="05 포자림 — 구역 상세 보기"><i>05</i><b>포자림</b></button>
-          <button class="atlas-chip" type="button" data-zone="06" style="--c:#D9B25C" aria-pressed="false" aria-label="06 철종탑 — 구역 상세 보기"><i>06</i><b>철종탑</b></button>
-          <button class="atlas-chip atlas-chip--spur" type="button" data-zone="07" style="--c:#C93B22" aria-pressed="false" aria-label="07 제로 하버 역 — 구역 상세 보기"><i>07</i><b>제로 하버</b></button>
+          <button class="atlas-chip is-active" type="button" data-zone="01" style="--c:#E0A24A" aria-pressed="true" aria-label="01 재터 구역 상세 보기"><i>01</i><b>재터</b></button>
+          <button class="atlas-chip" type="button" data-zone="02" style="--c:#FF5C9E" aria-pressed="false" aria-label="02 네온구 구역 상세 보기"><i>02</i><b>네온구</b></button>
+          <button class="atlas-chip" type="button" data-zone="03" style="--c:#EAF2FF" aria-pressed="false" aria-label="03 백사선 구역 상세 보기"><i>03</i><b>백사선</b></button>
+          <button class="atlas-chip" type="button" data-zone="04" style="--c:#4FC9D9" aria-pressed="false" aria-label="04 수몰구 구역 상세 보기"><i>04</i><b>수몰구</b></button>
+          <button class="atlas-chip" type="button" data-zone="05" style="--c:#5BD98A" aria-pressed="false" aria-label="05 포자림 구역 상세 보기"><i>05</i><b>포자림</b></button>
+          <button class="atlas-chip" type="button" data-zone="06" style="--c:#D9B25C" aria-pressed="false" aria-label="06 철종탑 구역 상세 보기"><i>06</i><b>철종탑</b></button>
+          <button class="atlas-chip atlas-chip--spur" type="button" data-zone="07" style="--c:#C93B22" aria-pressed="false" aria-label="07 제로 하버 역 구역 상세 보기"><i>07</i><b>제로 하버</b></button>
         </div>
       <article class="zone-panel" id="zonePanel" aria-live="polite">
         <figure class="zp-card" id="zpCard" data-zone="01">
@@ -7475,7 +7514,7 @@ li.rv{transform:translateY(12px);}
                 <div class="iso-nums" id="isoNums" role="group" aria-label="세부 구역 숫자 핀"></div>
                 <span class="iso-focus" id="isoFocus" aria-hidden="true" hidden></span>
                 <span class="zp-spot-ph" id="zpSpotPh">
-                  <i class="mono" id="zpSpotPhCode">01 — A</i>
+                  <i class="mono" id="zpSpotPhCode">01-A</i>
                   <b id="zpSpotPhName">고철 협곡</b>
                   <em class="mono">ISO MAP SLOT · 세부 지도 자리</em>
                 </span>
@@ -7533,7 +7572,7 @@ li.rv{transform:translateY(12px);}
   <section id="roster" class="roster ur-sec sec" aria-labelledby="rosterTitle">
     <div class="wrap">
       <header class="sec-head" data-kt-off>
-        <span class="sec-no mono">// 04 — ROSTER &amp; ROUTE</span>
+        <span class="sec-no mono">// 04 · ROSTER &amp; ROUTE</span>
         <h2 id="rosterTitle" class="sec-h l00-sweep">길드와 인물, 한눈에</h2>
         <p class="sec-lede">세 갈래 길드, 열한 명의 인물을 한눈에. 길드 이름을 누르면 출발할 길드가 정해지고, 그 아래에 길드 소개와 인물 포스터가 펼쳐집니다. 작은 얼굴을 누르면 그 사람의 프로필이 열립니다.</p>
       </header>
@@ -7541,16 +7580,16 @@ li.rv{transform:translateY(12px);}
       <!-- 선택기 겸 11인 명단 — 길드 리본(클릭 = 출발 길드 선택) + 작은 1:1 인물 칩(클릭 = 도시에) -->
       <div class="ur-pick" id="start">
         <div class="ur-pick-head mono"><span>11 FILES · 인물 명단</span><span>3 GUILDS · 11인</span></div>
-        <div class="cast-guilds" id="castGuilds" role="group" aria-label="출발 길드 선택 — 길드별 인원 명단"></div>
+        <div class="cast-guilds" id="castGuilds" role="group" aria-label="출발 길드 선택 · 길드별 인원 명단"></div>
       </div>
 
       <!-- v7.11 — 시작 설정: 세로 카드 3장(모이라이 · 케르베로스 · 카두세우스). 누르면 아래 패널이 통째로 바뀐다 -->
-      <div class="lp-pick" id="pathPick" aria-label="시작 설정 — 출발 길드 선택">
-        <div class="lpp-head"><span class="mono">// START SETUP · 시작 설정</span><span class="mono">SELECT YOUR PATH — 3 GUILDS</span></div>
-        <div class="lpp-cards" id="lppCards" role="radiogroup" aria-label="시작 설정 — 출발 길드 3택">
+      <div class="lp-pick" id="pathPick" aria-label="시작 설정 · 출발 길드 선택">
+        <div class="lpp-head"><span class="mono">// START SETUP · 시작 설정</span><span class="mono">SELECT YOUR PATH · 3 GUILDS</span></div>
+        <div class="lpp-cards" id="lppCards" role="radiogroup" aria-label="시작 설정 · 출발 길드 3택">
           <button class="lpp-card is-picked" type="button" role="radio" aria-checked="true" data-guild="crew" style="--acc:#E08B3C">
             <span class="lpp-label"><i class="mono">PATH 01</i><b>모이라이</b><em class="mono">MOIRAI · 우로보로스 열차</em></span>
-            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/iso/train-iso-base-v3.png')"></span><span class="lpp-shade"></span><span class="lpp-ver">CREW · 승무원</span><span class="lpp-foot"><b>우로보로스 열차</b><i class="mono">4 FILES</i></span></span>
+            <span class="lpp-frame"><span class="lpp-in" style="background-image:url('./images/guilds/moirai-card-blueprint.webp')"></span><span class="lpp-shade"></span><span class="lpp-ver">CREW · 승무원</span><span class="lpp-foot"><b>우로보로스 열차</b><i class="mono">4 FILES</i></span></span>
           </button>
           <button class="lpp-card" type="button" role="radio" aria-checked="false" data-guild="rust" style="--acc:#2AA98A">
             <span class="lpp-label"><i class="mono">PATH 02</i><b>케르베로스</b><em class="mono">CERBERUS · 재터</em></span>
@@ -7587,7 +7626,7 @@ li.rv{transform:translateY(12px);}
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand"><b>OUROBOROS</b><span class="mono">LINE 00 · CIRCULAR RAIL ARCHIVE</span></div>
-    <p class="foot-note mono">가칭 · 초안 — 모든 명칭과 설정은 변경될 수 있습니다</p>
+    <p class="foot-note mono">가칭 · 초안. 모든 명칭과 설정은 변경될 수 있습니다</p>
     <span class="foot-copy mono">© 2026 2JE · DRAFT</span>
   </div>
 </footer>
@@ -7627,28 +7666,28 @@ li.rv{transform:translateY(12px);}
   <p class="cd-lead">아직 열람 등급이 없는 기밀 초안입니다. 확정 전까지 외부에 공유하지 않습니다.</p>
   <ol class="cd-list">
     <li>
-      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 01</span><b>정지 명령 — 37년 전 그날의 사고</b><i aria-hidden="true">+</i></button>
+      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 01</span><b>정지 명령: 37년 전 그날의 사고</b><i aria-hidden="true">+</i></button>
       <div class="cd-a" hidden>
         <p>대기 정화 탑은 ‘폭발’한 것이 아니라, 멈추라는 마지막 명령을 받았다는 기록이 남아 있습니다. 그 명령을 내린 사람의 이름은 지워져 있다.</p>
         <span class="mono">DRAFT · 미공개</span>
       </div>
     </li>
     <li>
-      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 02</span><b>나선형 노선 — 왜 6개월마다 같은 곳을 도는가</b><i aria-hidden="true">+</i></button>
+      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 02</span><b>나선형 노선: 왜 6개월마다 같은 곳을 도는가</b><i aria-hidden="true">+</i></button>
       <div class="cd-a" hidden>
         <p>순환 노선은 원형이 아니라, 같은 자리로 이어지는 나선일지도 모릅니다. 정차역이 매번 한 칸씩 어긋난다는 관측 기록이 있다.</p>
         <span class="mono">DRAFT · 미공개</span>
       </div>
     </li>
     <li>
-      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 03</span><b>제로 하버 역 — 하차 인원 0</b><i aria-hidden="true">+</i></button>
+      <button class="cd-q" type="button" aria-expanded="false"><span class="mono">기밀 03</span><b>제로 하버 역: 하차 인원 0</b><i aria-hidden="true">+</i></button>
       <div class="cd-a" hidden>
-        <p>제로 하버 역에 내린 승객은 아무도 돌아오지 않았습니다. 하지만 마지막 정차 명부에는 분명히 적혀 있습니다 — 하차 인원 0.</p>
-        <span class="mono">DRAFT · 미공개 — HARBOR-00</span>
+        <p>제로 하버 역에 내린 승객은 아무도 돌아오지 않았습니다. 하지만 마지막 정차 명부에는 분명히 적혀 있습니다. 하차 인원 0.</p>
+        <span class="mono">DRAFT · 미공개 · HARBOR-00</span>
       </div>
     </li>
   </ol>
-  <footer class="cd-foot mono">LINE 00 · CLASSIFIED — ACCESS 00 · 열람 등급 제한</footer>
+  <footer class="cd-foot mono">LINE 00 · CLASSIFIED / ACCESS 00 · 열람 등급 제한</footer>
 </aside>
 
 <!-- =========================================================
@@ -7698,15 +7737,15 @@ li.rv{transform:translateY(12px);}
           <span class="th-ph-txt">
             <span class="th-ph-k mono">PASSENGER FILE · LINE 00</span>
             <b class="th-ph-name" id="thPhName">WIN</b>
-            <span class="th-ph-code mono" id="thPhCode">L0—01 · 모이라이</span>
+            <span class="th-ph-code mono" id="thPhCode">L0-01 · 모이라이</span>
           </span>
         </span>
         <img class="th-art-wide" id="thArtWide" alt="">
         <div class="th-art-top">
-          <span class="th-brand" id="thBrand">OUROBOROS — PASSENGER FILE</span>
+          <span class="th-brand" id="thBrand">OUROBOROS · PASSENGER FILE</span>
           <span class="th-file" id="thFile">FILE 01 / 11</span>
         </div>
-        <span class="th-art-code mono" id="thArtCode">L0—01 · MOIRAI</span>
+        <span class="th-art-code mono" id="thArtCode">L0-01 · MOIRAI</span>
         <span class="th-art-sign">
           <img id="thSignMark" src="./images/guilds/mark-moirai.png" alt="" width="1024" height="1024">
           <span>MARK<b id="thSignName">MOIRAI</b></span>
@@ -7742,7 +7781,7 @@ li.rv{transform:translateY(12px);}
         <div class="th-title-row">
           <div class="th-names">
             <h2 class="th-big" id="cmBigName">WIN</h2>
-            <div class="th-kr"><b id="cmKrName">윈</b><span id="cmRoman">L0—01 · 모이라이를 물려받은 기차 선장</span></div>
+            <div class="th-kr"><b id="cmKrName">윈</b><span id="cmRoman">L0-01 · 모이라이를 물려받은 기차 선장</span></div>
           </div>
           <blockquote class="th-quote" id="cmQuote"><span id="cmQuoteTxt">“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”</span></blockquote>
         </div>
@@ -7762,7 +7801,7 @@ li.rv{transform:translateY(12px);}
         <!-- v7.22 · RELATION · 관계 — 컴팩트 정사각 얼굴 칩(108~118px) + 우상단 길드 엠블럼 마크 -->
         <div class="th-rel" id="cmRel">
           <div class="th-rel-head"><span class="th-lab">RELATION · 관계</span><span class="th-rel-hint mono">얼굴을 누르면 상세 프로필로 →</span></div>
-          <div class="th-rel-grid" id="cmRelGrid" role="group" aria-label="관계 인물 — 누르면 그 인물 프로필로 이동"></div>
+          <div class="th-rel-grid" id="cmRelGrid" role="group" aria-label="관계 인물 · 누르면 그 인물 프로필로 이동"></div>
         </div>
         <div class="th-foot">
           <span>OUROBOROS / LINE 00 · PASSENGER ARCHIVE</span>
@@ -7832,7 +7871,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       `<rect width="960" height="540" fill="#0D0D0D"/>` +
       `<rect x="24" y="24" width="912" height="492" fill="none" stroke="${CREAM}" stroke-opacity=".2"/>` +
       `<g font-family="'JetBrains Mono',ui-monospace,monospace" fill="${CREAM}" fill-opacity=".6" font-size="13" letter-spacing="2">` +
-        `<text x="48" y="62">CAR ${num} — ${en}</text>` +
+        `<text x="48" y="62">CAR ${num} · ${en}</text>` +
         `<text x="912" y="62" text-anchor="end">OUROBOROS · LINE 00</text>` +
         `<text x="48" y="492" fill-opacity=".42">${kr} · 내부 슬롯 도면</text>` +
       `</g>` +
@@ -7926,7 +7965,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
 
     GUILD_META: {
       crew: { no: '01', name: '모이라이', en: 'MOIRAI', short: '모이라이', desc: '우로보로스 승무원', count: 4, accent: '#E08B3C', chip: 'CREW · 기차 내부', roleBadge: 'CREW · 승무원', prefix: 'L0', mark: './images/guilds/mark-moirai.png',
-        lede: '〈우로보로스〉의 승무원 길드. 노선과 정차, 유리 온실과 정화 코어, 에어락 문까지 — 열차가 굴러가는 모든 일을 맡는다.' },
+        lede: '〈우로보로스〉의 승무원 길드. 노선과 정차, 유리 온실과 정화 코어, 에어락 문까지. 열차가 굴러가는 모든 일을 맡는다.' },
       rust: { no: '02', name: '케르베로스', en: 'CERBERUS', short: '케르베로스', desc: '01 재터 수거대', count: 4, accent: '#2AA98A', chip: 'SCAVENGER · 폐기 구역', roleBadge: 'SCAVENGER · 수거대', prefix: 'RD', mark: './images/guilds/mark-cerberus.png',
         lede: '01 재터의 고철 산과 골짜기를 오가는 수거대. 부품과 생존자를 열차에 넘기고, 맑은 물과 약품을 받아 온다.' },
       dead: { no: '03', name: '카두세우스', en: 'CADUCEUS', short: '카두세우스', desc: '02 네온구', count: 3, accent: '#F01D52', chip: 'MEDICAL · 네온구', roleBadge: 'MEDICAL · 의무', prefix: 'CD', mark: './images/guilds/mark-caduceus.png',
@@ -7987,7 +8026,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         spots: [
           { code: 'A', name: '침수 빌딩가', desc: '댐이 터져 1~3층이 물에 잠긴 옛 시가지. 옥상 사이 현수교가 마지막 길로 남았다.', risk: '64%', role: '진입 · 수색', img: '' },
           { code: 'B', name: '맑은 물 취수장', desc: '바깥에서 가장 귀한 깨끗한 물이 나오는 곳. 우로보로스의 식수도 여기서 채운다.', risk: '22%', role: '식수 보급', img: '' },
-          { code: 'C', name: '끊어진 해저 철교', desc: '07 제로 하버 역으로 이어지던 해저 철교. <strong class="hl">수중 구간 복구 불가</strong> — 열차는 들어가지 못하고, 복구할 기술과 인원을 찾아 6개월마다 이 자리로 돌아옵니다.', risk: '99%', role: '봉인 · 복구 불가', img: '' },
+          { code: 'C', name: '끊어진 해저 철교', desc: '07 제로 하버 역으로 이어지던 해저 철교. <strong class="hl">수중 구간 복구 불가</strong>. 열차는 들어가지 못하고, 복구할 기술과 인원을 찾아 6개월마다 이 자리로 돌아옵니다.', risk: '99%', role: '봉인 · 복구 불가', img: '' },
           { code: 'D', name: '수중 부품 인양지', desc: '잠긴 2층 잡화점으로 잠수해 들어가 정수 장치와 수중 부품을 건져 올린다.', risk: '76%', role: '인양 · 부품', img: '' }
         ] },
       { id: '05', name: '포자림', code: 'SPORE-03', en: 'SPORE FOREST', region: '남부', accent: '#5BD98A', danger: 86, isoImg: './images/iso/spore-iso-base.png',
@@ -8018,12 +8057,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         note: '시간표에서 0번 자리로 밀려난 마지막 항구. 해저 철교가 끊겨 열차는 닿을 수 없다.',
         form: '안개가 닿지 않는다고 알려진 남단의 마지막 해안. 수몰구에서 내려오던 해저 철교가 끊어져 열차는 들어가지 못합니다. 현재 기술로는 <strong class="hl">수중 구간을 복구할 수 없어</strong>, 복구할 기술과 인원을 찾아 〈우로보로스〉는 6개월마다 대륙을 순환하죠.',
         items: ['하차 인원 0의 명부', '붉은 등대', '해저 철교 잔해'],
-        link: '공식 시간표에는 없는 역. 04 수몰구 분기점에서 갈라진 지선 끝 — 해저 철교가 끊겨 열차는 들어가지 못합니다. 복구할 기술과 인원을 찾아 6개월마다 이 자리로 돌아옵니다.',
-        quote: '“마지막 정차 명부에는 분명히 적혀 있다 — 하차 인원 0.”',
+        link: '공식 시간표에는 없는 역. 04 수몰구 분기점에서 갈라진 지선 끝. 해저 철교가 끊겨 열차는 들어가지 못합니다. 복구할 기술과 인원을 찾아 6개월마다 이 자리로 돌아옵니다.',
+        quote: '“마지막 정차 명부에는 분명히 적혀 있다. 하차 인원 0.”',
         spots: [
           { code: 'A', name: '봉인된 승강장', desc: '시간표에서 0번 자리로 밀려난 마지막 항구의 승강장. 정차 명부에는 하차 인원 0으로만 적혀 있다.', risk: '미확인', role: '진입 불가 · 봉인', img: '' },
           { code: 'B', name: '해저 철교 붕괴 지점', desc: '수몰구에서 내려오던 해저 철교가 꺾여 있다. 현재 기술로는 <strong class="hl">수중 구간을 복구할 수 없어</strong> 아무도 건너갈 수 없다.', risk: '99%', role: '붕괴 · 복구 불가', img: '' },
-          { code: 'C', name: '하차 인원 0의 명부', desc: '마지막 정차 명부에는 분명히 적혀 있다 — 하차 인원 0. 열차는 그 이름을 찾아 6개월마다 돌아온다.', risk: '미확인', role: '기록 · 미스터리', img: '' },
+          { code: 'C', name: '하차 인원 0의 명부', desc: '마지막 정차 명부에는 분명히 적혀 있다. 하차 인원 0. 열차는 그 이름을 찾아 6개월마다 돌아온다.', risk: '미확인', role: '기록 · 미스터리', img: '' },
           { code: 'D', name: '붉은 등대', desc: '안개가 닿지 않는다는 만의 입구. 밤마다 붉은 불빛이 열차 쪽으로 세 번 깜빡인다.', risk: '미확인', role: '미확인 신호', img: '' }
         ] }
     ],
@@ -8036,12 +8075,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         tag: '승무원 · 시간표 · 정규 승선',
         keywords: ['승무원', '시간표', '정규 승선', '정원제'],
         baseName: '〈우로보로스〉 열차 내부', baseDetail: 'CAR 02 · 〈모이라이〉 관제실',
-        map: './images/iso/train-iso-base-v3.png', mapAlt: '〈우로보로스〉 열차 내부 — 〈모이라이〉 관제실 위치',
+        map: './images/iso/train-iso-base-v3.png', mapAlt: '〈우로보로스〉 열차 내부 · 〈모이라이〉 관제실 위치',
         spot: { x: 345, y: 492 }, spotLabel: '〈모이라이〉 관제실', labelStyle: '--dx:26px;--dy:-54px',
         station: '01',
-        identity: '〈우로보로스〉의 승무원 길드. 무너지기 전 대기 정화 탑을 세웠던 <strong class="hl">대기업의 유산</strong>을 이어받아, 37년째 이 열차를 굴리고 있다. 노선과 정차, 정화 코어와 유리 온실, 에어락 문까지 — 이 열차 안에서 숨을 쉬는 데 필요한 모든 것이 이들의 손을 거친다.',
-        regionTraits: '정화 코어가 갈아 낸 맑은 공기와 유리 온실의 초록이 있는, 대륙에서 유일하게 <strong class="hl">숨을 편히 쉴 수 있는 곳</strong>. 대신 8칸의 좁은 생활 — 캡슐 객실, 2일 정차마다 돌아오는 정비와 교대, 그리고 한 칸의 이상이 곧 전원의 숨을 끊는다는 압박이 늘 따라다닌다.',
-        hook: '“정화 코어 출력 이상 — 경보.”',
+        identity: '〈우로보로스〉의 승무원 길드. 무너지기 전 대기 정화 탑을 세웠던 <strong class="hl">대기업의 유산</strong>을 이어받아, 37년째 이 열차를 굴리고 있다. 노선과 정차, 정화 코어와 유리 온실, 에어락 문까지, 이 열차 안에서 숨을 쉬는 데 필요한 모든 것이 이들의 손을 거친다.',
+        regionTraits: '정화 코어가 갈아 낸 맑은 공기와 유리 온실의 초록이 있는, 대륙에서 유일하게 <strong class="hl">숨을 편히 쉴 수 있는 곳</strong>. 대신 생활 공간은 딱 8칸뿐. 캡슐 객실과 2일 정차마다 돌아오는 정비·교대, 그리고 한 칸의 이상이 곧 전원의 숨을 끊는다는 압박이 늘 따라다닌다.',
+        hook: '“정화 코어 출력 이상. 경보.”',
         desc: '아트리움의 유리 천장으로 봄빛이 떨어지기 직전, 열차가 크게 한 번 흔들린다. 온실의 봄을 즐기기도 전에, 6개월짜리 한 바퀴가 어긋나기 시작했다.',
         goal: '정화 코어 이상 경보의 원인을 찾아라. 신입 승무원으로서 첫 정차 2일을 버텨 내는 것이 당신에게 맡겨진 임무다.',
         roster: '이 길드 인원 카드 보기' },
@@ -8051,7 +8090,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         tag: '수거대 · 흥정 · 고철 협곡',
         keywords: ['수거대', '흥정', '고철', '생존자'],
         baseName: '01 재터 · ASH-01', baseDetail: '〈케르베로스〉 요새 기지 · 성벽 안 격납고',
-        map: './images/iso/ash-iso-base-glow.webp', mapAlt: '01 재터 입체 지도 — 〈케르베로스〉 요새 기지 위치',
+        map: './images/iso/ash-iso-base-glow.webp', mapAlt: '01 재터 입체 지도 · 〈케르베로스〉 요새 기지 위치',
         spot: { x: 1110, y: 355 }, spotLabel: '〈케르베로스〉 요새 기지', labelStyle: '--dx:calc(-100% - 26px);--dy:-50%',
         station: '01',
         identity: '01 재터의 폐기 구역을 오가는 수거대 길드. 무너진 공장과 고철 협곡에 들어가 열차 부품과 쓸 만한 유품을 건져 오고, 그 대가로 맑은 물과 약품을 받아 온다. 바깥에서 살아남은 사람을 열차로 넘기는 일도 이들의 몫이다.',
@@ -8066,11 +8105,11 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         tag: '의사 · 해커 · 위조 승선권',
         keywords: ['의사', '해커', '위조 승선권', '암시장'],
         baseName: '02 네온구 · NEON-04', baseDetail: '〈카두세우스〉 아지트 · 지하 신호망',
-        map: './images/iso/neon-iso-base-glow.webp', mapAlt: '02 네온구 입체 지도 — 〈카두세우스〉 아지트 위치',
+        map: './images/iso/neon-iso-base-glow.webp', mapAlt: '02 네온구 입체 지도 · 〈카두세우스〉 아지트 위치',
         spot: { x: 1005, y: 452 }, spotLabel: '〈카두세우스〉 아지트', labelStyle: '--dx:calc(-100% - 26px);--dy:-50%',
         station: '02',
         identity: '02 네온구의 사이버 슬럼에서 약과 정보, 신호를 다루는 세 사람. 구역 유일의 의사 클라인, 행동대장 자드, 정찰·교란 담당 제인이다. 임시 의무실 ‘네온구 의료시설’을 열고, 위조 승선권과 해킹칩이 오가는 암시장의 길목을 지킨다.',
-        regionTraits: '무너진 마천루 한가운데 거대한 싱크홀이 뚫려 있고, 고장 난 홀로그램이 번쩍이는 지하 시장이 이어진다. 지하로 내려갈수록 전등은 꺼지고 신호는 더 잘 잡힌다. 임시 의무실과 암시장, 정차 승강장이 모두 이어진 생활권 — 정보와 가짜 표가 가장 싸게 거래되고, 의사의 손은 늘 바쁘다.',
+        regionTraits: '무너진 마천루 한가운데 거대한 싱크홀이 뚫려 있고, 고장 난 홀로그램이 번쩍이는 지하 시장이 이어진다. 지하로 내려갈수록 전등은 꺼지고 신호는 더 잘 잡힌다. 임시 의무실과 암시장, 정차 승강장이 모두 이어진 생활권. 정보와 가짜 표가 가장 싸게 거래되고, 의사의 손은 늘 바쁘다.',
         hook: '“들키면 다음 역도 없다.”',
         desc: '에어락 검표 통과 직전, 귀에 꽂힌 낡은 신호가 울린다. 〈카두세우스〉가 끼워 넣은 위조 승선권 한 장이 손안에서 얇게 떨린다.',
         goal: '검표를 통과하라. 〈카두세우스〉의 신호가 가리키는 다음 역까지, 들키지 않고 버텨야 한다.',
@@ -8082,7 +8121,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     CARS: [
       { no: 'CAR 01', en: 'COMMAND ENGINE · STEAM × CYBER', name: '지휘 기관실',
         role: '추진 · 항행 지휘',
-        spec: '사이버×증기 리액터로 돌아가는 3쌍 대형 동륜과 커플링 로드, 피스톤, 유선형 장갑 프라우와 이중 헤드램프, 굴뚝으로 뿜는 스팀까지 — 8량 전체를 끌고 가는 심장.',
+        spec: '사이버×증기 리액터로 돌아가는 3쌍 대형 동륜과 커플링 로드, 피스톤, 유선형 장갑 프라우와 이중 헤드램프, 굴뚝으로 뿜는 스팀까지. 8량 전체를 끌고 가는 심장.',
         mood: '“굴뚝의 앰버 밴드가 깜빡일 때마다, 우로보로스는 6개월짜리 한 바퀴를 다시 세기 시작한다.”' },
       { no: 'CAR 02', en: 'MOIRAI CONTROL DECK', name: '〈모이라이〉 관제실',
         role: '관제 · 작전 라운지',
@@ -8531,7 +8570,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       'L0-01': '기관실 · CAR 01', 'L0-02': '기차 내부 · 정비', 'L0-03': '04 유리 온실 · 05 다이닝', 'L0-04': '07 의무실 · 연구실',
       'RD-01': '01 재터 · 수거대', 'RD-02': '01 재터 · 승강장', 'RD-03': '01 재터 · 협곡 외곽', 'RD-04': '01 재터 · 고철 산'
     },
-    CHAR_PROFILE: '미확정 — 나이 · 키 슬롯',
+    CHAR_PROFILE: '미확정 · 나이 · 키 슬롯',
 
     CHARS: [
       /* ========== v7.20 — 11인 전원 설정 완성: 실제 일러스트(TRAITS) · 키워드 3칩(keywords) · 능력(ability) · PROFILE
@@ -8539,12 +8578,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
          · ability.draft: true = 모이라이 3인(널드 오·이젠 필립·자말) 이미지 기반 초안(도시에에 [초안] 표시) / 그 외 8인 = 2026-12-30 확정 능력
          · keywords[3] = 도시에 길드 컬러 헤어라인 칩 · kw/tagline = 04 포스터 카드 · 시작 설정 얼굴 칩 키워드
          · profile = 확정된 이젠 필립만 '26세 · 182cm' (나머지는 미확정 그대로) */
-      { key: 'L0-01', code: 'L0—01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장 · 독심',
+      { key: 'L0-01', code: 'L0-01', guild: 'crew', name: '윈', en: 'WIN', enFull: 'WIN', kw: '상속자 선장 · 독심',
         avatar: './images/cast/avatar-win.webp?v=1', face: { fx: 0.607, fy: 0.276, vw: 0.565 },
         role: '선장', sub: '모이라이를 물려받은 기차 선장', tagline: '상속자 선장 · 독심',
         keywords: ['독심', '시간표 절대주의', '곱게 웃는 상속자'],
         ability: { name: '독심 · 자원 → 에너지 변환',
-          desc: '사람의 마음에 그대로 닿는 독심 — 그리고 손에 닿은 자원을 흔적도 없이 에너지로 바꾸는 힘. 협상 테이블에서든 기관실에서든, 그는 먼저 상대의 속을 읽고 나서 웃는다.' },
+          desc: '사람의 마음에 그대로 닿는 독심. 그리고 손에 닿은 자원을 흔적도 없이 에너지로 바꾸는 힘. 협상 테이블에서든 기관실에서든, 그는 먼저 상대의 속을 읽고 나서 웃는다.' },
         line: '“시간표는 지킨다. 그게 이 열차가 37년을 버틴 이유다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '선장 · 지휘'], ['거점', '기관실 · CAR 01'], ['상태', '탑승 중 · 현역']],
         blocks: [
@@ -8561,17 +8600,17 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         hashtags: ['#모이라이', '#선장'] },
 
       /* v7.20 — 널드 오: 이미지(붉은빛 갈색 머리·하늘색 눈·올리브 정비복·070 패치) 기반 설정·능력 초안 완성 */
-      { key: 'L0-02', code: 'L0—02', guild: 'crew', name: '널드', nameFull: '널드 오', en: 'NERD', enFull: 'NERD OH', kw: '정비공 · 손끝 공명',
+      { key: 'L0-02', code: 'L0-02', guild: 'crew', name: '널드', nameFull: '널드 오', en: 'NERD', enFull: 'NERD OH', kw: '정비공 · 손끝 공명',
         avatar: './images/cast/avatar-nerdri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '정비공 · 기차 내부 관리', sub: '우로보로스의 정비공이자 기차 내부 관리 담당', tagline: '정비공 · 손끝 공명',
         keywords: ['기차가 곧 집', '렌치 한 자루', '웃으며 고친다'],
         ability: { name: '손끝 공명 · 임기응변 정비', draft: true,
-          desc: '손을 대기만 해도 기계의 맥이 짚힌다. 느슨해진 나사 하나, 코어가 숨을 고르는 리듬까지 손끝으로 듣고 — 8량 어디가 아픈지 3초면 안다. 공구는 그다음이다.' },
-        line: '“그거 그냥 망가진 게 아니야. 잠깐 쉬는 거지 — …자, 이제 내가 볼 시간이다.”',
+          desc: '손을 대기만 해도 기계의 맥이 짚힌다. 느슨해진 나사 하나, 코어가 숨을 고르는 리듬까지 손끝으로 듣고, 8량 어디가 아픈지 3초면 안다. 공구는 그다음이다.' },
+        line: '“그거 그냥 망가진 게 아니야. 잠깐 쉬는 거지. …자, 이제 내가 볼 시간이다.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '정비공 · 기차 내부 관리'], ['거점', '기차 내부 · 정비'], ['상태', '탑승 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '느긋 · 뻔뻔 · 호기심 · 승부욕. 웃으면서 고칠 건 다 고치고, 틀린 건 누구 앞에서도 바로 고친다.'],
-          ['TRAITS · 특징', '붉은빛 갈색의 헝클어진 머리, 하늘색 눈. 올리브빛 정비복에 주황 배색 — 가슴의 070 엠블럼 패치와 흰 사원증, 허리에는 벨트를 졸라맸다.'],
+          ['TRAITS · 특징', '붉은빛 갈색의 헝클어진 머리, 하늘색 눈. 올리브빛 정비복에 주황 배색. 가슴의 070 엠블럼 패치와 흰 사원증, 허리에는 벨트를 졸라맸다.'],
           ['BACKGROUND · 배경', '〈우로보로스〉 8량의 배선과 덕트를 손끝까지 외우는 내부 정비 담당. 좁은 틈을 기어 다니며 밤새 이어 붙인 임시 배선 덕에 열차가 굴러가는 날이 적지 않다. 수리 도면에 없는 ‘땜질’도 자신 있다.']
         ],
         relLinks: [
@@ -8579,21 +8618,21 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
           { id: 'L0-03', note: '부품과 차 바꾸는 거래' },
           { id: 'L0-04', note: '문 두드리지 않는 단골' }
         ],
-        scene: { desc: '〈우로보로스〉 열차 내부 — 널드가 정비복 소매를 걷어 올리고, 03 정화 코어 옆 덕트에 렌치를 밀어 넣는다.', video: '', still: '' },
+        scene: { desc: '〈우로보로스〉 열차 내부. 널드가 정비복 소매를 걷어 올리고, 03 정화 코어 옆 덕트에 렌치를 밀어 넣는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#정비공'] },
 
       /* v7.20 — 이젠 필립: 26세 · 182cm(확정) · 이미지(짙은 파란 머리·주홍빛 눈·나비넥타이·올리브 조끼) 기반 설정·능력 초안 완성 */
-      { key: 'L0-03', code: 'L0—03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 온실의 손',
+      { key: 'L0-03', code: 'L0-03', guild: 'crew', name: '이젠', nameFull: '이젠 필립', en: 'IZEN', enFull: 'IZEN PHILIP', kw: '바텐더 · 온실의 손',
         avatar: './images/cast/avatar-philip.webp?v=2', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '바텐더 · 식물 관리', sub: '우로보로스의 바텐더이자 유리 온실의 정원사', tagline: '바텐더 · 온실의 손',
         profile: '26세 · 182cm',
         keywords: ['한 잔의 경청', '온실의 손끝', '부드러운 잔꾀'],
         ability: { name: '배합 감각 · 초록 손길', draft: true,
-          desc: '한 모금이면 그 안에 든 것을 가려내는 혀 — 독인지 약인지, 어느 뿌리에서 왔는지까지. 유리 온실의 식물들은 그 손길이 닿으면 잎부터 먼저 돌린다.' },
+          desc: '한 모금이면 그 안에 든 것을 가려내는 혀. 독인지 약인지, 어느 뿌리에서 왔는지까지. 유리 온실의 식물들은 그 손길이 닿으면 잎부터 먼저 돌린다.' },
         line: '“앉으세요. 오늘 이야기는 한 잔 값이면 충분해요.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '바텐더 · 식물 관리'], ['거점', '04 유리 온실 · 05 다이닝'], ['상태', '탑승 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '다정 · 관찰 · 유머 · 단호. 말은 부드러운데 시선이 먼저 바닥을 본다 — 잔이 비고 나서야 가장 아픈 이야기를 꺼낸다.'],
+          ['PERSONALITY · 성격', '다정 · 관찰 · 유머 · 단호. 말은 부드러운데 시선이 먼저 바닥을 본다. 잔이 비고 나서야 가장 아픈 이야기를 꺼낸다.'],
           ['TRAITS · 특징', '어깨까지 내려오는 짙은 파란 곱슬머리, 뒤통수는 검은 리본으로 반쯤 묶었다. 주홍빛 눈과 길게 떨어지는 속눈썹, 입가엔 옅은 미소. 흰 셔츠에 검은 나비넥타이, 검은 조끼 위로 올리브빛 재킷.'],
           ['BACKGROUND · 배경', '05 다이닝 & 라운지의 바 카운터를 지키는 바텐더이자 04 유리 온실의 정원사. 37년 전 맑은 하늘을 옮겨 놓은 온실의 잎으로 칵테일 한 잔의 향을 빚는다.']
         ],
@@ -8606,17 +8645,17 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         hashtags: ['#모이라이', '#바텐더'] },
 
       /* v7.20 — 자말: 이미지(흑발·은회색 눈·검은 택티컬 재킷·하네스·원형 엠블럼·청록 회로) 기반 설정·능력 초안 완성 */
-      { key: 'L0-04', code: 'L0—04', guild: 'crew', name: '자말', en: 'JAMAL', enFull: 'JAMAL', kw: '과학자 · 철교 해독',
+      { key: 'L0-04', code: 'L0-04', guild: 'crew', name: '자말', en: 'JAMAL', enFull: 'JAMAL', kw: '과학자 · 철교 해독',
         avatar: './images/cast/avatar-jamal.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.600 },
         role: '과학자', sub: '우로보로스 열차의 과학자', tagline: '과학자 · 해저 철교 해독',
         keywords: ['해저 철교 해독', '조용한 집착', '은빛 눈의 관측자'],
         ability: { name: '구조 해석 · 고속 관측', draft: true,
-          desc: '눈에 담은 것을 머릿속에서 도면으로 펼친다 — 꺾인 잔해, 번지는 균사, 안개 속 농도까지. 07 연구실의 벽은 그가 지운 열두 개의 틀린 가설로 이미 빼곡하다.' },
+          desc: '눈에 담은 것을 머릿속에서 도면으로 펼친다. 꺾인 잔해, 번지는 균사, 안개 속 농도까지. 07 연구실의 벽은 그가 지운 열두 개의 틀린 가설로 이미 빼곡하다.' },
         line: '“문을 여는 건 선장의 일이죠. 그 문 너머를 재는 건, 제 일이고요.”',
         specs: [['소속', '모이라이 · MOIRAI'], ['역할', '과학자'], ['거점', '07 의무실 · 연구실'], ['상태', '탑승 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '과묵 · 집요 · 냉철 · 은근한 승부욕. 모르는 것을 모른다고 넘기지 못해, 답이 나올 때까지 연구실 불을 끄지 않는다.'],
-          ['TRAITS · 특징', '이마를 덮은 검은 머리, 그 틈으로 은회색 눈이 옆을 본다. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치와 허리 벨트 — 소매 끝엔 옅은 청록빛 회로가 번진다.'],
+          ['TRAITS · 특징', '이마를 덮은 검은 머리, 그 틈으로 은회색 눈이 옆을 본다. 깃을 세운 검은 택티컬 재킷에 하네스, 어깨의 원형 엠블럼 패치와 허리 벨트. 소매 끝엔 옅은 청록빛 회로가 번진다.'],
           ['BACKGROUND · 배경', '〈우로보로스〉 07 의무실·연구실의 과학자. 끊어진 07 제로 하버 역행 해저 철교를 다시 잇는 것이 이 연구실의 오랜 숙제이며, 그는 그 도면 앞에서 6개월마다 계산을 다시 시작한다.']
         ],
         relLinks: [
@@ -8627,16 +8666,16 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '07 의무실 · 연구실. 자말이 해저 철교 도면을 켜 두고, 모니터 불빛 아래에서 다음 가설을 적는다.', video: '', still: '' },
         hashtags: ['#모이라이', '#과학자'] },
 
-      { key: 'RD-01', code: 'RD—01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '대장 · 공간 도약',
+      { key: 'RD-01', code: 'RD-01', guild: 'rust', name: '헥토르', en: 'HECTOR', enFull: 'HECTOR', kw: '대장 · 공간 도약',
         avatar: './images/cast/avatar-hector.webp?v=1', face: { fx: 0.455, fy: 0.265, vw: 0.48 },
         role: '케르베로스 대장', sub: '〈케르베로스〉 대장 · 수거대 총괄', tagline: '대장 · 공간 도약',
         keywords: ['먼저 들어가지 않는 대장', '볼의 흉터', '재터의 동선'],
         ability: { name: '지휘 · 동선 파악 · 공간이동 점프',
           desc: '한눈에 동선을 그려 부하를 안전한 길로 돌리고, 반보 앞의 공간을 튀어 넘는다. 들어갈 곳과 나올 곳을 정하는 건 언제나 그다음이다.' },
-        line: '“재터의 길은 내가 안다. 뒤만 밟아라 — 떨어지면 두고 간다.”',
+        line: '“재터의 길은 내가 안다. 뒤만 밟아라. 떨어지면 두고 간다.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '대장 · 수거대 총괄'], ['거점', '01 재터 · 수거대'], ['상태', '활동 중 · 현역']],
         blocks: [
-          ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장 — 들어갈 곳과 나올 곳은 그가 정한다.'],
+          ['PERSONALITY · 성격', '냉정 · 결단 · 책임 · 무게. 먼저 들어가지도, 먼저 나오지도 않는 대장. 들어갈 곳과 나올 곳은 그가 정한다.'],
           ['TRAITS · 특징', '검게 넘긴 머리, 볼을 가로지른 흉터, 회청색 눈. 목에 걸린 초록 렌즈 고글과 형광 초록 스트랩을 두른 검은 택티컬 수트, 장갑과 허벅지 홀스터 차림으로 고철 산을 달린다.'],
           ['BACKGROUND · 배경', '01 재터의 고철 산에서 홀로 살아남아 〈케르베로스〉를 세웠다. 열차에 부품과 생존자를 넘기는 수거대의 대장이며, 정차 때마다 맨 앞에서 길을 연다.']
         ],
@@ -8649,7 +8688,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '01 재터 고철 산. 헥토르가 초록 렌즈 고글을 올리며 수거대의 진입을 재촉한다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#대장'] },
 
-      { key: 'RD-02', code: 'RD—02', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 핑크빛 괴력',
+      { key: 'RD-02', code: 'RD-02', guild: 'rust', name: '라이오스', en: 'RAIOS', enFull: 'RAIOS', kw: '고철 · 핑크빛 괴력',
         avatar: './images/cast/avatar-raios.webp?v=1', face: { fx: 0.300, fy: 0.325, vw: 0.541 },
         role: '고철 관리 · 파워', sub: '고철 관리 및 파워 담당', tagline: '고철 관리 · 핑크빛 괴력',
         keywords: ['고철 산을 드는 어깨', '핑크빛 괴력', '값은 내가 정해'],
@@ -8670,7 +8709,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '01 재터 고철 협곡. 라이오스가 뜯어낸 부품을 어깨에 얹고 수거대의 귀환을 외친다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#고철관리'] },
 
-      { key: 'RD-03', code: 'RD—03', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '정찰 · 안개 청각',
+      { key: 'RD-03', code: 'RD-03', guild: 'rust', name: '에인', en: 'EIN', enFull: 'EIN', kw: '정찰 · 안개 청각',
         avatar: './images/cast/avatar-ein.webp?v=1', face: { fx: 0.667, fy: 0.361, vw: 0.553 },
         role: '정찰 · 주변 확보', sub: '정찰 및 주변 확보', tagline: '정찰 · 안개 청각',
         keywords: ['안개를 먼저 듣는다', '초록 눈의 청각', '필터 세는 손'],
@@ -8680,7 +8719,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '정찰 · 주변 확보'], ['거점', '01 재터 · 협곡 외곽'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '조용 · 예민 · 안개. 먼저 듣고, 먼저 걷고, 먼저 길을 확보한다.'],
-          ['TRAITS · 특징', '은회색에 보랏빛이 도는 물결머리, 초록빛 눈. 눈썹 위의 작은 초록 점, 코와 입을 가린 반쪽 방독면 — 형광 초록 스트랩을 두른 검은 수트로 안개 속을 낮게 걷는다.'],
+          ['TRAITS · 특징', '은회색에 보랏빛이 도는 물결머리, 초록빛 눈. 눈썹 위의 작은 초록 점, 코와 입을 가린 반쪽 방독면. 형광 초록 스트랩을 두른 검은 수트로 안개 속을 낮게 걷는다.'],
           ['BACKGROUND · 배경', '01 재터 협곡 외곽의 정찰 담당. 수거대가 들어가기 전에 길과 주변을 먼저 확보한다. 안개 속에서 남보다 먼저 이상한 소리를 듣고, 필터 교체 주기를 초 단위로 세며, 안개가 짙어지는 방향까지 읽어 낸다.']
         ],
         relLinks: [
@@ -8690,12 +8729,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '01 재터 협곡 외곽. 에인이 방독면 너머로 안개가 짙어지는 방향을 읽는다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#정찰'] },
 
-      { key: 'RD-04', code: 'RD—04', guild: 'rust', name: '페스리', en: 'PESRI', enFull: 'PESRI', kw: '말단 · 반보 앞 직감',
+      { key: 'RD-04', code: 'RD-04', guild: 'rust', name: '페스리', en: 'PESRI', enFull: 'PESRI', kw: '말단 · 반보 앞 직감',
         avatar: './images/cast/avatar-pesri.webp?v=1', face: { fx: 0.500, fy: 0.340, vw: 0.520 },
         role: '말단 · 수거 지원', sub: '〈케르베로스〉 말단 · 갈색 머리의 순둥 막내', tagline: '말단 · 반보 앞 직감',
         keywords: ['반보 앞 직감', '기묘한 행운', '말랑한 막내'],
         ability: { name: '반보 앞 위기 직감 + 기묘한 생존 행운',
-          desc: '그가 한 발짝 물러서면 1초 뒤 그 자리에 고철이 떨어진다. 설명할 수 없는 운 — 케르베로스의 막내가 지금까지 살아 돌아온 진짜 이유다.' },
+          desc: '그가 한 발짝 물러서면 1초 뒤 그 자리에 고철이 떨어진다. 설명할 수 없는 운. 케르베로스의 막내가 지금까지 살아 돌아온 진짜 이유다.' },
         line: '“무거운 건 제가 들게요. 대신… 조금만 천천히 가요.”',
         specs: [['소속', '〈케르베로스〉 · CERBERUS'], ['역할', '말단 · 수거 지원'], ['거점', '01 재터 · 고철 산'], ['상태', '활동 중 · 현역']],
         blocks: [
@@ -8712,7 +8751,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '01 재터 고철 산. 페스리가 방독면을 얼굴에 올리고, 양손 가득 부품을 안은 채 수거대 뒤를 따라간다.', video: '', still: '' },
         hashtags: ['#케르베로스', '#막내'] },
 
-      { key: 'CD-01', code: 'CD—01', guild: 'dead', name: '자드', nameFull: '자드 힐스', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장 · 돌격 연산',
+      { key: 'CD-01', code: 'CD-01', guild: 'dead', name: '자드', nameFull: '자드 힐스', en: 'JAD', enFull: 'JAD HILLS', kw: '행동대장 · 돌격 연산',
         avatar: './images/cast/avatar-jad.webp?v=1', face: { fx: 0.589, fy: 0.361, vw: 0.553 },
         role: '행동대장', sub: '행동대장 · 네온구 카두세우스의 실질적 리더', tagline: '행동대장 · 돌격 연산',
         keywords: ['주먹이 먼저인 의리', '금발의 붉은 눈', '네온구의 실질 리더'],
@@ -8733,7 +8772,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '02 네온구 정차 승강장. 문이 열리자마자 자드가 가장 먼저 뛰어내린다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#행동대장'] },
 
-      { key: 'CD-02', code: 'CD—02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '의무관 · 독성 진단',
+      { key: 'CD-02', code: 'CD-02', guild: 'dead', name: '클라인', en: 'KLEIN', enFull: 'KLEIN', kw: '의무관 · 독성 진단',
         avatar: './images/cast/avatar-klein.webp?v=1', face: { fx: 0.553, fy: 0.312, vw: 0.481 },
         role: '의무관', sub: '의무관 · 사이버웨어 및 의료 치료', tagline: '의무관 · 독성 진단',
         keywords: ['구역 유일의 의사', '피 묻은 장갑', '옅은 눈매의 원칙'],
@@ -8743,8 +8782,8 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '의무관 · 의료'], ['거점', '02 네온구 · 임시 의무실'], ['상태', '활동 중 · 현역']],
         blocks: [
           ['PERSONALITY · 성격', '과묵 · 정밀 · 냉정 · 옅은 유머 · 원칙. 수술 중에는 누가 말을 걸어도 고개조차 돌리지 않는다.'],
-          ['TRAITS · 특징', '허리까지 흐르는 긴 흑발에 초록빛이 섞이고, 옅은 회보랏빛 눈매. 흰 트렌치코트 안에 검은 터틀넥, 손에는 검은 장갑 — 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
-          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 구역 내 유일한 의사 — 사이버웨어와 의료 치료를 함께 다룬다.']
+          ['TRAITS · 특징', '허리까지 흐르는 긴 흑발에 초록빛이 섞이고, 옅은 회보랏빛 눈매. 흰 트렌치코트 안에 검은 터틀넥, 손에는 검은 장갑. 피 묻은 장갑을 벗은 뒤에야 첫인사를 건넨다.'],
+          ['BACKGROUND · 배경', '대형 병원이 문을 닫은 뒤, 남은 약품을 챙겨 네온구로 내려왔다. 구역 내 유일한 의사. 사이버웨어와 의료 치료를 함께 다룬다.']
         ],
         relLinks: [
           { id: 'CD-01', note: '돌아오면 불 켜는 단골' },
@@ -8754,12 +8793,12 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         scene: { desc: '02 네온구 임시 의무실. 클라인이 피 묻은 장갑을 벗고 수술대 불을 켠다.', video: '', still: '' },
         hashtags: ['#카두세우스', '#닥터클라인'] },
 
-      { key: 'CD-03', code: 'CD—03', guild: 'dead', name: '제인', nameFull: '제인 힐스', en: 'JANE', enFull: 'JANE HILLS', kw: '정찰 · 보안 해킹',
+      { key: 'CD-03', code: 'CD-03', guild: 'dead', name: '제인', nameFull: '제인 힐스', en: 'JANE', enFull: 'JANE HILLS', kw: '정찰 · 보안 해킹',
         avatar: './images/cast/avatar-jane.webp?v=1', face: { fx: 0.541, fy: 0.315, vw: 0.481 },
         role: '정찰', sub: '정찰 · 클라인의 사이버 조력자', tagline: '정찰 · 보안 해킹',
         keywords: ['하트 모양 동공', '먼저 흔드는 정찰', '금발 트윈테일'],
         ability: { name: '보안 해킹 · 추적 · 타인 변신',
-          desc: '카메라와 보안 신호를 뚫고, 쫓는 자의 위치를 되쫓아가고 — 필요하면 다른 사람의 얼굴과 목소리로 그 앞에 선다.' },
+          desc: '카메라와 보안 신호를 뚫고, 쫓는 자의 위치를 되쫓아가고, 필요하면 다른 사람의 얼굴과 목소리로 그 앞에 선다.' },
         line: '“어라, 벌써 놓쳤어? 내 눈이 좀 빨라서 말이야.”',
         specs: [['소속', '〈카두세우스〉 · CADUCEUS'], ['역할', '정찰 · 조력자'], ['거점', '02 네온구 · 지하 신호망'], ['상태', '활동 중 · 현역']],
         blocks: [
@@ -9105,7 +9144,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       const [lx, ly] = isoNearest(p.ax, p.ay, p.tx, p.ty, p.tw, 30);
       const ddx = lx - p.ax, ddy = ly - p.ay, dL = Math.hypot(ddx, ddy) || 1;
       const x1 = p.ax + ddx / dL * 15, y1 = p.ay + ddy / dL * 15;
-      h += `<g class="iso-pin" data-pin="${i}" data-n="${p.n}" role="button" tabindex="0" aria-label="${isoEsc(p.label)} — 세부 구역 보기" aria-pressed="false"${st}>` +
+      h += `<g class="iso-pin" data-pin="${i}" data-n="${p.n}" role="button" tabindex="0" aria-label="${isoEsc(p.label)} 세부 구역 보기" aria-pressed="false"${st}>` +
         `<line class="pin-lead" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${lx}" y2="${ly}"/>` +
         `<line class="pin-lead2" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${lx}" y2="${ly}"/>` +
         `<g class="pin-tag">` +
@@ -9130,7 +9169,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     const acc = (stNow && stNow.accent) || '#F4F1EA';
     const pinStyle = p => `--pin:${p.acc || acc}`;
     if (isoNums) isoNums.innerHTML = zd.pins.map((p, i) =>
-      `<button class="iso-num-btn${p.acc ? ' is-guild' : ''}" type="button" data-pin="${i}" data-n="${p.n}" style="${pinStyle(p)}" aria-pressed="false" aria-label="${isoEsc(p.n + ' ' + p.label)} — 세부 구역 보기">${p.n}</button>`).join('');
+      `<button class="iso-num-btn${p.acc ? ' is-guild' : ''}" type="button" data-pin="${i}" data-n="${p.n}" style="${pinStyle(p)}" aria-pressed="false" aria-label="${isoEsc(p.n + ' ' + p.label)} 세부 구역 보기">${p.n}</button>`).join('');
     if (isoList) isoList.innerHTML = zd.pins.map((p, i) =>
       `<button class="iso-list-btn${p.acc ? ' is-guild' : ''}" type="button" data-pin="${i}" style="${pinStyle(p)}" aria-pressed="false"><i aria-hidden="true">${p.n}</i><span>${isoEsc(p.label)}</span></button>`).join('');
     if (isoFocus) isoFocus.hidden = true;
@@ -9333,7 +9372,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       const st = stById(curZone); if (!st || !st.isoImg) return;
       kind = 'iso';
       if (kEl) kEl.textContent = `ZONE MAP · ${st.code}`;
-      if (tEl) tEl.textContent = `${st.id} ${st.name} — 입체 지도`;
+      if (tEl) tEl.textContent = `${st.id} ${st.name} · 입체 지도`;
       content.className = 'l00-lb-content is-iso';
       /* v7.19 — 라이트박스 안에서도 구역 상세 지도와 100% 동일한 숨 쉬는 2겹 발광: 밑장(원본) + 윗장(발광판 glow · opacity 호흡)
          · .lb-iso 가 .iso-frame[data-zone] 을 그대로 물려받아 구역별 호흡 세기(01·02·04·05 강 ↔ 03·06·07 은은)·04 수몰구 물빛 윤슬·포인트 등불·reduced-motion 이 자동 적용
@@ -9354,7 +9393,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       if (!atlasSvg) return;
       kind = 'atlas';
       if (kEl) kEl.textContent = 'CONTINENT ATLAS · 1920 × 1080';
-      if (tEl) tEl.textContent = '우로보로스 대륙 지도 — 순환 철로';
+      if (tEl) tEl.textContent = '우로보로스 대륙 지도 / 순환 철로';
       const c = atlasSvg.cloneNode(true);
       c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
       c.querySelectorAll('[tabindex]').forEach(el => el.setAttribute('tabindex', '-1'));
@@ -9428,9 +9467,9 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       if (zpSpotCode) zpSpotCode.textContent = `SPOT ${st.id}-${sp.code}`;
       if (zpSpotName) zpSpotName.textContent = sp.name;
       if (zpSpotDesc) zpSpotDesc.innerHTML = sp.desc;
-      if (zpSpotRisk) zpSpotRisk.textContent = sp.risk || '—';
-      if (zpSpotRole) zpSpotRole.textContent = sp.role || '—';
-      if (zpSpotPhCode) zpSpotPhCode.textContent = `${st.id} — ${sp.code}`;
+      if (zpSpotRisk) zpSpotRisk.textContent = sp.risk || '미정';
+      if (zpSpotRole) zpSpotRole.textContent = sp.role || '미정';
+      if (zpSpotPhCode) zpSpotPhCode.textContent = `${st.id}-${sp.code}`;
       if (zpSpotPhName) zpSpotPhName.textContent = sp.name;
       const spotImg = sp.img || st.isoImg || '';   /* 스팟 전용 이미지 → 없으면 구역 아이소메트릭 지도(isoImg) → 없으면 플레이스홀더 */
       if (zpSpotImg) {
@@ -9604,14 +9643,14 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       if (!rsState || !rsToggle || !rsBar) return;
       const stopped = isStopped();
       if (stopped) {
-        if (stopId === '07') rsState.textContent = '07 제로 하버 역 · 해저 철교 붕괴 — 진입 불가';
+        if (stopId === '07') rsState.textContent = '07 제로 하버 역 · 해저 철교 붕괴, 진입 불가';
         else rsState.textContent = `${stopId} ${stName(stopId)} 정차 중`;
       } else { const t = LOOP[targetIdx]; rsState.textContent = `운행 중 → ${t} ${stName(t)}`; }
       rsToggle.textContent = stopped ? '출발하기' : '정차하기';
       rsToggle.setAttribute('aria-pressed', String(stopped));
       rsBar.dataset.mode = stopped ? 'stop' : 'run';
       if (rsHint) rsHint.textContent = stopped && stopId === '07'
-        ? '해저 철교가 끊겨 열차는 04 수몰구 분기점 앞에서 멈춥니다 — 현재 기술로 수중 구간 복구 불가'
+        ? '해저 철교가 끊겨 열차는 04 수몰구 분기점 앞에서 멈춥니다. 현재 기술로는 수중 구간을 복구할 수 없습니다.'
         : '지도 위의 역이나 이름표를 누르면 그 역으로 이동해 정차합니다';
     }
 
@@ -9823,7 +9862,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       const on = Number(g.dataset.car) === i + 1;
       $$('.code, .kname', g).forEach(t => t.classList.toggle('sel', on));
     });
-    if (trFootSel) trFootSel.textContent = `SELECTED — CAR ${pad2(i + 1)} ${car.name} · CLICK / HOVER 01–08`;
+    if (trFootSel) trFootSel.textContent = `SELECTED · CAR ${pad2(i + 1)} ${car.name} · CLICK / HOVER 01–08`;
     trPlaceSelection(i);
     const applyCard = () => {
       if (trdNo) trdNo.textContent = car.no;
@@ -9856,7 +9895,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
   trCars.forEach((g, i) => {
     g.setAttribute('role', 'button');
     g.setAttribute('tabindex', '0');
-    g.setAttribute('aria-label', `CAR ${pad2(i + 1)} ${(L.CARS[i] || {}).name || ''} — 상세 보기`);
+    g.setAttribute('aria-label', `CAR ${pad2(i + 1)} ${(L.CARS[i] || {}).name || ''} 상세 보기`);
     g.addEventListener('click', () => selectCar(i, true));
     g.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -10095,7 +10134,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     const members = L.CHARS.map((c, i) => ({ c, i })).filter(o => o.c.guild === gid);
     const used = new Set(members.map(o => Number(String(o.c.code).replace(/[^0-9]/g, ''))));
     const slots = [];
-    for (let n = 1; n <= g.count; n++) if (!used.has(n)) slots.push({ num: n, code: `${g.prefix}—${pad2(n)}` });
+    for (let n = 1; n <= g.count; n++) if (!used.has(n)) slots.push({ num: n, code: `${g.prefix}-${pad2(n)}` });
     return { g, members, slots };
   }
   /* 포스터 배경 사선 스플래시 — 캐릭터별 3가지 변주 */
@@ -10106,7 +10145,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
   ];
   function lpCardHTML(o, n, g) {
     const c = o.c, shard = PC_SHARDS[(o.i || n) % PC_SHARDS.length];
-    return `<button class="pc-card pc-card--real${c.key === 'CD-01' ? ' pc-card--jad' : ''}" type="button" data-open-char="${o.i}" data-guild="${c.guild}" style="--cacc:${g.accent}" aria-label="${c.name} — 상세 프로필 열기">` +
+    return `<button class="pc-card pc-card--real${c.key === 'CD-01' ? ' pc-card--jad' : ''}" type="button" data-open-char="${o.i}" data-guild="${c.guild}" style="--cacc:${g.accent}" aria-label="${c.name} 상세 프로필 열기">` +
         `<span class="pc-frame">` +
           `<svg class="pc-shard" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">${shard}</svg>` +
           `<span class="pc-typo" aria-hidden="true">${c.en}</span>` +
@@ -10133,7 +10172,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
           `<span class="pc-badge pc-badge--code">${g.prefix}</span>` +
           `<span class="pc-num" aria-hidden="true">${pad2(n)}</span>` +
         `</span>` +
-        `<span class="pc-cap"><span class="pc-en mono">${s.code}</span><strong class="pc-name">—</strong><span class="pc-role">추후 공개</span></span>` +
+        `<span class="pc-cap"><span class="pc-en mono">${s.code}</span><strong class="pc-name">공석</strong><span class="pc-role">추후 공개</span></span>` +
       `</div>`;
   }
   function renderLpCast(p) {
@@ -10145,7 +10184,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
     slots.forEach(s => { k++; cards.push(lpSlotHTML(s, k, g)); });
     lpCast.style.setProperty('--acc', p.accent);
     lpCast.innerHTML =
-      `<div class="pc-head"><span class="pc-k mono">인원 카드 — ${p.regionBig} · ${g.short} ${g.count}인</span>` +
+      `<div class="pc-head"><span class="pc-k mono">인원 카드 · ${p.regionBig} · ${g.short} ${g.count}인</span>` +
       `<span class="pc-hint mono">${members.length} / ${g.count} 공개 · 카드를 누르면 인물 기록이 열립니다</span></div>` +
       `<div class="pc-grid">${cards.join('')}</div>`;
   }
@@ -10203,7 +10242,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       : `<img src="${p.map}" alt="${p.mapAlt}" width="1344" height="756" loading="lazy">`;
     lpBrief.innerHTML =
       `<div class="lpb-head">` +
-        `<span class="lpb-k mono">길드 소개 — ${p.en} · ${p.route}</span>` +
+        `<span class="lpb-k mono">길드 소개 · ${p.en} · ${p.route}</span>` +
         `<span class="lpb-streak mono">PATH ${p.no} / ${pad2(n)} · ${nw(p.chapter)}</span>` +
       `</div>` +
       `<div class="lpb-grid">` +
@@ -10231,7 +10270,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
             `<div><dt class="mono">지역 특성</dt><dd>${nw(p.regionTraits)}</dd></div>` +
           `</dl>` +
           `<div class="lpb-start">` +
-            `<span class="lpb-k mono">시작 시점 · ${p.route} — ${nw(p.title)}</span>` +
+            `<span class="lpb-k mono">시작 시점 · ${p.route} / ${nw(p.title)}</span>` +
             `<blockquote class="lpb-quote l00-sweep">${nw(p.hook)}</blockquote>` +
             `<p class="lpb-desc">${nw(p.desc)}</p>` +
             `<dl class="lpb-rows lpb-goalrow"><div class="lpb-goal"><dt class="mono">목표</dt><dd>${nw(p.goal)}</dd></div></dl>` +
@@ -10413,7 +10452,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         const f = (c.face && c.face.vw) ? c.face : { fx: .55, fy: .3, vw: .56 };
         const iw = (100 / f.vw).toFixed(1), il = (50 - f.fx * 100 / f.vw).toFixed(1), it = (50 - f.fy * 100 / f.vw).toFixed(1);
         const src = c.avatar || L.ART.cut[c.key];
-        return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} — 프로필 열기">` +
+        return `<button class="cg-face cg-face--real" type="button" data-open-char="${o.i}" style="--cacc:${g.accent}" aria-label="${c.name} 프로필 열기">` +
           `<span class="cg-face-imgwrap"><span class="cg-face-img"><img class="cg-face-photo${c.avatar ? ' is-avatar' : ''}" src="${src}" alt="${c.name} 얼굴" loading="lazy"${c.avatar ? '' : ` style="--iw:${iw}%;--il:${il}%;--it:${it}%"`}></span><span class="cg-face-fx" aria-hidden="true"></span></span>` +
           `<span class="cg-face-txt">` +
             `<span class="cg-face-code mono">${c.key} · ${c.en}</span>` +
@@ -10424,7 +10463,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         `</button>`;
       };
       const faceSlot = (s, k) => {
-        const code = String(s.code).replace('—', '-');
+        const code = String(s.code);
         return `<div class="cg-face cg-face--slot" style="--cacc:${g.accent}" aria-label="빈 슬롯 ${code}">` +
           `<span class="cg-face-imgwrap"><span class="cg-face-img"><span class="cg-slot-code mono">${code}</span></span><span class="cg-face-fx" aria-hidden="true"></span></span>` +
           `<span class="cg-face-txt">` +
@@ -10439,7 +10478,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
       members.forEach((o, k) => { faces += faceReal(o, k); });
       slots.forEach((s, j) => { faces += faceSlot(s, members.length + j); });
       return `<article class="cg" data-guild="${gid}" style="--gacc:${g.accent}">` +
-        `<button class="cg-guild" type="button" data-pick-guild="${gid}" aria-pressed="false" aria-label="${g.short} — 출발 길드 선택">` +
+        `<button class="cg-guild" type="button" data-pick-guild="${gid}" aria-pressed="false" aria-label="${g.short} 출발 길드 선택">` +
           `<img class="cg-guild-mark" src="${g.mark}" alt="" width="1024" height="1024" loading="lazy">` +
           `<span class="cg-guild-txt">` +
             `<span class="cg-guild-k mono">GUILD ${g.no} · ${CAST_ROLE[gid]} · ${g.count}인</span>` +
@@ -10523,7 +10562,7 @@ const GATE_MEDIA = { type: 'none', src: '', poster: '', alt: '우로보로스 �
         const ti = L.CHARS.findIndex(x => x.key === link.id);
         if (ti < 0) return '';
         const tc = L.CHARS[ti], tg = L.GUILD_META[tc.guild];
-        return `<button class="th-rel-card" type="button" data-open-char="${ti}" data-guild="${tc.guild}" style="--racc:${tg.accent}" aria-label="${tc.nameFull || tc.name} 프로필 열기 — ${link.note}">` +
+        return `<button class="th-rel-card" type="button" data-open-char="${ti}" data-guild="${tc.guild}" style="--racc:${tg.accent}" aria-label="${tc.nameFull || tc.name} 프로필 열기 · ${link.note}">` +
           `<span class="th-rel-face"><img src="${tc.avatar || L.ART.cut[tc.key]}" alt="${tc.name} 얼굴" loading="lazy" width="512" height="512"><span class="th-rel-mark" aria-hidden="true"><img src="${tg.mark}" alt="" width="1024" height="1024"></span></span>` +
           `<span class="th-rel-txt"><strong class="th-rel-name">${tc.name}</strong><span class="th-rel-note">${link.note}</span></span>` +
         `</button>`;
